@@ -1,0 +1,983 @@
+<!doctype html>
+<html lang="bs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apartmani FAAH Tuzla · Mirna ulica, dva minuta do centra</title>
+<meta name="description" content="Moderno opremljeni apartmani u centru Tuzle, 300 metara od pješačke zone. Slobodni dani, cijene i rezervacija direktno kod domaćina.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Apartmani FAAH Tuzla">
+<meta property="og:description" content="Mirna ulica, dva minuta do centra. Rezervacija direktno kod domaćina, bez provizije.">
+<meta property="og:image" content="https://hunar.ba/demo-faah/fasada.webp">
+<meta property="og:url" content="https://hunar.ba/demo-faah">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d1114'/%3E%3Cpath d='M6 17 16 8l10 9' fill='none' stroke='%236ad7ff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M10 24h12' stroke='%236ad7ff' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0d1114">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Instrument+Sans:wght@400..700&display=swap">
+<link rel="preload" as="image" href="/demo-faah/fasada.webp">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="c548514d-f942-47aa-89d3-65acfd096109" data-domains="hunar.ba"></script>
+<style>
+:root{
+  --noc:#0d1114;
+  --noc-2:#151c21;
+  --noc-3:#1d262d;
+  --crta-noc:#2a353d;
+  --svjetlo:#eef3f6;
+  --svjetlo-2:#a7b6c0;
+  --led:#6ad7ff;
+  --led-meko:rgba(106,215,255,.16);
+  --mermer:#f4f3ef;
+  --mermer-2:#e9e7e1;
+  --bijela:#fffffe;
+  --tinta:#121a20;
+  --tinta-2:#4f5c66;
+  --crta:#d8d6cf;
+  --akcent:#0a6889;
+  --zauzeto:#c9c6be;
+  --sjena:0 18px 40px -18px rgba(13,17,20,.35), 0 2px 6px -2px rgba(13,17,20,.12);
+  --sjena-noc:0 24px 60px -24px rgba(0,0,0,.7), 0 2px 8px -2px rgba(0,0,0,.4);
+  --r:18px;
+  --naslov:"Archivo", "Arial Narrow", system-ui, sans-serif;
+  --tekst:"Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --omot:1180px;
+  color-scheme:light;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px;scrollbar-color:#3b4952 var(--noc);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--mermer);color:var(--tinta);font:400 17px/1.6 var(--tekst);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+::selection{background:var(--led);color:#06121a}
+:focus-visible{outline:2px solid var(--led);outline-offset:3px;border-radius:6px}
+.svijetlo :focus-visible{outline-color:var(--akcent)}
+h1,h2,h3{font-family:var(--naslov);font-stretch:112%;letter-spacing:-.01em;line-height:1.05;margin:0;text-wrap:balance}
+p{margin:0}
+.omot{width:min(var(--omot),100% - 32px);margin-inline:auto}
+.broj{font-variant-numeric:tabular-nums}
+.vidi-samo-citac{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.ikona{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.dugme{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 24px;border-radius:999px;border:0;font-weight:600;font-size:16px;text-decoration:none;cursor:pointer;transition:transform .2s cubic-bezier(.2,.8,.2,1),background-color .2s,box-shadow .2s}
+.dugme:active{transform:scale(.97)}
+.dugme-led{background:var(--led);color:#06121a;box-shadow:0 0 0 0 var(--led-meko)}
+.dugme-led:hover{box-shadow:0 0 0 6px var(--led-meko)}
+.dugme-tamno{background:var(--tinta);color:var(--mermer)}
+.dugme-tamno:hover{background:#000}
+.dugme-obris{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
+.dugme-obris:hover{background:rgba(127,127,127,.12)}
+
+/* zaglavlje */
+.zaglavlje{position:fixed;inset:0 0 auto;z-index:40;color:var(--svjetlo);transition:background-color .3s,box-shadow .3s}
+.zaglavlje.puno{background:rgba(13,17,20,.97);box-shadow:0 1px 0 var(--crta-noc)}
+.zaglavlje .omot{display:flex;align-items:center;gap:28px;height:72px}
+.znak{display:flex;align-items:center;gap:12px;text-decoration:none}
+.znak img{width:42px;height:42px;border-radius:11px}
+.znak b{font-family:var(--naslov);font-stretch:120%;font-weight:800;font-size:18px;letter-spacing:.06em}
+.znak span{display:block;font-size:12px;color:var(--svjetlo-2);letter-spacing:.04em;line-height:1.2}
+.meni{display:flex;gap:26px;margin-left:auto}
+.meni a{text-decoration:none;font-size:15px;color:var(--svjetlo-2);transition:color .2s}
+.meni a:hover{color:var(--svjetlo)}
+.zaglavlje .dugme{min-height:42px;padding:0 18px;font-size:15px}
+
+/* uvod */
+.uvod{position:relative;background:var(--noc);color:var(--svjetlo);padding:116px 0 64px;overflow:hidden}
+.uvod::before{content:"";position:absolute;inset:auto -10% -40% 30%;height:80%;background:radial-gradient(closest-side,rgba(106,215,255,.10),transparent);pointer-events:none}
+.uvod-mreza{position:relative;display:grid;grid-template-columns:minmax(0,1.16fr) minmax(0,.84fr);gap:48px;align-items:center}
+.uvod h1{font-size:clamp(40px,5.2vw,70px);font-weight:760;font-stretch:118%}
+.uvod h1 em{font-style:normal;color:var(--led)}
+.uvod .vodi{margin-top:22px;max-width:52ch;font-size:19px;color:var(--svjetlo-2)}
+.trazi{margin-top:32px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1.2fr) minmax(0,.75fr) auto;gap:0;background:var(--noc-3);border:1px solid var(--crta-noc);border-radius:20px;padding:6px;box-shadow:var(--sjena-noc)}
+.trazi label{display:flex;flex-direction:column;gap:2px;padding:8px 12px;border-right:1px solid var(--crta-noc);min-width:0}
+.trazi label:nth-of-type(3){border-right:0}
+.trazi span{font-size:12px;color:var(--svjetlo-2)}
+.trazi input,.trazi select{background:transparent;border:0;padding:0;font-size:16px;font-weight:600;color:var(--svjetlo);min-width:0;width:100%;color-scheme:dark}
+.trazi input:focus-visible,.trazi select:focus-visible{outline:0}
+.trazi label:focus-within{background:rgba(255,255,255,.04);border-radius:14px}
+.trazi select option{background:var(--noc-3)}
+.trazi .dugme{min-height:56px;border-radius:15px;padding:0 20px}
+.dokazi{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:26px;font-size:15px;color:var(--svjetlo-2)}
+.dokazi a,.dokazi span{display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+.dokazi a:hover{color:var(--svjetlo)}
+.dokazi b{color:var(--svjetlo);font-weight:600}
+.zvijezde{display:inline-flex;gap:2px;color:#ffd166}
+.zvijezde svg{width:15px;height:15px;fill:currentColor}
+.uvod-slike{position:relative;height:min(540px,calc(100svh - 150px));min-height:420px}
+.uvod-slike figure{margin:0;position:absolute;overflow:hidden;border-radius:22px;box-shadow:var(--sjena-noc)}
+.uvod-slike img{width:100%;height:100%;object-fit:cover}
+.slika-glavna{inset:0 0 0 18%}
+.slika-mala{width:40%;aspect-ratio:3/4;left:0;bottom:-6%;border:6px solid var(--noc)}
+.slika-glavna figcaption{position:absolute;right:16px;bottom:14px;padding:6px 12px;border-radius:999px;background:rgba(13,17,20,.82);font-size:13px;color:var(--svjetlo)}
+/* LED traka: jedini autorski pokret */
+.led{position:absolute;height:3px;border-radius:3px;background:var(--led);transform-origin:left center;box-shadow:0 0 6px 1px rgba(106,215,255,.9),0 0 22px 4px rgba(106,215,255,.45),0 0 60px 10px rgba(106,215,255,.18)}
+.led-uvod{left:calc(18% + 26px);right:26px;top:-1px;z-index:2}
+.razdjelnik{position:relative;height:3px;max-width:120px;margin-bottom:28px;border-radius:3px;background:var(--led)}
+.svijetlo .razdjelnik{background:var(--akcent);box-shadow:none}
+.pokret .led-uvod{animation:led-pali 1.5s .35s both}
+.pokret .led-uvod::after{content:"";position:absolute;inset:-6px 0;border-radius:inherit;animation:led-titra 1.5s .35s both}
+@keyframes led-pali{
+  0%{transform:scaleX(0);opacity:.2;box-shadow:none}
+  45%{transform:scaleX(1);opacity:.55;box-shadow:0 0 4px rgba(106,215,255,.5)}
+  52%{opacity:.25}
+  58%{opacity:.9}
+  64%{opacity:.4}
+  100%{transform:scaleX(1);opacity:1}
+}
+
+/* galerija */
+.galerija{background:var(--noc);color:var(--svjetlo);padding:56px 0 88px}
+.sek-glava{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:32px}
+.sek-glava h2{font-size:clamp(30px,3.6vw,46px);font-weight:720}
+.sek-glava p{max-width:46ch;margin-top:12px;color:var(--tinta-2)}
+.galerija .sek-glava p{color:var(--svjetlo-2)}
+.strelice{display:flex;gap:10px}
+.strelica{width:48px;height:48px;border-radius:50%;border:1px solid var(--crta-noc);background:var(--noc-2);color:var(--svjetlo);display:grid;place-items:center;cursor:pointer;transition:border-color .2s,background-color .2s}
+.strelica:hover{border-color:var(--led);background:var(--noc-3)}
+.traka{display:grid;grid-auto-flow:column;grid-auto-columns:clamp(230px,24vw,300px);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px max(16px,calc((100vw - var(--omot))/2)) 20px;scrollbar-width:thin;scrollbar-color:#3b4952 transparent}
+.traka figure{margin:0;scroll-snap-align:start}
+.traka button{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;border-radius:16px;overflow:hidden}
+.traka img{width:100%;aspect-ratio:3/4;object-fit:cover;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.traka button:hover img{transform:scale(1.04)}
+.traka figcaption{margin-top:10px;font-size:14px;color:var(--svjetlo-2)}
+.traka .siroka{grid-column:span 2}
+.traka .siroka img{aspect-ratio:auto;height:calc(100% - 0px)}
+.traka .siroka button{height:calc(100% - 33px)}
+.traka .siroka img{height:100%}
+
+/* svijetle sekcije */
+.svijetlo{background:var(--mermer);color:var(--tinta)}
+.sek{padding:104px 0}
+.sek-tijesno{padding:64px 0}
+
+/* apartmani */
+.apartmani-lista{display:grid;gap:22px}
+.apartman{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:0;background:var(--bijela);border-radius:24px;overflow:hidden;box-shadow:var(--sjena)}
+.apartman:nth-child(2){grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}
+.apartman:nth-child(2) .apartman-slike{order:2}
+.apartman-slike{display:grid;grid-template-columns:1.4fr 1fr;gap:4px;min-height:340px}
+.apartman-slike img{width:100%;height:100%;object-fit:cover}
+.apartman-tekst{padding:40px 44px;display:flex;flex-direction:column;gap:16px}
+.apartman h3{font-size:30px;font-weight:720}
+.apartman-tekst>p{color:var(--tinta-2);max-width:48ch}
+.cinjenice{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 0;padding:0;list-style:none}
+.cinjenice li{padding:6px 12px;border-radius:999px;background:var(--mermer);font-size:14px;color:var(--tinta)}
+.apartman-dno{margin-top:auto;padding-top:20px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid var(--crta)}
+.cijena{font-family:var(--naslov);font-stretch:110%;font-size:15px;color:var(--tinta-2)}
+.cijena b{font-size:28px;color:var(--tinta);font-weight:740;margin:0 4px}
+.citat-mali{font-size:15px;color:var(--tinta-2);padding-left:14px;border-left:1px solid var(--crta)}
+.citat-mali cite{display:block;margin-top:4px;font-style:normal;font-size:13px}
+
+/* rezervacija */
+.rez{background:var(--mermer-2)}
+.rez-mreza{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(300px,.9fr);gap:22px;align-items:start}
+.kal-kutija,.rez-sazetak{background:var(--bijela);border-radius:24px;box-shadow:var(--sjena)}
+.kal-kutija{padding:26px 28px 22px}
+.kal-vrh{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px;flex-wrap:wrap}
+.izbor-apt{display:flex;gap:6px;flex-wrap:wrap}
+.izbor-apt button{border:1px solid var(--crta);background:var(--bijela);border-radius:999px;padding:8px 14px;font-size:14px;cursor:pointer;transition:background-color .2s,border-color .2s,color .2s}
+.izbor-apt button:hover{border-color:var(--tinta-2)}
+.izbor-apt button[aria-pressed="true"]{background:var(--tinta);border-color:var(--tinta);color:var(--mermer)}
+.kal-nav{display:flex;gap:6px}
+.kal-nav button{width:40px;height:40px;border-radius:50%;border:1px solid var(--crta);background:var(--bijela);display:grid;place-items:center;cursor:pointer}
+.kal-nav button:hover:not(:disabled){border-color:var(--tinta)}
+.kal-nav button:disabled{opacity:.35;cursor:default}
+.kal-mjeseci{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+.mjesec h3{font-size:17px;font-stretch:105%;font-weight:650;margin-bottom:12px;text-transform:capitalize}
+.dani{display:grid;grid-template-columns:repeat(7,1fr);gap:3px 0;text-align:center}
+.dani .dan-ime{font-size:12px;color:var(--tinta-2);padding-bottom:6px}
+.dan{position:relative;height:42px;border:0;background:none;font-size:15px;font-variant-numeric:tabular-nums;cursor:pointer;color:var(--tinta);z-index:0}
+.dan::before{content:"";position:absolute;inset:3px 2px;border-radius:10px;z-index:-1;transition:background-color .15s}
+.dan:hover:not(:disabled)::before{background:var(--mermer-2)}
+.dan:disabled{cursor:default;color:#6b757c}
+.dan.zauzet{color:#69737a;text-decoration:line-through;text-decoration-color:#8b9399}
+.dan.zauzet::before{background:repeating-linear-gradient(135deg,transparent 0 5px,rgba(18,26,32,.06) 5px 6px)}
+.dan.danas{font-weight:700}
+.dan.danas::after{content:"";position:absolute;left:50%;bottom:7px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--akcent)}
+.dan.u-rasponu::before{background:#d9eef6;border-radius:0;inset:3px 0}
+.dan.pocetak::before,.dan.kraj::before{background:var(--tinta);border-radius:10px}
+.dan.pocetak,.dan.kraj{color:var(--mermer);font-weight:700}
+.dan.pocetak.ima-kraj::before{border-radius:10px 0 0 10px;inset:3px 0 3px 2px}
+.dan.kraj::before{border-radius:0 10px 10px 0;inset:3px 2px 3px 0}
+.legenda{display:flex;flex-wrap:wrap;gap:18px;margin-top:16px;padding-top:16px;border-top:1px solid var(--crta);font-size:13px;color:var(--tinta-2)}
+.legenda span{display:inline-flex;align-items:center;gap:8px}
+.legenda i{width:16px;height:16px;border-radius:5px;display:inline-block}
+.l-slob{border:1px solid var(--crta)}
+.l-zauz{background:repeating-linear-gradient(135deg,#fff 0 4px,#d6d4cd 4px 5px);border:1px solid var(--crta)}
+.l-vas{background:var(--tinta)}
+.rez-sazetak{padding:28px;position:sticky;top:92px}
+.rez-sazetak h3{font-size:22px;font-weight:700}
+.sazetak-red{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--crta);font-size:15px}
+.sazetak-red span{color:var(--tinta-2)}
+.sazetak-red b{font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+.ukupno{display:flex;justify-content:space-between;align-items:baseline;padding:16px 0 4px}
+.ukupno b{font-family:var(--naslov);font-stretch:110%;font-size:34px;font-weight:760;font-variant-numeric:tabular-nums}
+.napomena{font-size:13px;color:var(--tinta-2)}
+.polja{display:grid;gap:10px;margin:18px 0 14px}
+.polja label{display:grid;gap:4px;font-size:13px;color:var(--tinta-2)}
+.polja input,.polja select{height:46px;border:1px solid var(--crta);border-radius:12px;padding:0 14px;background:var(--bijela);font-size:16px;color:var(--tinta)}
+.polja input:focus-visible,.polja select:focus-visible{outline:2px solid var(--akcent);outline-offset:0;border-color:transparent}
+.rez-sazetak .dugme{width:100%}
+.bez-provizije{display:flex;gap:10px;margin-top:14px;font-size:14px;color:var(--tinta-2)}
+.bez-provizije svg{color:var(--akcent);width:20px;height:20px}
+.poruka{min-height:20px;margin-top:10px;font-size:14px;color:#9b2c1f}
+.potvrda{display:none;text-align:left}
+.potvrda.vidi{display:block}
+.potvrda .kvaka{width:52px;height:52px;border-radius:50%;background:#d9eef6;color:var(--akcent);display:grid;place-items:center;margin-bottom:16px}
+.potvrda p{color:var(--tinta-2);margin-top:10px}
+
+/* oprema */
+.oprema-mreza{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:start}
+.oprema-slika{position:relative;border-radius:24px;overflow:hidden;box-shadow:var(--sjena)}
+.oprema-slika img{width:100%;aspect-ratio:720/464;object-fit:cover}
+.istaknuto{display:grid;gap:0;margin-top:28px}
+.istaknuto div{display:grid;grid-template-columns:48px 1fr;gap:4px 16px;padding:18px 0;border-top:1px solid var(--crta)}
+.istaknuto svg{grid-row:span 2;width:44px;height:44px;padding:10px;border-radius:12px;background:var(--bijela);color:var(--akcent);box-shadow:var(--sjena)}
+.istaknuto b{font-family:var(--naslov);font-stretch:108%;font-size:19px;font-weight:680}
+.istaknuto p{font-size:15px;color:var(--tinta-2)}
+.oprema-mreza h2{font-size:clamp(30px,3.6vw,46px);font-weight:720}
+.oprema-mreza .uvodni{margin-top:14px;color:var(--tinta-2);max-width:48ch}
+.sve-oprema{columns:2;column-gap:32px;margin:28px 0 0;padding:0;list-style:none}
+.sve-oprema li{display:flex;align-items:center;gap:12px;padding:10px 0;break-inside:avoid;font-size:16px;border-bottom:1px solid var(--crta)}
+.sve-oprema svg{color:var(--tinta-2)}
+
+/* lokacija */
+.lokacija{background:var(--noc);color:var(--svjetlo)}
+.lok-mreza{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:56px;align-items:center}
+.lokacija h2{font-size:clamp(30px,3.6vw,46px);font-weight:720}
+.lokacija .uvodni{margin-top:14px;color:var(--svjetlo-2);max-width:44ch}
+.udaljenosti{margin:28px 0;padding:0;list-style:none}
+.udaljenosti li{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--crta-noc)}
+.udaljenosti li span{color:var(--svjetlo-2)}
+.udaljenosti li b{font-weight:600;font-variant-numeric:tabular-nums;text-align:right}
+.karta{position:relative;border-radius:24px;overflow:hidden;aspect-ratio:4/3;background:var(--noc-3);box-shadow:var(--sjena-noc);border:1px solid var(--crta-noc)}
+.karta iframe{position:absolute;inset:0;width:100%;height:100%;border:0;filter:grayscale(.35) contrast(1.05)}
+.karta-adresa{position:absolute;left:16px;bottom:16px;right:16px;display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:14px;background:rgba(13,17,20,.92);font-size:14px;color:var(--svjetlo)}
+.karta-adresa svg{color:var(--led)}
+
+/* utisci */
+.utisci-glava{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:end;margin-bottom:44px}
+.ocjena{font-family:var(--naslov);font-stretch:120%;font-size:clamp(76px,10vw,128px);font-weight:780;line-height:.85;letter-spacing:-.03em}
+.utisci-glava h2{font-size:clamp(26px,3vw,38px);font-weight:700}
+.utisci-glava p{margin-top:10px;color:var(--tinta-2)}
+.utisci-glava a{color:var(--akcent);font-weight:600}
+.utisci-zid{columns:3;column-gap:20px}
+.utisak{break-inside:avoid;margin:0 0 20px;padding:26px;background:var(--bijela);border-radius:20px;box-shadow:var(--sjena)}
+.utisak blockquote{margin:0;font-size:16px;line-height:1.55}
+.utisak figcaption{display:flex;align-items:center;gap:10px;margin-top:16px;font-size:14px;color:var(--tinta-2)}
+.utisak figcaption i{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--mermer-2);font-style:normal;font-weight:700;color:var(--tinta);font-size:13px}
+.utisak.veliki{background:var(--tinta);color:var(--mermer)}
+.utisak.veliki blockquote{font-family:var(--naslov);font-stretch:108%;font-size:24px;line-height:1.3;font-weight:560}
+.utisak.veliki figcaption{color:#b9c3ca}
+.utisak.veliki figcaption i{background:#2a3740;color:var(--mermer)}
+
+/* pitanja */
+.pitanja-mreza{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:56px}
+.pitanja-mreza h2{font-size:clamp(30px,3.6vw,46px);font-weight:720}
+.pitanja-mreza .uvodni{margin-top:14px;color:var(--tinta-2)}
+.pitanja-mreza .uvodni a{color:var(--akcent);font-weight:600}
+details{border-bottom:1px solid var(--crta)}
+details:first-child{border-top:1px solid var(--crta)}
+summary{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 0;cursor:pointer;list-style:none;font-family:var(--naslov);font-stretch:106%;font-size:19px;font-weight:620}
+summary::-webkit-details-marker{display:none}
+summary svg{transition:transform .25s;color:var(--tinta-2)}
+details[open] summary svg{transform:rotate(45deg)}
+details p{padding:0 0 22px;color:var(--tinta-2);max-width:62ch}
+
+/* kontakt */
+.kontakt{background:var(--noc);color:var(--svjetlo);padding:104px 0 96px;position:relative;overflow:hidden}
+.kontakt-mreza{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:56px;align-items:end}
+.kontakt h2{font-size:clamp(36px,4.8vw,64px);font-weight:760;font-stretch:118%}
+.kontakt .uvodni{margin-top:18px;color:var(--svjetlo-2);max-width:46ch;font-size:18px}
+.kontakt .dugmad{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.kanali{display:grid;gap:0;margin:0;padding:0;list-style:none}
+.kanali li{border-bottom:1px solid var(--crta-noc)}
+.kanali a{display:flex;align-items:center;gap:16px;padding:18px 0;text-decoration:none;transition:color .2s}
+.kanali a:hover{color:var(--led)}
+.kanali svg{color:var(--led)}
+.kanali small{display:block;font-size:13px;color:var(--svjetlo-2)}
+.kanali b{font-weight:600;font-size:18px;font-variant-numeric:tabular-nums}
+.led-kontakt{left:0;right:0;top:0;height:2px;transform:none}
+
+/* skica */
+.skica-nap{display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:start;border:1px dashed #b5b2a9;border-radius:22px;padding:44px 48px}
+.skica-nap svg{width:40px;height:40px;color:var(--akcent)}
+.skica-nap h2{font-size:26px;font-weight:700}
+.skica-nap p{margin-top:12px;color:var(--tinta-2);max-width:72ch}
+
+/* podnožje */
+.podnozje{background:var(--noc);color:var(--svjetlo-2);padding:36px 0 40px;font-size:14px;border-top:1px solid var(--crta-noc)}
+.podnozje .omot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.podnozje a{color:var(--svjetlo);text-decoration:none}
+.podnozje a:hover{color:var(--led)}
+.podnozje nav{display:flex;gap:20px}
+
+/* donja traka na telefonu */
+.dno-traka{display:none}
+
+/* lightbox */
+.svjetlosto{border:0;padding:0;background:transparent;max-width:min(92vw,900px);max-height:92svh;overflow:visible}
+.svjetlosto::backdrop{background:rgba(8,11,13,.92)}
+.svjetlosto img{max-height:80svh;width:auto;margin:0 auto;border-radius:14px}
+.svjetlosto p{margin-top:12px;text-align:center;color:var(--svjetlo)}
+.svjetlosto .zatvori{position:fixed;top:16px;right:16px;width:48px;height:48px;border-radius:50%;border:1px solid #3b4952;background:var(--noc-2);color:var(--svjetlo);display:grid;place-items:center;cursor:pointer}
+.svjetlosto .lb-strelica{position:fixed;top:50%;width:48px;height:48px;margin-top:-24px;border-radius:50%;border:1px solid #3b4952;background:var(--noc-2);color:var(--svjetlo);display:grid;place-items:center;cursor:pointer}
+.lb-lijevo{left:16px}.lb-desno{right:16px}
+
+/* pojava */
+.pokret [data-izroni]{opacity:0;transform:translateY(18px);transition:opacity .7s cubic-bezier(.2,.8,.2,1),transform .7s cubic-bezier(.2,.8,.2,1)}
+.pokret [data-izroni].vidljiv{opacity:1;transform:none}
+
+@media (max-width:1040px){
+  .meni{display:none}
+  .zaglavlje .dugme{margin-left:auto}
+  .uvod-mreza,.oprema-mreza,.lok-mreza,.pitanja-mreza,.kontakt-mreza{grid-template-columns:1fr;gap:40px}
+  .rez-mreza{grid-template-columns:1fr}
+  .rez-sazetak{position:static}
+  .utisci-zid{columns:2}
+  .uvod-slike{height:480px}
+}
+@media (max-width:760px){
+  body{font-size:16px}
+  .zaglavlje .omot{height:64px;gap:12px}
+  .znak img{width:38px;height:38px}
+  .znak span{display:none}
+  .zaglavlje .dugme{min-height:40px;padding:0 14px;font-size:14px}
+  .uvod{padding:92px 0 40px}
+  .uvod .vodi{font-size:17px}
+  .trazi{grid-template-columns:1fr 1fr;border-radius:18px}
+  .trazi label{border-right:0;border-bottom:1px solid var(--crta-noc)}
+  .trazi label:nth-of-type(1){border-right:1px solid var(--crta-noc)}
+  .trazi label:nth-of-type(3){grid-column:1/-1}
+  .trazi .dugme{grid-column:1/-1;margin-top:6px}
+  .uvod-slike{height:auto;min-height:0;aspect-ratio:4/4.4}
+  .slika-glavna{inset:0 0 0 14%}
+  .slika-mala{width:42%}
+  .led-uvod{left:calc(14% + 22px);right:22px}
+  .sek{padding:72px 0}
+  .galerija{padding:24px 0 64px}
+  .strelice{display:none}
+  .traka{grid-auto-columns:72vw}
+  .traka .siroka{grid-column:span 1}
+  .traka .siroka img{aspect-ratio:3/4;height:auto}
+  .traka .siroka button{height:auto}
+  .apartman,.apartman:nth-child(2){grid-template-columns:1fr}
+  .apartman:nth-child(2) .apartman-slike{order:0}
+  .apartman-slike{min-height:0;aspect-ratio:4/3}
+  .apartman-tekst{padding:26px 22px}
+  .apartman h3{font-size:25px}
+  .kal-kutija{padding:20px 14px 16px}
+  .kal-mjeseci{grid-template-columns:1fr}
+  .dan{height:44px}
+  .rez-sazetak{padding:22px}
+  .sve-oprema{columns:1}
+  .utisci-glava{grid-template-columns:1fr;gap:12px}
+  .utisci-zid{columns:1}
+  .utisak.veliki blockquote{font-size:20px}
+  .skica-nap{grid-template-columns:1fr;padding:28px 22px;gap:16px}
+  .kontakt{padding:80px 0 72px}
+  .dno-traka{display:grid;grid-template-columns:auto 1fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(13,17,20,.97);border-top:1px solid var(--crta-noc);transform:translateY(110%);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+  .dno-traka.vidi{transform:none}
+  .dno-traka .dugme{min-height:48px}
+  .dno-traka .dugme-obris{color:var(--svjetlo);width:48px;padding:0}
+  .podnozje{padding-bottom:96px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('pokret');</script>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-zvijezda" viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></symbol>
+  <symbol id="i-desno" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-lijevo" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-kvaka" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-stit" viewBox="0 0 24 24"><path d="M12 3l7 3v5.5c0 4.4-3 8-7 9.5-4-1.5-7-5.1-7-9.5V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+  <symbol id="i-tel" viewBox="0 0 24 24"><path d="M5 4h3.5l1.8 4.5-2.3 1.4a11 11 0 0 0 6.1 6.1l1.4-2.3L20 15.5V19a1.5 1.5 0 0 1-1.6 1.5A16.5 16.5 0 0 1 3.5 5.6 1.5 1.5 0 0 1 5 4z"/></symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24"><path d="M20.5 11.6a8.4 8.4 0 0 1-12.4 7.4L3.5 20.5l1.6-4.4a8.4 8.4 0 1 1 15.4-4.5z"/><path d="M9 8.6c.3 2.9 2.6 5.3 5.6 5.8l1-1.6-1.9-.9-.8.8a4 4 0 0 1-2.3-2.3l.8-.8-.9-1.9z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+  <symbol id="i-ig" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6"/></symbol>
+  <symbol id="i-fb" viewBox="0 0 24 24"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8.5a.5.5 0 0 1 .5-.5z"/></symbol>
+  <symbol id="i-grijanje" viewBox="0 0 24 24"><path d="M3 20h18"/><path d="M7 16c-1.6-1.6 1.6-3 0-4.6S8.6 8.6 7 7"/><path d="M12 16c-1.6-1.6 1.6-3 0-4.6S13.6 8.6 12 7"/><path d="M17 16c-1.6-1.6 1.6-3 0-4.6S18.6 8.6 17 7"/></symbol>
+  <symbol id="i-rostilj" viewBox="0 0 24 24"><path d="M4 10h16a8 8 0 0 1-16 0z"/><path d="M8 17.5 6.5 21M16 17.5l1.5 3.5M12 18v3"/><path d="M9.5 3.5c-1 1 1 2 0 3.5M14 3.5c-1 1 1 2 0 3.5"/></symbol>
+  <symbol id="i-ves" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2.5"/><circle cx="12" cy="13" r="4.5"/><path d="M7.5 6.5h2M14.5 6.5h2"/></symbol>
+  <symbol id="i-klima" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="8" rx="2"/><path d="M7 10h10"/><path d="M8 16.5v2.5M12 16.5v3.5M16 16.5v2.5"/></symbol>
+  <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M2.5 9a14 14 0 0 1 19 0"/><path d="M5.5 12.5a9.5 9.5 0 0 1 13 0"/><path d="M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.3" r=".9"/></symbol>
+  <symbol id="i-tv" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/></symbol>
+  <symbol id="i-lonac" viewBox="0 0 24 24"><path d="M4 11h16v5a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z"/><path d="M2 11h2M20 11h2"/><path d="M9.5 7.5c0-1 1-1 1-2.5M14 7.5c0-1 1-1 1-2.5"/></symbol>
+  <symbol id="i-frizider" viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="2"/><path d="M6 10h12M9 5.5v2M9 13v3"/></symbol>
+  <symbol id="i-laptop" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="10" rx="1.5"/><path d="M2.5 19h19"/></symbol>
+  <symbol id="i-balkon" viewBox="0 0 24 24"><path d="M7 12V4h10v8"/><path d="M3.5 12h17M3.5 20h17M6 12v8M10 12v8M14 12v8M18 12v8"/></symbol>
+  <symbol id="i-peskir" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M5 8h14M9 13h6"/></symbol>
+  <symbol id="i-fen" viewBox="0 0 24 24"><circle cx="9" cy="9" r="5"/><circle cx="9" cy="9" r="1.5"/><path d="M13.5 7 21 5v8l-7.5-2"/><path d="M8 14l1 7h3"/></symbol>
+  <symbol id="i-kamp" viewBox="0 0 24 24"><path d="M10 2.5h4v3h-4z"/><path d="M9 5.5h6l1 4V20a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2V9.5z"/><path d="M8.5 13h7"/></symbol>
+  <symbol id="i-skica" viewBox="0 0 24 24"><path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19z"/><path d="M14.5 6.5l3 3"/></symbol>
+</svg>
+
+<header class="zaglavlje" id="zaglavlje">
+  <div class="omot">
+    <a class="znak" href="#vrh" aria-label="Apartmani FAAH, na vrh">
+      <img src="/demo-faah/logo.webp" alt="" width="42" height="42">
+      <div><b>FAAH</b><span>Apartmani · Tuzla</span></div>
+    </a>
+    <nav class="meni" aria-label="Glavni meni">
+      <a href="#apartmani">Apartmani</a>
+      <a href="#rezervacija">Slobodni dani</a>
+      <a href="#lokacija">Lokacija</a>
+      <a href="#utisci">Utisci</a>
+      <a href="#kontakt">Kontakt</a>
+    </nav>
+    <a class="dugme dugme-led" href="#rezervacija">Slobodni dani</a>
+  </div>
+</header>
+
+<main id="vrh">
+<section class="uvod" aria-labelledby="naslov">
+  <div class="omot uvod-mreza">
+    <div>
+      <h1 id="naslov">Mirna ulica.<br>Dva minuta do <em>centra Tuzle.</em></h1>
+      <p class="vodi">Moderno opremljeni apartmani za do 10 gostiju, 300 metara od pješačke zone. Pogledajte slobodne dane i rezervišite direktno kod domaćina, bez provizije posrednika.</p>
+
+      <form class="trazi" id="trazi" aria-label="Provjera slobodnih dana">
+        <label><span>Dolazak</span><input type="date" name="od" id="t-od" required></label>
+        <label><span>Odlazak</span><input type="date" name="do" id="t-do" required></label>
+        <label><span>Gosti</span>
+          <select name="gosti" id="t-gosti">
+            <option value="1">1 gost</option><option value="2" selected>2 gosta</option><option value="3">3 gosta</option><option value="4">4 gosta</option><option value="5">5 gostiju</option><option value="6">6 gostiju</option><option value="8">8 gostiju</option><option value="10">10 gostiju</option>
+          </select>
+        </label>
+        <button class="dugme dugme-led" type="submit">Provjeri slobodne dane</button>
+      </form>
+
+      <div class="dokazi">
+        <a href="https://www.google.com/maps/place/?q=place_id:ChIJ30Vzmp6tXkcRuGnm3i-8Gug" target="_blank" rel="noopener">
+          <span class="zvijezde" aria-hidden="true"><svg><use href="#i-zvijezda"/></svg><svg><use href="#i-zvijezda"/></svg><svg><use href="#i-zvijezda"/></svg><svg><use href="#i-zvijezda"/></svg><svg><use href="#i-zvijezda"/></svg></span>
+          <b class="broj">5,0</b> iz <span class="broj">457</span> recenzija na Googleu
+        </a>
+        <span>Noćenje od <b class="broj">50 KM</b></span>
+      </div>
+    </div>
+
+    <div class="uvod-slike">
+      <figure class="slika-glavna">
+        <img src="/demo-faah/fasada.webp" alt="Ulaz u Apartmane FAAH noću, sa plavom LED trakom iznad vrata" width="488" height="650" fetchpriority="high">
+        <figcaption>Safvet-bega Bašagića 102</figcaption>
+      </figure>
+      <figure class="slika-mala">
+        <img src="/demo-faah/boravak.webp" alt="Dnevni boravak sa crnim kaučem i mermernim podom" width="488" height="650">
+      </figure>
+      <span class="led led-uvod" aria-hidden="true"></span>
+    </div>
+  </div>
+</section>
+
+<section class="galerija" aria-labelledby="g-naslov">
+  <div class="omot sek-glava">
+    <div>
+      <h2 id="g-naslov">Pogledajte unutra</h2>
+      <p>Prave slike apartmana, bez filtera. Kliknite na sliku da je uvećate.</p>
+    </div>
+    <div class="strelice">
+      <button class="strelica" type="button" data-traka="-1" aria-label="Prethodne slike"><svg class="ikona"><use href="#i-lijevo"/></svg></button>
+      <button class="strelica" type="button" data-traka="1" aria-label="Sljedeće slike"><svg class="ikona"><use href="#i-desno"/></svg></button>
+    </div>
+  </div>
+  <div class="traka" id="traka">
+    <figure><button type="button"><img src="/demo-faah/dnevni.webp" alt="Svijetli dnevni boravak sa kaučem" width="750" height="1000" loading="lazy"></button><figcaption>Dnevni boravak</figcaption></figure>
+    <figure><button type="button"><img src="/demo-faah/kuhinja.webp" alt="Crvena kuhinja sa punom opremom" width="488" height="650" loading="lazy"></button><figcaption>Kuhinja</figcaption></figure>
+    <figure><button type="button"><img src="/demo-faah/spavaca.webp" alt="Spavaća soba sa plavom posteljinom" width="488" height="650" loading="lazy"></button><figcaption>Spavaća soba</figcaption></figure>
+    <figure class="siroka"><button type="button"><img src="/demo-faah/terasa.webp" alt="Ostakljena terasa i privatno dvorište" width="720" height="464" loading="lazy"></button><figcaption>Dvorište od 135 m²</figcaption></figure>
+    <figure><button type="button"><img src="/demo-faah/kupatilo.webp" alt="Kupatilo sa staklenim tušem" width="488" height="650" loading="lazy"></button><figcaption>Kupatilo</figcaption></figure>
+    <figure><button type="button"><img src="/demo-faah/studio.webp" alt="Studio sa krevetima, čajnom kuhinjom i televizorom" width="488" height="650" loading="lazy"></button><figcaption>Studio</figcaption></figure>
+    <figure><button type="button"><img src="/demo-faah/kuhinja-2.webp" alt="Druga kuhinja sa trpezarijskim stolom" width="750" height="1000" loading="lazy"></button><figcaption>Kuhinja i trpezarija</figcaption></figure>
+    <figure><button type="button"><img src="/demo-faah/porodicni.webp" alt="Soba sa kaučem i krevetom na sprat" width="750" height="1000" loading="lazy"></button><figcaption>Porodični apartman</figcaption></figure>
+    <figure><button type="button"><img src="/demo-faah/spavaca-2.webp" alt="Druga spavaća soba" width="526" height="701" loading="lazy"></button><figcaption>Spavaća soba</figcaption></figure>
+    <figure><button type="button"><img src="/demo-faah/hodnik.webp" alt="Hodnik sa mermernim podom" width="488" height="650" loading="lazy"></button><figcaption>Hodnik</figcaption></figure>
+    <figure><button type="button"><img src="/demo-faah/ulaz-noc.webp" alt="Ulaz u zgradu noću" width="526" height="701" loading="lazy"></button><figcaption>Ulaz noću</figcaption></figure>
+  </div>
+</section>
+
+<div class="svijetlo">
+<section class="sek" id="apartmani" aria-labelledby="a-naslov">
+  <div class="omot">
+    <div class="sek-glava" data-izroni>
+      <div>
+        <span class="razdjelnik" aria-hidden="true"></span>
+        <h2 id="a-naslov">Odaberite po broju gostiju</h2>
+        <p>Ukupno pet soba i četiri kupatila, za do 10 gostiju. Svaki apartman ima kuhinju, klimu, WiFi i posteljinu.</p>
+      </div>
+    </div>
+
+    <div class="apartmani-lista">
+      <article class="apartman" data-izroni>
+        <div class="apartman-slike">
+          <img src="/demo-faah/studio.webp" alt="Studio sa krevetima i čajnom kuhinjom" width="488" height="650" loading="lazy">
+          <img src="/demo-faah/kupatilo.webp" alt="Kupatilo studija" width="488" height="650" loading="lazy">
+        </div>
+        <div class="apartman-tekst">
+          <h3>Studio</h3>
+          <p>Za poslovni put ili vikend u gradu. Kreveti, čajna kuhinja, televizor i klima u jednoj prostoriji, a do pješačke zone se stigne pješice.</p>
+          <ul class="cinjenice"><li>do [2] gosta</li><li>[1] kupatilo</li><li>čajna kuhinja</li></ul>
+          <div class="apartman-dno">
+            <p class="cijena">od<b class="broj">50 KM</b>/ noć</p>
+            <a class="dugme dugme-tamno" href="#rezervacija" data-apt="studio">Slobodni dani</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="apartman" data-izroni>
+        <div class="apartman-slike">
+          <img src="/demo-faah/dnevni.webp" alt="Dnevni boravak apartmana" width="750" height="1000" loading="lazy">
+          <img src="/demo-faah/kuhinja.webp" alt="Kuhinja apartmana" width="488" height="650" loading="lazy">
+        </div>
+        <div class="apartman-tekst">
+          <h3>Apartman s dnevnim boravkom</h3>
+          <p>Odvojena spavaća soba, dnevni boravak s kaučem i kuhinja u kojoj se stvarno kuha. Dobar izbor za par ili za duži boravak.</p>
+          <ul class="cinjenice"><li>do [4] gosta</li><li>spavaća soba</li><li>puna kuhinja</li></ul>
+          <blockquote class="citat-mali">„Moderno opremljen, topao, sve se može dogovoriti sa domaćinima.”<cite>Ollery A., Google</cite></blockquote>
+          <div class="apartman-dno">
+            <p class="cijena">od<b class="broj">[CIJENA]</b>/ noć</p>
+            <a class="dugme dugme-tamno" href="#rezervacija" data-apt="boravak">Slobodni dani</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="apartman" data-izroni>
+        <div class="apartman-slike">
+          <img src="/demo-faah/porodicni.webp" alt="Porodični apartman sa krevetom na sprat" width="750" height="1000" loading="lazy">
+          <img src="/demo-faah/spavaca.webp" alt="Spavaća soba porodičnog apartmana" width="488" height="650" loading="lazy">
+        </div>
+        <div class="apartman-tekst">
+          <h3>Porodični apartman</h3>
+          <p>Za porodice i društvo: spavaća soba, kauč i krevet na sprat, pa svi spavaju pod istim krovom. Uz to dvorište s roštiljem za ljetne večeri.</p>
+          <ul class="cinjenice"><li>do [6] gostiju</li><li>krevet na sprat</li><li>veš mašina</li></ul>
+          <blockquote class="citat-mali">„Mi smo boravili sa dvije bebice i sve nam je bilo savršeno.”<cite>Nermana L., Google</cite></blockquote>
+          <div class="apartman-dno">
+            <p class="cijena">od<b class="broj">[CIJENA]</b>/ noć</p>
+            <a class="dugme dugme-tamno" href="#rezervacija" data-apt="porodicni">Slobodni dani</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="sek rez" id="rezervacija" aria-labelledby="r-naslov">
+  <div class="omot">
+    <div class="sek-glava" data-izroni>
+      <div>
+        <span class="razdjelnik" aria-hidden="true"></span>
+        <h2 id="r-naslov">Slobodni dani i cijena, odmah</h2>
+        <p>Odaberite apartman, pa dolazak i odlazak. Upit stiže direktno domaćinu, bez posrednika i bez provizije.</p>
+      </div>
+    </div>
+
+    <div class="rez-mreza">
+      <div class="kal-kutija" data-izroni>
+        <div class="kal-vrh">
+          <div class="izbor-apt" id="izbor-apt" role="group" aria-label="Apartman">
+            <button type="button" data-apt="studio" aria-pressed="true">Studio</button>
+            <button type="button" data-apt="boravak" aria-pressed="false">S dnevnim boravkom</button>
+            <button type="button" data-apt="porodicni" aria-pressed="false">Porodični</button>
+          </div>
+          <div class="kal-nav">
+            <button type="button" id="kal-nazad" aria-label="Prethodni mjesec"><svg class="ikona"><use href="#i-lijevo"/></svg></button>
+            <button type="button" id="kal-naprijed" aria-label="Sljedeći mjesec"><svg class="ikona"><use href="#i-desno"/></svg></button>
+          </div>
+        </div>
+        <div class="kal-mjeseci" id="kal"></div>
+        <div class="legenda" aria-hidden="true">
+          <span><i class="l-slob"></i>Slobodno</span>
+          <span><i class="l-zauz"></i>Zauzeto</span>
+          <span><i class="l-vas"></i>Vaš boravak</span>
+        </div>
+      </div>
+
+      <aside class="rez-sazetak" data-izroni aria-live="polite">
+        <div id="sazetak">
+          <h3 id="s-apt">Studio</h3>
+          <div class="sazetak-red"><span>Dolazak</span><b id="s-od">odaberite u kalendaru</b></div>
+          <div class="sazetak-red"><span>Odlazak</span><b id="s-do">·</b></div>
+          <div class="sazetak-red"><span>Noćenja</span><b id="s-noci">·</b></div>
+          <div class="ukupno"><span class="napomena">Ukupno</span><b id="s-ukupno">0 KM</b></div>
+          <p class="napomena">Cijene u skici su primjer.</p>
+          <form id="upit" novalidate>
+            <div class="polja">
+              <label>Gosti
+                <select id="u-gosti">
+                  <option value="1">1 gost</option><option value="2" selected>2 gosta</option><option value="3">3 gosta</option><option value="4">4 gosta</option><option value="5">5 gostiju</option><option value="6">6 gostiju</option><option value="8">8 gostiju</option><option value="10">10 gostiju</option>
+                </select>
+              </label>
+              <label>Ime i prezime<input id="u-ime" autocomplete="name" placeholder="npr. Amra Hodžić"></label>
+              <label>Telefon ili WhatsApp<input id="u-tel" type="tel" autocomplete="tel" placeholder="061 ..."></label>
+            </div>
+            <button class="dugme dugme-tamno" type="submit">Pošalji upit domaćinu</button>
+            <p class="poruka" id="poruka" role="alert"></p>
+          </form>
+          <p class="bez-provizije"><svg class="ikona"><use href="#i-stit"/></svg><span>Plaćate domaćinu, bez provizije. Potvrdu dobijete na telefon.</span></p>
+        </div>
+        <div class="potvrda" id="potvrda">
+          <div class="kvaka"><svg class="ikona"><use href="#i-kvaka"/></svg></div>
+          <h3>Ovo je skica, upit nije poslan.</h3>
+          <p id="p-tekst"></p>
+          <p>Na pravom sajtu upit odmah stiže domaćinu na WhatsApp i mail, a čim potvrdi, ti dani se u kalendaru zatvore za druge goste.</p>
+          <p><button class="dugme dugme-obris" type="button" id="ponovo" style="margin-top:8px">Probaj ponovo</button></p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="sek" id="oprema" aria-labelledby="o-naslov">
+  <div class="omot oprema-mreza">
+    <div data-izroni>
+      <span class="razdjelnik" aria-hidden="true"></span>
+      <h2 id="o-naslov">Kao kod kuće, i kad ostanete duže</h2>
+      <p class="uvodni">Novoizgrađeni apartmani, sa svim što treba za vikend, poslovni put ili mjesec dana u gradu.</p>
+      <div class="istaknuto">
+        <div><svg class="ikona"><use href="#i-grijanje"/></svg><b>Podno grijanje</b><p>Toplo i usred zime. Gosti ga posebno spominju u recenzijama.</p></div>
+        <div><svg class="ikona"><use href="#i-rostilj"/></svg><b>Privatno dvorište od 135 m²</b><p>Sa roštiljem, samo za goste apartmana.</p></div>
+        <div><svg class="ikona"><use href="#i-ves"/></svg><b>Veš mašina i vešeraj</b><p>Za duži boravak ili porodicu s malom djecom.</p></div>
+      </div>
+    </div>
+    <div data-izroni>
+      <div class="oprema-slika"><img src="/demo-faah/terasa.webp" alt="Ostakljena terasa uz privatno dvorište" width="720" height="464" loading="lazy"></div>
+      <ul class="sve-oprema">
+        <li><svg class="ikona"><use href="#i-klima"/></svg>Klima uređaj</li>
+        <li><svg class="ikona"><use href="#i-wifi"/></svg>Brzi WiFi</li>
+        <li><svg class="ikona"><use href="#i-tv"/></svg>Kablovska TV</li>
+        <li><svg class="ikona"><use href="#i-lonac"/></svg>Kuhinja i posuđe</li>
+        <li><svg class="ikona"><use href="#i-frizider"/></svg>Frižider</li>
+        <li><svg class="ikona"><use href="#i-laptop"/></svg>Mjesto za rad</li>
+        <li><svg class="ikona"><use href="#i-balkon"/></svg>Balkon</li>
+        <li><svg class="ikona"><use href="#i-peskir"/></svg>Peškiri i posteljina</li>
+        <li><svg class="ikona"><use href="#i-fen"/></svg>Fen za kosu</li>
+        <li><svg class="ikona"><use href="#i-kamp"/></svg>Šampon</li>
+      </ul>
+    </div>
+  </div>
+</section>
+</div>
+
+<section class="sek lokacija" id="lokacija" aria-labelledby="l-naslov">
+  <div class="omot lok-mreza">
+    <div data-izroni>
+      <span class="razdjelnik" aria-hidden="true"></span>
+      <h2 id="l-naslov">U centru, a mirno</h2>
+      <p class="uvodni">Apartmani su u mirnoj ulici, pa se noću dobro spava. Do pješačke zone, kafića i Panonskih jezera idete pješice.</p>
+      <ul class="udaljenosti">
+        <li><span>Pješačka zona</span><b>300 m</b></li>
+        <li><span>Panonska jezera</span><b>[POTVRDITI] min pješice</b></li>
+        <li><span>Univerzitetski klinički centar</span><b>[POTVRDITI] min autom</b></li>
+        <li><span>Autobuska stanica</span><b>[POTVRDITI]</b></li>
+      </ul>
+      <a class="dugme dugme-led" href="https://www.google.com/maps/place/?q=place_id:ChIJ30Vzmp6tXkcRuGnm3i-8Gug" target="_blank" rel="noopener"><svg class="ikona"><use href="#i-pin"/></svg>Otvori u Google mapama</a>
+    </div>
+    <div class="karta" data-izroni>
+      <iframe title="Karta: Apartmani FAAH, Safvet-bega Bašagića 102, Tuzla" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=18.6560%2C44.5385%2C18.6800%2C44.5475&amp;layer=mapnik&amp;marker=44.5430451%2C18.667993"></iframe>
+      <div class="karta-adresa"><svg class="ikona"><use href="#i-pin"/></svg><span>Safvet-bega Bašagića 102, 75000 Tuzla</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="svijetlo">
+<section class="sek" id="utisci" aria-labelledby="u-naslov">
+  <div class="omot">
+    <div class="utisci-glava" data-izroni>
+      <p class="ocjena broj" aria-hidden="true">5,0</p>
+      <div>
+        <h2 id="u-naslov">Ocjena 5,0 iz 457 recenzija na Googleu</h2>
+        <p>Odabrali smo nekoliko, a sve su <a href="https://www.google.com/maps/place/?q=place_id:ChIJ30Vzmp6tXkcRuGnm3i-8Gug" target="_blank" rel="noopener">na Google mapama</a>.</p>
+      </div>
+    </div>
+    <div class="utisci-zid">
+      <figure class="utisak veliki" data-izroni>
+        <blockquote>„Usluga i susretljivost na izvanrednom nivou, kao i apartman u kom smo odsjeli. Nalaze se u mirnoj ulici, a opet dva minuta od samog centra grada.”</blockquote>
+        <figcaption><i>DR</i>Denis R.</figcaption>
+      </figure>
+      <figure class="utisak" data-izroni>
+        <blockquote>„Na mirnoj lokaciji, jako blizu centra i jezera… Posebno nam se dopalo grijanje koje je podno, a jako je toplo…”</blockquote>
+        <figcaption><i>AL</i>Ana L.</figcaption>
+      </figure>
+      <figure class="utisak" data-izroni>
+        <blockquote>„Odlična lokacija, za posjetu gradu ili kliničkom centru. Moderno opremljeni i čisti apartmani…”</blockquote>
+        <figcaption><i>EB</i>e. b.</figcaption>
+      </figure>
+      <figure class="utisak" data-izroni>
+        <blockquote>„Mi smo boravili sa dvije bebice i sve nam je bilo savršeno. Centar je blizu, trgovine takođe…”</blockquote>
+        <figcaption><i>NL</i>Nermana L.</figcaption>
+      </figure>
+      <figure class="utisak" data-izroni>
+        <blockquote>„Blizu centra, a ipak dovoljno mirno… Domaćin je izuzetno ljubazan i uvijek dostupan.”</blockquote>
+        <figcaption><i>DL</i>Dragana L.</figcaption>
+      </figure>
+      <figure class="utisak" data-izroni>
+        <blockquote>„Domaćini su jako prijatni, susretljivi i sve se može dogovoriti sa njima… moderno opremljen, topao.”</blockquote>
+        <figcaption><i>OA</i>Ollery A.</figcaption>
+      </figure>
+      <figure class="utisak" data-izroni>
+        <blockquote>„Definitivno jedan od najboljih apartmana u Tuzli.”</blockquote>
+        <figcaption><i>NH</i>Nina H.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="sek" id="pitanja" aria-labelledby="p-naslov" style="padding-top:24px">
+  <div class="omot pitanja-mreza">
+    <div data-izroni>
+      <span class="razdjelnik" aria-hidden="true"></span>
+      <h2 id="p-naslov">Pitanja prije dolaska</h2>
+      <p class="uvodni">Ne vidite odgovor? <a href="#kontakt">Pišite nam</a>, odgovaramo brzo.</p>
+    </div>
+    <div data-izroni>
+      <details open>
+        <summary>Kada je prijava, a kada odjava?<svg class="ikona"><use href="#i-plus"/></svg></summary>
+        <p>Prijava je od [14:00], a odjava do [10:00]. Ako stižete kasno ili Vam treba raniji odlazak, javite se pa se dogovorimo.</p>
+      </details>
+      <details>
+        <summary>Ima li parkinga?<svg class="ikona"><use href="#i-plus"/></svg></summary>
+        <p>[POTVRDITI: privatno parking mjesto preko puta ulice, broj mjesta i cijena]. Javite nam kojim autom dolazite, pa Vam rezervišemo mjesto.</p>
+      </details>
+      <details>
+        <summary>Kako se plaća?<svg class="ikona"><use href="#i-plus"/></svg></summary>
+        <p>[POTVRDITI: gotovina pri dolasku, kartica, avans]. Plaćate direktno domaćinu, bez provizije posrednika.</p>
+      </details>
+      <details>
+        <summary>Mogu li otkazati?<svg class="ikona"><use href="#i-plus"/></svg></summary>
+        <p>[POTVRDITI uslove otkazivanja, npr. besplatno do 3 dana prije dolaska].</p>
+      </details>
+      <details>
+        <summary>Jesu li dozvoljeni kućni ljubimci?<svg class="ikona"><use href="#i-plus"/></svg></summary>
+        <p>[POTVRDITI].</p>
+      </details>
+      <details>
+        <summary>Dolazim zbog Kliničkog centra. Je li lokacija zgodna?<svg class="ikona"><use href="#i-plus"/></svg></summary>
+        <p>Gosti nam pišu da je lokacija odlična i za posjetu gradu i za Klinički centar. Za duži boravak tu su kuhinja, veš mašina i mjesto za rad.</p>
+      </details>
+    </div>
+  </div>
+</section>
+</div>
+
+<section class="kontakt" id="kontakt" aria-labelledby="k-naslov">
+  <span class="led led-kontakt" aria-hidden="true"></span>
+  <div class="omot kontakt-mreza">
+    <div data-izroni>
+      <h2 id="k-naslov">Pitajte nas bilo šta.</h2>
+      <p class="uvodni">Domaćini Aid i Amela odgovaraju na poziv, poruku i WhatsApp. Za slobodne dane najbrže je preko kalendara.</p>
+      <div class="dugmad">
+        <a class="dugme dugme-led" href="#rezervacija">Slobodni dani</a>
+        <a class="dugme dugme-obris" href="https://wa.me/38761636636" target="_blank" rel="noopener"><svg class="ikona"><use href="#i-wa"/></svg>WhatsApp</a>
+      </div>
+    </div>
+    <ul class="kanali" data-izroni>
+      <li><a href="tel:+38761636636"><svg class="ikona"><use href="#i-tel"/></svg><span><small>Telefon i Viber</small><b>061 636 636</b></span></a></li>
+      <li><a href="tel:+38762535535"><svg class="ikona"><use href="#i-tel"/></svg><span><small>Drugi broj</small><b>062 535 535</b></span></a></li>
+      <li><a href="https://www.google.com/maps/place/?q=place_id:ChIJ30Vzmp6tXkcRuGnm3i-8Gug" target="_blank" rel="noopener"><svg class="ikona"><use href="#i-pin"/></svg><span><small>Adresa</small><b>Safvet-bega Bašagića 102, Tuzla</b></span></a></li>
+      <li><a href="https://www.instagram.com/apartmani.faah/" target="_blank" rel="noopener"><svg class="ikona"><use href="#i-ig"/></svg><span><small>Instagram</small><b>@apartmani.faah</b></span></a></li>
+    </ul>
+  </div>
+</section>
+
+<div class="svijetlo">
+<section class="sek sek-tijesno" id="skica">
+  <div class="omot">
+    <div class="skica-nap" data-izroni>
+      <svg class="ikona" aria-hidden="true"><use href="#i-skica"/></svg>
+      <div>
+        <h2>Ovo je skica, a ne gotov sajt.</h2>
+        <p>Složili smo je od Vaših slika i podataka sa Googlea, Facebooka, Instagrama, resort.ba i stranice Turističke zajednice Tuzla, da vidite kako bi sajt Apartmana FAAH mogao izgledati. Krajnja verzija može izgledati tačno onako kako je Vi zamislite. Raspored apartmana, cijene i zauzeti dani u kalendaru su ovdje primjer, a sve u [uglastim zagradama] upišemo prema Vašim podacima prije objave. Recenzije su prave, sa Google mapa.</p>
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+</main>
+
+<footer class="podnozje">
+  <div class="omot">
+    <p>© 2026 Apartmani FAAH · Safvet-bega Bašagića 102, 75000 Tuzla</p>
+    <nav aria-label="Društvene mreže">
+      <a href="https://www.instagram.com/apartmani.faah/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.facebook.com/apartmani.faah" target="_blank" rel="noopener">Facebook</a>
+      <a href="https://hunar.ba" target="_blank" rel="noopener">Skica: Hunar</a>
+    </nav>
+  </div>
+</footer>
+
+<div class="dno-traka" id="dno-traka">
+  <a class="dugme dugme-obris" href="https://wa.me/38761636636" target="_blank" rel="noopener" aria-label="WhatsApp"><svg class="ikona"><use href="#i-wa"/></svg></a>
+  <a class="dugme dugme-led" href="#rezervacija">Provjeri slobodne dane</a>
+</div>
+
+<dialog class="svjetlosto" id="lb" aria-label="Uvećana slika">
+  <img id="lb-slika" src="/demo-faah/dnevni.webp" alt="">
+  <p id="lb-opis"></p>
+  <button class="zatvori" type="button" id="lb-zatvori" aria-label="Zatvori"><svg class="ikona"><use href="#i-x"/></svg></button>
+  <button class="lb-strelica lb-lijevo" type="button" id="lb-nazad" aria-label="Prethodna slika"><svg class="ikona"><use href="#i-lijevo"/></svg></button>
+  <button class="lb-strelica lb-desno" type="button" id="lb-naprijed" aria-label="Sljedeća slika"><svg class="ikona"><use href="#i-desno"/></svg></button>
+</dialog>
+
+<script>
+(function(){
+  var $=function(s){return document.querySelector(s)};
+  var $$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+
+  /* zaglavlje i donja traka */
+  var zag=$('#zaglavlje'),dno=$('#dno-traka');
+  function naSkrol(){var y=scrollY;zag.classList.toggle('puno',y>40);dno.classList.toggle('vidi',y>window.innerHeight*.8);}
+  addEventListener('scroll',naSkrol,{passive:true});naSkrol();
+
+  /* pojava */
+  if('IntersectionObserver' in window&&document.documentElement.classList.contains('pokret')){
+    var io=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){x.target.classList.add('vidljiv');io.unobserve(x.target);}})},{rootMargin:'0px 0px -8% 0px'});
+    $$('[data-izroni]').forEach(function(el){io.observe(el)});
+  }else{$$('[data-izroni]').forEach(function(el){el.classList.add('vidljiv')});}
+
+  /* galerija */
+  var traka=$('#traka');
+  $$('[data-traka]').forEach(function(b){b.addEventListener('click',function(){traka.scrollBy({left:(+b.dataset.traka)*traka.clientWidth*.8,behavior:'smooth'})})});
+  var slike=$$('#traka figure'),lb=$('#lb'),lbI=0;
+  function lbPokazi(i){lbI=(i+slike.length)%slike.length;var f=slike[lbI],img=f.querySelector('img');$('#lb-slika').src=img.src;$('#lb-slika').alt=img.alt;$('#lb-opis').textContent=f.querySelector('figcaption').textContent;}
+  slike.forEach(function(f,i){f.querySelector('button').addEventListener('click',function(){lbPokazi(i);if(lb.showModal)lb.showModal();})});
+  $('#lb-zatvori').addEventListener('click',function(){lb.close()});
+  $('#lb-nazad').addEventListener('click',function(){lbPokazi(lbI-1)});
+  $('#lb-naprijed').addEventListener('click',function(){lbPokazi(lbI+1)});
+  lb.addEventListener('click',function(e){if(e.target===lb)lb.close()});
+  lb.addEventListener('keydown',function(e){if(e.key==='ArrowLeft')lbPokazi(lbI-1);if(e.key==='ArrowRight')lbPokazi(lbI+1);});
+
+  /* kalendar */
+  var MJ=['januar','februar','mart','april','maj','juni','juli','august','septembar','oktobar','novembar','decembar'];
+  var DN=['Po','Ut','Sr','Če','Pe','Su','Ne'];
+  var DN_DUGO=['ned','pon','uto','sri','čet','pet','sub'];
+  var APT={studio:{ime:'Studio',cijena:50},boravak:{ime:'Apartman s dnevnim boravkom',cijena:70},porodicni:{ime:'Porodični apartman',cijena:90}};
+  var danas=new Date();danas.setHours(0,0,0,0);
+  function k(d){return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
+  function dodaj(d,n){var x=new Date(d);x.setDate(x.getDate()+n);return x}
+  var zauzetoPo={};
+  Object.keys(APT).forEach(function(a,ai){
+    var s=new Set(),seed=(ai+3)*7919+danas.getMonth()*31;
+    function r(){seed=(seed*16807)%2147483647;return seed/2147483647}
+    var d=dodaj(danas,1+Math.floor(r()*3));
+    for(var i=0;i<30;i++){var n=2+Math.floor(r()*4);for(var j=0;j<n;j++){s.add(k(d));d=dodaj(d,1)}d=dodaj(d,1+Math.floor(r()*6));}
+    zauzetoPo[a]=s;
+  });
+  var st={apt:'studio',od:null,do:null,pomak:0};
+  var ostaloDana=new Date(danas.getFullYear(),danas.getMonth()+1,0).getDate()-danas.getDate();
+  var kal=$('#kal');
+  function brojMj(){return matchMedia('(min-width: 761px)').matches?2:1}
+  if(brojMj()===1&&ostaloDana<7)st.pomak=1;
+  function zauzet(d){return zauzetoPo[st.apt].has(k(d))}
+  function slobodno(a,b){for(var d=new Date(a);d<b;d=dodaj(d,1)){if(zauzet(d))return false}return true}
+  function iscrtaj(){
+    kal.innerHTML='';
+    var n=brojMj();
+    for(var m=0;m<n;m++){
+      var prvi=new Date(danas.getFullYear(),danas.getMonth()+st.pomak+m,1);
+      var box=document.createElement('div');box.className='mjesec';
+      var h=document.createElement('h3');h.textContent=MJ[prvi.getMonth()]+' '+prvi.getFullYear();box.appendChild(h);
+      var g=document.createElement('div');g.className='dani';
+      DN.forEach(function(x){var s=document.createElement('span');s.className='dan-ime';s.textContent=x;g.appendChild(s)});
+      var prazno=(prvi.getDay()+6)%7;for(var p=0;p<prazno;p++)g.appendChild(document.createElement('span'));
+      var dana=new Date(prvi.getFullYear(),prvi.getMonth()+1,0).getDate();
+      for(var i=1;i<=dana;i++){
+        var d=new Date(prvi.getFullYear(),prvi.getMonth(),i);
+        var b=document.createElement('button');b.type='button';b.className='dan';b.textContent=i;b.dataset.d=d.getTime();
+        var proslo=d<danas,z=zauzet(d);
+        if(proslo||z)b.disabled=true;
+        if(z&&!proslo)b.classList.add('zauzet');
+        if(+d===+danas)b.classList.add('danas');
+        if(st.od&&+d===+st.od){b.classList.add('pocetak');if(st.do)b.classList.add('ima-kraj')}
+        if(st.do&&+d===+st.do){b.classList.add('kraj');b.disabled=false}
+        if(st.od&&st.do&&d>st.od&&d<st.do)b.classList.add('u-rasponu');
+        var opis=d.getDate()+'. '+MJ[d.getMonth()]+(z?', zauzeto':proslo?'':', slobodno');
+        b.setAttribute('aria-label',opis);
+        if(st.od&&+d===+st.od||st.do&&+d===+st.do)b.setAttribute('aria-pressed','true');
+        g.appendChild(b);
+      }
+      box.appendChild(g);kal.appendChild(box);
+    }
+    $('#kal-nazad').disabled=st.pomak<=0;
+    sazetak();
+  }
+  kal.addEventListener('click',function(e){
+    var b=e.target.closest('.dan');if(!b||b.disabled&&!b.classList.contains('kraj'))return;
+    var d=new Date(+b.dataset.d);
+    $('#poruka').textContent='';
+    if(!st.od||st.do||d<=st.od){st.od=d;st.do=null;}
+    else if(slobodno(st.od,d)){st.do=d;}
+    else{st.od=d;st.do=null;$('#poruka').textContent='Između ta dva datuma ima zauzetih noći. Odaberite drugi odlazak.';}
+    iscrtaj();
+  });
+  function noci(n){return n===1?'noć':(n%10>=2&&n%10<=4&&(n%100<10||n%100>=20))?'noći':'noći'}
+  function datum(d){return DN_DUGO[d.getDay()]+', '+d.getDate()+'. '+(d.getMonth()+1)+'. '+d.getFullYear()+'.'}
+  function sazetak(){
+    var a=APT[st.apt];
+    $('#s-apt').textContent=a.ime;
+    $('#s-od').textContent=st.od?datum(st.od):'odaberite u kalendaru';
+    $('#s-do').textContent=st.do?datum(st.do):(st.od?'odaberite odlazak':'·');
+    if(st.od&&st.do){var n=Math.round((st.do-st.od)/864e5);$('#s-noci').textContent=n+' '+noci(n)+' × '+a.cijena+' KM';$('#s-ukupno').textContent=(n*a.cijena)+' KM';}
+    else{$('#s-noci').textContent='·';$('#s-ukupno').textContent='0 KM';}
+  }
+  function postaviApt(a){
+    st.apt=a;
+    $$('#izbor-apt button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.apt===a?'true':'false')});
+    if(st.od&&(zauzet(st.od)||(st.do&&!slobodno(st.od,st.do)))){st.od=null;st.do=null;$('#poruka').textContent='Ti dani nisu slobodni u ovom apartmanu, odaberite druge.';}
+    iscrtaj();
+  }
+  $$('#izbor-apt button').forEach(function(b){b.addEventListener('click',function(){postaviApt(b.dataset.apt)})});
+  $$('a[data-apt]').forEach(function(l){l.addEventListener('click',function(){postaviApt(l.dataset.apt)})});
+  $('#kal-nazad').addEventListener('click',function(){if(st.pomak>0){st.pomak--;iscrtaj()}});
+  $('#kal-naprijed').addEventListener('click',function(){if(st.pomak<11){st.pomak++;iscrtaj()}});
+  matchMedia('(min-width: 761px)').addEventListener('change',iscrtaj);
+
+  /* pretraga u uvodu */
+  var tOd=$('#t-od'),tDo=$('#t-do');
+  function iso(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+  tOd.min=iso(danas);tDo.min=iso(dodaj(danas,1));
+  tOd.addEventListener('change',function(){if(tOd.value){var d=procitaj(tOd.value);tDo.min=iso(dodaj(d,1));if(!tDo.value||procitaj(tDo.value)<=d)tDo.value=iso(dodaj(d,2));}});
+  function procitaj(v){var p=v.split('-');return new Date(+p[0],+p[1]-1,+p[2])}
+  $('#trazi').addEventListener('submit',function(e){
+    e.preventDefault();
+    $('#u-gosti').value=$('#t-gosti').value;
+    var g=+$('#t-gosti').value;
+    var apt=g<=2?'studio':g<=4?'boravak':'porodicni';
+    st.apt=apt;$$('#izbor-apt button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.apt===apt?'true':'false')});
+    $('#poruka').textContent='';
+    if(tOd.value&&tDo.value){
+      var a=procitaj(tOd.value),b=procitaj(tDo.value);
+      if(b>a&&a>=danas){
+        st.pomak=Math.max(0,(a.getFullYear()-danas.getFullYear())*12+a.getMonth()-danas.getMonth());
+        if(st.pomak>11)st.pomak=11;
+        if(!zauzet(a)&&slobodno(a,b)){st.od=a;st.do=b;}
+        else{st.od=null;st.do=null;$('#poruka').textContent='Ti dani su djelimično zauzeti. Slobodni dani su u kalendaru bez crte.';}
+      }
+    }
+    iscrtaj();
+    document.getElementById('rezervacija').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+  });
+
+  /* upit (samo demo) */
+  $('#upit').addEventListener('submit',function(e){
+    e.preventDefault();
+    var p=$('#poruka');
+    if(!st.od||!st.do){p.textContent='Odaberite dolazak i odlazak u kalendaru.';return}
+    if(!$('#u-ime').value.trim()){p.textContent='Upišite ime, da domaćin zna kome odgovara.';$('#u-ime').focus();return}
+    var n=Math.round((st.do-st.od)/864e5),a=APT[st.apt];
+    $('#p-tekst').textContent=$('#u-ime').value.trim()+', na pravom sajtu bi domaćin sada dobio: '+a.ime+', '+datum(st.od)+' do '+datum(st.do)+', '+n+' '+noci(n)+', '+$('#u-gosti').selectedOptions[0].textContent+', ukupno '+(n*a.cijena)+' KM.';
+    $('#sazetak').style.display='none';$('#potvrda').classList.add('vidi');
+  });
+  $('#ponovo').addEventListener('click',function(){$('#potvrda').classList.remove('vidi');$('#sazetak').style.display='';});
+
+  iscrtaj();
+})();
+</script>
+</body>
+</html>
