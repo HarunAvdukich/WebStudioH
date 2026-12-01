@@ -169,6 +169,7 @@ form.addEventListener('submit', event => {
   whatsApp.href = url.href;
   preview.hidden = false;
   messageText.textContent = text;
+  preview.scrollIntoView({ block: 'center' });
 });
 
 form.hidden = false;
