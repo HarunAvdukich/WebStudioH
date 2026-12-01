@@ -25,3 +25,22 @@ export const cjenik = [
   ["Gin", "Žestoka pića", [["Bulldog 0,03 l",5],["Hendricks 0,03 l",5],["Pink Beefeater 0,03 l",3.5],["Needle Blackforest 0,03 l",3.5],["Gin Mare 0,03 l",7],["Gin Great House 0,03 l",3]]],
   ["Vodka", "Žestoka pića", [["Puschkin Black 0,03 l",3],["Belvedere 0,03 l",6],["Grey Goose 0,03 l",7],["Smirnoff 0,03 l",3],["Vodka Moskva 0,03 l",2.5]]]
 ];
+
+export const opisi = {
+  Espresso: 'Lavazza.',
+  'Bijela kava': 'Lavazza.',
+  Cappuccino: 'Lavazza.',
+  'Ledena kava': 'Čokolada, vanilija, lješnjak, kokos ili Irish.',
+  'Komad torte': 'Iz dnevne ponude svježih torti.',
+  'Desert u čaši': 'Desert iz dnevne ponude.',
+  'Cijeđeni mix po izboru 0,3 l': 'Jabuka, mrkva, narandža, limun ili ananas.',
+  'Moscow Mule': 'Votka, limeta i ginger ale.',
+  'Tennessee Mule': 'Jack Daniel’s, limeta, menta i ginger ale.',
+  'Amaretto Sour': 'Amaretto, limun, naranča i šećerni sirup.',
+  Bramble: 'Gin, šećerni sirup i krema crnog ribiza.',
+  'Gin Cherry Blossom': 'Gin, šumsko voće, limeta i Thomas Henry Cherry.',
+  'Gin Fizz': 'Gin, šećerni sirup, limun i soda.',
+  'Cuba Libre': 'Rum, limeta i Coca-Cola.',
+  Cosmopolitan: 'Votka, triple sec, limeta i sok od brusnice.',
+  'Apple Spritz': 'Liker od jabuke, prosecco, soda i svježa limeta.',
+};

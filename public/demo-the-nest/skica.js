@@ -1,4 +1,4 @@
-import { cjenik } from './cjenik.js';
+import { cjenik, opisi } from './cjenik.js';
 
 const search = document.querySelector('#pretraga');
 const clear = document.querySelector('#ocisti');
@@ -30,13 +30,15 @@ function renderMenu({ revealMore = false } = {}) {
 
   for (const [label, group, entries] of cjenik) {
     if (category !== 'Sve' && group !== category) continue;
-    const matching = entries.filter(([name]) => normalize(name + ' ' + label).includes(query));
+    const matching = entries.filter(([name]) => normalize([name, label, opisi[name] || ''].join(' ')).includes(query));
     const visible = matching.slice(0, Math.max(0, limit - total));
     if (visible.length > 0) {
       const list = element('ul', null, 'prices');
       visible.forEach(([name, price], index) => {
         const row = element('li');
-        row.append(element('span', name), element('strong', money.format(price) + ' KM'));
+        const item = element('span', name);
+        if (opisi[name]) item.append(element('small', opisi[name], 'item-description'));
+        row.append(item, element('strong', money.format(price) + ' KM'));
         list.append(row);
         if (revealMore && total + index === limit - pageSize) firstNewRow = row;
       });
@@ -71,6 +73,13 @@ filters.forEach(button => button.addEventListener('click', () => {
   renderMenu();
 }));
 
+document.querySelectorAll('[data-menu-jump]').forEach(link => link.addEventListener('click', () => {
+  search.value = '';
+  chooseCategory(link.dataset.menuJump);
+  limit = pageSize;
+  renderMenu();
+}));
+
 search.addEventListener('input', () => {
   chooseCategory('Sve');
   limit = pageSize;
@@ -96,6 +105,7 @@ const form = document.querySelector('#upit-forma');
 const date = document.querySelector('#datum');
 const time = document.querySelector('#vrijeme');
 const guests = document.querySelector('#gosti');
+const note = document.querySelector('#napomena');
 const pickedEvent = document.querySelector('#odabrani-dogadjaj');
 const preview = document.querySelector('#poruka');
 const messageText = document.querySelector('#tekst-poruke');
@@ -163,7 +173,9 @@ form.addEventListener('submit', event => {
   if (!form.reportValidity()) return;
 
   const eventLine = chosenEvent ? '\nDogađaj: ' + chosenEvent.event + '.' : '';
-  const text = `Pozdrav! Imate li slobodan stol za ${displayDate(date.value)} u ${time.value}?\nBroj gostiju: ${guests.value}.${eventLine}\nHvala!`;
+  const noteText = note.value.trim();
+  const noteLine = noteText ? '\nNapomena: ' + noteText : '';
+  const text = `Pozdrav! Imate li slobodan stol za ${displayDate(date.value)} u ${time.value}?\nBroj gostiju: ${guests.value}.${eventLine}${noteLine}\nHvala!`;
   const url = new URL('https://wa.me/38763360360');
   url.searchParams.set('text', text);
   whatsApp.href = url.href;
@@ -174,3 +186,38 @@ form.addEventListener('submit', event => {
 
 form.hidden = false;
 document.querySelector('#upit-direktno').hidden = true;
+
+const gallery = document.querySelector('#galerija-prikaz');
+const photos = [...document.querySelectorAll('[data-gallery]')];
+const photo = document.querySelector('#galerija-slika');
+const photoStatus = document.querySelector('#galerija-broj');
+let photoIndex = 0;
+let galleryTrigger = null;
+
+function showPhoto(index) {
+  photoIndex = (photos.length + index) % photos.length;
+  const link = photos[photoIndex];
+  photo.src = link.href;
+  photo.alt = link.querySelector('img').alt;
+  photoStatus.textContent = `Fotografija ${photoIndex + 1} od ${photos.length}`;
+}
+
+if (typeof gallery.showModal === 'function') {
+  photos.forEach((link, index) => link.addEventListener('click', event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    galleryTrigger = link;
+    showPhoto(index);
+    gallery.showModal();
+  }));
+  document.querySelector('#galerija-zatvori').addEventListener('click', () => gallery.close());
+  document.querySelector('#galerija-prethodna').addEventListener('click', () => showPhoto(photoIndex - 1));
+  document.querySelector('#galerija-sljedeca').addEventListener('click', () => showPhoto(photoIndex + 1));
+  gallery.addEventListener('close', () => galleryTrigger?.focus({ preventScroll: true }));
+  gallery.addEventListener('keydown', event => {
+    if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+      event.preventDefault();
+      showPhoto(photoIndex + (event.key === 'ArrowLeft' ? -1 : 1));
+    }
+  });
+}
