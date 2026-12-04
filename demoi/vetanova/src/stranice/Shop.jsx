@@ -60,7 +60,7 @@ export default function Shop() {
             <h1>Rezervišite hranu, preuzmite uz pregled</h1>
             <p>Hrana koju preporučujemo pacijentima, poslastice i oprema. Ne znate šta da uzmete? Pitajte nas na pregledu.</p>
           </div>
-          <img className="shop-glava__slika" src={slika('shop-zid')} alt="Polica sa hranom Premil u ambulanti Vetanova" width="900" height="960" />
+          <img className="shop-glava__slika" src={slika('shop-zid')} alt="Hrana za ljubimce na polici u ambulanti Vetanova" width="640" height="480" />
         </div>
 
         <div className="filteri" role="tablist" aria-label="Grupe artikala">

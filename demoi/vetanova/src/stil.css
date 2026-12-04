@@ -92,8 +92,8 @@ main:focus{outline:none}
 .ocjena__zvijezde svg,.recenzija__zvijezde svg{fill:currentColor}
 .ocjena:hover span:last-child{text-decoration:underline}
 .hero__slika{position:relative;justify-self:center;width:min(100%,470px)}
-.luk{border-radius:999px 999px 30px 30px;overflow:hidden;aspect-ratio:4/4.7;background:var(--pijesak);box-shadow:var(--sjena);max-height:min(66vh,560px);margin:0 auto}
-.luk img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.luk{border-radius:999px 999px 30px 30px;overflow:hidden;background:var(--pijesak);box-shadow:var(--sjena)}
+.luk img{width:100%;height:auto;aspect-ratio:1;object-fit:cover}
 .hero__slika::before{content:'';position:absolute;inset:-26px -30px auto auto;width:140px;height:140px;border-radius:50%;background:radial-gradient(circle,var(--plava-sv) 0 60%,transparent 61%);z-index:-1}
 .lebdi{position:absolute;background:#fff;border-radius:18px;box-shadow:var(--sjena);padding:13px 16px;display:flex;gap:12px;align-items:center;text-decoration:none;border:1px solid var(--rub)}
 .lebdi small{display:flex;align-items:center;gap:5px;font-size:.78rem;color:var(--tinta2)}
@@ -155,34 +155,29 @@ main:focus{outline:none}
 .poruka__vrijeme{position:absolute;right:10px;bottom:4px;font-size:.68rem;color:#808080}
 
 /* Doktor */
-.doktor{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(36px,6vw,90px);align-items:center}
-.doktor__slike{position:relative;padding:0 40px 60px 0}
-.doktor__glavna{border-radius:var(--r);aspect-ratio:4/5;object-fit:cover;width:100%;box-shadow:var(--sjena)}
-.doktor__mala{position:absolute;right:0;bottom:0;width:42%;aspect-ratio:1;object-fit:cover;border-radius:50%;border:8px solid var(--krem);box-shadow:var(--sjena)}
-.doktor h2{font-style:italic}
-.doktor__uvod{font-size:1.14rem;margin:22px 0 14px;color:var(--tinta)}
-.doktor__tekst>p:not(.nadnaslov){color:var(--tinta2)}
-.doktor__uvod{color:var(--tinta)!important}
+.doktor{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,6vw,76px);align-items:center}
+.doktor__slika{border-radius:var(--r);width:100%;height:auto;box-shadow:var(--sjena)}
+.doktor__tekst{color:var(--tinta2)}
+.doktor__uvod{font-size:1.14rem;margin:18px 0 12px;color:var(--tinta)}
 .cinjenice{list-style:none;padding:0;margin:32px 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 .cinjenice li{border-top:2px solid var(--indigo);padding-top:12px;display:flex;flex-direction:column}
 .cinjenice b{font-family:var(--naslov);font-size:2rem;color:var(--indigo);font-weight:600;line-height:1.1}
 .cinjenice span{color:var(--tinta2);font-size:.9rem}
 
 /* Recenzije */
-.recenzije{columns:3 300px;column-gap:18px}
-.recenzija{break-inside:avoid;margin:0 0 18px;background:#fff;border-radius:var(--r);padding:24px 24px 20px;border:1px solid var(--rub2)}
-.recenzija--velika{background:var(--indigo);border-color:var(--indigo)}
-.recenzija--velika blockquote{color:#fff;font-size:1.25rem}
-.recenzija--velika figcaption{color:#B9B8E3}
-.recenzija__zvijezde{display:flex;color:var(--zlato);margin-bottom:12px}
-.recenzija blockquote{margin:0;font-family:var(--naslov);font-variation-settings:'SOFT' 100,'opsz' 30;font-size:1.08rem;line-height:1.45;color:var(--tinta)}
-.recenzija figcaption{margin-top:14px;font-size:.84rem;color:var(--tinta3)}
+.recenzije{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.recenzija{display:flex;flex-direction:column;margin:0;background:#fff;color:var(--tinta);border-radius:var(--r);padding:clamp(18px,2.1vw,26px);border:1px solid var(--rub2)}
+.recenzija--velika{background:var(--indigo);color:#fff;border-color:var(--indigo)}
+.recenzija__zvijezde{display:flex;gap:2px;color:#A36B15;margin-bottom:12px}
+.recenzija blockquote{margin:0 0 14px;font-family:var(--naslov);font-variation-settings:'SOFT' 100,'opsz' 30;font-size:1.08rem;line-height:1.45}
+.recenzija figcaption{margin-top:auto;font-size:.84rem;color:var(--tinta2)}
+.recenzija--velika .recenzija__zvijezde{color:var(--zlato)}
+.recenzija--velika figcaption{color:#DCDCF2}
 
 /* Shop najava */
 .shop-najava{display:grid;grid-template-columns:1fr 1fr;gap:clamp(36px,6vw,90px);align-items:center}
-.shop-najava__slike{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:end}
-.shop-najava__slike img{border-radius:var(--r);aspect-ratio:3/4.2;object-fit:cover;width:100%}
-.shop-najava__slike img:first-child{transform:translateY(-30px)}
+.shop-najava__slike{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.shop-najava__slike img{border-radius:var(--r);width:100%;height:auto}
 .shop-najava__tekst p:not(.nadnaslov){color:var(--tinta2);margin:16px 0 28px;font-size:1.06rem}
 
 /* Kontakt */
@@ -198,7 +193,7 @@ main:focus{outline:none}
 .kontakt__hitno div{display:flex;flex-direction:column;color:var(--tinta)}
 .kontakt__hitno a{font-weight:700;color:var(--indigo)}
 .kontakt__slike{display:grid;gap:14px}
-.kontakt__slike img{border-radius:var(--r);aspect-ratio:4/3;object-fit:cover;width:100%}
+.kontakt__slike img{border-radius:var(--r);width:100%;height:auto}
 .kontakt__slike iframe{width:100%;height:260px;border:0;border-radius:var(--r);background:var(--pijesak2)}
 
 /* Podnožje */
@@ -343,7 +338,7 @@ main:focus{outline:none}
 
 /* Shop */
 .shop-glava{display:grid;grid-template-columns:1fr 280px;gap:40px;align-items:center;margin-bottom:10px}
-.shop-glava__slika{border-radius:var(--r);aspect-ratio:1;object-fit:cover;width:100%;transform:rotate(2deg);box-shadow:var(--sjena)}
+.shop-glava__slika{border-radius:var(--r);width:100%;height:auto;box-shadow:var(--sjena)}
 .filteri{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 24px}
 .filteri button{border:1.5px solid var(--rub2);background:#fff;border-radius:999px;padding:9px 16px;font-weight:600;font-size:.93rem}
 .filteri button:hover{border-color:var(--indigo)}
@@ -401,13 +396,16 @@ main:focus{outline:none}
 }
 @media (max-width:960px){
   .meni-dugme{display:grid}
-  .meni{position:fixed;inset:114px 0 0;background:var(--krem);flex-direction:column;align-items:stretch;padding:20px var(--pad);gap:4px;transform:translateX(100%);transition:transform .3s;visibility:hidden}
-  .meni--otvoren{transform:none;visibility:visible}
+  .meni{position:fixed;inset:114px 0 0;background:var(--krem);flex-direction:column;align-items:stretch;padding:20px var(--pad);gap:4px;opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}
+  .meni--otvoren{opacity:1;visibility:visible}
   .meni__link{font-size:1.25rem;padding:14px 12px;border-radius:12px}
   .meni__tel{display:inline-flex}
   .meni__dugme{margin:14px 0 0;padding:16px}
   .hero__mreza,.podsjetnik,.doktor,.shop-najava,.kontakt,.karton,.shop,.ambulanta{grid-template-columns:1fr}
   .hero__slika{width:min(100%,420px);margin-top:10px}
+  .doktor__tekst,.shop-najava__tekst{order:-1}
+  .doktor__slika,.shop-najava__slike{width:min(100%,560px);justify-self:center}
+  .recenzije{grid-template-columns:repeat(2,minmax(0,1fr))}
   .traka-info__red{grid-template-columns:1fr 1fr}
   .traka-info__red>div:nth-child(3){border-left:0}
   .traka-info__red>div:nth-child(n+3){border-top:1px solid var(--rub)}
@@ -435,9 +433,8 @@ main:focus{outline:none}
   .traka-info__red>div:first-child{border-top:0}
   .usluge{grid-template-columns:1fr}
   .sekcija__glava--red{flex-direction:column;align-items:flex-start}
-  .doktor__slike{padding:0 24px 40px 0}
+  .recenzije{grid-template-columns:1fr}
   .cinjenice b{font-size:1.6rem}
-  .shop-najava__slike img:first-child{transform:none}
   .podnozje__mreza{grid-template-columns:1fr}
   .polja,.kartica--obrazac .polja,.sazetak{grid-template-columns:1fr}
   .napredak button{font-size:0;gap:0;justify-content:center}

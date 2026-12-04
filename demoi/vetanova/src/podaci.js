@@ -62,8 +62,8 @@ export const RAZLOZI = [
 export const RECENZIJE = [
   { tekst: 'Profesionalnost, znanje i ljubav prema životinjama vide se od prvog trenutka. Rijetko se sreće veterinar koji je istovremeno vrhunski stručnjak i tako divan čovjek.', kad: 'prije 5 mjeseci' },
   { tekst: 'Ništa nije radio napamet, na osnovu nalaza odredio je terapiju. Ambulanta je odlično opremljena, a pristup je ujedno profesionalan i prijateljski.', kad: 'prije 6 mjeseci' },
-  { tekst: 'Rekao je: „Mogu vam uzeti pare, ali mi nije cilj. Daću mu sad koktel, ako ne bude bolje u toku dana, onda radimo rendgen.“ Dok sam došla do kuće, moj pas je bio dobro.', kad: 'prije mjesec dana' },
-  { tekst: 'Izuzetno posvećeni, pažljivi, empatični i strpljivi, sa dugogodišnjim iskustvom. Na raspolaganju su uvijek, i poslije radnog vremena.', kad: 'Google recenzija' },
+  { tekst: 'Dok sam došla do kuće, moj pas je bio dobro.', kad: 'prije mjesec dana' },
+  { tekst: 'Izuzetno posvećeni, pažljivi, empatični i strpljivi, sa dugogodišnjim iskustvom. Na raspolaganju su uvijek, i poslije radnog vremena.' },
   { tekst: 'Divan, nježan i iskusan veterinar, apsolutno sve preporuke za dr. Milana!', kad: 'prije mjesec dana' },
   { tekst: 'Ljubazno osoblje, usluga odlična, cijena povoljna.', kad: 'prije 3 godine' },
 ]

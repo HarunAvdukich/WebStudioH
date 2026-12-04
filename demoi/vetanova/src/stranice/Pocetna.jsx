@@ -34,7 +34,7 @@ export default function Pocetna() {
           </div>
           <div className="hero__slika">
             <div className="luk">
-              <img src={slika('dr-milan-macka')} alt="Dr. Milan pregleda mačku u ambulanti Vetanova" width="1100" height="1290" fetchpriority="high" />
+              <img src={slika('bison')} alt="Bijeli bišon u plavom amu" width="900" height="900" fetchpriority="high" />
             </div>
             {sljedeca && (
               <Link to="/karton" className="lebdi lebdi--vakcina">
@@ -99,20 +99,16 @@ export default function Pocetna() {
 
       <section className="sekcija" id="doktor">
         <div className="omot doktor">
-          <div className="doktor__slike">
-            <img className="doktor__glavna" src={slika('dr-milan-infuzija')} alt="Dr. Milan stavlja infuziju psu" loading="lazy" width="899" height="1200" />
-            <img className="doktor__mala" src={slika('pas-infuzija')} alt="Pas na infuziji, miran na stolu za pregled" loading="lazy" width="800" height="1139" />
-          </div>
+          <img className="doktor__slika" src={slika('dr-milan-macka')} alt="Dr. Milan pored mačke na stolu za pregled" loading="lazy" width="1000" height="1000" />
           <div className="doktor__tekst">
-            <p className="nadnaslov">Ko radi kod nas</p>
-            <h2>„Mogu Vam uzeti pare, ali mi nije cilj.“</h2>
+            <p className="nadnaslov">Upoznajte dr. Milana</p>
+            <h2>Pažljiv pregled i jasan dogovor o terapiji</h2>
             <p className="doktor__uvod">
-              Tako je dr. Milan rekao vlasnici malteza koja je bila sigurna da treba rendgen. Dao je infuziju,
-              rekao da prate psa, a rendgen samo ako ne bude bolje. Dok je stigla kući, pas je bio dobro.
+              Dr. Milan će Vam objasniti šta je ustanovio na pregledu i koje pretrage ili terapiju preporučuje.
             </p>
             <p>
-              Ljudi nam se vraćaju godinama zbog toga: sve objasnimo, terapiju određujemo prema nalazu
-              i dostupni smo i poslije radnog vremena, na dežurni telefon.
+              Pitat ćemo Vas šta ste primijetili kod kuće i dogovoriti na šta da obratite pažnju poslije pregleda.
+              Za hitne slučajeve smo dostupni i van radnog vremena na dežurni telefon.
             </p>
             <ul className="cinjenice">
               <li><b>{AMBULANTA.ocjena}</b><span>prosjek na Googleu</span></li>
@@ -126,10 +122,7 @@ export default function Pocetna() {
       <section className="sekcija sekcija--krem" id="recenzije">
         <div className="omot">
           <div className="sekcija__glava sekcija__glava--red">
-            <div>
-              <p className="nadnaslov">Recenzije</p>
-              <h2>Šta kažu vlasnici</h2>
-            </div>
+            <h2>Iskustva vlasnika ljubimaca</h2>
             <a className="dugme dugme--obrub" href={AMBULANTA.maps} target="_blank" rel="noreferrer">Sve recenzije na Googleu<Ikona ime="strelica" velicina={16} /></a>
           </div>
           <div className="recenzije">
@@ -137,7 +130,7 @@ export default function Pocetna() {
               <figure key={i} className={`recenzija ${i === 0 ? 'recenzija--velika' : ''}`}>
                 <span className="recenzija__zvijezde" aria-label="5 od 5">{[0, 1, 2, 3, 4].map((k) => <Ikona key={k} ime="zvijezda" velicina={14} />)}</span>
                 <blockquote>{r.tekst}</blockquote>
-                <figcaption>Google recenzija · {r.kad}</figcaption>
+                <figcaption>Google recenzija{r.kad && ` · ${r.kad}`}</figcaption>
               </figure>
             ))}
           </div>
@@ -147,8 +140,8 @@ export default function Pocetna() {
       <section className="sekcija" id="shop">
         <div className="omot shop-najava">
           <div className="shop-najava__slike">
-            <img src={slika('shop-gosbi')} alt="Police sa hranom i poslasticama Gosbi u ambulanti" loading="lazy" width="900" height="1358" />
-            <img src={slika('shop-premil')} alt="Hrana za pse Premil na polici" loading="lazy" width="900" height="1438" />
+            <img src={slika('shop-gosbi')} alt="Police sa hranom i poslasticama Gosbi u ambulanti" loading="lazy" width="560" height="560" />
+            <img src={slika('shop-premil')} alt="Hrana za pse Premil na polici" loading="lazy" width="560" height="560" />
           </div>
           <div className="shop-najava__tekst">
             <p className="nadnaslov">Pet shop u ambulanti</p>
@@ -180,7 +173,7 @@ export default function Pocetna() {
             </div>
           </div>
           <div className="kontakt__slike">
-            <img src={slika('izlog')} alt="Izlog ambulante Vetanova sa natpisom i dežurnim telefonima" loading="lazy" width="1400" height="1050" />
+            <img src={slika('izlog')} alt="Izlog ambulante Vetanova sa natpisom i dežurnim telefonima" loading="lazy" width="1120" height="840" />
             <iframe title="Mapa: Veterinarska ambulanta Vetanova" src={AMBULANTA.mapaUgradi} loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
           </div>
         </div>
