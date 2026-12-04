@@ -1,0 +1,37 @@
+{
+  "provjereno": "2026-12-03",
+  "facebook": {
+    "profil": "https://www.facebook.com/profile.php?id=100031031427000",
+    "preporuke": "100% iz 18 recenzija"
+  },
+  "instagram": {
+    "profil": "https://www.instagram.com/autoskola_subasic/",
+    "obuka": [
+      "B1",
+      "B",
+      "C1",
+      "C",
+      "C1E",
+      "CE"
+    ],
+    "radnoVrijeme": "ponedjeljak do subote 10:00 do 18:00"
+  },
+  "google": {
+    "profil": "https://www.google.com/maps/search/?api=1&query=Auto%C5%A1kola+Suba%C5%A1i%C4%87+Tuzla+TC+Sjenjak",
+    "ocjena": "5,0/5",
+    "recenzije": 166,
+    "izvodi": {
+      "Alisa Mevkić": "https://share.google/cp3JGmKJzZmi1qC3U",
+      "Mevlida Ljubanovic": "https://share.google/8G4j09UMn9wmWnFWB",
+      "Husein Amarhodzic": "https://share.google/YS9m01QBrKOFvfcyI"
+    }
+  },
+  "materijali": {
+    "znak.webp": "https://www.facebook.com/photo/?fbid=1214728176238218",
+    "ljudi.webp": "https://www.facebook.com/photo/?fbid=1503465887364444",
+    "auto.webp": "https://www.facebook.com/photo/?fbid=1503465924031107",
+    "ulaz.webp": "https://www.facebook.com/photo/?fbid=1503465990697767",
+    "kamion.webp": "https://www.facebook.com/photo/?fbid=1240563630321339",
+    "kandidatkinja.webp": "https://www.instagram.com/autoskola_subasic/reel/DfkVuuVI-lc/"
+  }
+}
