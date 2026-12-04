@@ -40,3 +40,10 @@
   from = "/demoskica/*"
   to = "/demoskica.html"
   status = 200
+
+# Demo web shopa za DeLLshop (Vitez) je React aplikacija (demoi/dellshop): svaka njena
+# adresa otvara isti index.html, a podaci i slike se služe kao fajlovi (ne prepisuju se).
+[[redirects]]
+  from = "/demo-dellshop/*"
+  to = "/demo-dellshop/index.html"
+  status = 200
