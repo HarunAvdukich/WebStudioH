@@ -549,6 +549,8 @@ main{display:block;min-height:60vh;outline:0}
   .podnozje-mreza{grid-template-columns:1fr}
   .tost{right:12px;bottom:12px}
   .alatna{position:sticky;top:122px;z-index:5;background:var(--papir);padding:8px 0;margin:0 0 10px}
+  .sortiraj span{display:none}
+  .sortiraj select{max-width:52vw}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
