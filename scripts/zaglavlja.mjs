@@ -18,7 +18,7 @@ export const UMAMI = ['https://cloud.umami.is', 'https://gateway.umami.is', 'htt
 // Stranice koje uvijek dobiju blaži CSP, i kad su React.
 export const BLAZE = ['/sati']
 // Putanje demo aplikacija sa prepisivanjem adresa u netlify.toml.
-export const DODATNE_BLAZE = ['/demoskica/*', '/demo-dellshop/*', '/demo-zakimobil/*', '/demo-vetanova/*']
+export const DODATNE_BLAZE = ['/demoskica/*', '/demo-dellshop/*', '/demo-zakimobil/*', '/demo-autobecarevic/*', '/demo-vetanova/*']
 // Bez CSP-a: Decap CMS (unpkg, eval) i ponude iz funkcije.
 export const BEZ_CSP = ['/admin']
 
