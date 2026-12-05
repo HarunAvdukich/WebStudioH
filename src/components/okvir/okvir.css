@@ -1,6 +1,6 @@
 /* Zajednički okvir svih stranica osim početne: zaglavlje, meni na telefonu, podnožje, traka
    na telefonu, dugme za vrh, zavjesa između stranica i 404. Boje i slovo su kao na početnoj. */
-.ok-zaglavlje, .ok-meni, .ok-podnozje, .ok-traka, .ok-vrh, .ok-zavjesa, .ok-404, .ok-tost, .ok-pristanak {
+.ok-zaglavlje, .ok-meni, .ok-podnozje, .ok-traka, .ok-vrh, .ok-zavjesa, .ok-404, .ok-tost, .ok-pristanak, .ok-kanali {
   --zelena: #0f241d;
   --zelena-dublja: #0a1a15;
   --smaragd: #0e8a64;
@@ -317,3 +317,61 @@ html.ok-meni-otvoren { overflow: hidden; }
 @media (max-width: 760px) {
   .ok-pristanak { left: 12px; right: 12px; bottom: 84px; max-width: none; }
 }
+
+/* izbor kanala za poruku: WhatsApp, Viber, Messenger, Instagram (IzborKanala.jsx) */
+.ok-kanali {
+  position: fixed;
+  inset: 0;
+  z-index: 75;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(5, 14, 11, 0.6);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+  animation: ok-kanali-pozadina 0.2s ease-out;
+}
+.ok-kanali__ploca {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  padding: 26px 22px 20px;
+  border-radius: 22px;
+  background: var(--zelena);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  color: var(--krec);
+  animation: ok-kanali-ploca 0.32s var(--e);
+}
+.ok-kanali__x { position: absolute; top: 12px; right: 12px; width: 38px; height: 38px; border-radius: 50%; border: 0; background: rgba(255, 255, 255, 0.08); color: inherit; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+.ok-kanali__naslov { margin: 0 44px 4px 0; font-size: 21px; font-weight: 700; line-height: 1.25; }
+.ok-kanali__pod { margin: 0 0 18px; font-size: 14px; color: var(--siva); }
+.ok-kanali__lista { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.ok-kanali__k {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: inherit;
+  font-weight: 700;
+  font-size: 16px;
+  text-decoration: none;
+  transition: background 0.2s, border-color 0.2s;
+}
+.ok-kanali__k:hover, .ok-kanali__k:focus-visible { background: rgba(255, 255, 255, 0.12); border-color: rgba(227, 241, 234, 0.4); }
+.ok-kanali__ik { flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--mint); color: var(--zelena); display: flex; align-items: center; justify-content: center; }
+.ok-kanali__nap { margin: 14px 0 0; font-size: 13px; color: var(--tekst2); }
+.ok-kanali__tel { margin: 14px 0 0; font-size: 14px; color: var(--siva); }
+.ok-kanali__tel a { color: var(--krec); font-weight: 700; }
+@keyframes ok-kanali-pozadina { from { opacity: 0; } }
+@keyframes ok-kanali-ploca { from { opacity: 0; transform: translateY(16px) scale(0.98); } }
+@media (max-width: 760px) {
+  .ok-kanali { align-items: flex-end; padding: 0; }
+  .ok-kanali__ploca { max-width: none; border-radius: 22px 22px 0 0; padding-bottom: max(20px, env(safe-area-inset-bottom)); }
+  @keyframes ok-kanali-ploca { from { transform: translateY(100%); } }
+}
+@media (prefers-reduced-motion: reduce) { .ok-kanali, .ok-kanali__ploca { animation: none; } }

@@ -38,6 +38,13 @@ export const okvir = {
   nazadNaVrh: 'Back to top',
   izmjerite: 'Measure it yourself',
   traka: { pisite: 'Message us', licno: 'we answer personally', pozovite: 'Call' },
+  kanali: {
+    naslov: 'Where would you rather message us?',
+    podnaslov: 'We answer personally, wherever you write.',
+    kopirano: 'For Messenger and Instagram we copy your message, just paste it into the chat.',
+    pozovite: 'Or call us:',
+    zatvori: 'Close',
+  },
   pristanak: {
     oznaka: 'Ad cookies',
     tekst: 'You came from our ad. Do you allow Meta cookies, so we know whether the ad helped you?',

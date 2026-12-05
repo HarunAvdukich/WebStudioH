@@ -10,6 +10,10 @@ export const contact = {
   // Otvara chat na Viberu sa istim brojem. Kad firma dobije Viber poslovni nalog, ovdje ide
   // njegov link https://viber.me/387603000751 (Viber > More > Business Account > Share Business).
   viber: 'viber://chat?number=%2B387603000751',
+  // Poruka stranici Hunar na Messengeru (m.me/hunarweb vodi na stranicu 1445542795303463) i
+  // direktna poruka na Instagramu. Izbor kanala: src/lib/kanali.js.
+  messenger: 'https://m.me/hunarweb',
+  instagramPoruka: 'https://ig.me/m/hunarwebstudio',
 }
 
 // Google profil firme (Business Profile): stranica na Mapama i link za recenziju.

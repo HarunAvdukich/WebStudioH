@@ -1,0 +1,114 @@
+import { useEffect, useRef, useState } from 'react'
+import { contact } from '../../data.js'
+import { useOkvir } from '../../lib/useOkvir.js'
+import { otvaraIzbor, kanali, tekstPoruke } from '../../lib/kanali.js'
+
+// Izbor kanala: hvata klik na svako WhatsApp dugme (prije statistike i piksela) i nudi
+// WhatsApp, Viber, Messenger i Instagram. Tek klik na kanal je kontakt (Umami, Meta piksel).
+// Link sa data-direktno ide pravo na WhatsApp. Logika: src/lib/kanali.js.
+
+const IKONE = {
+  whatsapp: <path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12z" />,
+  viber: (
+    <>
+      <path d="M12 2.5c5.4 0 8.5 2.8 8.5 8s-3.1 8-8.5 8c-.8 0-1.5-.1-2.2-.2L6 20.8v-3.6C4.3 15.8 3.5 13.5 3.5 10.5c0-5.2 3.1-8 8.5-8z" />
+      <path d="M9.3 7.8c.2 2.4 2 4.3 4.6 4.8" />
+      <path d="M13 6.4a3.6 3.6 0 0 1 3.1 3.1" />
+    </>
+  ),
+  messenger: (
+    <>
+      <path d="M12 2.5c-5.2 0-9 3.8-9 8.6 0 2.6 1.1 4.8 2.9 6.3V21l3.2-1.8c.9.3 1.9.4 2.9.4 5.2 0 9-3.8 9-8.5s-3.8-8.6-9-8.6z" />
+      <path d="M7.5 13.6l3-3.2 2.3 2 3.7-3.8" />
+    </>
+  ),
+  instagram: (
+    <>
+      <rect x="3" y="3" width="18" height="18" rx="5" />
+      <circle cx="12" cy="12" r="4" />
+      <circle cx="17.3" cy="6.7" r="0.6" fill="currentColor" />
+    </>
+  ),
+}
+
+export default function IzborKanala() {
+  const { okvir } = useOkvir()
+  const t = okvir.kanali
+  const [waHref, setWaHref] = useState(null)
+  const prvi = useRef(null)
+  const odakle = useRef(null)
+
+  useEffect(() => {
+    const klik = (e) => {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
+      const a = e.target instanceof Element ? e.target.closest('a[href]') : null
+      if (!a || a.closest('.ok-kanali') || a.hasAttribute('data-direktno')) return
+      const href = a.getAttribute('href')
+      if (!otvaraIzbor(href)) return
+      e.preventDefault()
+      e.stopPropagation()
+      odakle.current = a
+      setWaHref(href)
+    }
+    window.addEventListener('click', klik, true)
+    return () => window.removeEventListener('click', klik, true)
+  }, [])
+
+  useEffect(() => {
+    if (!waHref) return
+    prvi.current?.focus()
+    const esc = (e) => e.key === 'Escape' && zatvori()
+    document.addEventListener('keydown', esc)
+    return () => document.removeEventListener('keydown', esc)
+  }, [waHref])
+
+  function zatvori() {
+    setWaHref(null)
+    odakle.current?.focus?.()
+  }
+
+  if (!waHref) return null
+  const tekst = tekstPoruke(waHref)
+  const izaberi = (k) => {
+    if (k.kopiraj && navigator.clipboard) navigator.clipboard.writeText(tekst).catch(() => {})
+    setTimeout(() => setWaHref(null), 0)
+  }
+
+  return (
+    <div className="ok-kanali" onClick={(e) => e.target === e.currentTarget && zatvori()}>
+      <div className="ok-kanali__ploca" role="dialog" aria-modal="true" aria-labelledby="ok-kanali-naslov">
+        <button type="button" className="ok-kanali__x" onClick={zatvori} aria-label={t.zatvori}>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
+            <path d="M6 6l12 12M18 6L6 18" />
+          </svg>
+        </button>
+        <p id="ok-kanali-naslov" className="ok-kanali__naslov">{t.naslov}</p>
+        <p className="ok-kanali__pod">{t.podnaslov}</p>
+        <ul className="ok-kanali__lista">
+          {kanali(waHref).map((k, i) => (
+            <li key={k.id}>
+              <a
+                ref={i === 0 ? prvi : undefined}
+                className={`ok-kanali__k ok-kanali__k--${k.id}`}
+                href={k.href}
+                {...(k.href.startsWith('https:') ? { target: '_blank', rel: 'noopener' } : {})}
+                onClick={() => izaberi(k)}
+              >
+                <span className="ok-kanali__ik" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    {IKONE[k.id]}
+                  </svg>
+                </span>
+                {k.ime}
+              </a>
+            </li>
+          ))}
+        </ul>
+        {tekst && <p className="ok-kanali__nap">{t.kopirano}</p>}
+        <p className="ok-kanali__tel">
+          {t.pozovite} <a href={contact.phoneHref}>{contact.phoneDisplay}</a>
+        </p>
+      </div>
+    </div>
+  )
+}
