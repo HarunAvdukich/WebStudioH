@@ -54,6 +54,12 @@
   to = "/demo-zakimobil/index.html"
   status = 200
 
+# Isto za demo web shopa Auto Bečarević (Gračanica, gume, felge, akumulatori): demoi/autobecarevic.
+[[redirects]]
+  from = "/demo-autobecarevic/*"
+  to = "/demo-autobecarevic/index.html"
+  status = 200
+
 [[redirects]]
   from = "/demo-vetanova/*"
   to = "/demo-vetanova/index.html"
