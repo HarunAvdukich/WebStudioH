@@ -54,6 +54,18 @@
   to = "/demo-zakimobil/index.html"
   status = 200
 
+# Isto za demo web shopa patika M&A Fashion (Bijeljina): demoi/mafashion.
+[[redirects]]
+  from = "/demo-mafashion/*"
+  to = "/demo-mafashion/index.html"
+  status = 200
+
+# Isto za demo web shopa autodijelova ABROL (Mostar): demoi/abrol.
+[[redirects]]
+  from = "/demo-abrol/*"
+  to = "/demo-abrol/index.html"
+  status = 200
+
 # Isto za demo web shopa Auto Bečarević (Gračanica, gume, felge, akumulatori): demoi/autobecarevic.
 [[redirects]]
   from = "/demo-autobecarevic/*"
