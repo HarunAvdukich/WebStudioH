@@ -31,6 +31,15 @@ export const okvir = {
   // P2: uz brojku brzine, otvara PageSpeed Insights za tu stranicu.
   izmjerite: 'Izmjerite sami',
   traka: { pisite: 'Pišite nam', licno: 'odgovaramo lično', pozovite: 'Pozovite' },
+  // Traka za Meta piksel, samo za posjetioce sa reklame (Pristanak.jsx, lib/metaPiksel.js).
+  pristanak: {
+    oznaka: 'Kolačići za reklame',
+    tekst: 'Došli ste sa naše reklame. Dozvoljavate li Meta kolačiće, da znamo da li Vam je reklama pomogla?',
+    vise: 'Više',
+    put: '/politika-privatnosti',
+    da: 'Dozvoljavam',
+    ne: 'Ne, hvala',
+  },
 }
 
 export const naslovKartice = {

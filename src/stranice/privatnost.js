@@ -7,14 +7,14 @@ export const put = '/politika-privatnosti'
 
 export const seo = {
   naslov: 'Politika privatnosti · Hunar',
-  opis: 'Kako Hunar prikuplja, koristi i štiti Vaše lične podatke: obrazac, WhatsApp i mail, bez kolačića za praćenje.',
+  opis: 'Kako Hunar prikuplja, koristi i štiti Vaše lične podatke: obrazac, WhatsApp i mail, statistika bez kolačića i Meta kolačići samo uz Vaš pristanak.',
 }
 
 export const vrh = {
   nad: 'Pravno',
   naslov: 'Politika privatnosti',
   uvod: 'Kako prikupljamo, koristimo i štitimo Vaše lične podatke.',
-  azurirano: 'Posljednje ažuriranje: 3. 10. 2026.',
+  azurirano: 'Posljednje ažuriranje: 5. 12. 2026.',
 }
 
 export const dijelovi = [
@@ -40,7 +40,7 @@ export const dijelovi = [
   },
   {
     naslov: 'Dijeljenje s trećim stranama',
-    p: ['Vaše podatke ne prodajemo. Obrazac prima i čuva naša hosting platforma Netlify (Netlify Forms), isključivo u gore navedene svrhe. Poruke na WhatsAppu idu preko usluge WhatsApp (Meta), prema njihovim pravilima. Statistiku posjeta, bez ličnih podataka, vodi Umami Software (Umami Cloud).'],
+    p: ['Vaše podatke ne prodajemo. Obrazac prima i čuva naša hosting platforma Netlify (Netlify Forms), isključivo u gore navedene svrhe. Poruke na WhatsAppu idu preko usluge WhatsApp (Meta), prema njihovim pravilima. Statistiku posjeta, bez ličnih podataka, vodi Umami Software (Umami Cloud). Ako ste došli sa naše reklame i dozvolili Meta kolačiće, Meta Platforms dobija podatke opisane u dijelu Kolačići.'],
   },
   {
     naslov: 'Statistika posjeta',
@@ -51,7 +51,11 @@ export const dijelovi = [
   },
   {
     naslov: 'Kolačići',
-    p: ['Ne koristimo kolačiće za praćenje, oglašavanje ni statistiku. Zbog toga nema ni trake za pristanak na kolačiće.'],
+    p: [
+      'Za statistiku ne koristimo kolačiće. Jedini kolačići su Meta piksel (Meta Platforms), i to samo za posjetioce koji su došli sa naše reklame na Facebooku ili Instagramu i to dozvolili u traci na dnu stranice.',
+      'Uz pristanak, Meta dobija da ste otvorili stranicu i da ste kliknuli WhatsApp, Viber, poziv, mail ili Instagram. Tako znamo da li reklama pomaže, a Meta reklamu pokazuje ljudima kojima je korisna. Ne šaljemo ime, telefon ni sadržaj poruka. Meta te podatke obrađuje prema svojim pravilima privatnosti.',
+      'Bez pristanka se piksel ne učitava. Odluku možete promijeniti brisanjem podataka stranice u pregledniku; tada Vas traka pita ponovo kad opet dođete sa reklame.',
+    ],
   },
   {
     naslov: 'Koliko dugo čuvamo podatke',

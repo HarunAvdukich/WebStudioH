@@ -14,6 +14,8 @@ import { fileURLToPath } from 'node:url'
 
 // Skripta je na cloud.umami.is, a šalje na gateway.umami.is (ranije api-gateway.umami.dev).
 export const UMAMI = ['https://cloud.umami.is', 'https://gateway.umami.is', 'https://api-gateway.umami.dev']
+// Meta piksel (src/lib/metaPiksel.js): skripta sa connect.facebook.net, slanje na facebook.com/tr.
+export const META = ['https://connect.facebook.net', 'https://www.facebook.com']
 
 // Stranice koje uvijek dobiju blaži CSP, i kad su React.
 export const BLAZE = ['/sati']
@@ -26,7 +28,7 @@ const ZAJEDNICKO = [
   "default-src 'self'",
   "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
   "font-src 'self' data: https://fonts.gstatic.com",
-  "connect-src 'self' " + UMAMI.join(' '),
+  "connect-src 'self' " + [...UMAMI, ...META].join(' '),
   "object-src 'none'",
   "base-uri 'self'",
   "frame-ancestors 'none'",
@@ -35,9 +37,9 @@ const ZAJEDNICKO = [
 export function strogiCsp(hashevi) {
   return [
     ZAJEDNICKO[0],
-    `script-src 'self' ${hashevi.map((h) => `'${h}'`).join(' ')} https://cloud.umami.is`,
+    `script-src 'self' ${hashevi.map((h) => `'${h}'`).join(' ')} https://cloud.umami.is https://connect.facebook.net`,
     ...ZAJEDNICKO.slice(1),
-    "img-src 'self' data: blob:",
+    "img-src 'self' data: blob: https://www.facebook.com",
     "media-src 'self' blob:",
     "form-action 'self'",
   ].join('; ')
