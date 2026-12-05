@@ -14,6 +14,8 @@
     "brojke": "node scripts/brojke.mjs --osvjezi",
     "demo:dellshop": "node -e \"require('fs').rmSync('public/demo-dellshop/app',{recursive:true,force:true})\" && vite build --config demoi/dellshop/vite.config.js",
     "demo:dellshop:dev": "vite --config demoi/dellshop/vite.config.js",
+    "demo:zakimobil": "node -e \"require('fs').rmSync('public/demo-zakimobil/app',{recursive:true,force:true})\" && vite build --config demoi/zakimobil/vite.config.js",
+    "demo:zakimobil:dev": "vite --config demoi/zakimobil/vite.config.js",
     "demo:vetanova": "vite build --config demoi/vetanova/vite.config.js",
     "demo:vetanova:dev": "vite --config demoi/vetanova/vite.config.js"
   },
