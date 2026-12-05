@@ -261,9 +261,9 @@ function Sasija() {
         <h2 id="sas-n">Pošaljite broj šasije, mi nađemo dio.</h2>
         <p>Na OLX-u imamo dio ponude. Ostalo naručimo od dobavljača, obično za dan ili dva.</p>
         <ol className="koraci">
-          <li><b>Broj šasije</b> je u saobraćajnoj dozvoli, polje E. Ima 17 znakova.</li>
-          <li><b>Mi provjerimo</b> koji dio tačno ide na Vaš motor i godište.</li>
-          <li><b>Javimo cijenu i rok</b>, a Vi odlučite. Bez obaveze.</li>
+          <li><span><b>Broj šasije</b> je u saobraćajnoj dozvoli, polje E. Ima 17 znakova.</span></li>
+          <li><span><b>Mi provjerimo</b> koji dio tačno ide na Vaš motor i godište.</span></li>
+          <li><span><b>Javimo cijenu i rok</b>, a Vi odlučite. Bez obaveze.</span></li>
         </ol>
       </div>
       <div className="sasija-forma"><UpitForma id="sa" /></div>

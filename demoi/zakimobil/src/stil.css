@@ -259,6 +259,7 @@ main{display:block;min-height:60vh;outline:0}
 .koraci li{counter-increment:k;display:grid;grid-template-columns:40px 1fr;gap:12px;align-items:start;color:var(--tinta2)}
 .koraci li::before{content:counter(k);width:40px;height:40px;border-radius:10px;background:var(--tinta);color:#fff;display:grid;place-items:center;font:700 15px/1 var(--mono)}
 .koraci b{color:var(--tinta)}
+.koraci li>span{padding-top:9px}
 .sasija-forma{background:var(--bijela);border:1px solid var(--rub);border-radius:18px;padding:24px}
 
 /* ---------- forme ---------- */
