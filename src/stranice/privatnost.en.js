@@ -5,14 +5,14 @@ export const put = '/en/privacy'
 
 export const seo = {
   naslov: 'Privacy policy · Hunar',
-  opis: 'How Hunar collects, uses and protects your personal data: the form, WhatsApp and email, with no tracking cookies.',
+  opis: 'How Hunar collects, uses and protects your personal data: the form, WhatsApp and email, cookie-free statistics and Meta cookies only with your consent.',
 }
 
 export const vrh = {
   nad: 'Legal',
   naslov: 'Privacy policy',
   uvod: 'How we collect, use and protect your personal data.',
-  azurirano: 'Last updated: 3 Oct 2026.',
+  azurirano: 'Last updated: 5 Dec 2026.',
 }
 
 export const dijelovi = [
@@ -38,7 +38,7 @@ export const dijelovi = [
   },
   {
     naslov: 'Sharing with third parties',
-    p: ['We do not sell your data. The form is received and stored by our hosting platform Netlify (Netlify Forms), only for the purposes above. WhatsApp messages go through the WhatsApp service (Meta), under its own rules. Visit statistics, with no personal data, are run by Umami Software (Umami Cloud).'],
+    p: ['We do not sell your data. The form is received and stored by our hosting platform Netlify (Netlify Forms), only for the purposes above. WhatsApp messages go through the WhatsApp service (Meta), under its own rules. Visit statistics, with no personal data, are run by Umami Software (Umami Cloud). If you came from our ad and allowed Meta cookies, Meta Platforms receives the data described under Cookies.'],
   },
   {
     naslov: 'Visit statistics',
@@ -49,7 +49,11 @@ export const dijelovi = [
   },
   {
     naslov: 'Cookies',
-    p: ['We do not use cookies for tracking, advertising or statistics. That is why there is no cookie consent banner.'],
+    p: [
+      'We use no cookies for statistics. The only cookies are the Meta pixel (Meta Platforms), and only for visitors who came from our ad on Facebook or Instagram and allowed it in the bar at the bottom of the page.',
+      'With your consent, Meta learns that you opened a page and that you clicked WhatsApp, Viber, call, email or Instagram. This tells us whether the ad helps, and Meta shows the ad to people who find it useful. We do not send your name, phone number or the content of messages. Meta processes this data under its own privacy rules.',
+      'Without consent the pixel is not loaded. You can change your choice by clearing this site’s data in your browser; the bar will ask again the next time you come from an ad.',
+    ],
   },
   {
     naslov: 'How long we keep data',

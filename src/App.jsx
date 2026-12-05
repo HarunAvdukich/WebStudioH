@@ -8,6 +8,7 @@ import Podnozje from './components/okvir/Podnozje.jsx'
 import Zavjesa from './components/okvir/Zavjesa.jsx'
 import TrakaTelefon from './components/okvir/TrakaTelefon.jsx'
 import NazadNaVrh from './components/okvir/NazadNaVrh.jsx'
+import Pristanak from './components/okvir/Pristanak.jsx'
 import JsonLd from './components/JsonLd.jsx'
 import { pokreniPokrete } from './lib/pokreti/pokretac.js'
 import './lib/pokreti/pokreti.css'
@@ -85,6 +86,7 @@ export default function App() {
       {!naslovna && <Podnozje />}
       <TrakaTelefon />
       <NazadNaVrh />
+      <Pristanak />
       <Zavjesa />
     </div>
   )

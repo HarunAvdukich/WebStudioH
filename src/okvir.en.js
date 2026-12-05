@@ -38,6 +38,14 @@ export const okvir = {
   nazadNaVrh: 'Back to top',
   izmjerite: 'Measure it yourself',
   traka: { pisite: 'Message us', licno: 'we answer personally', pozovite: 'Call' },
+  pristanak: {
+    oznaka: 'Ad cookies',
+    tekst: 'You came from our ad. Do you allow Meta cookies, so we know whether the ad helped you?',
+    vise: 'More',
+    put: '/en/privacy',
+    da: 'Allow',
+    ne: 'No, thanks',
+  },
 }
 
 export const naslovKartice = {
