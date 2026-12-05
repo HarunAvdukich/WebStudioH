@@ -8,7 +8,8 @@ export const UMAMI_ID = 'c548514d-f942-47aa-89d3-65acfd096109'
 export const DOMEN = 'hunar.ba'
 const SKRIPTA = 'https://cloud.umami.is/script.js'
 
-// Događaj za klik na link: WhatsApp (sa uslugom iz poruke, ako je ima), poziv ili mail.
+// Događaj za klik na link: WhatsApp (sa uslugom iz poruke, ako je ima), Viber, Messenger,
+// Instagram poruka (izbor kanala), poziv ili mail.
 export function dogadjajZaLink(href = '') {
   if (href.startsWith('https://wa.me/')) {
     let poruka = ''
@@ -20,6 +21,9 @@ export function dogadjajZaLink(href = '') {
     const m = poruka.match(/zanima me ([^.,!?]+)/i) || poruka.match(/interested in ([^.,!?]+)/i)
     return { ime: 'WhatsApp', podaci: m ? { usluga: m[1].trim() } : undefined }
   }
+  if (href.startsWith('viber:')) return { ime: 'Viber' }
+  if (/^https:\/\/(m\.me|(www\.)?messenger\.com)\//.test(href)) return { ime: 'Messenger' }
+  if (/^https:\/\/ig\.me\//.test(href)) return { ime: 'Instagram' }
   if (href.startsWith('tel:')) return { ime: 'Poziv' }
   if (href.startsWith('mailto:')) return { ime: 'Mail' }
   return null

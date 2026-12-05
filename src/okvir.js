@@ -31,6 +31,14 @@ export const okvir = {
   // P2: uz brojku brzine, otvara PageSpeed Insights za tu stranicu.
   izmjerite: 'Izmjerite sami',
   traka: { pisite: 'Pišite nam', licno: 'odgovaramo lično', pozovite: 'Pozovite' },
+  // Izbor kanala kad se klikne WhatsApp dugme (IzborKanala.jsx, lib/kanali.js).
+  kanali: {
+    naslov: 'Gdje Vam je lakše da pišete?',
+    podnaslov: 'Odgovaramo lično, gdje god nam pišete.',
+    kopirano: 'Za Messenger i Instagram poruku kopiramo, samo je zalijepite u razgovor.',
+    pozovite: 'Ili nas pozovite:',
+    zatvori: 'Zatvori',
+  },
   // Traka za Meta piksel, samo za posjetioce sa reklame (Pristanak.jsx, lib/metaPiksel.js).
   pristanak: {
     oznaka: 'Kolačići za reklame',
