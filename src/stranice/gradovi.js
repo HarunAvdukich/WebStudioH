@@ -3,6 +3,12 @@
 // Stvaran rad navodimo samo gdje postoji: SmartTime (poslovnice u Kantonu Sarajevo, smarttime.ba/kontakt)
 // i mrt.ba (Brčko, mrt.ba/kontakt), provjereno 19. 11. 2026.
 
+import { narudzba } from './cijene.js'
+
+// Početne cijene se čitaju sa stranice Cijene, da gradske stranice ne zastare kad se cijena promijeni.
+const odCijena = (ime) => narudzba.kartice.find((k) => k.ime === ime).cijena.od
+export const cijeneOd = { stranica: odCijena('Web stranica'), shop: odCijena('Web shop'), zakazivanje: odCijena('Online zakazivanje') }
+
 export const gradovi = [
   {
     slug: 'sarajevo', ime: 'Sarajevo', gen: 'Sarajeva', iz: 'iz Sarajeva', u: 'u Sarajevu',
@@ -17,6 +23,10 @@ export const gradovi = [
       q: 'Imamo više poslovnica. Kako ih prikazati?',
       a: 'Svaka poslovnica dobije adresu, radno vrijeme, telefon i link na mapu, tako da kupac odmah vidi koja mu je najbliža. Isti podaci trebaju stajati i na Google profilu svake poslovnice. Tako smo uradili i za SmartTime, koji ima poslovnice na Ilidži, u Vogošći i Ilijašu.',
     },
+    jos: [{
+      q: 'Kako se istaći kad u Sarajevu ima mnogo firmi iste djelatnosti?',
+      a: 'Svaka glavna usluga treba svoju stranicu sa opisom, okvirom cijene i odgovorima na pitanja koja kupci stvarno postavljaju, a Google profil treba iste podatke i svježe recenzije. Kako se uređuje profil pročitajte u savjetu [Google profil firme](/savjeti/google-profil-firme).',
+    }],
   },
   {
     slug: 'banja-luka', ime: 'Banja Luka', gen: 'Banje Luke', iz: 'iz Banje Luke', u: 'u Banjoj Luci',
@@ -31,6 +41,10 @@ export const gradovi = [
       q: 'Možete li napraviti stranicu na ćirilici?',
       a: 'Da. Možemo napraviti stranicu samo na ćirilici ili na oba pisma, pri čemu svaka verzija ima svoju adresu i naslove za Google. Kontakt obrazac i poruke kupcima prate pismo koje je kupac izabrao.',
     },
+    jos: [{
+      q: 'Da li je bolji WordPress ili stranica po mjeri?',
+      a: 'Zavisi od toga ko će uređivati sadržaj i šta stranica treba raditi. Za stranicu koju često sami mijenjate WordPress je praktičan, a za brzu stranicu sa posebnim funkcijama bolja je izrada po mjeri. Razlike smo opisali u savjetu [WordPress ili izrada po mjeri](/savjeti/wordpress-ili-custom).',
+    }],
   },
   {
     slug: 'tuzla', ime: 'Tuzla', gen: 'Tuzle', iz: 'iz Tuzle', u: 'u Tuzli',
@@ -45,11 +59,15 @@ export const gradovi = [
       q: 'Može li kupac zakazati termin na stranici?',
       a: 'Da. Kupac bira uslugu, slobodan dan i sat, upiše podatke i potvrdi, a Vi dobijete obavijest. Nudi se samo termin koji je slobodan. Više je na stranici [online zakazivanje](/zakazivanje).',
     },
+    jos: [{
+      q: 'Možemo li prikazati zalihu, da kupac iz okoline ne dolazi uzalud?',
+      a: 'Da. U web shopu svaki artikal pokazuje da li je na stanju, a kupac ga može naručiti sa dostavom ili rezervisati pa preuzeti u radnji. Ako zalihu već vodite u programu ili na OLX-u, podatke povežemo, da se ne unose dvaput. Kako to radi opisali smo u savjetu [povezivanje web shopa sa OLX-om](/savjeti/povezivanje-web-shopa-sa-olx-om).',
+    }],
   },
   {
     slug: 'zenica', ime: 'Zenica', gen: 'Zenice', iz: 'iz Zenice', u: 'u Zenici',
     podrucje: 'Zeničko-dobojski kanton', susjedi: ['visoko', 'travnik', 'doboj'],
-    opis: 'Izrada web stranica za firme iz Zenice: reference, upit za ponudu, dizajn za telefon, SEO osnova i održavanje. Web shop i B2B portal po dogovoru.',
+    opis: 'Izrada web stranica za firme iz Zenice: reference, upit za ponudu, dizajn za telefon, SEO osnova, B2B portal po dogovoru. Ponuda po dogovoru.',
     uvod: 'Pravimo web stranice i web trgovine za firme iz Zenice i okoline, od Kaknja i Viteza do Žepča i Maglaja. Posebno firmama koje rade za druge firme.',
     lokalno: {
       naslov: 'Firmama koje rade za druge firme',
@@ -311,11 +329,33 @@ Cijelu priču pročitajte u studiji [mrt.ba: trgovina i veze sa dobavljačima](/
 }
 
 export const putGrada = (g) => `/izrada-web-stranica/${g.slug}`
+
+// Meta opis grada: kupac u rezultatima pretrage odmah vidi početnu cijenu (konkurencija je ima u opisu).
+export const opisGrada = (g) => g.opis.replace('Ponuda po dogovoru.', `Web stranica ${cijeneOd.stranica}.`)
+
+// Odgovor na "koliko košta" za grad: prva rečenica je sama odgovor (AI pretraga i isječci).
+export const cijenaGrada = (g) => `Web stranica je ${cijeneOd.stranica}, web shop ${cijeneOd.shop}, a online zakazivanje ${cijeneOd.zakazivanje}. Cijena ne zavisi od grada, nego od posla: broja stranica, pripreme sadržaja, jezika i funkcija kao što su trgovina ili zakazivanje. U ponudi odvojimo izradu od domene, hostinga i održavanja.`
+
+// Sva pitanja stranice grada, za tekst i za FAQPage JSON-LD.
+export function pitanjaGrada(g) {
+  const susjedi = g.susjedi.map((s) => `[${poSlugu[s].ime}](${putGrada(poSlugu[s])})`).join(', ')
+  return [
+    g.pitanje,
+    ...(g.jos || []),
+    {
+      q: `Radite li i za firme van ${g.gen}?`,
+      a: `Da, za firme iz cijele Bosne i Hercegovine. Pogledajte i stranice za ${susjedi}, ili sve na stranici [izrada web stranica](/izrada-web-stranica).`,
+    },
+    {
+      q: 'Hoće li stranica biti na Googleu?',
+      a: 'Pripremimo tehničku osnovu i prijavimo stranicu u Search Console. Pozicije ne obećavamo, jer zavise i od sadržaja, konkurencije i recenzija. Za upite sa imenom grada važan je i Google profil firme, pa pomognemo i oko njega.',
+    },
+  ]
+}
 const poSlugu = Object.fromEntries(gradovi.map((g) => [g.slug, g]))
 
 // Markdown cijele stranice grada; dijeljeni dijelovi su namjerno kratki, a lokalni dio i pitanje su svoji.
 export function tekstGrada(g) {
-  const susjedi = g.susjedi.map((s) => `[${poSlugu[s].ime}](${putGrada(poSlugu[s])})`).join(', ')
   return `## ${g.lokalno.naslov}
 
 ${g.lokalno.tekst}
@@ -340,20 +380,10 @@ Ponudu, sadržaj i izmjene dogovaramo preko WhatsAppa, telefona i maila, pa za i
 
 ## Koliko košta izrada web stranice ${g.u}
 
-Cijena ne zavisi od grada, nego od posla: broja stranica, pripreme sadržaja, jezika i funkcija kao što su trgovina ili zakazivanje. U ponudi odvojimo izradu od domene, hostinga i održavanja. Pogledajte [kako nastaje ponuda](/cijene) i [šta utiče na cijenu web stranice](/savjeti/koliko-kosta-web-stranica), ili nam [pošaljite šta Vam treba](/kontakt).
+${cijenaGrada(g)} Pogledajte [kako nastaje ponuda](/cijene) i [šta utiče na cijenu web stranice](/savjeti/koliko-kosta-web-stranica), ili nam [pošaljite šta Vam treba](/kontakt).
 
 ## Česta pitanja
 
-### ${g.pitanje.q}
-
-${g.pitanje.a}
-
-### Radite li i za firme van ${g.gen}?
-
-Da, za firme iz cijele Bosne i Hercegovine. Pogledajte i stranice za ${susjedi}, ili sve na stranici [izrada web stranica](/izrada-web-stranica).
-
-### Hoće li stranica biti na Googleu?
-
-Pripremimo tehničku osnovu i prijavimo stranicu u Search Console. Pozicije ne obećavamo, jer zavise i od sadržaja, konkurencije i recenzija. Za upite sa imenom grada važan je i Google profil firme, pa pomognemo i oko njega.
+${pitanjaGrada(g).map((p) => `### ${p.q}\n\n${p.a}`).join('\n\n')}
 `
 }

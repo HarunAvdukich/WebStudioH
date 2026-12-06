@@ -125,6 +125,11 @@ test('stranice gradova imaju svoj tekst, stvaran rad, grad u JSON-LD i link sa h
     assert.match(p.html, /href="https:\/\/wa\.me\/387603000751\?text=/, path)
     assert.match(p.html, new RegExp(`"areaServed":\\{"@type":"City","name":"${g.ime}"`), path)
     assert.ok(hub.html.includes(`href="${path}"`), `hub ne vodi na ${path}`)
+    // Cijena u opisu i odgovoru, FAQPage sa istim pitanjima (6. 12. 2026).
+    assert.match(meta(p.html, /<meta[^>]*name="description"[^>]*content="([^"]*)"/), /\d KM/, `${path}: opis bez cijene`)
+    assert.match(p.html, /"@type":"FAQPage"/, `${path}: nema FAQPage`)
+    assert.match(p.html, new RegExp(`"name":"Koliko košta izrada web stranice ${g.u}\\?"`), path)
+    assert.doesNotMatch(p.html, /"text":"[^"]*\]\(\//, `${path}: markdown link u FAQPage`)
     // Lokalni dio i pitanje moraju biti različiti za svaki grad.
     lokalni.add(g.lokalno.tekst).add(g.pitanje.q)
     for (const s of g.susjedi) assert.ok(gradovi.some(x => x.slug === s && s !== g.slug), `${g.slug}: susjed ${s}`)
