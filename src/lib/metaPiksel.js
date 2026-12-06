@@ -55,6 +55,16 @@ export function pristanak() {
   return typeof window === 'undefined' ? null : citaj('localStorage', KLJUC_PRISTANAK)
 }
 
+// Da li je ova posjeta došla sa Meta reklame (i na sljedećim stranicama iste posjete).
+export function izReklame() {
+  if (typeof window === 'undefined') return false
+  if (saReklame(window.location.search)) {
+    pisi('sessionStorage', KLJUC_REKLAMA, '1')
+    return true
+  }
+  return citaj('sessionStorage', KLJUC_REKLAMA) === '1'
+}
+
 // Traka se pokazuje posjetiocu sa reklame (i na sljedećim stranicama iste posjete) dok ne odluči.
 export function trebaPitati({ domen = DOMEN } = {}) {
   if (typeof window === 'undefined' || window.location.hostname !== domen) return false
