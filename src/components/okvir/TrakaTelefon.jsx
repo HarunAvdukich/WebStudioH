@@ -1,22 +1,17 @@
 import { useEffect, useState } from 'react'
 import { contact } from '../../data.js'
 import { useOkvir } from '../../lib/useOkvir.js'
-import { smjerZaglavlja, vidljivaTraka } from '../../lib/pokreti/racun.js'
+import { vidljivaTraka } from '../../lib/pokreti/racun.js'
 
-// Traka na dnu telefona: "Pišite nam" i poziv. Izađe poslije prvog ekrana, skloni se dok
-// posjetilac skrola dolje i pri dnu stranice, vrati se kad krene gore. Na računaru je nema (CSS).
+// Traka na dnu telefona: "Pišite nam" i poziv. Izađe poslije prvog ekrana i stoji stalno,
+// samo se pri dnu stranice skloni (tamo je podnožje sa kontaktom). Na računaru je nema (CSS).
 export default function TrakaTelefon() {
   const { whatsappLink, okvir } = useOkvir()
   const [vidljiva, setVidljiva] = useState(false)
 
   useEffect(() => {
-    let prije = window.scrollY
-    let smjer = 'vidi'
     const naSkrol = () => {
-      const y = window.scrollY
-      smjer = smjerZaglavlja(prije, y) ?? smjer
-      prije = y
-      setVidljiva(vidljivaTraka({ y, ekran: window.innerHeight, visina: document.documentElement.scrollHeight, smjer }))
+      setVidljiva(vidljivaTraka({ y: window.scrollY, ekran: window.innerHeight, visina: document.documentElement.scrollHeight }))
     }
     naSkrol()
     window.addEventListener('scroll', naSkrol, { passive: true })

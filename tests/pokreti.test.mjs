@@ -35,12 +35,12 @@ test('zaglavlje: na vrhu se vidi, dolje se skloni, gore se vrati', () => {
   assert.equal(smjerZaglavlja(300, 303), null)
 })
 
-test('traka na telefonu: poslije prvog ekrana, ne pri dnu, ne dok se skrola dolje', () => {
+test('traka na telefonu: poslije prvog ekrana, stalno dok se skrola, ne pri dnu', () => {
   const o = { ekran: 800, visina: 5000 }
-  assert.equal(vidljivaTraka({ ...o, y: 100, smjer: 'vidi' }), false)
-  assert.equal(vidljivaTraka({ ...o, y: 1200, smjer: 'vidi' }), true)
-  assert.equal(vidljivaTraka({ ...o, y: 1200, smjer: 'skrij' }), false)
-  assert.equal(vidljivaTraka({ ...o, y: 4100, smjer: 'vidi' }), false)
+  assert.equal(vidljivaTraka({ ...o, y: 100 }), false)
+  assert.equal(vidljivaTraka({ ...o, y: 1200 }), true)
+  assert.equal(vidljivaTraka({ ...o, y: 1200, smjer: 'skrij' }), true)
+  assert.equal(vidljivaTraka({ ...o, y: 4100 }), false)
 })
 
 test('procitano i dugme za vrh', () => {

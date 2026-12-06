@@ -28,12 +28,12 @@ export function smjerZaglavlja(prije, sada, { prag = 6, vrh = 80 } = {}) {
   return null
 }
 
-// Traka sa WhatsAppom na telefonu: tek poslije prvog ekrana, ne pri dnu (tamo je podnožje
-// sa kontaktom) i ne dok posjetilac skrola dolje.
-export function vidljivaTraka({ y, ekran, visina, smjer }) {
+// Traka sa WhatsAppom na telefonu: tek poslije prvog ekrana i ne pri dnu (tamo je podnožje
+// sa kontaktom). Stoji stalno, i dok posjetilac skrola dolje: posjetilac sa reklame samo
+// skrola dolje, pa bi je inače gotovo nikad ne vidio (6. 12. 2026).
+export function vidljivaTraka({ y, ekran, visina }) {
   if (y < ekran * 0.8) return false
-  if (y + ekran > visina - 240) return false
-  return smjer !== 'skrij'
+  return y + ekran <= visina - 240
 }
 
 // Koliko je stranice pročitano, od 0 do 1.

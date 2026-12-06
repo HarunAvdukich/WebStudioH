@@ -31,10 +31,35 @@ const IKONE = {
   ),
 }
 
+// Kopiranje i tamo gdje navigator.clipboard ne radi (preglednik unutar Facebooka i Instagrama).
+function kopiraj(tekst) {
+  if (navigator.clipboard?.writeText) {
+    navigator.clipboard.writeText(tekst).catch(() => stariNacin(tekst))
+  } else {
+    stariNacin(tekst)
+  }
+}
+
+function stariNacin(tekst) {
+  const polje = document.createElement('textarea')
+  polje.value = tekst
+  polje.setAttribute('readonly', '')
+  polje.style.cssText = 'position:fixed;top:0;left:0;opacity:0'
+  document.body.appendChild(polje)
+  polje.select()
+  try {
+    document.execCommand('copy')
+  } catch {
+    /* ništa: posjetilac može sam napisati poruku */
+  }
+  polje.remove()
+}
+
 export default function IzborKanala() {
   const { okvir } = useOkvir()
   const t = okvir.kanali
   const [waHref, setWaHref] = useState(null)
+  const [kopirano, setKopirano] = useState(false)
   const prvi = useRef(null)
   const odakle = useRef(null)
 
@@ -48,6 +73,7 @@ export default function IzborKanala() {
       e.preventDefault()
       e.stopPropagation()
       odakle.current = a
+      setKopirano(false)
       setWaHref(href)
     }
     window.addEventListener('click', klik, true)
@@ -64,14 +90,21 @@ export default function IzborKanala() {
 
   function zatvori() {
     setWaHref(null)
+    setKopirano(false)
     odakle.current?.focus?.()
   }
 
   if (!waHref) return null
-  const tekst = tekstPoruke(waHref)
+  const tekst = tekstPoruke(waHref) || t.zadano
+  // Messenger i Instagram ne primaju tekst: kopiramo ga i ostavljamo izbor otvoren sa uputom,
+  // da posjetilac po povratku iz aplikacije vidi šta da uradi. Ostali kanali zatvaraju izbor.
   const izaberi = (k) => {
-    if (k.kopiraj && navigator.clipboard) navigator.clipboard.writeText(tekst).catch(() => {})
-    setTimeout(() => setWaHref(null), 0)
+    if (k.kopiraj) {
+      kopiraj(tekst)
+      setKopirano(true)
+    } else {
+      setTimeout(() => setWaHref(null), 0)
+    }
   }
 
   return (
@@ -85,7 +118,7 @@ export default function IzborKanala() {
         <p id="ok-kanali-naslov" className="ok-kanali__naslov">{t.naslov}</p>
         <p className="ok-kanali__pod">{t.podnaslov}</p>
         <ul className="ok-kanali__lista">
-          {kanali(waHref).map((k, i) => (
+          {kanali(waHref, t.zadano).map((k, i) => (
             <li key={k.id}>
               <a
                 ref={i === 0 ? prvi : undefined}
@@ -104,7 +137,13 @@ export default function IzborKanala() {
             </li>
           ))}
         </ul>
-        {tekst && <p className="ok-kanali__nap">{t.kopirano}</p>}
+        {kopirano ? (
+          <p className="ok-kanali__gotovo" role="status">
+            <b>{t.gotovo}</b> {t.gotovoUput}
+          </p>
+        ) : (
+          <p className="ok-kanali__nap">{t.kopirano}</p>
+        )}
         <p className="ok-kanali__tel">
           {t.pozovite} <a href={contact.phoneHref}>{contact.phoneDisplay}</a>
         </p>
