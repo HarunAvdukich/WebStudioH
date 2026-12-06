@@ -26,10 +26,13 @@ test('četiri kanala, WhatsApp prvi, poruka u WhatsApp i Viber', () => {
   assert.equal(k[2].href, 'https://m.me/hunarweb')
   assert.equal(k[3].href, 'https://ig.me/m/hunarwebstudio')
   assert.equal(k[2].kopiraj && k[3].kopiraj, true)
-  // bez poruke nema ni drafta ni kopiranja
+  // bez poruke nema drafta, a kopiranje ima samo uz zadani tekst
   const bez = kanali('https://wa.me/387603000751')
   assert.equal(bez[1].href, 'viber://chat?number=%2B387603000751')
   assert.equal(bez[2].kopiraj, false)
+  const zadano = kanali('https://wa.me/387603000751', okvir.kanali.zadano)
+  assert.equal(zadano[2].kopiraj && zadano[3].kopiraj, true)
+  assert.equal(zadano[0].kopiraj || zadano[1].kopiraj, false)
 })
 
 test('statistika i piksel broje sve kanale iz izbora', () => {
@@ -41,7 +44,7 @@ test('statistika i piksel broje sve kanale iz izbora', () => {
 
 test('tekst izbora na oba jezika, bez dugih crta', () => {
   for (const t of [okvir.kanali, okvirEn.kanali]) {
-    for (const k of ['naslov', 'podnaslov', 'kopirano', 'pozovite', 'zatvori']) {
+    for (const k of ['naslov', 'podnaslov', 'kopirano', 'zadano', 'gotovo', 'gotovoUput', 'pozovite', 'zatvori']) {
       assert.ok(t[k], k)
       assert.doesNotMatch(t[k], /[—–]/)
     }

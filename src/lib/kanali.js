@@ -16,14 +16,16 @@ export function tekstPoruke(href = '') {
   }
 }
 
-// Četiri kanala, WhatsApp prvi. Viber dobije istu poruku kao draft.
-export function kanali(waHref = contact.whatsapp) {
+// Četiri kanala, WhatsApp prvi. Viber dobije istu poruku kao draft. Link bez teksta (npr. traka
+// na telefonu) za Messenger i Instagram koristi `zadano`, da posjetilac ima šta zalijepiti.
+export function kanali(waHref = contact.whatsapp, zadano = '') {
   const tekst = tekstPoruke(waHref)
+  const kopija = tekst || zadano
   const viber = tekst && contact.viber.startsWith('viber:') ? `${contact.viber}&draft=${encodeURIComponent(tekst)}` : contact.viber
   return [
     { id: 'whatsapp', ime: 'WhatsApp', href: waHref, kopiraj: false },
     { id: 'viber', ime: 'Viber', href: viber, kopiraj: false },
-    { id: 'messenger', ime: 'Messenger', href: contact.messenger, kopiraj: Boolean(tekst) },
-    { id: 'instagram', ime: 'Instagram', href: contact.instagramPoruka, kopiraj: Boolean(tekst) },
+    { id: 'messenger', ime: 'Messenger', href: contact.messenger, kopiraj: Boolean(kopija) },
+    { id: 'instagram', ime: 'Instagram', href: contact.instagramPoruka, kopiraj: Boolean(kopija) },
   ]
 }

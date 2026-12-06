@@ -365,6 +365,8 @@ html.ok-meni-otvoren { overflow: hidden; }
 .ok-kanali__k:hover, .ok-kanali__k:focus-visible { background: rgba(255, 255, 255, 0.12); border-color: rgba(227, 241, 234, 0.4); }
 .ok-kanali__ik { flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--mint); color: var(--zelena); display: flex; align-items: center; justify-content: center; }
 .ok-kanali__nap { margin: 14px 0 0; font-size: 13px; color: var(--tekst2); }
+.ok-kanali__gotovo { margin: 14px 0 0; padding: 12px 14px; border-radius: 14px; background: rgba(61, 220, 151, 0.14); border: 1px solid rgba(61, 220, 151, 0.4); font-size: 14px; line-height: 1.4; color: var(--krec); }
+.ok-kanali__gotovo b { color: #3ddc97; }
 .ok-kanali__tel { margin: 14px 0 0; font-size: 14px; color: var(--siva); }
 .ok-kanali__tel a { color: var(--krec); font-weight: 700; }
 @keyframes ok-kanali-pozadina { from { opacity: 0; } }
