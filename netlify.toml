@@ -76,3 +76,9 @@
   from = "/demo-vetanova/*"
   to = "/demo-vetanova/index.html"
   status = 200
+
+# Isto za skicu sajta TAXI Crnalić (Mostar): demoi/taxi-crnalic.
+[[redirects]]
+  from = "/demo-taxi-crnalic/*"
+  to = "/demo-taxi-crnalic/index.html"
+  status = 200
