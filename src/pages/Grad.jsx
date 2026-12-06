@@ -4,22 +4,34 @@ import { mrvice, usluga } from '../components/JsonLd.jsx'
 import { Vrh } from '../components/stranica/dijelovi.jsx'
 import ZavrsniPoziv from '../components/stranica/ZavrsniPoziv.jsx'
 import { waLink } from '../lib/whatsapp.js'
-import { putGrada, tekstGrada } from '../stranice/gradovi.js'
+import { cijenaGrada, opisGrada, pitanjaGrada, putGrada, tekstGrada } from '../stranice/gradovi.js'
 import '../components/stranica/stranica.css'
 
 // Izrada web stranica za firme iz jednog grada (/izrada-web-stranica/<slug>).
 export default function Grad({ g }) {
   const put = putGrada(g)
   const poruka = `Dobar dan, zanima me izrada web stranice za firmu ${g.iz}.`
+  const opis = opisGrada(g)
+  // FAQPage: ista pitanja kao u tekstu, bez markdown linkova.
+  const cist = (t) => t.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
+  const faq = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    inLanguage: 'bs',
+    mainEntity: [{ q: `Koliko košta izrada web stranice ${g.u}?`, a: cijenaGrada(g) }, ...pitanjaGrada(g)].map((x) => ({
+      '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: cist(x.a) },
+    })),
+  }
   return (
     <div className="st st-izrada">
       <Seo
         punNaslov={`Izrada web stranica ${g.ime} · Hunar`}
-        description={g.opis}
+        description={opis}
         path={put}
         image="/og/izrada-web-stranica.png"
         podaci={[
-          usluga({ path: put, naziv: `Izrada web stranica ${g.ime}`, opis: g.opis, grad: g.ime }),
+          usluga({ path: put, naziv: `Izrada web stranica ${g.ime}`, opis, grad: g.ime }),
+          faq,
           mrvice([
             { ime: 'Početna', path: '/' },
             { ime: 'Izrada web stranica', path: '/izrada-web-stranica' },
