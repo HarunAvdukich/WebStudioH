@@ -10,7 +10,7 @@ const MAPE = 'https://www.google.com/maps/search/?api=1&query=TAXI+Crnalic+Trg+I
 function pocetniJezik() {
   const q = new URLSearchParams(location.search).get('lang')
   if (q === 'en' || q === 'bs') return q
-  return (navigator.language || '').toLowerCase().startsWith('en') ? 'en' : 'bs'
+  return 'bs'
 }
 
 function useVelicina(ref) {
