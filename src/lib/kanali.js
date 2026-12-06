@@ -16,6 +16,16 @@ export function tekstPoruke(href = '') {
   }
 }
 
+// WhatsApp link sa oznakom na kraju poruke (npr. posjetilac sa reklame), da kad poruka stigne
+// znamo odakle je. Bez teksta u linku poruka je `zadano` plus oznaka. Mjerenje od 6. 12. 2026.
+export function saOznakom(waHref = '', oznaka = '', zadano = '') {
+  if (!oznaka || !otvaraIzbor(waHref)) return waHref
+  const tekst = tekstPoruke(waHref) || zadano
+  if (tekst.includes(oznaka)) return waHref
+  const osnova = waHref.split('?')[0]
+  return `${osnova}?text=${encodeURIComponent(tekst ? `${tekst} ${oznaka}` : oznaka)}`
+}
+
 // Četiri kanala, WhatsApp prvi. Viber dobije istu poruku kao draft. Link bez teksta (npr. traka
 // na telefonu) za Messenger i Instagram koristi `zadano`, da posjetilac ima šta zalijepiti.
 export function kanali(waHref = contact.whatsapp, zadano = '') {

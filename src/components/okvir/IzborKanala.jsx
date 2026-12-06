@@ -1,11 +1,15 @@
 import { useEffect, useRef, useState } from 'react'
 import { contact } from '../../data.js'
 import { useOkvir } from '../../lib/useOkvir.js'
-import { otvaraIzbor, kanali, tekstPoruke } from '../../lib/kanali.js'
+import { otvaraIzbor, kanali, tekstPoruke, saOznakom } from '../../lib/kanali.js'
+import { prati } from '../../lib/statistika.js'
+import { izReklame } from '../../lib/metaPiksel.js'
 
 // Izbor kanala: hvata klik na svako WhatsApp dugme (prije statistike i piksela) i nudi
 // WhatsApp, Viber, Messenger i Instagram. Tek klik na kanal je kontakt (Umami, Meta piksel).
 // Link sa data-direktno ide pravo na WhatsApp. Logika: src/lib/kanali.js.
+// Mjerenje (6. 12. 2026): "Izbor kanala" kad se izbor otvori (koje dugme, sa reklame ili ne) i
+// "Izbor zatvoren" kad se zatvori bez kanala. Posjetiocu sa reklame poruka dobije oznaku.
 
 const IKONE = {
   whatsapp: <path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12z" />,
@@ -29,6 +33,15 @@ const IKONE = {
       <circle cx="17.3" cy="6.7" r="0.6" fill="currentColor" />
     </>
   ),
+}
+
+// Kratko ime dugmeta za statistiku: traka na telefonu, zaglavlje, podnožje ili tekst dugmeta.
+function imeDugmeta(a) {
+  if (!a) return 'nepoznato'
+  if (a.closest('.ok-traka')) return 'traka'
+  if (a.closest('.ok-zaglavlje, .ok-meni')) return 'zaglavlje'
+  if (a.closest('.ok-podnozje')) return 'podnozje'
+  return (a.getAttribute('aria-label') || a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 40) || 'link'
 }
 
 // Kopiranje i tamo gdje navigator.clipboard ne radi (preglednik unutar Facebooka i Instagrama).
@@ -58,10 +71,13 @@ function stariNacin(tekst) {
 export default function IzborKanala() {
   const { okvir } = useOkvir()
   const t = okvir.kanali
+  const tekstovi = useRef(t)
+  tekstovi.current = t
   const [waHref, setWaHref] = useState(null)
   const [kopirano, setKopirano] = useState(false)
   const prvi = useRef(null)
   const odakle = useRef(null)
+  const izabran = useRef(false)
 
   useEffect(() => {
     const klik = (e) => {
@@ -73,8 +89,12 @@ export default function IzborKanala() {
       e.preventDefault()
       e.stopPropagation()
       odakle.current = a
+      izabran.current = false
+      const reklama = izReklame()
+      prati('Izbor kanala', { dugme: imeDugmeta(a), reklama: reklama ? 'da' : 'ne' })
+      const { oznakaReklame, zadano } = tekstovi.current
       setKopirano(false)
-      setWaHref(href)
+      setWaHref(saOznakom(href, reklama ? oznakaReklame : '', zadano))
     }
     window.addEventListener('click', klik, true)
     return () => window.removeEventListener('click', klik, true)
@@ -89,6 +109,7 @@ export default function IzborKanala() {
   }, [waHref])
 
   function zatvori() {
+    if (!izabran.current) prati('Izbor zatvoren', { dugme: imeDugmeta(odakle.current) })
     setWaHref(null)
     setKopirano(false)
     odakle.current?.focus?.()
@@ -99,6 +120,7 @@ export default function IzborKanala() {
   // Messenger i Instagram ne primaju tekst: kopiramo ga i ostavljamo izbor otvoren sa uputom,
   // da posjetilac po povratku iz aplikacije vidi šta da uradi. Ostali kanali zatvaraju izbor.
   const izaberi = (k) => {
+    izabran.current = true
     if (k.kopiraj) {
       kopiraj(tekst)
       setKopirano(true)

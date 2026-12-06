@@ -2,7 +2,7 @@
 // za Messenger i Instagram se kopira; statistika i piksel broje sva četiri kanala.
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { otvaraIzbor, tekstPoruke, kanali } from '../src/lib/kanali.js'
+import { otvaraIzbor, tekstPoruke, kanali, saOznakom } from '../src/lib/kanali.js'
 import { dogadjajZaLink } from '../src/lib/statistika.js'
 import { kanalKontakta } from '../src/lib/metaPiksel.js'
 import { okvir } from '../src/okvir.js'
@@ -44,9 +44,24 @@ test('statistika i piksel broje sve kanale iz izbora', () => {
 
 test('tekst izbora na oba jezika, bez dugih crta', () => {
   for (const t of [okvir.kanali, okvirEn.kanali]) {
-    for (const k of ['naslov', 'podnaslov', 'kopirano', 'zadano', 'gotovo', 'gotovoUput', 'pozovite', 'zatvori']) {
+    for (const k of ['naslov', 'podnaslov', 'kopirano', 'zadano', 'gotovo', 'gotovoUput', 'oznakaReklame', 'pozovite', 'zatvori']) {
       assert.ok(t[k], k)
       assert.doesNotMatch(t[k], /[—–]/)
     }
   }
+})
+
+test('oznaka reklame ide na kraj poruke, jednom, i u Viber draft', () => {
+  const o = okvir.kanali.oznakaReklame
+  const sa = saOznakom(wa, o, okvir.kanali.zadano)
+  assert.equal(tekstPoruke(sa), `Zdravo, zanima me web shop. ${o}`)
+  assert.equal(saOznakom(sa, o), sa)
+  assert.match(kanali(sa)[1].href, new RegExp(encodeURIComponent(o).slice(0, 20)))
+  // link bez teksta dobije zadanu poruku i oznaku
+  assert.equal(tekstPoruke(saOznakom('https://wa.me/387603000751', o, okvir.kanali.zadano)), `${okvir.kanali.zadano} ${o}`)
+  // bez oznake (nije sa reklame) link ostaje isti, a ne-WhatsApp link se ne dira
+  assert.equal(saOznakom(wa, ''), wa)
+  assert.equal(saOznakom('tel:+387603000751', o), 'tel:+387603000751')
+  // statistika i dalje čita uslugu iz poruke
+  assert.deepEqual(dogadjajZaLink(sa).podaci, { usluga: 'web shop' })
 })

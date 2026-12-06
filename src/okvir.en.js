@@ -44,6 +44,7 @@ export const okvir = {
     kopirano: 'For Messenger and Instagram we copy your message, just paste it into the chat.',
     zadano: 'Hello, I am interested in a website or an online shop.',
     gotovo: 'Message copied.',
+    oznakaReklame: 'I found you through your ad.',
     gotovoUput: 'Open the chat, long-press the message field, tap Paste and send.',
     pozovite: 'Or call us:',
     zatvori: 'Close',
