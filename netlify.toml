@@ -82,3 +82,9 @@
   from = "/demo-taxi-crnalic/*"
   to = "/demo-taxi-crnalic/index.html"
   status = 200
+
+# Demo web shopa autodijelova AUTODOM (Sarajevo): demoi/autodom.
+[[redirects]]
+  from = "/demo-autodom/*"
+  to = "/demo-autodom/index.html"
+  status = 200

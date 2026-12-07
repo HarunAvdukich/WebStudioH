@@ -25,7 +25,9 @@
     "demo:mafashion": "node -e \"require('fs').rmSync('public/demo-mafashion/app',{recursive:true,force:true})\" && vite build --config demoi/mafashion/vite.config.js",
     "demo:mafashion:dev": "vite --config demoi/mafashion/vite.config.js",
     "demo:abrol": "node -e \"require('fs').rmSync('public/demo-abrol/app',{recursive:true,force:true})\" && vite build --config demoi/abrol/vite.config.js",
-    "demo:abrol:dev": "vite --config demoi/abrol/vite.config.js"
+    "demo:abrol:dev": "vite --config demoi/abrol/vite.config.js",
+    "demo:autodom": "node -e \"require('fs').rmSync('public/demo-autodom/app',{recursive:true,force:true})\" && vite build --config demoi/autodom/vite.config.js",
+    "demo:autodom:dev": "vite --config demoi/autodom/vite.config.js"
   },
   "dependencies": {
     "@fontsource-variable/urbanist": "^5.3.0",
