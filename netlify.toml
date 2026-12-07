@@ -88,3 +88,9 @@
   from = "/demo-autodom/*"
   to = "/demo-autodom/index.html"
   status = 200
+
+# Isto za skicu sajta Master Fitness (Mostar): demoi/masterfitness.
+[[redirects]]
+  from = "/demo-masterfitness/*"
+  to = "/demo-masterfitness/index.html"
+  status = 200

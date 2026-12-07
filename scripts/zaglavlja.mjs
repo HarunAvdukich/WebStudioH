@@ -20,7 +20,7 @@ export const META = ['https://connect.facebook.net', 'https://www.facebook.com']
 // Stranice koje uvijek dobiju blaži CSP, i kad su React.
 export const BLAZE = ['/sati']
 // Putanje demo aplikacija sa prepisivanjem adresa u netlify.toml.
-export const DODATNE_BLAZE = ['/demoskica/*', '/demo-dellshop/*', '/demo-zakimobil/*', '/demo-autobecarevic/*', '/demo-mafashion/*', '/demo-abrol/*', '/demo-vetanova/*', '/demo-taxi-crnalic/*', '/demo-autodom/*']
+export const DODATNE_BLAZE = ['/demoskica/*', '/demo-dellshop/*', '/demo-zakimobil/*', '/demo-autobecarevic/*', '/demo-mafashion/*', '/demo-abrol/*', '/demo-vetanova/*', '/demo-taxi-crnalic/*', '/demo-autodom/*', '/demo-masterfitness/*']
 // Bez CSP-a: Decap CMS (unpkg, eval) i ponude iz funkcije.
 export const BEZ_CSP = ['/admin']
 
