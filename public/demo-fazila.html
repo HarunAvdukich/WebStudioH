@@ -141,7 +141,7 @@ legend{font:700 1.3rem/1.2 var(--naslov);margin-bottom:10px;padding:0}
     <div class="slaganje">
       <div class="naslov">
         <h1>Ruže koje ne venu.</h1>
-        <p>Heklam ih ručno u Živinicama. Dodirnite boju i složite svoj buket.</p>
+        <p>Heklam ih ručno u Živinicama, 5 KM po ruži. Dodirnite boju i složite svoj buket.</p>
       </div>
       <div class="pozornica" id="pozornica">
         <svg viewBox="0 0 100 110" aria-hidden="true">
@@ -182,18 +182,18 @@ legend{font:700 1.3rem/1.2 var(--naslov);margin-bottom:10px;padding:0}
       <div class="parovi">
         <figure>
           <div class="rub"><img src="demo-fazila/papucice.webp" width="900" height="676" loading="lazy" alt="Dva para malih heklanih papučica, smeđe s roze i smeđe sa sivim"></div>
-          <figcaption>Dječije papučice sa vezicama</figcaption>
+          <figcaption>Dječije papučice sa vezicama, 8 KM za par</figcaption>
         </figure>
         <figure>
           <div class="rub"><img src="demo-fazila/patofna.webp" width="756" height="1200" loading="lazy" alt="Teget i zelena heklana patofna sa žutom vezicom" style="aspect-ratio:4/5"></div>
-          <figcaption>Patofna kao patika, [CIJENA] KM za par</figcaption>
+          <figcaption>Patofne kao patike, od 8 KM za par</figcaption>
         </figure>
       </div>
       <fieldset>
         <legend>Za koga su pape?</legend>
         <div class="izbori">
-          <label><input type="radio" name="za" value="za dijete od 1 do 3 godine" checked><span>Dijete, 1 do 3 godine</span></label>
-          <label><input type="radio" name="za" value="za odraslu osobu"><span>Odrasli</span></label>
+          <label><input type="radio" name="za" value="za dijete od 1 do 3 godine" data-cijena="8" checked><span>Dijete, 1 do 3 godine, 8 KM</span></label>
+          <label><input type="radio" name="za" value="za odraslu osobu" data-cijena="12"><span>Odrasli, 12 KM</span></label>
         </div>
       </fieldset>
       <button type="button" class="glavno" id="naruci-pape">Naruči pape</button>
@@ -212,7 +212,7 @@ legend{font:700 1.3rem/1.2 var(--naslov);margin-bottom:10px;padding:0}
         </figure>
         <figure>
           <div class="rub"><img src="demo-fazila/ruze.webp" width="715" height="715" loading="lazy" alt="Heklane ruže na stabljikama u roze, narandžastoj, zelenoj i bijeloj boji"></div>
-          <figcaption>Ruže na stabljikama, komad [CIJENA] KM</figcaption>
+          <figcaption>Ruže na stabljikama, 5 KM komad</figcaption>
         </figure>
       </div>
     </div>
@@ -224,7 +224,7 @@ legend{font:700 1.3rem/1.2 var(--naslov);margin-bottom:10px;padding:0}
       <h2>Kako naručiti</h2>
       <ol>
         <li><div><h3>Izaberete</h3><p>Složite buket ili recite za koga su pape i koje boje volite.</p></div></li>
-        <li><div><h3>Pošaljete poruku</h3><p>Poruka je već napisana. Odgovorim Vam s cijenom i rokom.</p></div></li>
+        <li><div><h3>Pošaljete poruku</h3><p>Poruka je već napisana. Javim Vam kada će biti gotovo.</p></div></li>
         <li><div><h3>Stigne Vam</h3><p>Preuzimanje u Živinicama ili slanje, po dogovoru.</p></div></li>
       </ol>
       <a class="glavno" href="#buket">Složite buket</a>
@@ -248,6 +248,7 @@ legend{font:700 1.3rem/1.2 var(--naslov);margin-bottom:10px;padding:0}
     [28,15,26,-20], [72,14,26,18], [17,48,27,-26], [83,46,27,24], [51,60,26,-3], [13,30,23,-32],
     [87,28,23,30], [30,61,24,-18], [71,62,24,16], [51,39,24,22]
   ];
+  var CIJENA_RUZE = 5;
   var buket = [], el = [];
   var $ = function (id) { return document.getElementById(id); };
   var pozornica = $('pozornica'), stabljike = $('stabljike');
@@ -299,7 +300,7 @@ legend{font:700 1.3rem/1.2 var(--naslov);margin-bottom:10px;padding:0}
 
   function osvjezi() {
     var n = buket.length;
-    $('broj').textContent = n + ' ' + ruze(n) + ' u buketu';
+    $('broj').textContent = n + ' ' + ruze(n) + ', ' + n * CIJENA_RUZE + ' KM';
     $('prazno').hidden = n > 0;
     $('ukloni').disabled = $('isprazni').disabled = $('naruci').disabled = n === 0;
     var spisak = BOJE.map(function (b) {
@@ -307,7 +308,7 @@ legend{font:700 1.3rem/1.2 var(--naslov);margin-bottom:10px;padding:0}
       return k ? b[1] + ' × ' + k : null;
     }).filter(Boolean).join(', ');
     $('tekst-poruke').textContent = n
-      ? 'Pozdrav, želim buket od ' + n + ' ' + ruze(n) + ' (' + spisak + '). Koliko košta i kada može biti gotov?'
+      ? 'Pozdrav, želim buket od ' + n + ' ' + ruze(n) + ' (' + spisak + '), to je ' + n * CIJENA_RUZE + ' KM. Kada može biti gotov?'
       : 'Pozdrav, zanimaju me Vaše heklane ruže.';
     $('javljeno').textContent = '';
   }
@@ -328,8 +329,8 @@ legend{font:700 1.3rem/1.2 var(--naslov);margin-bottom:10px;padding:0}
   $('naruci').addEventListener('click', function () { $('javljeno').textContent = SKICA; });
 
   function pape() {
-    var za = document.querySelector('input[name="za"]:checked').value;
-    $('poruka-pape').textContent = 'Pozdrav, želim heklane pape ' + za + '. Koje boje imate i koliko koštaju?';
+    var izbor = document.querySelector('input[name="za"]:checked');
+    $('poruka-pape').textContent = 'Pozdrav, želim heklane pape ' + izbor.value + ' (' + izbor.dataset.cijena + ' KM za par). Koje boje imate?';
     $('javljeno-pape').textContent = '';
   }
   document.querySelectorAll('input[name="za"]').forEach(function (i) { i.addEventListener('change', pape); });
