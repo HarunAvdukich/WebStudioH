@@ -92,7 +92,6 @@ legend{font:700 1.3rem/1.2 var(--naslov);margin-bottom:10px;padding:0}
 .izbori input:focus-visible+span{outline:3px solid var(--tinta);outline-offset:3px}
 .pape .glavno{background:var(--tinta);color:var(--na-petrolu);margin-top:20px;max-width:360px}
 .pape .poruka{max-width:480px}
-.pape .javljeno{color:var(--roza-tamna)}
 
 /* Radovi */
 .radovi{padding:clamp(48px,8vw,96px) 0}
@@ -167,7 +166,7 @@ legend{font:700 1.3rem/1.2 var(--naslov);margin-bottom:10px;padding:0}
         </div>
         <button type="button" class="glavno" id="naruci">Naruči ovaj buket</button>
         <p class="javljeno" id="javljeno" role="status"></p>
-        <div class="poruka"><span id="tekst-poruke"></span><small>Ovako izgleda poruka koja bi Vam stigla na WhatsApp ili Viber.</small></div>
+        <div class="poruka"><span id="tekst-poruke"></span><small>Ova poruka se otvori u WhatsAppu, spremna za slanje.</small></div>
       </div>
     </div>
   </div>
@@ -197,7 +196,6 @@ legend{font:700 1.3rem/1.2 var(--naslov);margin-bottom:10px;padding:0}
         </div>
       </fieldset>
       <button type="button" class="glavno" id="naruci-pape">Naruči pape</button>
-      <p class="javljeno" id="javljeno-pape" role="status"></p>
       <div class="poruka"><span id="poruka-pape"></span></div>
     </div>
   </section>
@@ -229,7 +227,7 @@ legend{font:700 1.3rem/1.2 var(--naslov);margin-bottom:10px;padding:0}
       </ol>
       <a class="glavno" href="#buket">Složite buket</a>
       <footer class="dno">
-        <span>Fazilini ručni radovi, Živinice. Telefon: [BROJ]</span>
+        <span>Fazilini ručni radovi, Živinice. Telefon: <a href="tel:+387644321565">064 43 21 565</a></span>
         <span>Skica sajta: <a href="https://hunar.ba/">Hunar</a></span>
       </footer>
     </div>
@@ -325,16 +323,17 @@ legend{font:700 1.3rem/1.2 var(--naslov);margin-bottom:10px;padding:0}
   $('ukloni').addEventListener('click', ukloni);
   $('isprazni').addEventListener('click', function () { while (buket.length) ukloni(); });
 
-  var SKICA = 'Ovo je skica: kad stranica krene, poruka ide direktno Fazili.';
-  $('naruci').addEventListener('click', function () { $('javljeno').textContent = SKICA; });
+  function posalji(tekst) {
+    window.open('https://wa.me/387644321565?text=' + encodeURIComponent($(tekst).textContent), '_blank', 'noopener');
+  }
+  $('naruci').addEventListener('click', function () { posalji('tekst-poruke'); });
 
   function pape() {
     var izbor = document.querySelector('input[name="za"]:checked');
     $('poruka-pape').textContent = 'Pozdrav, želim heklane pape ' + izbor.value + ' (' + izbor.dataset.cijena + ' KM za par). Koje boje imate?';
-    $('javljeno-pape').textContent = '';
   }
   document.querySelectorAll('input[name="za"]').forEach(function (i) { i.addEventListener('change', pape); });
-  $('naruci-pape').addEventListener('click', function () { $('javljeno-pape').textContent = SKICA; });
+  $('naruci-pape').addEventListener('click', function () { posalji('poruka-pape'); });
   pape();
 
   osvjezi();
