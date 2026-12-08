@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="bs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fazilini ručni radovi, skica sajta</title>
+<meta name="description" content="Skica sajta za Faziline ručne radove iz Živinica: heklane ruže i pape po narudžbi.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0f3a43">
+<meta property="og:title" content="Fazilini ručni radovi">
+<meta property="og:description" content="Složite svoj buket heklanih ruža.">
+<meta property="og:image" content="https://hunar.ba/demo-fazila/og.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&amp;family=Shantell+Sans:wght@600;700;800&amp;display=swap">
+<style>
+:root{
+  --petrol:#0f3a43; --petrol-2:#18505b; --na-petrolu:#fdf5f7; --tiho:#bdd9da;
+  --roza:#f3b3d1; --roza-tamna:#9c2c62; --zuta:#f7c948; --mlijeko:#fdf8fa; --tinta:#11333b;
+  --naslov:'Shantell Sans',system-ui,sans-serif; --tekst:'Figtree',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-padding-top:16px;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{font:400 1.0625rem/1.55 var(--tekst);color:var(--tinta);background:var(--mlijeko);caret-color:var(--roza-tamna)}
+::selection{background:var(--zuta);color:var(--tinta)}
+img{display:block;max-width:100%}
+a{color:inherit;text-underline-offset:3px}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--zuta);outline-offset:3px}
+.svijetlo :focus-visible{outline-color:var(--roza-tamna)}
+h1,h2,h3{font-family:var(--naslov);line-height:1.04;letter-spacing:-.01em;text-wrap:balance}
+h2{font-size:clamp(2rem,6vw,3.4rem);font-weight:800}
+.okvir{width:min(1120px,100% - 40px);margin-inline:auto}
+
+/* Prvi ekran: buket */
+.prvi{background:var(--petrol);color:var(--na-petrolu)}
+.zaglavlje{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 0}
+.znak{display:flex;align-items:center;gap:10px;font:700 1.15rem/1.1 var(--naslov);text-decoration:none}
+.znak img{width:34px;height:34px;object-fit:contain}
+.zaglavlje nav{display:flex;gap:4px}
+.zaglavlje nav a{padding:10px 12px;border-radius:99px;text-decoration:none;font-weight:600;font-size:.95rem}
+.zaglavlje nav a:hover{background:var(--petrol-2)}
+.slaganje{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"naslov" "buket" "izbor";gap:6px;padding-bottom:40px}
+.naslov{grid-area:naslov}
+.naslov h1{font-size:clamp(2.5rem,11vw,5.25rem);font-weight:800}
+.naslov p{color:var(--tiho);margin-top:10px;max-width:34ch}
+.pozornica{grid-area:buket;position:relative;width:min(100%,440px);aspect-ratio:100/110;margin-inline:auto}
+.pozornica svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.ruza{position:absolute;translate:-50% -50%;filter:drop-shadow(0 6px 8px rgba(0,20,25,.45));pointer-events:none}
+.ruza img{width:100%;height:auto;aspect-ratio:1;object-fit:contain}
+.nova img{animation:procvjetaj .55s cubic-bezier(.16,1,.3,1) both;animation-delay:var(--kasni,0ms)}
+@keyframes procvjetaj{from{transform:scale(.25) rotate(-70deg);opacity:0}}
+.prazno{position:absolute;inset:18% 8% auto;text-align:center;color:var(--tiho);font:600 1.2rem/1.35 var(--naslov)}
+.izbor{grid-area:izbor}
+.boje{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:6px}
+.boja{display:flex;flex-direction:column;align-items:center;gap:2px;background:var(--petrol-2);border:0;border-radius:18px;padding:8px 2px 6px;font-size:.85rem;font-weight:600;transition:background .2s,transform .12s}
+.boja img{width:40px;height:40px;object-fit:contain}
+.boja:hover{background:#20636f}
+.boja:active{transform:scale(.94)}
+.stanje{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin:14px 0 10px}
+.stanje strong{font:700 1.35rem/1.2 var(--naslov);font-variant-numeric:tabular-nums}
+.sitno{display:flex;gap:6px}
+.sitno button{background:none;border:2px solid #3d7079;border-radius:99px;padding:8px 14px;font-size:.9rem;font-weight:600;min-height:44px}
+.sitno button:hover:not(:disabled){border-color:var(--tiho)}
+button:disabled{opacity:.45;cursor:default}
+.glavno{display:flex;justify-content:center;align-items:center;gap:10px;width:100%;min-height:54px;padding:12px 22px;border:0;border-radius:99px;background:var(--zuta);color:var(--tinta);font:700 1.15rem/1.2 var(--naslov);text-decoration:none;transition:transform .12s,filter .2s}
+.glavno:hover:not(:disabled){filter:brightness(1.07)}
+.glavno:active:not(:disabled){transform:scale(.98)}
+.poruka{margin-top:14px;background:var(--mlijeko);color:var(--tinta);border-radius:18px 18px 4px 18px;padding:14px 16px;font-size:.98rem}
+.poruka small{display:block;margin-top:8px;color:#4d6a70;font-size:.84rem}
+.javljeno{margin-top:10px;font-weight:600;color:var(--zuta)}
+
+/* Lancanica: heklani rub izmedju sekcija */
+.lanac{height:18px;background:var(--b) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='18'%3E%3Cg fill='none' stroke='%23f7c948' stroke-width='3' stroke-linecap='round'%3E%3Cellipse cx='9' cy='9' rx='8' ry='4.6'/%3E%3Cpath d='M17 9h9M0 9h1'/%3E%3C/g%3E%3C/svg%3E") repeat-x center}
+
+/* Pape */
+.pape{background:var(--roza);padding:clamp(48px,8vw,96px) 0}
+.pape .uvod{max-width:38ch;margin-top:14px;font-size:1.15rem}
+.parovi{display:grid;grid-template-columns:1fr;gap:26px;margin-top:32px;align-items:start}
+figure{margin:0}
+.rub{padding:8px;border:3px dashed var(--roza-tamna);border-radius:30px}
+.rub img{width:100%;height:auto;border-radius:20px;object-fit:cover}
+figcaption{padding:10px 6px 0;font-weight:600}
+fieldset{border:0;padding:0;margin-top:28px}
+legend{font:700 1.3rem/1.2 var(--naslov);margin-bottom:10px;padding:0}
+.izbori{display:flex;flex-wrap:wrap;gap:10px}
+.izbori label{position:relative}
+.izbori input{position:absolute;opacity:0;inset:0}
+.izbori span{display:block;padding:12px 18px;min-height:46px;border:2px solid var(--roza-tamna);border-radius:99px;font-weight:600;cursor:pointer}
+.izbori input:checked+span{background:var(--roza-tamna);color:#fff}
+.izbori input:focus-visible+span{outline:3px solid var(--tinta);outline-offset:3px}
+.pape .glavno{background:var(--tinta);color:var(--na-petrolu);margin-top:20px;max-width:360px}
+.pape .poruka{max-width:480px}
+.pape .javljeno{color:var(--roza-tamna)}
+
+/* Radovi */
+.radovi{padding:clamp(48px,8vw,96px) 0}
+.galerija{display:grid;gap:26px;margin-top:30px;align-items:start}
+.galerija .rub{border-color:var(--petrol-2)}
+
+/* Narudzba */
+.kako{background:var(--petrol);color:var(--na-petrolu);padding:clamp(48px,8vw,96px) 0 110px}
+.kako ol{list-style:none;padding:0;counter-reset:k;display:grid;gap:28px;margin:32px 0 40px}
+.kako li{counter-increment:k;display:grid;grid-template-columns:54px 1fr;gap:16px;align-items:start}
+.kako li::before{content:counter(k);display:grid;place-items:center;width:54px;height:54px;border-radius:50%;border:3px dashed var(--zuta);color:var(--zuta);font:800 1.4rem/1 var(--naslov)}
+.kako h3{font-size:1.4rem;margin-bottom:4px}
+.kako li p{color:var(--tiho);max-width:34ch}
+.kako .glavno{max-width:360px}
+.dno{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;margin-top:56px;padding-top:22px;border-top:2px dashed #3d7079;color:var(--tiho);font-size:.95rem}
+
+@media (min-width:720px){
+  .parovi{grid-template-columns:1.35fr 1fr}
+  .galerija{grid-template-columns:1fr 1fr}
+  .kako ol{grid-template-columns:repeat(3,1fr)}
+  .boje{grid-template-columns:repeat(8,1fr)}
+}
+@media (min-width:920px){
+  .slaganje{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"naslov buket" "izbor buket";grid-template-rows:auto 1fr;column-gap:56px;align-items:start;padding-top:12px}
+  .boje{grid-template-columns:repeat(4,1fr)}
+  .boja img{width:42px;height:42px}
+  .boja{flex-direction:row;justify-content:center;gap:6px;padding:6px 4px;font-size:.82rem}
+  .boja img{width:34px;height:34px}
+  .naslov{padding-top:8px}
+  .naslov h1{font-size:clamp(3.4rem,5.6vw,5rem)}
+  .pozornica{width:min(100%,500px,(100vh - 110px) * .91);align-self:center}
+}
+@media (max-width:719px){.pozornica{width:min(100%,300px)}}
+@media (max-width:420px){.zaglavlje nav a:first-child{display:none}}
+</style>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="c548514d-f942-47aa-89d3-65acfd096109" data-domains="hunar.ba"></script>
+</head>
+<body>
+
+<header class="prvi" id="buket">
+  <div class="okvir">
+    <div class="zaglavlje">
+      <a class="znak" href="#buket"><img src="demo-fazila/r-roza.webp" alt="" width="34" height="34">Fazilini ručni radovi</a>
+      <nav aria-label="Dijelovi stranice"><a href="#pape">Pape</a><a href="#kako">Narudžba</a></nav>
+    </div>
+    <div class="slaganje">
+      <div class="naslov">
+        <h1>Ruže koje ne venu.</h1>
+        <p>Heklam ih ručno u Živinicama. Dodirnite boju i složite svoj buket.</p>
+      </div>
+      <div class="pozornica" id="pozornica">
+        <svg viewBox="0 0 100 110" aria-hidden="true">
+          <g id="stabljike" fill="none" stroke="#8fb58a" stroke-width=".9" stroke-linecap="round"></g>
+          <g>
+            <path d="M38 76h24l-1.5 5c5 3 7.5 7 7.5 13 0 9-6 14-18 14s-18-5-18-14c0-6 2.500-10 7.500-13z" fill="#f3b3d1"/>
+            <g fill="none" stroke="#b9467f" stroke-width="1.1" stroke-linecap="round">
+              <path d="M38.500 81q11.500 3 23 0M34 86q16 5 32 0M32.500 91q17.500 6 35 0M32.500 96q17.500 6 35 0M34 101q16 6 32 0"/>
+            </g>
+            <rect x="37" y="73.500" width="26" height="4" rx="2" fill="#f7c948"/>
+          </g>
+        </svg>
+        <p class="prazno" id="prazno" hidden>Buket čeka prvu ružu. Dodirnite boju.</p>
+      </div>
+      <div class="izbor">
+        <div class="boje" id="boje" role="group" aria-label="Dodaj ružu u boji"></div>
+        <div class="stanje">
+          <strong id="broj" role="status"></strong>
+          <div class="sitno">
+            <button type="button" id="ukloni">Ukloni zadnju</button>
+            <button type="button" id="isprazni">Isprazni</button>
+          </div>
+        </div>
+        <button type="button" class="glavno" id="naruci">Naruči ovaj buket</button>
+        <p class="javljeno" id="javljeno" role="status"></p>
+        <div class="poruka"><span id="tekst-poruke"></span><small>Ovako izgleda poruka koja bi Vam stigla na WhatsApp ili Viber.</small></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="svijetlo">
+  <div class="lanac" style="--b:#0f3a43" aria-hidden="true"></div>
+  <section class="pape" id="pape">
+    <div class="okvir">
+      <h2>Pape za male i velike</h2>
+      <p class="uvod">Heklane patofne za odrasle i male papučice za djecu od jedne do tri godine. Boje birate Vi.</p>
+      <div class="parovi">
+        <figure>
+          <div class="rub"><img src="demo-fazila/papucice.webp" width="900" height="676" loading="lazy" alt="Dva para malih heklanih papučica, smeđe s roze i smeđe sa sivim"></div>
+          <figcaption>Dječije papučice sa vezicama</figcaption>
+        </figure>
+        <figure>
+          <div class="rub"><img src="demo-fazila/patofna.webp" width="756" height="1200" loading="lazy" alt="Teget i zelena heklana patofna sa žutom vezicom" style="aspect-ratio:4/5"></div>
+          <figcaption>Patofna kao patika, [CIJENA] KM za par</figcaption>
+        </figure>
+      </div>
+      <fieldset>
+        <legend>Za koga su pape?</legend>
+        <div class="izbori">
+          <label><input type="radio" name="za" value="za dijete od 1 do 3 godine" checked><span>Dijete, 1 do 3 godine</span></label>
+          <label><input type="radio" name="za" value="za odraslu osobu"><span>Odrasli</span></label>
+        </div>
+      </fieldset>
+      <button type="button" class="glavno" id="naruci-pape">Naruči pape</button>
+      <p class="javljeno" id="javljeno-pape" role="status"></p>
+      <div class="poruka"><span id="poruka-pape"></span></div>
+    </div>
+  </section>
+
+  <section class="radovi">
+    <div class="okvir">
+      <h2>Iz mojih ruku</h2>
+      <div class="galerija">
+        <figure>
+          <div class="rub"><img src="demo-fazila/buket.webp" width="635" height="660" loading="lazy" alt="Buket heklanih ruža u crvenoj, bijeloj, narandžastoj i žutoj boji, u tegli"></div>
+          <figcaption>Šareni buket u tegli omotanoj predivom</figcaption>
+        </figure>
+        <figure>
+          <div class="rub"><img src="demo-fazila/ruze.webp" width="715" height="715" loading="lazy" alt="Heklane ruže na stabljikama u roze, narandžastoj, zelenoj i bijeloj boji"></div>
+          <figcaption>Ruže na stabljikama, komad [CIJENA] KM</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <div class="lanac" style="--b:#0f3a43" aria-hidden="true"></div>
+  <section class="kako prvi" id="kako">
+    <div class="okvir">
+      <h2>Kako naručiti</h2>
+      <ol>
+        <li><div><h3>Izaberete</h3><p>Složite buket ili recite za koga su pape i koje boje volite.</p></div></li>
+        <li><div><h3>Pošaljete poruku</h3><p>Poruka je već napisana. Odgovorim Vam s cijenom i rokom.</p></div></li>
+        <li><div><h3>Stigne Vam</h3><p>Preuzimanje u Živinicama ili slanje, po dogovoru.</p></div></li>
+      </ol>
+      <a class="glavno" href="#buket">Složite buket</a>
+      <footer class="dno">
+        <span>Fazilini ručni radovi, Živinice. Telefon: [BROJ]</span>
+        <span>Skica sajta: <a href="https://hunar.ba/">Hunar</a></span>
+      </footer>
+    </div>
+  </section>
+</main>
+
+<script>
+(function () {
+  var BOJE = [
+    ['roza', 'roza'], ['crvena', 'crvena'], ['narandzasta', 'narandžasta'], ['zuta', 'žuta'],
+    ['krem', 'krem'], ['bijela', 'bijela'], ['plava', 'plava'], ['zelena', 'zelena']
+  ];
+  // Mjesta u buketu (viewBox 100 x 110), redom kojim se pune: x, y, sirina, nagib.
+  var MJESTA = [
+    [50,25,31,0], [30,33,29,-14], [70,32,29,14], [40,47,30,-6], [62,48,30,9], [50,10,26,4],
+    [28,15,26,-20], [72,14,26,18], [17,48,27,-26], [83,46,27,24], [51,60,26,-3], [13,30,23,-32],
+    [87,28,23,30], [30,61,24,-18], [71,62,24,16], [51,39,24,22]
+  ];
+  var buket = [], el = [];
+  var $ = function (id) { return document.getElementById(id); };
+  var pozornica = $('pozornica'), stabljike = $('stabljike');
+  var NS = 'http://www.w3.org/2000/svg';
+
+  function ruze(n) {
+    var j = n % 10, d = n % 100;
+    return (j >= 2 && j <= 4 && (d < 12 || d > 14)) ? 'ruže' : 'ruža';
+  }
+
+  function dodaj(id, kasni) {
+    if (buket.length >= MJESTA.length) {
+      $('javljeno').textContent = 'Buket je pun. Za veći buket napišite broj u poruci.';
+      return;
+    }
+    var m = MJESTA[buket.length];
+    var r = document.createElement('div');
+    r.className = 'ruza nova';
+    r.style.cssText = 'left:' + m[0] + '%;top:' + (m[1] / 1.1) + '%;width:' + m[2] + '%;rotate:' + m[3] + 'deg;z-index:' + m[1] + ';--kasni:' + (kasni || 0) + 'ms';
+    r.innerHTML = '<img src="demo-fazila/r-' + id + '.webp" alt="">';
+    pozornica.appendChild(r);
+
+    var g = document.createElementNS(NS, 'g');
+    var s = document.createElementNS(NS, 'path');
+    var sx = 50 + (m[0] - 50) * .12;
+    s.setAttribute('d', 'M' + sx + ' 76 Q ' + (50 + (m[0] - 50) * .35) + ' ' + (m[1] + 24) + ' ' + m[0] + ' ' + m[1]);
+    var list = document.createElementNS(NS, 'path');
+    var lx = (sx + m[0]) / 2, ly = (76 + m[1]) / 2 + 6, str = m[0] < 50 ? -1 : 1;
+    list.setAttribute('d', 'M' + lx + ' ' + ly + ' q ' + (5 * str) + ' -7 ' + (11 * str) + ' -4 q ' + (-3 * str) + ' 7 ' + (-11 * str) + ' 4z');
+    list.setAttribute('fill', '#5f8f62');
+    list.setAttribute('stroke', 'none');
+    g.appendChild(s);
+    if (buket.length % 2 === 0) g.appendChild(list);
+    stabljike.appendChild(g);
+
+    buket.push(id);
+    el.push([r, g]);
+    osvjezi();
+  }
+
+  function ukloni() {
+    var par = el.pop();
+    if (!par) return;
+    par[0].remove();
+    par[1].remove();
+    buket.pop();
+    osvjezi();
+  }
+
+  function osvjezi() {
+    var n = buket.length;
+    $('broj').textContent = n + ' ' + ruze(n) + ' u buketu';
+    $('prazno').hidden = n > 0;
+    $('ukloni').disabled = $('isprazni').disabled = $('naruci').disabled = n === 0;
+    var spisak = BOJE.map(function (b) {
+      var k = buket.filter(function (x) { return x === b[0]; }).length;
+      return k ? b[1] + ' × ' + k : null;
+    }).filter(Boolean).join(', ');
+    $('tekst-poruke').textContent = n
+      ? 'Pozdrav, želim buket od ' + n + ' ' + ruze(n) + ' (' + spisak + '). Koliko košta i kada može biti gotov?'
+      : 'Pozdrav, zanimaju me Vaše heklane ruže.';
+    $('javljeno').textContent = '';
+  }
+
+  BOJE.forEach(function (b) {
+    var d = document.createElement('button');
+    d.type = 'button';
+    d.className = 'boja';
+    d.setAttribute('aria-label', 'Dodaj ružu, boja ' + b[1]);
+    d.innerHTML = '<img src="demo-fazila/r-' + b[0] + '.webp" alt="" width="46" height="46"><span>' + b[1] + '</span>';
+    d.addEventListener('click', function () { dodaj(b[0]); });
+    $('boje').appendChild(d);
+  });
+  $('ukloni').addEventListener('click', ukloni);
+  $('isprazni').addEventListener('click', function () { while (buket.length) ukloni(); });
+
+  var SKICA = 'Ovo je skica: kad stranica krene, poruka ide direktno Fazili.';
+  $('naruci').addEventListener('click', function () { $('javljeno').textContent = SKICA; });
+
+  function pape() {
+    var za = document.querySelector('input[name="za"]:checked').value;
+    $('poruka-pape').textContent = 'Pozdrav, želim heklane pape ' + za + '. Koje boje imate i koliko koštaju?';
+    $('javljeno-pape').textContent = '';
+  }
+  document.querySelectorAll('input[name="za"]').forEach(function (i) { i.addEventListener('change', pape); });
+  $('naruci-pape').addEventListener('click', function () { $('javljeno-pape').textContent = SKICA; });
+  pape();
+
+  osvjezi();
+  ['roza', 'crvena', 'bijela', 'narandzasta', 'plava', 'krem', 'zuta', 'roza', 'crvena'].forEach(function (id, i) {
+    dodaj(id, 120 + i * 70);
+  });
+})();
+</script>
+</body>
+</html>
