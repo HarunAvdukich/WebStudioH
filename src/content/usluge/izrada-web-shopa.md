@@ -18,7 +18,7 @@ Trgovini sa većim katalogom često je važnije izbjeći prepisivanje nego dodat
 
 Veza šalje artikle iz trgovine na OLX oglase i prenosi promjene cijene, zalihe i opisa. Prije uključivanja provjerimo pristup API-ju, pravila kategorija i obavezne atribute. Veza zavisi od mogućnosti i ograničenja Vašeg OLX naloga; nije dovoljno samo kopirati naziv i cijenu.
 
-Pogledajte [stvaran snimak ažuriranja OLX oglasa sa mrt.ba](/olx). Za pripremu podataka i ograničenja pročitajte [vodič za povezivanje trgovine i OLX-a](/savjeti/povezivanje-web-shopa-sa-olx-om).
+Gotovo cijeli katalog Motorremonta povezan je sa OLX-om. Na [snimku integracije](/olx) nova cijena kosilice pojavila se na OLX-u 14 sekundi nakon izmjene na mrt.ba, u testu 6. 10. 2026. Za pripremu podataka i ograničenja pogledajte [vodič za povezivanje trgovine i OLX-a](/savjeti/povezivanje-web-shopa-sa-olx-om).
 
 ## Dobavljači, Ananas i veleprodaja
 
@@ -37,7 +37,7 @@ Za mrt.ba smo napravili trgovinu alata sa temom po mjeri, uvozom od više dobavl
 
 Na cijenu utiču priprema kataloga, filteri, načini plaćanja i dostave te veze sa drugim sistemima. Za razgovor pripremite okviran broj artikala, postojeći OLX ili shop i podatak o tome odakle dobijate cijene i zalihe.
 
-U ponudi jasno navedemo šta ulazi u izradu i šta se posebno dogovara za hosting i održavanje. Pogledajte [kako dogovaramo cijenu web trgovine](/cijene) ili nam [pošaljite svoj katalog i potrebe](/kontakt).
+U [cjenovniku web shopa](/cijene) su početni iznosi za osnovni paket i Plus. U ponudi navedemo šta ulazi u izradu, a šta se posebno dogovara za hosting i održavanje. Ako trebate OLX vezu, uvoz ili veleprodaju, [pošaljite nam broj artikala i šta želite povezati](/kontakt).
 
 ## Česta pitanja
 
