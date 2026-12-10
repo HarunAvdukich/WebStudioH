@@ -1,0 +1,36 @@
+{
+  "sources": [
+    {
+      "url": "https://www.facebook.com/bravarijamaric/photos",
+      "uses": "Javni profil i radovi, djelatnost, adresa i godina osnivanja"
+    },
+    {
+      "url": "https://www.bhizlog.com/profil/bravarija-maric-ljubuski",
+      "uses": "Historija, adresa, kontakt, radno vrijeme i galerija"
+    },
+    {
+      "url": "http://www.bravarija.ba/",
+      "uses": "Ponuda i historija prema indeksiranim rezultatima. Direktno otvaranje nije uspjelo."
+    },
+    {
+      "url": "https://www.google.com/maps?cid=17243769593786582684",
+      "uses": "Lokacija, telefon i opis usluga iz Google poslovnog profila"
+    }
+  ],
+  "photos": {
+    "znak.webp": "https://www.bhizlog.com/profil/bravarija-maric-ljubuski",
+    "terasa.webp": "https://www.bhizlog.com/profil/bravarija-maric-ljubuski",
+    "klizne-stijene.webp": "https://www.bhizlog.com/profil/bravarija-maric-ljubuski",
+    "ured.webp": "https://www.bhizlog.com/profil/bravarija-maric-ljubuski",
+    "stepenice.webp": "https://www.bhizlog.com/profil/bravarija-maric-ljubuski",
+    "kovana-ograda.webp": "https://www.bhizlog.com/profil/bravarija-maric-ljubuski",
+    "polukruzna-ograda.webp": "https://www.bhizlog.com/profil/bravarija-maric-ljubuski",
+    "ulaz-drvo.webp": "https://www.facebook.com/bravarijamaric/photos",
+    "ulaz-plavi.webp": "https://www.facebook.com/bravarijamaric/photos",
+    "ograda-crna.webp": "https://www.facebook.com/bravarijamaric/photos",
+    "garaza.webp": "https://www.facebook.com/bravarijamaric/photos",
+    "staklo-bazen.webp": "https://www.facebook.com/bravarijamaric/photos",
+    "ulaz-bijeli.webp": "https://www.facebook.com/bravarijamaric/photos",
+    "terasa-staklo.webp": "https://www.facebook.com/bravarijamaric/photos"
+  }
+}
