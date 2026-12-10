@@ -1,12 +1,13 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { asset, filters, projects, services } from './radovi'
-import { useGlassMotion } from './pokret'
+import { useGlassMotion, useSceneMotion } from './pokret'
+import { ProductCatalogue, ReferenceArchive } from './Katalog'
 
 const phone = '+38763325980'
 const whatsapp = 'https://wa.me/38763325980'
 const maps = 'https://www.google.com/maps?cid=17243769593786582684'
 const facebook = 'https://www.facebook.com/bravarijamaric'
-const nav = [['radovi', 'Radovi'], ['usluge', 'Usluge'], ['o-nama', 'O nama'], ['kontakt', 'Kontakt']]
+const nav = [['radovi', 'Radovi'], ['reference', 'Reference'], ['usluge', 'Usluge'], ['o-nama', 'O nama'], ['kontakt', 'Kontakt']]
 
 function Icon({ name = 'arrow' }) {
   const paths = {
@@ -47,14 +48,54 @@ function Header() {
   </header>
 }
 
+const heroScenes = [
+  { id: 'terasa', label: 'Ostakljenje', caption: 'Ostakljena terasa uz bazen', alt: 'Staklena stijena uz kamenu terasu i bazen', position: '61% center' },
+  { id: 'ulaz-dekor-hrasta', label: 'Ulazna vrata', caption: 'Ulaz u dekoru drveta s bočnim staklom', alt: 'Drveni dekor ulaznih vrata u crnom okviru s bočnim staklom', position: 'center 57%' },
+  { id: 'ograda-crna', label: 'Ograde', caption: 'Crna ograda na svijetlom stepeništu', alt: 'Crna metalna ograda uz stepenište u svijetlom enterijeru', position: 'center 47%' },
+]
+
 function Hero({ hero }) {
+  const [active, setActive] = useState(0)
+  const [pending, setPending] = useState(null)
+  const [sceneError, setSceneError] = useState(false)
+  const request = useRef(0)
+  const photo = useRef(null)
+  const scene = heroScenes[active]
+  const next = (active + 1) % heroScenes.length
+  const nextScene = heroScenes[next]
+  useSceneMotion(photo, scene.id)
+
+  async function selectScene(index) {
+    if (index === active && pending === null) return
+    const run = ++request.current
+    setPending(index)
+    setSceneError(false)
+    const image = new Image()
+    image.src = asset(heroScenes[index].id)
+    try {
+      await image.decode()
+      if (run === request.current) setActive(index)
+    } catch {
+      if (run === request.current) setSceneError(true)
+    } finally {
+      if (run === request.current) setPending(null)
+    }
+  }
+
   return <section className="hero" ref={hero} aria-labelledby="naslov">
     <div className="hero-media">
-      <img className="hero-photo" src={asset('terasa')} width="1316" height="640" alt="Staklena stijena uz kamenu terasu i bazen" fetchpriority="high" />
+      <img key={scene.id} ref={photo} className="hero-photo" src={asset(scene.id)} alt={scene.alt} style={{ objectPosition: scene.position }} fetchpriority="high" />
       <div className="glass" aria-hidden="true">
         <span className="pane pane-left" /><span className="pane pane-right" />
       </div>
     </div>
+    <button className="hero-side" type="button" aria-label={'Pogledajte sljedeći kadar: ' + nextScene.label} onClick={() => selectScene(next)}>
+      <picture>
+        <source media="(min-width: 950px)" srcSet={asset(nextScene.id + '-trak')} />
+        <img src={asset(nextScene.id + '-mala')} alt="" decoding="async" width="430" height="750" />
+      </picture>
+      <span>{nextScene.label} <Icon name="diagonal" /></span>
+    </button>
     <div className="shell hero-inner">
       <div className="hero-copy">
         <p className="hero-location">Ljubuški <span /> Od 1972.</p>
@@ -65,17 +106,28 @@ function Hero({ hero }) {
           <a className="hero-inquiry" href="#upit">Zatražite ponudu <Icon name="diagonal" /></a>
         </div>
       </div>
-      <p className="hero-caption"><span /> Ostakljenje uz terasu</p>
+      <p className="hero-caption" aria-live="polite"><span /> {scene.caption}</p>
     </div>
     <div className="hero-rail" aria-hidden="true" />
+    <div className="scene-choices">
+      <div className="shell scene-inner">
+        <p>Radovi izbliza</p>
+        <div className="scene-controls" role="group" aria-label="Odaberite rad na naslovnoj fotografiji">
+          {heroScenes.map((item, index) => <button key={item.id} type="button" aria-pressed={active === index} aria-busy={pending === index} onClick={() => selectScene(index)}>
+            <img src={asset(item.id + '-mala')} alt="" width="64" height="44" />
+            <span>{item.label}</span>
+          </button>)}
+        </div>
+      </div>
+      {sceneError && <p className="shell scene-error" role="status">Fotografija se nije učitala. Pokušajte ponovo.</p>}
+    </div>
   </section>
 }
 
-function PhotoButton({ project, onOpen, className = '', children }) {
+function PhotoButton({ project, onOpen, className = '' }) {
   return <button className={'photo-button ' + className} type="button" onClick={onOpen} aria-label={'Otvori fotografiju: ' + project.name}>
     <img src={asset(project.id)} alt={project.alt} loading="lazy" decoding="async" />
     <span className="photo-icon"><Icon name="diagonal" /></span>
-    {children}
   </button>
 }
 
@@ -88,7 +140,7 @@ function Portfolio({ featured, onOpen }) {
     <div className="shell">
       <div className="section-heading work-heading">
         <h2 id="radovi-naslov">Izvedeni radovi</h2>
-        <p>Pogledajte kako stolarija, staklo i bravarija izgledaju u stvarnim prostorima.</p>
+        <p>Široki kadar pokazuje prostor. Detalji otkrivaju kako su izvedeni okvir, rukohvati i spojevi.</p>
       </div>
       <article className="lead-project" ref={featured}>
         <PhotoButton project={lead} className="lead-photo" onOpen={() => onOpen(projects, 0)} />
@@ -142,11 +194,11 @@ function PhotoViewer({ selection, onChange, onClose }) {
   }
 
   const project = selection?.list[selection.index]
-  return <dialog ref={dialog} className="viewer" aria-labelledby="foto-naslov" onClose={onClose} onKeyDown={onKeyDown} onClick={(event) => {
+  return <dialog ref={dialog} className={project?.id.startsWith('reference/') ? 'viewer viewer-archive' : 'viewer'} aria-labelledby="foto-naslov" onClose={onClose} onKeyDown={onKeyDown} onClick={(event) => {
     if (event.target === event.currentTarget) event.currentTarget.close()
   }}>
     {project && <div className="viewer-inner">
-      <div className="viewer-top"><strong id="foto-naslov" aria-live="polite">{project.name}</strong><button className="icon-button" type="button" aria-label="Zatvori fotografiju" autoFocus onClick={() => dialog.current.close()}><Icon name="close" /></button></div>
+      <div className="viewer-top"><div><strong id="foto-naslov" aria-live="polite">{project.name}</strong>{project.note && <p className="viewer-note">{project.note}</p>}</div><button className="icon-button" type="button" aria-label="Zatvori fotografiju" autoFocus onClick={() => dialog.current.close()}><Icon name="close" /></button></div>
       <img src={asset(project.id)} alt={project.alt} />
       <div className="viewer-bottom">
         <button className="icon-button" type="button" aria-label="Prethodna fotografija" onClick={() => move(-1)}><Icon name="left" /></button>
@@ -196,6 +248,16 @@ function ServiceList({ onChoose }) {
   </section>
 }
 
+function Founders() {
+  return <div className="founders">
+    <h3>Priča jedne porodice</h3>
+    <div className="founders-pictures">
+      <figure><img src={asset('osnivaci/ljubomaricbig')} alt="Portret Ljube Marića" width="230" height="230" loading="lazy" /><figcaption>Ljubo Marić</figcaption></figure>
+      <figure><img src={asset('osnivaci/slavenmaricbig')} alt="Portret Slavena Marića" width="230" height="230" loading="lazy" /><figcaption>Slaven Marić</figcaption></figure>
+    </div>
+  </div>
+}
+
 function History() {
   return <section className="section history" id="o-nama" aria-labelledby="historija-naslov">
     <div className="shell history-layout">
@@ -204,11 +266,11 @@ function History() {
         <h2 id="historija-naslov">Od porodičnog obrta u Ljubuškom.</h2>
         <p>Prvi poslovi Bravarije Marić bili su željezna bravarija i krovna limarija. Kako je radionica rasla, u ponudu su ušli aluminij, PVC stolarija i IZO staklo.</p>
       </div>
-      <ol className="timeline">
+      <div className="history-evidence"><Founders /><ol className="timeline">
         <li><time dateTime="1972">1972.</time><p>Početak porodične radionice</p></li>
         <li><span>1980-e</span><p>Proizvodnja aluminijske stolarije</p></li>
         <li><span>1990-e</span><p>PVC profili i izrada IZO stakla</p></li>
-      </ol>
+      </ol></div>
     </div>
   </section>
 }
@@ -228,7 +290,7 @@ function Questions() {
   </section>
 }
 
-function Inquiry({ service, onChoose }) {
+function Inquiry({ service, product, onChoose }) {
   const [error, setError] = useState(false)
   function send(event) {
     event.preventDefault()
@@ -245,6 +307,7 @@ function Inquiry({ service, onChoose }) {
       const value = data.get(field).trim()
       if (value) lines.push(label + ': ' + value)
     }
+    if (product) lines.push('Proizvod: ' + product)
     lines.push('Opis radova: ' + description)
     const destination = new URL(whatsapp)
     destination.searchParams.set('text', lines.join('\n'))
@@ -272,6 +335,7 @@ function Inquiry({ service, onChoose }) {
           {services.map((item) => <option key={item.id}>{item.title}</option>)}
           <option>Drugi upit</option>
         </select>
+        {product && <div className="inquiry-product"><span>{product}</span><button type="button" onClick={() => onChoose(service)} aria-label="Ukloni odabrani proizvod"><Icon name="close" /></button></div>}
         <div className="inquiry-row">
           <div><label htmlFor="mjesto">Mjesto ugradnje <small>(opcionalno)</small></label><input name="mjesto" id="mjesto" placeholder="Npr. Ljubuški" maxLength="100" /></div>
           <div><label htmlFor="mjere">Približne mjere <small>(opcionalno)</small></label><input name="mjere" id="mjere" placeholder="Npr. 120 × 140 cm" maxLength="160" /></div>
@@ -289,6 +353,11 @@ export default function App() {
   const hero = useRef(null)
   const featured = useRef(null)
   const [service, setService] = useState('')
+  const [product, setProduct] = useState('')
+  function chooseService(title, chosenProduct = '') {
+    setService(title)
+    setProduct(chosenProduct)
+  }
   const [selection, setSelection] = useState(null)
   useGlassMotion(hero, featured)
 
@@ -304,10 +373,12 @@ export default function App() {
     <main id="sadrzaj">
       <Hero hero={hero} />
       <Portfolio featured={featured} onOpen={(list, index) => setSelection({ list, index })} />
-      <ServiceList onChoose={setService} />
+      <ReferenceArchive onOpen={(list, index) => setSelection({ list, index })} />
+      <ServiceList onChoose={chooseService} />
+      <ProductCatalogue onChoose={chooseService} />
       <History />
       <Questions />
-      <Inquiry service={service} onChoose={setService} />
+      <Inquiry service={service} product={product} onChoose={chooseService} />
     </main>
     <footer className="footer"><div className="shell footer-inner"><Brand /><a href={facebook}>Facebook <Icon name="diagonal" /></a><a href={whatsapp}>WhatsApp <Icon name="diagonal" /></a><a href="#vrh">Na vrh stranice</a></div></footer>
     <PhotoViewer selection={selection} onChange={setSelection} onClose={() => setSelection(null)} />

@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useRef } from 'react'
 
 export function useGlassMotion(hero, featured) {
   useEffect(() => {
@@ -52,4 +52,30 @@ export function useGlassMotion(hero, featured) {
       cleanup?.()
     }
   }, [hero, featured])
+}
+export function useSceneMotion(photo, id) {
+  const previous = useRef(id)
+  useEffect(() => {
+    if (previous.current === id) return
+    previous.current = id
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+
+    const image = photo.current
+    let cancelled = false
+    let tween
+    import('gsap').then(({ gsap }) => {
+      if (cancelled) return
+      tween = gsap.fromTo(image, { opacity: 0.76, scale: 1.035 }, {
+        opacity: 1,
+        scale: 1,
+        duration: 0.52,
+        ease: 'power2.out',
+      })
+    })
+
+    return () => {
+      cancelled = true
+      tween?.revert()
+    }
+  }, [photo, id])
 }
