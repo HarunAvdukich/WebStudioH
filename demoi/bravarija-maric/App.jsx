@@ -313,5 +313,3 @@ export default function App() {
     <PhotoViewer selection={selection} onChange={setSelection} onClose={() => setSelection(null)} />
   </>
 }
-
-createRoot(document.getElementById('root')).render(<App />)
