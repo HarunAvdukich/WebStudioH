@@ -6,7 +6,9 @@
   "description": "Stranica studija Hunar (hunar.ba), ranije WebStudioH.",
   "scripts": {
     "dev": "vite",
-    "build": "vite-react-ssg build && node scripts/gen-sitemap.mjs && node scripts/llms.mjs && node scripts/zaglavlja.mjs",
+    "build": "vite-react-ssg build && npm run demo:bravarija-maric && node scripts/gen-sitemap.mjs && node scripts/llms.mjs && node scripts/zaglavlja.mjs",
+    "demo:bravarija-maric": "vite build --config demoi/bravarija-maric/vite.config.js",
+    "demo:bravarija-maric:dev": "vite --config demoi/bravarija-maric/vite.config.js",
     "preview": "vite preview",
     "test": "node --test tests/*.test.mjs",
     "indexnow": "node scripts/indexnow.mjs",
