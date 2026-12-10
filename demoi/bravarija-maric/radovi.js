@@ -37,6 +37,15 @@ export const services = [
     copy: 'Rolete i grilje za kontrolu svjetla i privatnosti. Za garaže nudimo rolo vrata s daljinskim otvaranjem.',
     ask: 'Mjere otvora i podatak o postojećim roletama ili vratima.',
   },
+  {
+    id: 'objekti',
+    title: 'Fasade i poslovni ulazi',
+    short: 'Staklene fasade, Alucobond i senzorska vrata',
+    photo: 'katalog/staklenefasade',
+    caption: 'Staklena fasada iz službenog kataloga',
+    copy: 'U službenom katalogu su staklene i ventilirajuće fasade te automatska ulazna vrata sa senzorom. Za upit o poslovnom objektu pošaljite nam nacrt ili fotografiju postojeće fasade.',
+    ask: 'Vrsta objekta, lokacija i približne dimenzije fasade ili ulaza.',
+  },
 ]
 
 export const filters = [
@@ -59,4 +68,7 @@ export const projects = [
   { id: 'staklo-bazen', type: 'staklo', name: 'Ostakljenje prostora uz bazen', alt: 'Tamni okviri staklene stijene ispred bazena' },
   { id: 'ulaz-bijeli', type: 'vrata', name: 'Bijela vrata s matiranim staklom', alt: 'Bijela ulazna vrata s matiranim bočnim staklom' },
   { id: 'stepenice', type: 'ograde', name: 'Metalna konstrukcija stepenica', alt: 'Drvena gazišta na metalnoj konstrukciji unutrašnjih stepenica' },
+  { id: 'ulaz-dekor-hrasta', type: 'vrata', name: 'Ulazna vrata u dekoru drveta', alt: 'Topli dekor drveta u crnom okviru s bočnim staklom' },
+  { id: 'ulaz-svijetli', type: 'vrata', name: 'Svijetla vrata s bočnim staklom', alt: 'Svijetla ulazna vrata s dugom crnom ručkom i uskim bočnim staklom' },
+  { id: 'ulaz-antracit', type: 'vrata', name: 'Antracit ulazna vrata', alt: 'Antracit vrata s uskim bočnim staklom na svijetloj fasadi' },
 ]
