@@ -1,6 +1,6 @@
 # Hunar
 
-> Hunar (hunar.ba, ranije WebStudioH) je web studio iz Bosne i Hercegovine, otvoren 1. 6. 2026. Pravimo web stranice, web trgovine i sisteme po mjeri za firme u BiH: veze sa OLX-om, Ananasom i dobavljačima, zakazivanje termina i B2B portale. Dizajn, kod, hosting i održavanje su na jednom mjestu. Početne cijene paketa su u cjenovniku; sistemi po mjeri se dogovaraju po projektu.
+> Hunar (hunar.ba, ranije WebStudioH) je web studio iz Bosne i Hercegovine, otvoren 1. 6. 2026. Pravimo web stranice, web trgovine i sisteme po mjeri za firme u BiH: veze sa OLX-om, Ananasom i dobavljačima, zakazivanje termina i B2B portale. Dizajn, kod, hosting i održavanje su na jednom mjestu. Svakoj firmi iz BiH besplatno pravimo skicu web stranice prije nego išta plati (https://hunar.ba/skica). Početne cijene paketa su u cjenovniku; sistemi po mjeri se dogovaraju po projektu.
 
 English: Hunar is a web studio from Bosnia and Herzegovina building websites, online stores and custom systems.
 
@@ -27,6 +27,7 @@ English: Hunar is a web studio from Bosnia and Herzegovina building websites, on
 
 ## Usluge
 
+- [Besplatna skica web stranice](https://hunar.ba/skica): upišete naziv firme i djelatnost pa odmah vidite skicu, ili tražite skicu po mjeri svoje firme. Besplatno, prije plaćanja, bez obaveze.
 - [Izrada web stranica za firme u BiH](https://hunar.ba/izrada-web-stranica): dizajn, sadržaj, prilagodba telefonu, tehnička SEO osnova i održavanje.
 - [Izrada web shopa u BiH](https://hunar.ba/izrada-web-shopa): WooCommerce, katalog, narudžbe, pouzeće, OLX veza i uvoz od dobavljača prema obimu.
 - Izrada web stranica po gradovima: [Sarajevo](https://hunar.ba/izrada-web-stranica/sarajevo), [Banja Luka](https://hunar.ba/izrada-web-stranica/banja-luka), [Tuzla](https://hunar.ba/izrada-web-stranica/tuzla), [Zenica](https://hunar.ba/izrada-web-stranica/zenica), [Mostar](https://hunar.ba/izrada-web-stranica/mostar), [Bijeljina](https://hunar.ba/izrada-web-stranica/bijeljina), [Prijedor](https://hunar.ba/izrada-web-stranica/prijedor), [Brčko](https://hunar.ba/izrada-web-stranica/brcko), [Doboj](https://hunar.ba/izrada-web-stranica/doboj), [Cazin](https://hunar.ba/izrada-web-stranica/cazin), [Bihać](https://hunar.ba/izrada-web-stranica/bihac), [Travnik](https://hunar.ba/izrada-web-stranica/travnik), [Gračanica](https://hunar.ba/izrada-web-stranica/gracanica), [Lukavac](https://hunar.ba/izrada-web-stranica/lukavac), [Visoko](https://hunar.ba/izrada-web-stranica/visoko), [Livno](https://hunar.ba/izrada-web-stranica/livno), [Široki Brijeg](https://hunar.ba/izrada-web-stranica/siroki-brijeg), [Goražde](https://hunar.ba/izrada-web-stranica/gorazde). Dogovor ide online, za firme iz cijele BiH.
@@ -39,6 +40,7 @@ English: Hunar is a web studio from Bosnia and Herzegovina building websites, on
 
 ## Vodiči
 
+- [Besplatna skica web stranice: šta dobijete i na šta paziti](https://hunar.ba/savjeti/besplatna-skica-web-stranice)
 - [Kako povezati web shop sa OLX-om](https://hunar.ba/savjeti/povezivanje-web-shopa-sa-olx-om)
 - [Uvoz artikala od dobavljača u web shop](https://hunar.ba/savjeti/uvoz-artikala-od-dobavljaca)
 - [Online zakazivanje termina na web stranici](https://hunar.ba/savjeti/online-zakazivanje-termina)

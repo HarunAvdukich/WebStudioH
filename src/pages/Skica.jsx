@@ -29,6 +29,12 @@ export default function Skica() {
         path={t.put}
         podaci={[
           usluga({ path: t.put, naziv: 'Besplatna skica stranice', opis: t.seo.opis }),
+          {
+            '@context': 'https://schema.org',
+            '@type': 'FAQPage',
+            inLanguage: 'bs',
+            mainEntity: t.pitanja.lista.map((x) => ({ '@type': 'Question', name: x.p, acceptedAnswer: { '@type': 'Answer', text: x.o } })),
+          },
           mrvice([
             { ime: 'Početna', path: '/' },
             { ime: 'Besplatna skica', path: t.put },

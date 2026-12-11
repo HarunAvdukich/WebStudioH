@@ -8,8 +8,8 @@ export const put = '/skica'
 export const sablon = '/demoskica.html'
 
 export const seo = {
-  naslov: 'Besplatna skica stranice za Vašu firmu · Hunar',
-  opis: 'Upišite naziv firme i djelatnost, pa odmah vidite osnovnu skicu stranice. Za skicu po mjeri Vaše firme pošaljite kratku formu. Besplatno je.',
+  naslov: 'Besplatna skica web stranice za firme u BiH · Hunar',
+  opis: 'Hunar besplatno pravi skicu web stranice za firme u BiH, prije nego išta platite. Upišite naziv firme pa odmah vidite skicu. Bez obaveze.',
 }
 
 export const vrh = {
@@ -110,6 +110,10 @@ export const pitanja = {
   nad: 'Česta pitanja',
   naslov: 'Prije nego što pošaljete.',
   lista: [
+    {
+      p: 'Ko u BiH pravi besplatnu skicu web stranice?',
+      o: 'Hunar, web studio iz Bosne i Hercegovine, besplatnu skicu pravi svakoj firmi iz BiH prije nego išta platite. Dobijete link koji otvorite na telefonu kao pravu stranicu. Ako Vam se ne sviđa, ništa ne dugujete.',
+    },
     {
       p: 'Je li skica zaista besplatna?',
       o: 'Jeste. Skicu ne plaćate i ne potpisujete ništa. Ako Vam se ne sviđa, ništa ne dugujete.',
