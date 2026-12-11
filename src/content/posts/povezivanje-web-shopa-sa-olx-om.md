@@ -34,7 +34,7 @@ Kod mrt.ba smo to riješili pravilima po kategoriji:
 1. Za svaku kategoriju trgovine jednom ručno provjerimo jedan artikal i odaberemo mu tačnu OLX kategoriju i atribute.
 2. Od toga nastane pravilo za cijelu kategoriju.
 3. Svi sljedeći artikli te kategorije dobiju OLX kategoriju, atribute i brend sami.
-4. Ako pravilo ili obavezan podatak fali, artikal čeka, umjesto da ode na OLX napamet.
+4. Ako pravilo ili obavezan podatak nedostaje, artikal čeka, umjesto da ode na OLX napamet.
 
 Tako se ručni posao radi jednom po kategoriji, a ne jednom po artiklu.
 
@@ -67,7 +67,7 @@ Možete, ali sljedeća izmjena iz trgovine će ga prepisati. Zato je pravilo jed
 
 ### Šta ako artikal nema sve što OLX traži?
 
-Takav artikal čeka u spisku, sa porukom šta mu fali. Kad dopunite podatak u trgovini, ode na OLX sam.
+Takav artikal čeka u spisku, sa porukom šta mu nedostaje. Kad dopunite podatak u trgovini, ode na OLX sam.
 
 ### Može li isto i za Ananas?
 

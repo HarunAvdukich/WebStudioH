@@ -17,7 +17,7 @@ export const gradovi = [
     uvod: 'Pravimo web stranice i web trgovine za firme iz Sarajeva i okoline, od Ilidže i Vogošće do Ilijaša. Jedna od njih je SmartTime, radnja satova sa tri poslovnice.',
     lokalno: {
       naslov: 'Na najjačem tržištu u BiH pobjeđuje jasna stranica',
-      tekst: 'Kad kupac ukuca „frizer Sarajevo" ili „servis klima Sarajevo", dobije desetine firmi. Tada ne odlučuje samo izgled, nego to da li stranica za svaku uslugu ima svoj tekst, okvir cijene i jasan put do poziva. Firma sa više poslovnica treba za svaku adresu, radno vrijeme i telefon, isto kao na Google profilu. Sarajevo ima i mnogo gostiju iz inostranstva i dijaspore, pa ugostiteljima, smještaju i radnjama često treba i engleska verzija.',
+      tekst: 'Kad kupac ukuca „frizer Sarajevo“ ili „servis klima Sarajevo“, dobije desetine firmi. Tada ne odlučuje samo izgled, nego to da li stranica za svaku uslugu ima svoj tekst, okvir cijene i jasan put do poziva. Firma sa više poslovnica treba za svaku adresu, radno vrijeme i telefon, isto kao na Google profilu. Sarajevo ima i mnogo gostiju iz inostranstva i dijaspore, pa ugostiteljima, smještaju i radnjama često treba i engleska verzija.',
     },
     pitanje: {
       q: 'Imamo više poslovnica. Kako ih prikazati?',
@@ -141,7 +141,7 @@ export const gradovi = [
     uvod: 'Pravimo web stranice za firme iz Doboja i okoline, od Maglaja i Tešnja do Dervente i Modriče. I za one koje rade u više općina odjednom.',
     lokalno: {
       naslov: 'Kad radite u više općina',
-      tekst: 'Mnoge firme iz Doboja rade i u Maglaju, Tešnju, Derventi ili Modriči. Kupac iz tih mjesta pretražuje sa imenom svog mjesta, pa stranica treba jasno reći gdje radite, a ne samo „Doboj i okolina". Pomaže i da svaka glavna usluga ima svoju stranicu sa opisom, primjerom i cijenom ili okvirom cijene. Na Google profilu u područje rada upišete ista mjesta kao na stranici.',
+      tekst: 'Mnoge firme iz Doboja rade i u Maglaju, Tešnju, Derventi ili Modriči. Kupac iz tih mjesta pretražuje sa imenom svog mjesta, pa stranica treba jasno reći gdje radite, a ne samo „Doboj i okolina“. Pomaže i da svaka glavna usluga ima svoju stranicu sa opisom, primjerom i cijenom ili okvirom cijene. Na Google profilu u područje rada upišete ista mjesta kao na stranici.',
     },
     pitanje: {
       q: 'Trebamo li posebnu stranicu za svako mjesto?',

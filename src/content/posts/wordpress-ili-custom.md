@@ -26,7 +26,7 @@ WooCommerce, dodatak za prodaju na WordPressu, već ima korpu, naplatu, zalihe, 
 
 U WordPress administraciji mijenjate tekst, slike i artikle bez programera. Vlasnik mrt.ba sam uređuje opise, kategorije i tekstove za Google, a može i kroz AI, preko posebnog naloga.
 
-### Kad trebate veze sa drugim sistemima
+### Kad Vam trebaju veze sa drugim sistemima
 
 Za WooCommerce postoje gotove veze za mnogo toga, a ono što ne postoji može se dopisati. Za mrt.ba smo dopisali vezu sa OLX-om, feed za Ananas i B2B portal, sve unutar istog WordPressa.
 
