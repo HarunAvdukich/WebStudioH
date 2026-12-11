@@ -8,15 +8,8 @@ export const KACI = '(min-width: 1024px) and (min-height: 600px)'
 
 // Da li se scena kači: uz .pokret i na širokom i dovoljno visokom ekranu. Prati promjenu prozora.
 export function useKaci() {
-  const [kaci, setKaci] = useState(false)
-  useEffect(() => {
-    if (!document.documentElement.classList.contains('pokret')) return undefined
-    const mq = window.matchMedia(KACI)
-    const promjena = () => setKaci(mq.matches)
-    promjena()
-    mq.addEventListener('change', promjena)
-    return () => mq.removeEventListener('change', promjena)
-  }, [])
+  // Odluka vlasnika (11. 12. 2026): nigdje se ne kači scena, stranica uvijek teče normalno.
+  const [kaci] = useState(false)
   return kaci
 }
 

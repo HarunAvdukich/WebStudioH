@@ -25,8 +25,8 @@ export const stubovi = [
 ]
 
 export const usluge = [
-  { br: '01', naslov: 'Web stranice', opis: 'Stranica na kojoj kupac za pola minute shvati šta radite i kako Vas kontaktirati.', link: '/izrada-web-stranica', ikona: 'M3 5h18v14H3zM3 9h18' },
-  { br: '02', naslov: 'Web shop', opis: 'Web shop koji prima narudžbe i kad ste zatvoreni. Po želji povezan sa OLX-om.', link: '/izrada-web-shopa', ikona: 'M5 7h14l-1 13H6zM9 7a3 3 0 0 1 6 0' },
+  { br: '01', naslov: 'Izrada web stranica', opis: 'Stranica na kojoj kupac za pola minute shvati šta radite i kako Vas kontaktirati.', link: '/izrada-web-stranica', ikona: 'M3 5h18v14H3zM3 9h18' },
+  { br: '02', naslov: 'Izrada web shopa', opis: 'Web shop koji prima narudžbe i kad ste zatvoreni. Po želji povezan sa OLX-om.', link: '/izrada-web-shopa', ikona: 'M5 7h14l-1 13H6zM9 7a3 3 0 0 1 6 0' },
   { br: '03', naslov: 'Online rezervacije', opis: 'Kupci sami zakazuju termin, u bilo koje doba dana.', link: '/zakazivanje', ikona: 'M4 6h16v14H4zM4 10h16M9 3v4M15 3v4' },
   { br: '04', naslov: 'AI chatbot', opis: 'Asistent na stranici odgovara na pitanja kupaca, i noću.', link: '/usluge', ikona: 'M4 5h16v11H9l-5 4zM9 10h.01M15 10h.01' },
 ]

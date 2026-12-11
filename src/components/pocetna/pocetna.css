@@ -191,7 +191,7 @@
 html.lenis { scroll-behavior: auto !important; }
 
 @media (min-width: 1180px) and (min-height: 600px) {
-  .pokret .kz-prica {
+  .prica-ziva .kz-prica {
     --kz-h: 100svh;
     /* isto kao raspored() u motor.js: manji znak gore lijevo */
     --pad: max(20px, 5.5vw);
@@ -209,14 +209,14 @@ html.lenis { scroll-behavior: auto !important; }
     position: relative;
     height: calc(var(--kz-h) * 20); /* UKUPNO + 1 iz motor.js */
   }
-  .pokret .kz-scena { position: sticky; top: 0; height: var(--kz-h); overflow: hidden; }
-  .pokret .kz-samo-prica { display: contents; }
-  .pokret .kz-tok { display: none; }
+  .prica-ziva .kz-scena { position: sticky; top: 0; height: var(--kz-h); overflow: hidden; }
+  .prica-ziva .kz-samo-prica { display: contents; }
+  .prica-ziva .kz-tok { display: none; }
 
   /* logo: okvir stoji na mjestu iz prvog ekrana, kamera ga samo transformiše */
-  .pokret .kz-znak { display: block; position: absolute; left: var(--logo-l); top: var(--logo-t); width: var(--logo-w); height: var(--logo-h); max-width: none; margin: 0; overflow: visible; transform-origin: 0 0; }
+  .prica-ziva .kz-znak { display: block; position: absolute; left: var(--logo-l); top: var(--logo-t); width: var(--logo-w); height: var(--logo-h); max-width: none; margin: 0; overflow: visible; transform-origin: 0 0; }
 
-  .pokret .kz-zaglavlje {
+  .prica-ziva .kz-zaglavlje {
     position: absolute;
     top: 0;
     left: 0;
@@ -231,9 +231,9 @@ html.lenis { scroll-behavior: auto !important; }
   }
 
   /* linija priče (R4): tanka linija na vrhu ekrana, tačka po poglavlju */
-  .pokret .kz-linija { position: absolute; left: 0; right: 0; top: 0; height: 3px; background: rgba(227, 241, 234, 0.1); }
-  .pokret .kz-linija__pun { position: absolute; inset: 0; background: var(--svijetli); transform: scaleX(var(--kz-p, 0)); transform-origin: 0 50%; }
-  .pokret .kz-linija__tacka {
+  .prica-ziva .kz-linija { position: absolute; left: 0; right: 0; top: 0; height: 3px; background: rgba(227, 241, 234, 0.1); }
+  .prica-ziva .kz-linija__pun { position: absolute; inset: 0; background: var(--svijetli); transform: scaleX(var(--kz-p, 0)); transform-origin: 0 50%; }
+  .prica-ziva .kz-linija__tacka {
     position: absolute;
     top: -10px;
     left: clamp(12px, calc(var(--x) * 100%), calc(100% - 12px));
@@ -245,22 +245,22 @@ html.lenis { scroll-behavior: auto !important; }
     transform: translateX(-50%);
     cursor: pointer;
   }
-  .pokret .kz-linija__tacka i { position: absolute; left: 7px; top: 9px; width: 10px; height: 10px; border-radius: 50%; background: #3d5a50; box-shadow: 0 0 0 2px var(--zelena); transition: background-color 0.3s, transform 0.3s var(--e); }
-  .pokret .kz-linija__tacka.je-prosla i { background: var(--svijetli); }
-  .pokret .kz-linija__tacka.je-sad i { transform: scale(1.35); }
-  .pokret .kz-linija__tacka:hover i { transform: scale(1.5); background: var(--mint); }
+  .prica-ziva .kz-linija__tacka i { position: absolute; left: 7px; top: 9px; width: 10px; height: 10px; border-radius: 50%; background: #3d5a50; box-shadow: 0 0 0 2px var(--zelena); transition: background-color 0.3s, transform 0.3s var(--e); }
+  .prica-ziva .kz-linija__tacka.je-prosla i { background: var(--svijetli); }
+  .prica-ziva .kz-linija__tacka.je-sad i { transform: scale(1.35); }
+  .prica-ziva .kz-linija__tacka:hover i { transform: scale(1.5); background: var(--mint); }
 
-  .pokret .kz-sloj,
-  .pokret .kz-grupa { position: absolute; margin: 0; padding: 0; opacity: 0; pointer-events: none; will-change: opacity; }
-  .pokret .kz-grupa { inset: 0; display: block; opacity: 1; }
+  .prica-ziva .kz-sloj,
+  .prica-ziva .kz-grupa { position: absolute; margin: 0; padding: 0; opacity: 0; pointer-events: none; will-change: opacity; }
+  .prica-ziva .kz-grupa { inset: 0; display: block; opacity: 1; }
 
   /* naslovi izranjaju kad sloj uđe (R6) */
-  .pokret .kz-m { display: inline-block; overflow: hidden; padding-bottom: 0.08em; margin-bottom: -0.08em; vertical-align: top; }
-  .pokret .kz-w { display: inline-block; transform: translateY(105%); transition: transform 0.9s var(--e) calc(var(--i) * 55ms); }
-  .pokret .je-usao .kz-w { transform: none; }
+  .prica-ziva .kz-m { display: inline-block; overflow: hidden; padding-bottom: 0.08em; margin-bottom: -0.08em; vertical-align: top; }
+  .prica-ziva .kz-w { display: inline-block; transform: translateY(105%); transition: transform 0.9s var(--e) calc(var(--i) * 55ms); }
+  .prica-ziva .je-usao .kz-w { transform: none; }
 
   /* naslovi u kanalu */
-  .pokret .kz-kanal {
+  .prica-ziva .kz-kanal {
     display: block;
     left: var(--kanal-l);
     width: var(--kanal-w);
@@ -272,19 +272,19 @@ html.lenis { scroll-behavior: auto !important; }
     text-transform: uppercase;
     color: var(--siva);
   }
-  .pokret .kz-najava { left: var(--kanal-l); width: var(--kanal-w); top: calc(var(--kz-h) * 0.28); padding: 0 16px; box-sizing: border-box; text-align: center; }
-  .pokret .kz-najava h2 { margin: 12px 0 0; font-size: clamp(30px, 3.8vw, 54px); line-height: 1.04; font-weight: 700; }
+  .prica-ziva .kz-najava { left: var(--kanal-l); width: var(--kanal-w); top: calc(var(--kz-h) * 0.28); padding: 0 16px; box-sizing: border-box; text-align: center; }
+  .prica-ziva .kz-najava h2 { margin: 12px 0 0; font-size: clamp(30px, 3.8vw, 54px); line-height: 1.04; font-weight: 700; }
 
   /* predmet koji se sklapa */
-  .pokret .kz-predmet { display: block; left: var(--box-l); top: var(--box-t); width: var(--box-w); height: var(--box-h); }
-  .pokret .kz-predmet canvas { display: block; width: 100%; height: 100%; }
+  .prica-ziva .kz-predmet { display: block; left: var(--box-l); top: var(--box-t); width: var(--box-w); height: var(--box-h); }
+  .prica-ziva .kz-predmet canvas { display: block; width: 100%; height: 100%; }
 
   /* oznake na krakovima predmeta */
-  .pokret .kz-oznake { position: absolute; inset: 0; display: block; margin: 0; padding: 0; list-style: none; }
-  .pokret .kz-oznaka { position: absolute; inset: 0; opacity: 0; }
-  .pokret .kz-oznaka__crta { display: block; position: absolute; left: var(--cl); top: var(--cy); width: var(--cw); height: 1px; background: rgba(244, 244, 242, 0.6); }
-  .pokret .kz-oznaka__tacka { display: block; position: absolute; left: var(--dl); top: calc(var(--cy) - 4.5px); width: 9px; height: 9px; border-radius: 50%; background: var(--krec); box-shadow: 0 0 0 3px rgba(14, 138, 100, 0.9); }
-  .pokret .kz-oznaka__karta {
+  .prica-ziva .kz-oznake { position: absolute; inset: 0; display: block; margin: 0; padding: 0; list-style: none; }
+  .prica-ziva .kz-oznaka { position: absolute; inset: 0; opacity: 0; }
+  .prica-ziva .kz-oznaka__crta { display: block; position: absolute; left: var(--cl); top: var(--cy); width: var(--cw); height: 1px; background: rgba(244, 244, 242, 0.6); }
+  .prica-ziva .kz-oznaka__tacka { display: block; position: absolute; left: var(--dl); top: calc(var(--cy) - 4.5px); width: 9px; height: 9px; border-radius: 50%; background: var(--krec); box-shadow: 0 0 0 3px rgba(14, 138, 100, 0.9); }
+  .prica-ziva .kz-oznaka__karta {
     position: absolute;
     left: var(--x);
     top: var(--y);
@@ -298,13 +298,13 @@ html.lenis { scroll-behavior: auto !important; }
     border-radius: 14px;
     background: var(--zelena);
   }
-  .pokret .kz-oznaka__vrh { display: flex; align-items: center; gap: 10px; font-size: 18px; }
-  .pokret .kz-oznaka__opis { font-size: 14px; line-height: 1.4; color: var(--tekst2); }
-  .pokret .kz-odbroj { color: var(--krec); font-weight: 800; font-variant-numeric: tabular-nums; }
+  .prica-ziva .kz-oznaka__vrh { display: flex; align-items: center; gap: 10px; font-size: 18px; }
+  .prica-ziva .kz-oznaka__opis { font-size: 14px; line-height: 1.4; color: var(--tekst2); }
+  .prica-ziva .kz-odbroj { color: var(--krec); font-weight: 800; font-variant-numeric: tabular-nums; }
 
   /* lista tokom sklapanja i procenat */
-  .pokret .kz-lista { display: block; inset: 0; pointer-events: none; }
-  .pokret .kz-lista__lijevo {
+  .prica-ziva .kz-lista { display: block; inset: 0; pointer-events: none; }
+  .prica-ziva .kz-lista__lijevo {
     display: block;
     position: absolute;
     left: max(24px, calc(var(--kanal-l) - 32px - 272px));
@@ -312,11 +312,11 @@ html.lenis { scroll-behavior: auto !important; }
     top: calc(var(--kz-h) * 0.26);
     color: #fff;
   }
-  .pokret .kz-lista__naslov { margin: 0; font-size: 20px; font-weight: 800; }
-  .pokret .kz-lista__lijevo ul { margin: 14px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; }
-  .pokret .kz-lista__lijevo li { display: flex; align-items: center; gap: 12px; min-height: 30px; font-size: 19px; font-weight: 700; opacity: 0.55; }
-  .pokret .kz-lista__lijevo li.je-gotovo { opacity: 1; }
-  .pokret .kz-lista__desno {
+  .prica-ziva .kz-lista__naslov { margin: 0; font-size: 20px; font-weight: 800; }
+  .prica-ziva .kz-lista__lijevo ul { margin: 14px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .prica-ziva .kz-lista__lijevo li { display: flex; align-items: center; gap: 12px; min-height: 30px; font-size: 19px; font-weight: 700; opacity: 0.55; }
+  .prica-ziva .kz-lista__lijevo li.je-gotovo { opacity: 1; }
+  .prica-ziva .kz-lista__desno {
     display: flex;
     flex-direction: column;
     position: absolute;
@@ -324,25 +324,25 @@ html.lenis { scroll-behavior: auto !important; }
     top: calc(var(--kz-h) * 0.62);
     color: #fff;
   }
-  .pokret .kz-lista__posto { font-size: 112px; font-weight: 800; line-height: 0.9; letter-spacing: -0.05em; font-variant-numeric: tabular-nums; }
-  .pokret .kz-lista__ispod { margin-top: 10px; font-size: 20px; font-weight: 700; }
+  .prica-ziva .kz-lista__posto { font-size: 112px; font-weight: 800; line-height: 0.9; letter-spacing: -0.05em; font-variant-numeric: tabular-nums; }
+  .prica-ziva .kz-lista__ispod { margin-top: 10px; font-size: 20px; font-weight: 700; }
 
   /* kraj sklapanja */
-  .pokret .kz-kraj { inset: 0; }
-  .pokret .kz-kraj__glavno, .pokret .kz-kraj__uz { position: absolute; width: min(290px, calc(var(--kanal-l) - 64px)); color: #fff; }
-  .pokret .kz-kraj h3 { margin: 0; font-size: clamp(32px, 2.9vw, 42px); line-height: 1.04; font-weight: 800; letter-spacing: -0.03em; }
-  .pokret .kz-kraj p { margin: 14px 0 0; font-size: 18px; font-weight: 600; line-height: 1.45; color: #fff; }
-  .pokret .kz-kraj__uz p { margin-top: 0; font-size: 17px; font-weight: 500; line-height: 1.55; color: rgba(255, 255, 255, 0.94); }
-  .pokret .kz-kraj--sat .kz-kraj__glavno { left: max(24px, calc(var(--kanal-l) - 32px - 290px)); top: calc(var(--kz-h) * 0.32); }
-  .pokret .kz-kraj--sat .kz-kraj__uz { left: calc(var(--kanal-l) + var(--kanal-w) + 32px); top: calc(var(--kz-h) * 0.62); }
-  .pokret .kz-kraj--kosilica .kz-kraj__glavno { left: calc(var(--kanal-l) + var(--kanal-w) + 32px); top: max(96px, calc(var(--kz-h) * 0.18)); }
-  .pokret .kz-citat { margin: 18px 0 0; }
-  .pokret .kz-kraj .kz-citat p { margin: 0; font-size: 18px; font-weight: 700; }
-  .pokret .kz-kraj .kz-citat footer { margin-top: 8px; font-size: 14px; color: var(--mint); }
+  .prica-ziva .kz-kraj { inset: 0; }
+  .prica-ziva .kz-kraj__glavno, .prica-ziva .kz-kraj__uz { position: absolute; width: min(290px, calc(var(--kanal-l) - 64px)); color: #fff; }
+  .prica-ziva .kz-kraj h3 { margin: 0; font-size: clamp(32px, 2.9vw, 42px); line-height: 1.04; font-weight: 800; letter-spacing: -0.03em; }
+  .prica-ziva .kz-kraj p { margin: 14px 0 0; font-size: 18px; font-weight: 600; line-height: 1.45; color: #fff; }
+  .prica-ziva .kz-kraj__uz p { margin-top: 0; font-size: 17px; font-weight: 500; line-height: 1.55; color: rgba(255, 255, 255, 0.94); }
+  .prica-ziva .kz-kraj--sat .kz-kraj__glavno { left: max(24px, calc(var(--kanal-l) - 32px - 290px)); top: calc(var(--kz-h) * 0.32); }
+  .prica-ziva .kz-kraj--sat .kz-kraj__uz { left: calc(var(--kanal-l) + var(--kanal-w) + 32px); top: calc(var(--kz-h) * 0.62); }
+  .prica-ziva .kz-kraj--kosilica .kz-kraj__glavno { left: calc(var(--kanal-l) + var(--kanal-w) + 32px); top: max(96px, calc(var(--kz-h) * 0.18)); }
+  .prica-ziva .kz-citat { margin: 18px 0 0; }
+  .prica-ziva .kz-kraj .kz-citat p { margin: 0; font-size: 18px; font-weight: 700; }
+  .prica-ziva .kz-kraj .kz-citat footer { margin-top: 8px; font-size: 14px; color: var(--mint); }
 
   /* snimak prave stranice: telefon krene ispod zaglavlja i izađe kroz dno ekrana; lupa (R10) */
-  .pokret .kz-sajt { inset: 0; display: block; margin: 0; }
-  .pokret .kz-sajt__telefon {
+  .prica-ziva .kz-sajt { inset: 0; display: block; margin: 0; }
+  .prica-ziva .kz-sajt__telefon {
     position: absolute;
     left: 50%;
     top: 112px;
@@ -357,9 +357,9 @@ html.lenis { scroll-behavior: auto !important; }
     -webkit-mask-image: linear-gradient(to bottom, #000 74%, transparent 100%);
     mask-image: linear-gradient(to bottom, #000 74%, transparent 100%);
   }
-  .pokret .kz-sajt__telefon img { display: block; width: 100%; height: auto; }
-  .pokret .kz-sajt__telefon img:not([src]) { display: none; }
-  .pokret .kz-lupa {
+  .prica-ziva .kz-sajt__telefon img { display: block; width: 100%; height: auto; }
+  .prica-ziva .kz-sajt__telefon img:not([src]) { display: none; }
+  .prica-ziva .kz-lupa {
     position: absolute;
     left: 0;
     top: 0;
@@ -373,23 +373,23 @@ html.lenis { scroll-behavior: auto !important; }
     pointer-events: none;
     transition: opacity 0.2s;
   }
-  .pokret .kz-sajt__telefon.je-lupa .kz-lupa { opacity: 1; }
-  .pokret .kz-sajt__tekst {
+  .prica-ziva .kz-sajt__telefon.je-lupa .kz-lupa { opacity: 1; }
+  .prica-ziva .kz-sajt__tekst {
     position: absolute;
     left: max(24px, calc(var(--kanal-l) - 32px - 290px));
     top: calc(var(--kz-h) * 0.24);
     width: min(290px, calc(var(--kanal-l) - 64px));
     color: #fff;
   }
-  .pokret .kz-sajt h3 { margin: 0; font-size: clamp(32px, 2.9vw, 42px); line-height: 1.04; font-weight: 800; letter-spacing: -0.03em; }
-  .pokret .kz-sajt p { margin: 14px 0 0; font-size: 18px; font-weight: 600; line-height: 1.45; color: #fff; }
-  .pokret .kz-sajt p.kz-izvor, .pokret .kz-kraj p.kz-izvor { font-size: 13px; font-weight: 600; color: var(--mint); }
+  .prica-ziva .kz-sajt h3 { margin: 0; font-size: clamp(32px, 2.9vw, 42px); line-height: 1.04; font-weight: 800; letter-spacing: -0.03em; }
+  .prica-ziva .kz-sajt p { margin: 14px 0 0; font-size: 18px; font-weight: 600; line-height: 1.45; color: #fff; }
+  .prica-ziva .kz-sajt p.kz-izvor, .prica-ziva .kz-kraj p.kz-izvor { font-size: 13px; font-weight: 600; color: var(--mint); }
 
-  .pokret .kz-prelaz { left: var(--pad); right: var(--pad); top: calc(var(--kz-h) * 0.8); text-align: center; }
-  .pokret .kz-prelaz__tekst { margin: 10px 0 0; font-size: clamp(20px, 2vw, 26px); font-weight: 700; }
+  .prica-ziva .kz-prelaz { left: var(--pad); right: var(--pad); top: calc(var(--kz-h) * 0.8); text-align: center; }
+  .prica-ziva .kz-prelaz__tekst { margin: 10px 0 0; font-size: clamp(20px, 2vw, 26px); font-weight: 700; }
 
   /* potpis */
-  .pokret .kz-izradio {
+  .prica-ziva .kz-izradio {
     display: block;
     position: absolute;
     opacity: 0;
@@ -401,17 +401,17 @@ html.lenis { scroll-behavior: auto !important; }
     white-space: nowrap;
     pointer-events: none;
   }
-  .pokret .kz-potpis { left: var(--pad); right: var(--pad); top: calc(var(--sig-dno) + 36px); text-align: center; }
-  .pokret .kz-potpis__tekst { margin: 0; font-size: 21px; line-height: 1.5; color: var(--tekst2); }
-  .pokret .kz-radovi { margin-top: 26px; }
+  .prica-ziva .kz-potpis { left: var(--pad); right: var(--pad); top: calc(var(--sig-dno) + 36px); text-align: center; }
+  .prica-ziva .kz-potpis__tekst { margin: 0; font-size: 21px; line-height: 1.5; color: var(--tekst2); }
+  .prica-ziva .kz-radovi { margin-top: 26px; }
 
   /* oznake na niskom ekranu: opis samo na zadnjoj kartici */
-  .pokret .kz--zbijeno .kz-oznaka__karta { gap: 0; }
-  .pokret .kz--zbijeno .kz-oznaka__opis { max-height: 0; opacity: 0; overflow: hidden; transition: max-height 0.3s ease, opacity 0.2s ease, margin-top 0.3s ease; }
-  .pokret .kz--zbijeno .kz-oznaka.je-aktivna .kz-oznaka__opis { max-height: 80px; margin-top: 6px; opacity: 1; }
+  .prica-ziva .kz--zbijeno .kz-oznaka__karta { gap: 0; }
+  .prica-ziva .kz--zbijeno .kz-oznaka__opis { max-height: 0; opacity: 0; overflow: hidden; transition: max-height 0.3s ease, opacity 0.2s ease, margin-top 0.3s ease; }
+  .prica-ziva .kz--zbijeno .kz-oznaka.je-aktivna .kz-oznaka__opis { max-height: 80px; margin-top: 6px; opacity: 1; }
 
   /* poziv na kraju naiđe preko scene koja stoji na potpisu; ponuda sa kvačicama i nagibom (R8, R9) */
-  .pokret .kz-finale {
+  .prica-ziva .kz-finale {
     position: relative;
     z-index: 5;
     margin-top: -40svh;
@@ -419,7 +419,7 @@ html.lenis { scroll-behavior: auto !important; }
     border-radius: 32px 32px 0 0;
     box-shadow: 0 -24px 60px rgba(0, 0, 0, 0.35);
   }
-  .pokret .kz-ponuda {
+  .prica-ziva .kz-ponuda {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 16px;
@@ -430,7 +430,7 @@ html.lenis { scroll-behavior: auto !important; }
     list-style: none;
     text-align: left;
   }
-  .pokret .kz-ponuda__k {
+  .prica-ziva .kz-ponuda__k {
     display: flex;
     gap: 12px;
     height: 100%;
@@ -442,8 +442,8 @@ html.lenis { scroll-behavior: auto !important; }
     -webkit-backdrop-filter: blur(10px);
     backdrop-filter: blur(10px);
   }
-  .pokret .kz-ponuda__k:hover { border-color: rgba(227, 241, 234, 0.4); }
-  .pokret .kz-ponuda .kv__tx { display: flex; flex-direction: column; gap: 6px; }
-  .pokret .kz-ponuda strong { font-size: 18px; letter-spacing: -0.01em; }
-  .pokret .kz-ponuda__opis { font-size: 14px; line-height: 1.45; color: var(--tekst2); }
+  .prica-ziva .kz-ponuda__k:hover { border-color: rgba(227, 241, 234, 0.4); }
+  .prica-ziva .kz-ponuda .kv__tx { display: flex; flex-direction: column; gap: 6px; }
+  .prica-ziva .kz-ponuda strong { font-size: 18px; letter-spacing: -0.01em; }
+  .prica-ziva .kz-ponuda__opis { font-size: 14px; line-height: 1.45; color: var(--tekst2); }
 }
