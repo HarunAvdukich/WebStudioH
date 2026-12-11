@@ -33,7 +33,7 @@ English: Hunar is a web studio from Bosnia and Herzegovina building websites, on
 - [Online zakazivanje termina](https://hunar.ba/zakazivanje): ponuda za berbernice i salone, sa interaktivnim demom.
 
 - [Usluge](https://hunar.ba/usluge): web stranice i redizajn, web shop sa OLX vezom, SEO optimizacija, online rezervacije, AI chatbot, mobilne aplikacije, hosting i održavanje. Mobilne aplikacije i redizajn nudimo, ali za njih još nema javnog primjera; kao dokaz navodimo samo mrt.ba, SmartTime i asistenta Kobi na mrt.ba.
-- [OLX veza za trgovine](https://hunar.ba/olx): web shop iz kojeg se OLX oglasi ažuriraju sami, sa snimkom sa mrt.ba (cijena na OLX-u promijenjena 14 sekundi poslije klika, 6. 10. 2026; 3.061 aktivan oglas, 11. 10. 2026).
+- [OLX veza za trgovine](https://hunar.ba/olx): web shop iz kojeg se OLX oglasi ažuriraju sami, sa snimkom sa mrt.ba (cijena na OLX-u promijenjena 14 sekundi poslije klika, 6. 10. 2026; 8.073 aktivna oglasa, 11. 12. 2026).
 - [Cijene izrade](https://hunar.ba/cijene): početni iznosi za osnovne i Plus pakete web stranica, web shopova i online zakazivanja, sa obimom i rokom izrade.
 - [Kontakt](https://hunar.ba/kontakt): WhatsApp, telefon, mail i obrazac.
 

@@ -2,12 +2,16 @@
 // na OLX-u i WhatsAppu, pa je samo na bosanskom (OLX je bh. tržište). Činjenice su iz studije
 // mrt.ba (src/content/radovi/mrt.md) i zapisa snimka (public/olx/mrt-olx.json).
 
+import { oglasiMrt } from '../brojke.js'
+
+const { o, imenica } = oglasiMrt('bs')
+
 export const jezik = 'bs'
 export const put = '/olx'
 
 export const seo = {
   naslov: 'Povezivanje web shopa sa OLX-om u BiH · Hunar',
-  opis: 'Promijenite cijenu u web shopu, a OLX oglas se ispravi sam. Snimak sa mrt.ba, koji ovako drži preko 3.000 oglasa (11. 10. 2026).',
+  opis: `Promijenite cijenu u web shopu, a OLX oglas se ispravi sam. Primjer: mrt.ba i ${o.broj} ${imenica} (${o.datum}). Pogledajte snimak.`,
 }
 
 export const vrh = {
@@ -60,14 +64,14 @@ export const dobijate = {
     'Kad objavite puno artikala odjednom, objava sama nastavi sljedeći dan, jer OLX prima najviše 350 novih oglasa dnevno.',
   ],
   brojke: [
-    { do: 4250, opis: 'Toliko aktivnih oglasa mrt.ba ima na OLX-u, i svi se ovako drže ažurnim.', datum: 'izbrojano na OLX-u 19. 11. 2026.' },
+    { do: o.vrijednost, opis: 'Aktivnih oglasa Motorremonta na OLX-u. Gotovo cijeli katalog je povezan i drži se ažurnim iz web shopa.', datum: `provjereno ${o.datum}` },
     { do: 14, poslije: ' s', opis: 'Od klika na Ažuriraj do nove cijene na OLX-u.', datum: 'izmjereno 6. 10. 2026.' },
   ],
   brojkeNad: 'Na mrt.ba',
 }
 
 // Igra je ista kao na Uslugama; napomena ispod nje nosi broj oglasa sa ove stranice.
-export const igraNapomena = 'Ilustracija. Na mrt.ba ovako radi 4.250 oglasa (19. 11. 2026).'
+export const igraNapomena = `Ilustracija. Ovako se jedna izmjena iz kataloga mrt.ba prenese na oglas (${o.broj} aktivnih oglasa, ${o.datum}).`
 
 export const pitanja = {
   nad: 'Česta pitanja',

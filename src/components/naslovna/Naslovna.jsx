@@ -4,6 +4,7 @@ import './fontovi.css'
 import './naslovna.css'
 import './skice.css'
 import { SkicaStub, SkicaUsluga, SkicaKorak, SkicaBransa, Gradovi } from './Skice.jsx'
+import { oglasiMrt } from '../../brojke.js'
 import { WA, WA_PREGLED, WA_POSAO, VIBER, meni, stubovi, usluge, koraci, djelatnosti, gradovi, pitanja } from '../../naslovna.js'
 
 const TEL = 'tel:+387603000751'
@@ -128,6 +129,8 @@ function SnimakTelefona({ ime, alt }) {
     />
   )
 }
+
+const olx = oglasiMrt()
 
 export default function Naslovna() {
   return (
@@ -291,9 +294,9 @@ export default function Naslovna() {
             <div className="tekst">
               <span className="mono">Motorremont · web shop i B2B</span>
               <h3>mrt.ba</h3>
-              <p>Web shop za alate i opremu, povezan sa OLX-om i portalom za veleprodaju. Asistent Kobi odgovara kupcima.</p>
+              <p>Web shop za alate i opremu. Gotovo cijeli katalog povezan je sa OLX-om, a veleprodajni kupci imaju svoj portal.</p>
               <ul>
-                <li><b>OLX</b>oglasi se prave i ažuriraju iz kataloga</li>
+                <li><b>{olx.o.broj}</b>{olx.aktivni} na OLX-u ({olx.o.datum})</li>
                 <li><b>B2B</b>portal b2b.mrt.ba sa cijenama za partnere</li>
                 <li><b>Kobi</b>AI asistent odgovara kupcima i noću</li>
               </ul>
