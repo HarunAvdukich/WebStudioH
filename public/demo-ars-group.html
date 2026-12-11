@@ -18,6 +18,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="./demo-ars-group/hero.webp" media="(min-width: 641px)" fetchpriority="high">
+  <link rel="preload" as="image" href="./demo-ars-group/hero-mobil.webp" media="(max-width: 640px)" fetchpriority="high">
   <link rel="stylesheet" href="./demo-ars-group/skica.css">
   <script defer src="./demo-ars-group/skica.js"></script>
   <script defer src="https://cloud.umami.is/script.js" data-website-id="c548514d-f942-47aa-89d3-65acfd096109" data-domains="hunar.ba"></script>
@@ -47,6 +49,11 @@
 
     <!-- Uvod -->
     <section class="uvod" aria-labelledby="naslov">
+      <picture>
+        <source media="(max-width: 640px)" srcset="./demo-ars-group/hero-mobil.webp" width="900" height="1125">
+        <img class="uvod-slika" src="./demo-ars-group/hero.webp" alt="Ilustracija: žuti kotao na drva u kotlovnici, pored njega složena drva i sjekira" width="1774" height="887" fetchpriority="high">
+      </picture>
+      <span class="uvod-oznaka-slike">Ilustracija</span>
       <div class="okvir uvod-mreza">
         <div class="uvod-tekst">
           <h1 id="naslov">Jedno loženje grije do <em>30&nbsp;sati.</em></h1>
@@ -61,19 +68,6 @@
             <li><strong>Drvo, briket, pelet, ugalj</strong> u istom kotlu</li>
           </ul>
         </div>
-
-        <figure class="pozornica" aria-label="Kotao Stropuva S20U sa oznakama dijelova">
-          <img class="pozornica-kotao" src="./demo-ars-group/s20u.webp" alt="Žuti kotao Stropuva S20U, visok 2100 milimetara, sa crnim livenim vratima" width="533" height="1500" fetchpriority="high">
-          <span class="mjera mjera-visina" aria-hidden="true"><b>2100 mm</b></span>
-          <span class="mjera mjera-sirina" aria-hidden="true"><b>ø 560</b></span>
-          <ul class="oznake">
-            <li style="--y:7%;--x:.85"><span>Ventilator i elektronika</span></li>
-            <li style="--y:12.5%;--x:.756"><span>Termometar</span></li>
-            <li style="--y:44.7%;--x:.66"><span>Vrata za loženje</span></li>
-            <li style="--y:94%;--x:.63"><span>Vrata za pepeo</span></li>
-          </ul>
-          <div class="pod" aria-hidden="true"></div>
-        </figure>
       </div>
     </section>
 
@@ -303,12 +297,6 @@
         </ul>
       </div>
     </section>
-
-    <figure class="traka-slika traka-soba">
-      <img src="./demo-ars-group/soba.webp" alt="Ilustracija: porodica u toploj dnevnoj sobi, baka pije kafu, djeca se igraju ispod radijatora" width="1536" height="1024" loading="lazy">
-      <p class="traka-natpis">Toplo cijelu noć, bez ustajanja da dokladate.</p>
-      <figcaption>Ilustracija</figcaption>
-    </figure>
 
     <!-- Radionica -->
     <section class="radionica" aria-labelledby="radionica-naslov">
