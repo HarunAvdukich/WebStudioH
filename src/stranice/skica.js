@@ -137,6 +137,12 @@ export const pitanja = {
   ],
 }
 
+export const brzina = {
+  nad: 'Već imate stranicu?',
+  naslov: 'Izmjerite je za pola minute.',
+  uvod: 'Upišite adresu pa izmjerite brzinu stranice na telefonu. Ako rezultat nije dobar, pošaljite nam ga, a mi Vam kažemo šta stranicu koči i šta Vam odnosi upite.',
+}
+
 export const vise = {
   nad: 'Detaljnije',
   linkovi: [

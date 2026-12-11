@@ -913,3 +913,29 @@ body:has(.h){background:#131312}
   .h .ponude{grid-template-columns:1fr}
   .h .ponuda:nth-child(n+2){border-top:1px solid rgba(244,241,234,.28)}
 }
+
+/* Prvi ekran: skica uživo i registar radova (11. 12. 2026) */
+.h .scena-su{align-self:center;max-width:560px;width:100%;justify-self:end}
+.h .hero .scena-su{translate:none}
+.h .reg{padding:12px 0 88px}
+.h .reg-zag{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:22px}
+.h .reg-zag h2{font-size:clamp(28px,3.2vw,40px);line-height:1.1;font-weight:600;letter-spacing:-.02em;text-wrap:balance}
+.h .reg-filteri{display:flex;gap:8px;flex-wrap:wrap}
+.h .reg-filteri button{height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--linija2);background:transparent;color:var(--tiho);font:inherit;font-size:15px;cursor:pointer}
+.h .reg-filteri button.je-izabran{background:var(--dugme);border-color:var(--dugme);color:var(--naDugmetu);font-weight:600}
+.h .reg-lista{list-style:none;margin:0;padding:0;border-top:1px solid var(--linija2)}
+.h .reg-lista li{border-bottom:1px solid var(--linija)}
+.h .reg-lista a{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1.8fr) 130px;gap:18px;align-items:center;padding:20px 4px;color:var(--tekst);text-decoration:none;transition:background .25s,padding .25s}
+.h .reg-lista a:hover{background:rgba(244,241,234,.04);padding-left:14px}
+.h .reg-lista b{font-size:20px;font-weight:600;letter-spacing:-.01em}
+.h .reg-lista .reg-b,.h .reg-lista .reg-s{font-size:16px;color:var(--tiho)}
+.h .reg-lista em{justify-self:end;font-style:normal;font-size:14px;padding:4px 12px;border-radius:999px;border:1px solid var(--linija2);color:var(--tiho);white-space:nowrap}
+.h .reg-lista em.je-obj{background:var(--svijetli);border-color:var(--svijetli);color:#161513;font-weight:600}
+.h .reg-nap{margin-top:16px;font-size:15px;color:var(--tise);max-width:62ch;line-height:1.6}
+@media (max-width:900px){
+  .h .reg-lista a{grid-template-columns:1fr auto;gap:4px 14px}
+  .h .reg-lista .reg-b{grid-column:1;order:2}
+  .h .reg-lista .reg-s{grid-column:1/-1;order:3}
+  .h .reg-lista em{grid-row:1;grid-column:2}
+}
+@media (max-width:1100px){.h .scena-su{justify-self:stretch;max-width:none}}

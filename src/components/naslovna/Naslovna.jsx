@@ -4,6 +4,8 @@ import './fontovi.css'
 import './naslovna.css'
 import './skice.css'
 import { SkicaStub, SkicaUsluga, SkicaKorak, SkicaBransa, Gradovi } from './Skice.jsx'
+import SkicaUzivo from './SkicaUzivo.jsx'
+import Registar from './Registar.jsx'
 import { oglasiMrt } from '../../brojke.js'
 import { WA, WA_PREGLED, WA_POSAO, VIBER, meni, stubovi, usluge, koraci, djelatnosti, gradovi, pitanja } from '../../naslovna.js'
 
@@ -142,8 +144,8 @@ export default function Naslovna() {
           <div className="hero-mreza">
             <div>
               <span className="znacka mono"><i className="tacka" />Web studio za firme iz <b>cijele BiH</b></span>
-              <h1 className="naslov"><span className="red"><span>Web stranice</span></span> <span className="red"><span>i web shopovi</span></span> <span className="red tise"><span>koji donose <em>upite</em>,</span></span> <span className="red tise"><span>ne samo posjete.</span></span></h1>
-              <p className="uvod"><b>Pravimo web stranice po mjeri Vaše firme.</b> Dobro se otvaraju na telefonu, Google ih lako pročita, a kupac Vam upit pošalje u par dodira. Trebaju li Vam i prodaja ili zakazivanje, dodamo web shop, termine i vezu sa <span className="nb">OLX-om</span>.</p>
+              <h1 className="naslov"><span className="red"><span>Vidite svoju stranicu</span></span> <span className="red tise"><span>prije nego <em>išta platite</em>.</span></span></h1>
+              <p className="uvod"><b>Pravimo web stranice i web shopove za firme iz cijele BiH.</b> Upišite naziv firme i odmah vidite kako bi izgledala Vaša stranica. Pravu skicu pošaljemo besplatno, a cijenu dogovaramo tek kad Vam se svidi.</p>
               <div className="akcije">
                 <a className="dugme zlatno" href="/skica">Besplatna skica Vaše stranice</a>
                 <a className="dugme drugo" href={WA} {...van}><Ik d={WA_IK} />Pišite na WhatsApp</a>
@@ -156,25 +158,12 @@ export default function Naslovna() {
               <p className="biljeska mono">Cijena po dogovoru, tek kad vidite skicu</p>
             </div>
 
-            <div className="scena" role="group" aria-label="Snimci stranica koje smo napravili">
-              <div className="pregl">
-                <div className="pregl-traka"><i /><i /><i /><span className="mono">caneras.ba</span></div>
-                <img
-                  src="/project-caneras.webp"
-                  srcSet="/caneras-hero-600.webp 600w, /caneras-hero-900.webp 900w, /project-caneras.webp 1200w"
-                  sizes="(max-width: 720px) 92vw, 33rem"
-                  width="1200" height="769"
-                  alt="Početna stranica caneras.ba na računaru: električni bicikli i skuteri Caneras"
-                  loading="lazy" decoding="async"
-                />
-              </div>
-              <div className="tel-okvir tel-b"><SnimakTelefona ime="smarttime" alt="Početna web shopa smarttime.ba na telefonu" /></div>
-              <span className="adresa ad-a">Web stranica · caneras.ba</span>
-              <span className="adresa ad-b">Web shop i termini · smarttime.ba</span>
-            </div>
+            <div className="scena-su"><SkicaUzivo /></div>
           </div>
         </div>
       </section>
+
+      <Registar />
 
       <section className="klijenti" aria-label="Firme koje rade sa nama">
         <div className="okvir">

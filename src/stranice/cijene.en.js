@@ -79,6 +79,17 @@ export const odrzavanje = {
   mjerac: { vrijednost: 100, opis: 'Lighthouse, desktop, hunar.ba home page', datum: 'measured 29 Sep 2026', izmjeri: 'https://hunar.ba/' },
 }
 
+export const troskovi = {
+  nad: 'What you pay and when',
+  naslov: 'No surprises after launch.',
+  stavke: [
+    { ime: 'Build, once', opis: '30% at the start, 70% when the site is done and you have seen it live.' },
+    { ime: 'Domain and hosting, yearly', opis: 'The amount is in the quote up front, separate from the build. The first year is included in the Plus package, depending on the service.' },
+    { ime: 'Maintenance, optional', opis: 'Updates, backups and help. You sign up only if you want it.' },
+    { ime: 'The site is yours', opis: 'The domain, content and site belong to you. We do not lock you into our platform.' },
+  ],
+}
+
 export const pitanja = {
   nad: 'Questions',
   naslov: 'What people ask us most.',
