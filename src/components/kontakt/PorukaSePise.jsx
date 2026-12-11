@@ -134,7 +134,7 @@ export default function PorukaSePise({ t }) {
         <div className="kt-tel">
           <div className="kt-tel__zag">
             <svg viewBox="0 0 170 124" aria-hidden="true">
-              <ZnakPetlja boja="#19B07E" />
+              <ZnakPetlja boja="#d8c39a" />
             </svg>
             <span>
               <b>{t.telefon.ime}</b>

@@ -56,7 +56,7 @@ export const probajte = {
 
 export const koraci = {
   nad: 'Kako radi',
-  naslov: 'Link u bio, termin u rasporedu.',
+  naslov: 'Zakazivanje sa Instagrama i Googlea, termin u rasporedu.',
   lista: [
     {
       naslov: 'Link gdje Vas traže',

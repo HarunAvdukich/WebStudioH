@@ -93,7 +93,7 @@ export default function Razgovor({ t }) {
           <div className="rz__tel">
             <div className="rz__zag">
               <svg viewBox="0 0 170 124" aria-hidden="true">
-                <ZnakPetlja boja="#19B07E" />
+                <ZnakPetlja boja="#d8c39a" />
               </svg>
               <span>
                 <b>{t.kontakt.ime}</b>

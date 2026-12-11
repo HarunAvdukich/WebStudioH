@@ -2,20 +2,20 @@
    kao na početnoj, vrh stranice, naslovi dijelova, kvačice, mjerač, česta pitanja, trake,
    završni poziv. Bez JavaScripta sve je vidljivo; pokrete pali .pokret na <html>. */
 .st {
-  --zelena: #0f241d;
-  --zelena-dublja: #0a1a15;
-  --zelena-svjetlija: #143128;
-  --smaragd: #0e8a64;
-  --smaragd-tamni: #0b7a58;
-  --svijetli: #19b07e;
-  --krec: #f4f4f2;
-  --mint: #e3f1ea;
-  --siva: #a9bdb4;
-  --tekst2: #c9d6cf;
-  --linija: rgba(227, 241, 234, 0.14);
+  --zelena: #131312;
+  --zelena-dublja: #0e0e0d;
+  --zelena-svjetlija: #1b1b19;
+  --smaragd: #8a6d35;
+  --smaragd-tamni: #6f5729;
+  --svijetli: #d8c39a;
+  --krec: #f4f1ea;
+  --mint: #f4f1ea;
+  --siva: #b5b0a4;
+  --tekst2: #d8d3c7;
+  --linija: rgba(244, 241, 234, 0.14);
   --e: cubic-bezier(0.2, 0.7, 0.1, 1);
   --rub: max(20px, 5.5vw);
-  --znak-polje: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-40 -40 250 204'%3E%3Cg transform='translate(2%2C2) scale(0.38961)' fill='%23e3f1ea'%3E%3Cpath d='M0.000%2C0 V159.000 A149.000%2C149.000 0 0 0 298.000%2C159.000 V96.009 A57.000%2C57.000 0 0 0 220.000%2C149.000 V159.000 A71.000%2C71.000 0 0 1 78.000%2C159.000 V0 Z'/%3E%3Cpath d='M0.000%2C0 V159.000 A149.000%2C149.000 0 0 0 298.000%2C159.000 V96.009 A57.000%2C57.000 0 0 0 220.000%2C149.000 V159.000 A71.000%2C71.000 0 0 1 78.000%2C159.000 V0 Z' transform='rotate(180 213 154)'/%3E%3C/g%3E%3C/svg%3E");
+  --znak-polje: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-40 -40 250 204'%3E%3Cg transform='translate(2%2C2) scale(0.38961)' fill='%23f4f1ea'%3E%3Cpath d='M0.000%2C0 V159.000 A149.000%2C149.000 0 0 0 298.000%2C159.000 V96.009 A57.000%2C57.000 0 0 0 220.000%2C149.000 V159.000 A71.000%2C71.000 0 0 1 78.000%2C159.000 V0 Z'/%3E%3Cpath d='M0.000%2C0 V159.000 A149.000%2C149.000 0 0 0 298.000%2C159.000 V96.009 A57.000%2C57.000 0 0 0 220.000%2C149.000 V159.000 A71.000%2C71.000 0 0 1 78.000%2C159.000 V0 Z' transform='rotate(180 213 154)'/%3E%3C/g%3E%3C/svg%3E");
   --zrno: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23f)' opacity='.55'/%3E%3C/svg%3E");
 
   background: var(--zelena);
@@ -51,7 +51,7 @@
   width: 1100px;
   height: 900px;
   transform: translateX(-50%);
-  background: radial-gradient(closest-side, rgba(14, 138, 100, 0.32), rgba(14, 138, 100, 0) 70%);
+  background: radial-gradient(closest-side, rgba(138, 109, 53, 0.32), rgba(138, 109, 53, 0) 70%);
   pointer-events: none;
 }
 .st-vrh__in { position: relative; }
@@ -82,20 +82,20 @@
 .kv__ik circle { fill: var(--smaragd); transform-box: fill-box; transform-origin: center; }
 .kv__ik path { fill: none; stroke: #fff; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1 1; }
 .kv__tx { display: block; }
-.kv__tx a { color: var(--krec); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(227, 241, 234, 0.4); }
+.kv__tx a { color: var(--krec); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(244, 241, 234, 0.4); }
 
 /* mjerač brzine */
 .mj { margin: 0; display: inline-grid; justify-items: center; text-align: center; }
 .mj svg { grid-area: 1 / 1; width: 240px; height: auto; overflow: visible; }
 .mj__trag, .mj__pun { fill: none; stroke-width: 16; stroke-linecap: round; }
-.mj__trag { stroke: rgba(227, 241, 234, 0.12); }
+.mj__trag { stroke: rgba(244, 241, 234, 0.12); }
 .mj__pun { stroke: var(--svijetli); stroke-dasharray: 1 1; stroke-dashoffset: calc(1 - var(--v)); }
 .mj__broj { grid-area: 1 / 1; align-self: end; margin-bottom: 2px; font-size: 60px; line-height: 1; font-weight: 800; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
 .mj--mali svg { width: 170px; }
 .mj--mali .mj__broj { font-size: 42px; }
 .mj figcaption { margin-top: 12px; font-size: 15px; color: var(--tekst2); }
 .mj figcaption small { display: block; margin-top: 3px; font-size: 13px; color: var(--siva); }
-.mj__izmjeri { display: inline-flex; align-items: center; gap: 6px; margin-top: 12px; padding: 7px 12px; border: 1.5px solid rgba(227, 241, 234, 0.3); border-radius: 18px; color: var(--mint); font-size: 13px; font-weight: 700; text-decoration: none; transition: background-color 0.2s, border-color 0.2s, color 0.2s; }
+.mj__izmjeri { display: inline-flex; align-items: center; gap: 6px; margin-top: 12px; padding: 7px 12px; border: 1.5px solid rgba(244, 241, 234, 0.3); border-radius: 18px; color: var(--mint); font-size: 13px; font-weight: 700; text-decoration: none; transition: background-color 0.2s, border-color 0.2s, color 0.2s; }
 .mj__izmjeri:hover { border-color: var(--mint); background: var(--mint); color: var(--zelena); }
 .pokret [data-pokret='mjerac'].pk-spremno .mj__pun { stroke-dashoffset: 1; }
 .pokret [data-pokret='mjerac'].pk-vidljiv .mj__pun { stroke-dashoffset: calc(1 - var(--v)); transition: stroke-dashoffset 1.8s cubic-bezier(0.22, 1, 0.36, 1); }
@@ -126,7 +126,7 @@
   text-decoration: none;
   transition: border-color 0.25s, background-color 0.25s;
 }
-.st-pitaj:hover { border-color: var(--mint); background: rgba(227, 241, 234, 0.05); }
+.st-pitaj:hover { border-color: var(--mint); background: rgba(244, 241, 234, 0.05); }
 .st-pitaj__ime { font-size: 16px; font-weight: 700; }
 .st-pitaj__dugme { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 20px; background: var(--mint); color: var(--zelena); font-size: 14px; font-weight: 700; }
 .st-pitaj__dugme svg { transition: transform 0.35s var(--e); }
@@ -151,9 +151,9 @@
 .zp { position: relative; padding: clamp(110px, 14vw, 190px) 0; overflow: hidden; background: var(--zelena-dublja); text-align: center; isolation: isolate; }
 .zp__pozadina { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
 .zp__s { position: absolute; width: 60vmax; height: 60vmax; border-radius: 50%; filter: blur(60px); opacity: 0.55; }
-.zp__s--1 { left: -15vmax; top: -25vmax; background: radial-gradient(closest-side, rgba(14, 138, 100, 0.9), transparent); }
-.zp__s--2 { right: -20vmax; bottom: -30vmax; background: radial-gradient(closest-side, rgba(25, 176, 126, 0.55), transparent); }
-.zp__s--3 { left: 30%; top: 20%; width: 34vmax; height: 34vmax; background: radial-gradient(closest-side, rgba(11, 122, 88, 0.6), transparent); }
+.zp__s--1 { left: -15vmax; top: -25vmax; background: radial-gradient(closest-side, rgba(138, 109, 53, 0.9), transparent); }
+.zp__s--2 { right: -20vmax; bottom: -30vmax; background: radial-gradient(closest-side, rgba(216, 195, 154, 0.55), transparent); }
+.zp__s--3 { left: 30%; top: 20%; width: 34vmax; height: 34vmax; background: radial-gradient(closest-side, rgba(111, 87, 41, 0.6), transparent); }
 @media (prefers-reduced-motion: no-preference) {
   .pokret .zp__s--1 { animation: zp-plovi 22s ease-in-out infinite alternate; }
   .pokret .zp__s--2 { animation: zp-plovi 28s ease-in-out infinite alternate-reverse; }
@@ -174,7 +174,7 @@
 .zp__opis { margin-top: 20px; max-width: 560px; font-size: clamp(18px, 1.6vw, 21px); line-height: 1.55; color: var(--tekst2); }
 .zp__dugmad { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 16px 28px; margin-top: 36px; }
 .zp__ili { font-size: 16px; color: var(--tekst2); }
-.zp__ili .ok-broj { color: var(--krec); font-weight: 700; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: rgba(227, 241, 234, 0.35); }
+.zp__ili .ok-broj { color: var(--krec); font-weight: 700; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: rgba(244, 241, 234, 0.35); }
 
 @media (prefers-reduced-motion: reduce) {
   .smj__r { transition: none !important; }
@@ -193,7 +193,7 @@
   max-width: min(640px, calc(100vw - 2 * var(--rub)));
   padding: 8px 14px;
   border-radius: 20px;
-  background: rgba(10, 26, 21, 0.78);
+  background: rgba(14, 14, 13, 0.78);
   -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
   border: 1px solid var(--linija);
@@ -237,3 +237,14 @@
 .st-tekst ol li { padding-left: 6px; }
 .st-tekst ol li::before { display: none; }
 .st-tekst ol li::marker { color: var(--svijetli); font-weight: 700; }
+
+/* Čitljivost (11. 12. 2026): veći tekst, kraći redovi, manje sitnog teksta, mirniji naslovi. */
+.st-h1, .st-h2, .zp__h { font-weight: 600; letter-spacing: -0.03em; text-wrap: balance; }
+.st-uvod, .zp__opis { max-width: 60ch; font-size: clamp(18px, 1.5vw, 20px); line-height: 1.65; }
+.st-nad { font-size: 14px; letter-spacing: 0.14em; }
+.kv li, .cp__o p, .st-tekst { line-height: 1.7; }
+.kv li { font-size: 18px; }
+.cp__o p { font-size: 18px; max-width: 64ch; }
+.mj figcaption { font-size: 16px; line-height: 1.5; }
+.mj figcaption small { font-size: 14px; }
+.st-tekst p, .st-tekst li { max-width: 68ch; }

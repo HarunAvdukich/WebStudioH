@@ -24,7 +24,7 @@ export const vrh = {
 // Veliki trenutak "Razgovor": primjer, ne prepiska sa stvarnim klijentom.
 export const razgovor = {
   nad: 'Kako nastaje ponuda',
-  naslov: 'Od prve poruke do ponude, u četiri koraka.',
+  naslov: 'Od prve poruke do ponude u četiri koraka.',
   koraci: [
     { naslov: 'Napišete šta prodajete i šta Vam treba.', opis: 'WhatsApp, telefon ili mail, kako Vam je lakše.' },
     { naslov: 'Kratko razgovaramo.', opis: 'Pitamo samo ono što mijenja posao: broj artikala, OLX, dobavljači, termini.' },
@@ -48,7 +48,7 @@ export const razgovor = {
 
 export const narudzba = {
   nad: 'Šta možete naručiti',
-  naslov: 'Jasne početne cijene, gotovo za 2 dana.',
+  naslov: 'Početne cijene, a stranica gotova za 2 dana.',
   akcija: { oznaka: 'Sniženo', tekst: 'Web stranica od 399 KM umjesto 669 KM (-40%). Uz svaku narudžbu dobijete besplatnu skicu unaprijed, pa odlučite.' },
   bilo: 'bilo',
   rok: 'gotovo za 2 dana',
@@ -85,7 +85,7 @@ export const odrzavanje = {
 
 export const pitanja = {
   nad: 'Česta pitanja',
-  naslov: 'Šta nas najčešće pitaju.',
+  naslov: 'Šta nas najčešće pitate.',
   lista: [
     { p: 'Šta ulazi u cijenu od 399 KM?', o: 'Stranica po mjeri za telefon i računar, kontakt, mapa i poruke na WhatsApp, uz besplatnu skicu unaprijed. Ako Vam treba više, kažemo cijenu prije nego počnemo, bez skrivenih troškova.' },
     { p: 'Šta je paket Plus?', o: 'Jači paket za svaku uslugu: sve iz osnovnog, plus prevod, više stranica, OLX veza, podsjetnici, domen i hosting prvu godinu i 3 mjeseca održavanja, zavisno od usluge. Web stranica Plus je od 799 KM, web shop Plus od 1.799 KM, a zakazivanje Plus od 999 KM.' },
@@ -99,7 +99,7 @@ export const pitanja = {
 
 export const poziv = {
   nad: 'Ponuda',
-  naslov: 'Recite šta Vam treba, a mi Vam kažemo koliko košta.',
+  naslov: 'Recite šta Vam treba, a mi kažemo koliko košta.',
   opis: 'Napišite šta prodajete i šta Vam treba. Odgovaramo lično.',
   dugme: 'Pišite nam na WhatsApp',
   ili: 'ili nazovite',
