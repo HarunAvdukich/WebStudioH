@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { asset, filters, projects, services } from './radovi'
-import { useGlassMotion, useSceneMotion } from './pokret'
+import { useHeroOpening, usePortfolioMotion } from './pokret'
 import { ProductCatalogue, ReferenceArchive } from './Katalog'
 
 const phone = '+38763325980'
@@ -55,15 +55,17 @@ const heroScenes = [
 ]
 
 function Hero({ hero }) {
-  const [active, setActive] = useState(0)
+  const [view, setView] = useState({ active: 0, previous: null })
+  const [replay, setReplay] = useState(0)
   const [pending, setPending] = useState(null)
   const [sceneError, setSceneError] = useState(false)
   const request = useRef(0)
-  const photo = useRef(null)
+  const { active, previous } = view
   const scene = heroScenes[active]
+  const previousScene = previous === null ? null : heroScenes[previous]
   const next = (active + 1) % heroScenes.length
   const nextScene = heroScenes[next]
-  useSceneMotion(photo, scene.id)
+  useHeroOpening(hero, replay)
 
   async function selectScene(index) {
     if (index === active && pending === null) return
@@ -74,7 +76,7 @@ function Hero({ hero }) {
     image.src = asset(heroScenes[index].id)
     try {
       await image.decode()
-      if (run === request.current) setActive(index)
+      if (run === request.current) setView(current => current.active === index ? current : { active: index, previous: current.active })
     } catch {
       if (run === request.current) setSceneError(true)
     } finally {
@@ -84,9 +86,14 @@ function Hero({ hero }) {
 
   return <section className="hero" ref={hero} aria-labelledby="naslov">
     <div className="hero-media">
-      <img key={scene.id} ref={photo} className="hero-photo" src={asset(scene.id)} alt={scene.alt} style={{ objectPosition: scene.position }} fetchpriority="high" />
+      {previousScene && <img className="hero-photo is-previous" src={asset(previousScene.id)} alt="" style={{ objectPosition: previousScene.position }} aria-hidden="true" />}
+      <div className="hero-current" key={scene.id} data-slide={previousScene ? (active > previous ? 'forward' : 'back') : undefined}>
+        <img className="hero-photo" src={asset(scene.id)} alt={scene.alt} style={{ objectPosition: scene.position }} fetchpriority="high" />
+        {previousScene && <span className="slide-seam" aria-hidden="true" />}
+      </div>
       <div className="glass" aria-hidden="true">
-        <span className="pane pane-left" /><span className="pane pane-right" />
+        <span className="pane pane-left"><span className="pane-light" /></span>
+        <span className="pane pane-right"><span className="pane-light" /></span>
       </div>
     </div>
     <button className="hero-side" type="button" aria-label={'Pogledajte sljedeći kadar: ' + nextScene.label} onClick={() => selectScene(next)}>
@@ -98,10 +105,10 @@ function Hero({ hero }) {
     </button>
     <div className="shell hero-inner">
       <div className="hero-copy">
-        <p className="hero-location">Ljubuški <span /> Od 1972.</p>
-        <h1 id="naslov">Stolarija koja <br />otvara prostor.</h1>
-        <p className="hero-intro">Prozori, vrata, staklene stijene i ograde po mjeri. Bravarija Marić, Ljubuški.</p>
-        <div className="hero-actions">
+        <p className="hero-location" data-hero-entry>Ljubuški <span /> Od 1972.</p>
+        <h1 id="naslov"><span data-hero-entry>Stolarija koja </span><br /><span data-hero-entry>otvara prostor.</span></h1>
+        <p className="hero-intro" data-hero-entry>Prozori, vrata, staklene stijene i ograde po mjeri. Bravarija Marić, Ljubuški.</p>
+        <div className="hero-actions" data-hero-entry>
           <a className="button button-light" href="#radovi">Pogledajte radove <Icon name="arrow" /></a>
           <a className="hero-inquiry" href="#upit">Zatražite ponudu <Icon name="diagonal" /></a>
         </div>
@@ -111,7 +118,7 @@ function Hero({ hero }) {
     <div className="hero-rail" aria-hidden="true" />
     <div className="scene-choices">
       <div className="shell scene-inner">
-        <p>Radovi izbliza</p>
+        <div className="scene-tools"><p>Radovi izbliza</p><button type="button" className="replay-opening" onClick={() => setReplay(count => count + 1)}>Ponovi otvaranje</button></div>
         <div className="scene-controls" role="group" aria-label="Odaberite rad na naslovnoj fotografiji">
           {heroScenes.map((item, index) => <button key={item.id} type="button" aria-pressed={active === index} aria-busy={pending === index} onClick={() => selectScene(index)}>
             <img src={asset(item.id + '-mala')} alt="" width="64" height="44" />
@@ -124,8 +131,8 @@ function Hero({ hero }) {
   </section>
 }
 
-function PhotoButton({ project, onOpen, className = '' }) {
-  return <button className={'photo-button ' + className} type="button" onClick={onOpen} aria-label={'Otvori fotografiju: ' + project.name}>
+function PhotoButton({ project, onOpen, className = '', entrance }) {
+  return <button className={'photo-button ' + className} data-photo-entrance={entrance ? '' : undefined} type="button" onClick={onOpen} aria-label={'Otvori fotografiju: ' + project.name}>
     <img src={asset(project.id)} alt={project.alt} loading="lazy" decoding="async" />
     <span className="photo-icon"><Icon name="diagonal" /></span>
   </button>
@@ -153,7 +160,7 @@ function Portfolio({ featured, onOpen }) {
       </article>
       <div className="secondary-projects">
         {[office, entrance].map((project, index) => <article key={project.id}>
-          <PhotoButton project={project} onOpen={() => onOpen(projects, index + 1)} />
+          <PhotoButton project={project} entrance onOpen={() => onOpen(projects, index + 1)} />
           <div className="project-label"><div><p className="caption-tag">{project.note}</p><h3>{project.name}</h3></div><p>{project.detail}</p></div>
         </article>)}
       </div>
@@ -240,7 +247,7 @@ function ServiceList({ onChoose }) {
           </div>)}
         </div>
         <figure className={'service-picture service-' + service.id}>
-          <img src={asset(service.photo)} alt={service.caption} loading="lazy" />
+          <img key={service.id} className="service-image" src={asset(service.photo)} alt={service.caption} loading="lazy" />
           <figcaption>{service.caption}</figcaption>
         </figure>
       </div>
@@ -350,6 +357,7 @@ function Inquiry({ service, product, onChoose }) {
 }
 
 export default function App() {
+  const main = useRef(null)
   const hero = useRef(null)
   const featured = useRef(null)
   const [service, setService] = useState('')
@@ -359,7 +367,7 @@ export default function App() {
     setProduct(chosenProduct)
   }
   const [selection, setSelection] = useState(null)
-  useGlassMotion(hero, featured)
+  usePortfolioMotion(main, featured)
 
   useEffect(() => {
     if (!location.hash) return
@@ -370,7 +378,8 @@ export default function App() {
     <a href="#sadrzaj" className="skip">Preskoči na sadržaj</a>
     <div id="vrh" />
     <Header />
-    <main id="sadrzaj">
+    <div className="reading-progress" aria-hidden="true" />
+    <main id="sadrzaj" ref={main}>
       <Hero hero={hero} />
       <Portfolio featured={featured} onOpen={(list, index) => setSelection({ list, index })} />
       <ReferenceArchive onOpen={(list, index) => setSelection({ list, index })} />
