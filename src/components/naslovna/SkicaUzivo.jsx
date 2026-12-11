@@ -11,7 +11,10 @@ export default function SkicaUzivo({ vrsta, ime = 'Frizerski salon Aida', izbor 
   const v = skicaVrste.find((x) => x.id === id) || skicaVrste[0]
   const prikaz = naziv.trim() || 'Vaša firma'
   const adresa = `hunar.ba/demoskica/${slug(prikaz)}`
-  const poruka = encodeURIComponent(`Zdravo, želim besplatnu skicu stranice za firmu "${prikaz}" (${v.ime.toLowerCase()}).`)
+  const poruka = encodeURIComponent(`Zdravo, želim besplatnu skicu stranice po mjeri za firmu "${prikaz}" (${v.ime.toLowerCase()}).`)
+  // Cijela skica u novom prozoru: isti šablon kao hladni mailovi, sa stalnim pozivom na dnu.
+  // Statični fajl, da naziv ne pogodi stvarnu skicu neke firme (ona je na /demoskica/<slug>).
+  const cijela = `/demoskica.html?${new URLSearchParams({ ime: prikaz, vrsta: id, sablon: '1' })}`
   return (
     <div className="su">
       {izbor && (
@@ -32,18 +35,19 @@ export default function SkicaUzivo({ vrsta, ime = 'Frizerski salon Aida', izbor 
       <div className="su-okvir">
         <div className="su-traka"><i /><i /><i /><span>{adresa}</span></div>
         <div className="su-stranica" style={{ background: v.bg, color: v.fg, '--ak': v.ak }}>
-          <div className="su-red"><b>{prikaz}</b><span>Skica</span></div>
+          <div className="su-red"><b>{prikaz}</b><span>Šablon</span></div>
           <p className="su-naslov">{v.naslov}</p>
           <ul>{v.usluge.map((u) => <li key={u}>{u}</li>)}</ul>
           <span className="su-akcija">{v.dugme}</span>
         </div>
       </div>
       {dugme && (
-        <a className="su-poziv" href={`/skica?vrsta=${id}`}>
-          Pošaljite mi pravu skicu
-        </a>
+        <>
+          <p className="su-nap">Ovo je šablon za {v.ime.toLowerCase()}. Otvorite ga cijelog i probajte, a skicu sa Vašim podacima pravimo besplatno. I šablon i skica su bez obaveze.</p>
+          <a className="su-poziv" href={cijela} target="_blank" rel="noopener" data-bez-zavjese>Otvorite cijelu skicu</a>
+        </>
       )}
-      <a className="su-wa" href={`https://wa.me/387603000751?text=${poruka}`} target="_blank" rel="noopener">ili tražite na WhatsAppu</a>
+      <a className="su-wa" href={`https://wa.me/387603000751?text=${poruka}`} target="_blank" rel="noopener">Tražim besplatnu skicu po mjeri</a>
     </div>
   )
 }

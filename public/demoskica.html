@@ -236,6 +236,24 @@ footer.podnozje { padding: 32px 0 calc(40px + env(safe-area-inset-bottom)); colo
 footer.podnozje .omot { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
 footer.podnozje a { color: var(--ink); }
 
+/* Stalni poziv na dnu: uvijek vidljiv, jedan dodir do razgovora. */
+body { padding-bottom: 76px; }
+.poziv-dno {
+  position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 40; margin-inline: auto; max-width: 640px;
+  display: flex; align-items: center; gap: 10px; padding: 10px 10px 10px 18px; border-radius: 999px;
+  background: var(--hunar); color: var(--hunar-ink); box-shadow: 0 12px 40px rgba(0, 0, 0, .35);
+  font-size: 14px; line-height: 1.25;
+}
+.poziv-dno p { margin: 0; flex: 1; min-width: 0; }
+.poziv-dno b { color: #fff; font-weight: 650; }
+.poziv-dno a, .poziv-dno button {
+  flex: none; display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 999px;
+  font: 700 14px/1 inherit; text-decoration: none; cursor: pointer; border: 0;
+}
+.poziv-dno a { background: var(--hunar-accent); color: var(--hunar); }
+.poziv-dno button { background: rgba(255, 255, 255, .1); color: #fff; }
+@media (max-width: 560px) { .poziv-dno p .dug { display: none; } .poziv-dno { padding-left: 14px; } }
+
 /* Panel Hunara */
 dialog.hunar-panel {
   border: 0; padding: 0; border-radius: 20px; width: min(440px, calc(100% - 32px));
@@ -261,9 +279,14 @@ dialog.hunar-panel::backdrop { background: rgba(8, 14, 12, .55); backdrop-filter
 <body>
 <div class="hunar" role="note">
   <div class="omot">
-    <p>Skica sajta za <b id="h-ime">Vašu firmu</b>, napravio <a href="https://hunar.ba" id="h-link">Hunar</a><span class="dug">. Sve se mijenja po Vašoj želji.</span></p>
+    <p id="h-traka">Skica sajta za <b id="h-ime">Vašu firmu</b>, napravio <a href="https://hunar.ba" id="h-link">Hunar</a><span class="dug">. Sve se mijenja po Vašoj želji.</span></p>
     <button type="button" id="h-otvori">Javite se</button>
   </div>
+</div>
+<div class="poziv-dno" role="complementary" aria-label="Javite nam se">
+  <p id="h-dno"><b>Sviđa Vam se?</b><span class="dug"> Skica je besplatna.</span></p>
+  <a id="h-wa-dno" href="https://wa.me/387603000751" target="_blank" rel="noopener">Pišite na WhatsApp</a>
+  <button type="button" id="h-otvori-dno">Drugi kanali</button>
 </div>
 <div id="app">
   <noscript><div class="omot" style="padding:60px 0">Za skicu je potreban JavaScript.</div></noscript>
@@ -273,10 +296,12 @@ dialog.hunar-panel::backdrop { background: rgba(8, 14, 12, .55); backdrop-filter
     <button class="zatvori" type="button" aria-label="Zatvori">×</button>
     <h2 id="h-naslov">Skicu smo napravili za Vas</h2>
     <p id="h-tekst">Ovo je prijedlog kako bi Vaš sajt mogao izgledati. Tekst, boje, usluge i cijene mijenjamo po Vašoj želji, a slike dodajemo Vaše.</p>
-    <p>Skica je besplatna i ne obavezuje Vas ni na šta. Javite nam šta biste promijenili.</p>
+    <p id="h-besplatno">Skica je besplatna i ne obavezuje Vas ni na šta. Javite nam šta biste promijenili.</p>
     <div class="kanali">
       <a id="h-wa" href="https://wa.me/387603000751" target="_blank" rel="noopener">WhatsApp <small>+387 60 300 0751</small></a>
       <a id="h-viber" href="viber://chat?number=%2B387603000751">Viber <small>+387 60 300 0751</small></a>
+      <a id="h-msg" href="https://m.me/hunarweb" target="_blank" rel="noopener">Messenger <small>Hunar</small></a>
+      <a id="h-ig" href="https://ig.me/m/hunarwebstudio" target="_blank" rel="noopener">Instagram <small>@hunarwebstudio</small></a>
       <a id="h-mail" href="mailto:info@hunar.ba">Email <small>info@hunar.ba</small></a>
       <a href="https://hunar.ba" target="_blank" rel="noopener">Ko smo mi <small>hunar.ba</small></a>
     </div>
@@ -538,10 +563,24 @@ dialog.hunar-panel::backdrop { background: rgba(8, 14, 12, .55); backdrop-filter
 
     document.title = ime + (grad ? ' · ' + grad : '')
     document.getElementById('h-ime').textContent = ime
-    var poruka = 'Pozdrav, gledam skicu sajta za ' + ime + '.'
+    var sablon = q.get('sablon') === '1'
+    var poruka = sablon
+      ? 'Pozdrav, gledao sam šablon sajta (' + V.oznaka + ') na hunar.ba. Želim besplatnu skicu po mjeri za ' + (f.ime || 'svoju firmu') + '.'
+      : 'Pozdrav, gledam skicu sajta za ' + ime + '.'
     document.getElementById('h-wa').href = 'https://wa.me/387603000751?text=' + encodeURIComponent(poruka)
+    document.getElementById('h-wa-dno').href = 'https://wa.me/387603000751?text=' + encodeURIComponent(poruka)
+    document.getElementById('h-viber').href = 'viber://chat?number=%2B387603000751'
+    if (sablon) {
+      document.getElementById('h-traka').textContent = ''
+      document.getElementById('h-traka').appendChild(h('span', null, h('b', { text: 'Ovo je šablon' }), ' za ' + V.oznaka.toLowerCase() + '. Skicu sa Vašim podacima pravimo besplatno.'))
+      document.getElementById('h-dno').textContent = ''
+      document.getElementById('h-dno').appendChild(h('span', null, h('b', { text: 'Želite ovo?' }), h('span', { class: 'dug', text: ' Šablon i skica su besplatni.' })))
+      document.getElementById('h-naslov').textContent = 'Šablon i skica po mjeri, oba besplatna'
+      document.getElementById('h-besplatno').textContent = 'Šablon vidite ovdje odmah. Pošaljite nam naziv firme i šta radite pa pravimo skicu sa Vašim podacima, bez obaveze.'
+    }
     document.getElementById('h-mail').href = 'mailto:info@hunar.ba?subject=' + encodeURIComponent('Skica sajta za ' + ime)
-    document.getElementById('h-tekst').textContent = 'Ovo je prijedlog kako bi sajt za ' + ime + ' mogao izgledati. Tekst, boje, usluge i cijene mijenjamo po Vašoj želji, a slike dodajemo Vaše.'
+    if (sablon) document.getElementById('h-tekst').textContent = 'Ovo je šablon za ' + V.oznaka.toLowerCase() + '. Tekst, boje, usluge i cijene prilagodimo Vašoj firmi, a slike dodajemo Vaše.'
+    if (!sablon) document.getElementById('h-tekst').textContent = 'Ovo je prijedlog kako bi sajt za ' + ime + ' mogao izgledati. Tekst, boje, usluge i cijene mijenjamo po Vašoj želji, a slike dodajemo Vaše.'
 
     var mapa = f.adresa ? 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(ime + ', ' + f.adresa + (grad ? ', ' + grad : '')) : null
 
@@ -860,6 +899,13 @@ dialog.hunar-panel::backdrop { background: rgba(8, 14, 12, .55); backdrop-filter
   document.getElementById('h-otvori').addEventListener('click', function () {
     if (panel.showModal) panel.showModal(); else panel.setAttribute('open', '')
     prati('demoskica-hunar', { firma: slug || 'parametri' })
+  })
+  document.getElementById('h-otvori-dno').addEventListener('click', function () {
+    if (panel.showModal) panel.showModal(); else panel.setAttribute('open', '')
+    prati('demoskica-hunar', { firma: slug || 'parametri', izvor: 'dno' })
+  })
+  document.getElementById('h-wa-dno').addEventListener('click', function () {
+    prati('demoskica-kontakt', { firma: slug || 'parametri', kanal: 'WhatsApp dno' })
   })
   panel.querySelector('.zatvori').addEventListener('click', function () { panel.close ? panel.close() : panel.removeAttribute('open') })
   panel.addEventListener('click', function (e) { if (e.target === panel && panel.close) panel.close() })
