@@ -694,3 +694,116 @@
   .h .hero .dugme.zlatno svg:first-child{animation:none}
   .h .hero .petlja.crta path{stroke-dashoffset:0}
 }
+
+/* ===== Smirivanje (11. 12. 2026): jedna naglasna boja, bez gradijent teksta, sjaja, pastela i ukrasa =====
+   Ovaj blok je zadnji i pregazi ranije slojeve ("više boja", "više pokreta", "v7"). */
+.h{--akcent:var(--svijetli)}
+
+/* tekst bez gradijenta */
+.h h1.naslov em,.h h2.n2 span,.h .rizik h2.n2 span{background:none;-webkit-background-clip:border-box;background-clip:border-box;animation:none}
+.h h1.naslov em{color:var(--svijetli);display:inline}
+.h h2.n2 span{color:var(--tise)}
+.h .rizik h2.n2 span{color:#5d7068}
+.h h1.naslov,.h h2.n2,.h .poziv-kutija h2{font-weight:700}
+.h .hero .uvod b{color:var(--tekst)}
+
+/* oznake sa tačkom nisu potrebne: naslov kaže isto */
+.h .sek-zag .oznaka,.h .faq-mreza .oznaka{display:none}
+.h h2.n2{margin-top:0}
+.h .znacka{border:0;padding:0;border-radius:0;color:var(--tise)}
+.h .znacka .tacka{display:none}
+.h .tacka,.h .rizik .tacka{box-shadow:none;animation:none}
+
+/* hero: bez mreže, sjaja i plutanja */
+.h .hero::before,.h .hero::after{display:none}
+.h .hero .scena,.h .hero h1.naslov{translate:none}
+.h .tel-a,.h .tel-b{animation:none;rotate:none}
+.h .tel-a{transform:rotate(-3deg)}.h .tel-b{transform:rotate(2deg)}
+.h .tel-okvir,.h .adresa,.h .kartica-plutaj{box-shadow:none}
+.h .kartica-plutaj{animation:none;backdrop-filter:none;background:var(--pov)}
+.h .adresa{animation:none}
+.h .scena .petlja{animation:none;opacity:.35}
+.h .kuke li{animation:none;border-radius:10px}
+.h .kuke li i{background:var(--svijetli);box-shadow:none;width:8px;height:8px}
+
+/* dugmad: puna boja, bez gradijenta i sjaja */
+.h .dugme{border-radius:10px}
+.h .dugme.zlatno{background:var(--dugme);color:var(--naDugmetu);box-shadow:none}
+.h .dugme.zlatno:hover{background:#5ee0a9;box-shadow:none}
+.h .dugme.zlatno::after{display:none}
+.h .dugme:hover{transform:none}
+.h .dugme.glavno:hover{box-shadow:none}
+.h .tel{border-radius:10px}
+
+/* jedna boja za sve stavke */
+.h :is(.stub,.usluga,.korak,.cinjenice>div,.provjera,.ponuda,.obecanja li,.bransa a):nth-child(n){--b:var(--svijetli)}
+.h .bransa a:nth-child(n) .red>svg{color:var(--svijetli)!important}
+.h .stub .ik{background:rgba(79,214,160,.1);animation:none;border-radius:10px}
+.h .stub:hover .ik{transform:none}
+.h .stub::after,.h .bransa a::before,.h .ponuda::before{display:none}
+.h .stub:hover{background:rgba(244,244,242,.03)}
+.h .korak::before{box-shadow:none;animation:none}
+.h .korak .mono{color:var(--svijetli)}
+.h .bransa a{background:rgba(244,244,242,.025)}
+.h .bransa a:hover .red>svg{transform:none}
+.h .cinjenice>div .v{color:var(--tekst)}
+.h .provjera .ocjena{color:var(--svijetli)}
+
+/* kartice: manji radijus, bez podizanja i sjene */
+.h .stubovi{border-radius:14px}
+.h .usluga,.h .bransa a,.h .gradovi,.h .usluge-jos,.h .jos{border-radius:12px}
+.h .rad,.h .recenzija,.h .provjera{border-radius:14px}
+.h .usluga:hover,.h .rad:hover,.h .recenzija:hover,.h .bransa a:hover{transform:none;box-shadow:none;border-color:var(--linija2)}
+.h .usluga:hover .ik2{animation:none}
+.h .rad:hover .slika img{transform:none}
+.h .rad .slika img{box-shadow:none}
+.h .cip:hover{transform:none}
+.h .usluga:not(:hover),.h .rad,.h .recenzija{border-color:var(--linija)}
+
+/* skice u karticama usluga */
+.h .sk{background:rgba(0,0,0,.14)}
+
+/* "Bez rizika": jedna svijetla površina, bez mrlja */
+.h .rizik .orb{display:none}
+.h .rizik{background:var(--krema)}
+.h .skica-kartica{border-radius:18px;padding:48px;animation:none}
+.h .skica-kartica::before{display:none}
+.h .etiketa{background:rgba(79,214,160,.14);color:var(--svijetli);border-radius:6px}
+.h .kvacice li::before{background-color:var(--svijetli)}
+.h .pretr{transform:none;animation:none;box-shadow:0 0 0 1px rgba(244,244,242,.14);border-radius:12px;background:#fff}
+.h .pretr img{display:block;width:100%;height:auto}
+.h .pretr-traka i,.h .pretr-traka i:nth-child(2),.h .pretr-traka i:nth-child(3){background:#cfd3d0}
+.h .ponuda{border-radius:14px;box-shadow:none}
+.h .ponuda:hover{transform:none;box-shadow:none;border-color:rgba(16,35,28,.25)}
+.h .ik3{background:#e9efec;color:var(--smaragd);border-radius:10px;animation:none}
+.h .ponuda .vise{color:var(--smaragd)}
+.h .niste-sigurni{background:#fff;border:1px solid rgba(16,35,28,.1);border-radius:14px}
+.h .obecanja li{border-radius:14px}
+.h .obecanja b{background:#e9efec;color:var(--smaragd);border-radius:10px}
+
+/* poziv: puna smaragdna površina, bez gradijenta i svjetla */
+.h .poziv-kutija{background:var(--smaragd);background-size:auto;animation:none;border-radius:18px}
+.h .poziv-kutija::before{display:none}
+.h .poziv-kutija .petlja{opacity:.18}
+.h .kanal{border-radius:10px}
+.h .kanal.zlatni{background:var(--tekst);color:var(--naDugmetu);animation:none}
+.h .kanal.zlatni span{color:#4f6159}.h .kanal.zlatni svg{color:var(--smaragd)}
+.h .kanal.bijeli{background:#06140e;color:var(--tekst)}
+.h .kanal.bijeli span{color:var(--tiho)}.h .kanal.bijeli svg{color:var(--svijetli)}
+
+/* skrol: bez promjene boje pozadine i bez razmicanja kartica */
+@supports (animation-timeline:view()){
+  @media (prefers-reduced-motion:no-preference){
+    .h .sek,.h .sek.rizik{animation:none}
+    .h .usluge,.h .radovi,.h .recenzije,.h .koraci,.h .ponude,.h .obecanja,.h .cinjenice,.h .bransa,.h .gradovi{translate:none}
+    .h .stub .ik,.h .stub h3,.h .stub p{translate:none}
+    .h .usluga .ik2,.h .stub .ik,.h .korak .mono,.h .bransa .red>svg,.h .cinjenice .v{filter:none}
+    .h .rad .slika img{animation:none}
+    .h .poziv-kutija{animation:none}
+    .h h2.n2{animation:none}
+    .h .skica-kartica{animation:none}
+    /* otkrivanje: kratko i tiho */
+    @keyframes otkrij{from{opacity:0;transform:translateY(14px)}}
+  }
+}
+@media (max-width:720px){.h .skica-kartica{padding:26px 20px;border-radius:14px}.h .poziv-kutija{border-radius:14px}}
