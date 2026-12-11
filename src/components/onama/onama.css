@@ -16,12 +16,11 @@
 .ir__b2 { display: none !important; }
 .ir__scena { position: relative; margin-top: 40px; }
 .ir__k {
-  position: sticky;
-  top: calc(96px + var(--i) * 18px);
+  position: static;
   display: flex;
   flex-direction: column;
   gap: 6px;
-  margin-bottom: 26vh;
+  margin-bottom: 16px;
   padding: 26px;
   border-radius: 24px;
   background: linear-gradient(160deg, #2e2d29, #1b1b19);

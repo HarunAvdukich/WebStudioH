@@ -145,7 +145,7 @@ export default function Naslovna() {
             <div>
               <span className="znacka mono"><i className="tacka" />Web studio za firme iz <b>cijele BiH</b></span>
               <h1 className="naslov"><span className="red"><span>Vidite svoju stranicu</span></span> <span className="red tise"><span>prije nego <em>išta platite</em>.</span></span></h1>
-              <p className="uvod"><b>Pravimo web stranice i web shopove za firme iz cijele BiH.</b> Upišite naziv firme i odmah vidite kako bi izgledala Vaša stranica. Pravu skicu pošaljemo besplatno, a cijenu dogovaramo tek kad Vam se svidi.</p>
+              <p className="uvod"><b>Izrada web stranica i web shopova za firme iz cijele BiH.</b> Upišite naziv firme i odmah vidite kako bi izgledala Vaša stranica. Pravu skicu pošaljemo besplatno, a cijenu dogovaramo tek kad Vam se svidi.</p>
               <div className="akcije">
                 <a className="dugme zlatno" href="/skica">Besplatna skica Vaše stranice</a>
                 <a className="dugme drugo" href={WA} {...van}><Ik d={WA_IK} />Pišite na WhatsApp</a>
