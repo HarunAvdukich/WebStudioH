@@ -6,6 +6,13 @@
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#0e1a28">
   <meta name="description" content="ARS Group: Stropuva kotlovi na kruto gorivo. Jedno loženje grije do 30 sati, a pelet i ugalj danima. Evropski proizvod, 4 godine garancije.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="ARS Group | Stropuva kotlovi na kruto gorivo">
+  <meta property="og:description" content="Jedno loženje grije do 30 sati. Drvo, briket, pelet i ugalj u istom kotlu, 4 godine garancije.">
+  <meta property="og:image" content="https://hunar.ba/demo-ars-group/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
   <title>ARS Group | Stropuva kotlovi na kruto gorivo</title>
   <link rel="icon" href="./demo-ars-group/logo.webp" type="image/webp">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -83,21 +90,25 @@
           <legend>Šta ložite</legend>
           <label class="gorivo-stavka">
             <input type="radio" name="gorivo" value="drvo" checked>
+            <img class="gorivo-slika" src="./demo-ars-group/g-drvo.webp" alt="" width="48" height="48" loading="lazy">
             <span class="gorivo-naziv">Drvo</span>
             <span class="gorivo-vrijeme">do 30 sati</span>
           </label>
           <label class="gorivo-stavka">
             <input type="radio" name="gorivo" value="briket">
+            <img class="gorivo-slika" src="./demo-ars-group/g-briket.webp" alt="" width="48" height="48" loading="lazy">
             <span class="gorivo-naziv">Briket</span>
             <span class="gorivo-vrijeme">do 4 dana</span>
           </label>
           <label class="gorivo-stavka">
             <input type="radio" name="gorivo" value="pelet">
+            <img class="gorivo-slika" src="./demo-ars-group/g-pelet.webp" alt="" width="48" height="48" loading="lazy">
             <span class="gorivo-naziv">Pelet</span>
             <span class="gorivo-vrijeme">do 4 dana</span>
           </label>
           <label class="gorivo-stavka">
             <input type="radio" name="gorivo" value="ugalj">
+            <img class="gorivo-slika" src="./demo-ars-group/g-ugalj.webp" alt="" width="48" height="48" loading="lazy">
             <span class="gorivo-naziv">Ugalj</span>
             <span class="gorivo-vrijeme">do 7 dana</span>
           </label>
@@ -172,6 +183,7 @@
             <span class="ocitanje-jedinica" data-jedinica>sati</span>
           </div>
           <p class="komora-opis" data-opis>Jedno loženje drvetom, bez dokladanja.</p>
+          <p class="komora-kapacitet" data-kapacitet>U ložište staje: S20U do 50 kg, S40U do 80 kg.</p>
           <button class="ponovi" type="button" data-ponovi>Ponovi ↻</button>
         </div>
       </div>
@@ -292,10 +304,65 @@
       </div>
     </section>
 
+    <figure class="traka-slika traka-soba">
+      <img src="./demo-ars-group/soba.webp" alt="Ilustracija: porodica u toploj dnevnoj sobi, baka pije kafu, djeca se igraju ispod radijatora" width="1536" height="1024" loading="lazy">
+      <p class="traka-natpis">Toplo cijelu noć, bez ustajanja da dokladate.</p>
+      <figcaption>Ilustracija</figcaption>
+    </figure>
+
+    <!-- Radionica -->
+    <section class="radionica" aria-labelledby="radionica-naslov">
+      <div class="okvir radionica-mreza">
+        <figure class="radionica-slika">
+          <img src="./demo-ars-group/stolarija.webp" alt="Ilustracija: stolarska radionica s vrećama piljevine i drvnog otpada i žutim kotlom u kutu" width="1400" height="933" loading="lazy">
+          <figcaption>Ilustracija</figcaption>
+        </figure>
+        <div class="radionica-tekst">
+          <h2 id="radionica-naslov">Imate stolariju ili pilanu?</h2>
+          <p>Piljevina, otpad iz proizvodnje namještaja i drvni ostaci gore u istom kotlu kao i drva. Radionicu grijete onim što Vam ostane, a kupujete manje goriva.</p>
+          <ul class="radionica-lista">
+            <li><strong>320 l</strong> ložište na S40U, do 80 kg drva po loženju</li>
+            <li><strong>do 220 kg</strong> peleta ili uglja u jednom punjenju</li>
+          </ul>
+          <a class="dugme" href="#upit" data-upit-gorivo="Više vrsta">Upit za radionicu <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Koraci -->
+    <section class="koraci" aria-labelledby="koraci-naslov">
+      <div class="okvir koraci-mreza">
+        <h2 id="koraci-naslov">Od poziva do tople kuće.</h2>
+        <ol class="koraci-lista">
+          <li>
+            <figure class="korak-slika"><img src="./demo-ars-group/drva.webp" alt="Ilustracija: složena drva ispod nadstrešnice porodične kuće u kasnu jesen" width="1000" height="667" loading="lazy"></figure>
+            <h3>Javite kuću</h3>
+            <p>Kvadratura, izolacija i gorivo koje imate. Dovoljna je poruka na WhatsApp ili kratak poziv.</p>
+          </li>
+          <li>
+            <figure class="korak-slika"><img src="./demo-ars-group/dostava.webp" alt="Ilustracija: dostava kotla u foliji na paleti ispred kuće" width="1000" height="667" loading="lazy"></figure>
+            <h3>Ponuda i dostava</h3>
+            <p>Model kotla, cijena i rok isporuke, a kotao stiže na Vašu adresu. <span class="prazno">[Rok i način dostave]</span></p>
+          </li>
+          <li>
+            <figure class="korak-slika"><img src="./demo-ars-group/montaza.webp" alt="Ilustracija: dva majstora spajaju cijevi na žuti kotao u podrumu" width="1000" height="667" loading="lazy"></figure>
+            <h3>Kotao se spaja</h3>
+            <p>Povezivanje na radijatore, podno grijanje ili bojler. <span class="prazno">[Montaža koju nudi ARS Group]</span></p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
     <!-- Pitanja -->
     <section class="pitanja" id="pitanja" aria-labelledby="pitanja-naslov">
       <div class="okvir pitanja-mreza">
-        <h2 id="pitanja-naslov">Pitanja prije kupovine.</h2>
+        <div class="pitanja-lijevo">
+          <h2 id="pitanja-naslov">Pitanja prije kupovine.</h2>
+          <figure class="razlozi-slika slika-3x2">
+            <img src="./demo-ars-group/termostat.webp" alt="Ilustracija: ruka podešava sobni termostat na 22 stepena, a u pozadini je topla dnevna soba" width="1000" height="667" loading="lazy">
+            <figcaption>Ilustracija</figcaption>
+          </figure>
+        </div>
         <div class="pitanja-lista">
           <details>
             <summary>Koje gorivo mogu ložiti?</summary>
@@ -304,6 +371,10 @@
           <details>
             <summary>Koliko često se loži?</summary>
             <p>Drvo do 30 sati, briket i pelet do 4 dana, ugalj do 7 dana. U kući od 200&nbsp;m² jedno loženje drvetom traje oko dan u S20U i oko dan i po do dva u S40U.</p>
+          </details>
+          <details>
+            <summary>Šta mi treba prije ugradnje?</summary>
+            <p>Prostor za kotao (visina 2100&nbsp;mm, prečnik 560&nbsp;mm za S20U i 680&nbsp;mm za S40U), dimnjak odgovarajućeg presjeka (ø&nbsp;180&nbsp;mm za S20U, ø&nbsp;200&nbsp;mm za S40U) i priključak na sistem grijanja. Sve to pregledamo zajedno prije isporuke.</p>
           </details>
           <details>
             <summary>Može li zagrijati radijatore, podno grijanje i bojler?</summary>
@@ -370,5 +441,9 @@
       <a href="#vrh">Na vrh <span aria-hidden="true">↑</span></a>
     </div>
   </footer>
+  <div class="traka-poziv" data-traka>
+    <a class="traka-tel" href="tel:+38762749549">Pozovite</a>
+    <a class="traka-wa" href="https://wa.me/38762749549?text=Poštovanje%2C%20zanima%20me%20kotao%20Stropuva." target="_blank" rel="noopener">WhatsApp</a>
+  </div>
 </body>
 </html>
