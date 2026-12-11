@@ -52,8 +52,8 @@ function Sadrzaj({ p }) {
         <div className="galerija">
           <div className="velika-foto" style={{ viewTransitionName: `foto-${p.slug}` }}>
             {p.recolor && sl === 0
-              ? <Platno model={p.slug} boja={stof.hex} alt={`Krevet ${p.ime} u štofu ${stof.ime.toLowerCase()}`} fokus={p.fokus} prioritet />
-              : <img src={slika(glavna)} alt={`${p.ime}: ${p.crta}`} className={p.vrsta === 'madrac' ? 'cijela' : ''} />}
+              ? <Platno model={p.slug} boja={stof.hex} alt={`Krevet ${p.ime} u štofu ${stof.ime.toLowerCase()}`} prioritet />
+              : <img src={slika(glavna)} alt={`${p.ime}: ${p.crta}`} />}
           </div>
           {p.slike.length > 1 && !p.boje && (
             <div className="umanjene" role="group" aria-label="Fotografije">

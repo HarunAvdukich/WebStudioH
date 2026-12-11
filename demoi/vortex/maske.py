@@ -57,7 +57,8 @@ for ime, poligoni in POLIGONI.items():
     mm = np.asarray(m).astype(np.float32) / 255
     L = a @ np.array([0.299, 0.587, 0.114], np.float32)
     lm = float(np.median(L[mm > 0.9]))
-    podaci[ime] = {"w": w, "h": h, "l": round(lm, 3)}
+    ys = [y for p in poligoni for _, y in p]
+    podaci[ime] = {"w": w, "h": h, "l": round(lm, 3), "y0": max(0, min(ys) - 24), "y1": min(h, max(ys) + 72)}
     # isti račun kao u shaderu (src/dijelovi/Platno.jsx)
     cilj = np.array([0x1c, 0x46, 0x60], np.float32) / 255
     omjer = L / lm

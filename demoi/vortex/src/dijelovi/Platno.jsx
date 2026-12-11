@@ -56,12 +56,15 @@ function pripremi(gl) {
   return { u, tekstura }
 }
 
-export default function Platno({ model, boja, alt, fokus = 0.55, prioritet = false, stil }) {
+export default function Platno({ model, boja, alt, prioritet = false }) {
   const ref = useRef(null)
   const gl = useRef(null)
   const stanje = useRef({ stara: null, nova: null, tok: 1, raf: 0 })
   const [spremno, setSpremno] = useState(false)
   const info = MASKE[model]
+  // Okvir nikad nije širi nego što dopušta visina kreveta, pa se uzglavlje i noge ne sijeku.
+  const visina = info.y1 - info.y0
+  const fokus = info.y0 / (info.h - visina)
 
   const crtaj = () => {
     const g = gl.current
@@ -80,7 +83,7 @@ export default function Platno({ model, boja, alt, fokus = 0.55, prioritet = fal
     const om = r > 1 ? [1, 1 / r] : [r, 1]
     ctx.uniform2f(u.uOmjer, om[0], om[1])
     ctx.uniform2f(u.uPomak, (1 - om[0]) * 0.5, (1 - om[1]) * fokus)
-    ctx.uniform2f(u.uIzvor, 0.5, fokus - 0.22)
+    ctx.uniform2f(u.uIzvor, 0.5, info.y0 / info.h + 0.12)
     ctx.uniform1f(u.uLm, info.l)
     ctx.uniform3fv(u.uStara, rgb(s.stara || '#000000'))
     ctx.uniform3fv(u.uNova, rgb(s.nova || '#000000'))
@@ -133,9 +136,11 @@ export default function Platno({ model, boja, alt, fokus = 0.55, prioritet = fal
   }, [boja, spremno])
 
   return (
-    <div className="platno" style={stil}>
-      <img src={slika(model)} alt={alt} width={info.w} height={info.h} style={{ objectPosition: `50% ${fokus * 100}%` }} fetchpriority={prioritet ? 'high' : undefined} />
-      <canvas ref={ref} aria-hidden="true" className={spremno ? 'je' : ''} />
+    <div className="platno-okvir" style={{ '--omjer': info.w / visina }}>
+      <div className="platno">
+        <img src={slika(model)} alt={alt} width={info.w} height={info.h} style={{ objectPosition: `50% ${fokus * 100}%` }} fetchpriority={prioritet ? 'high' : undefined} />
+        <canvas ref={ref} aria-hidden="true" className={spremno ? 'je' : ''} />
+      </div>
     </div>
   )
 }

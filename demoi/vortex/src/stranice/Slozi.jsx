@@ -33,8 +33,8 @@ export default function Slozi() {
     <section className="slozi">
       <div className="pregled">
         {k.recolor
-          ? <Platno model={k.slug} boja={stof.hex} alt={`Krevet ${k.ime} u štofu ${stof.ime.toLowerCase()}`} fokus={k.fokus} prioritet />
-          : <div className="platno"><img src={slika(k.slike[0])} alt={`Krevet ${k.ime}`} /></div>}
+          ? <Platno model={k.slug} boja={stof.hex} alt={`Krevet ${k.ime} u štofu ${stof.ime.toLowerCase()}`} prioritet />
+          : <div className="cijela-slika"><img src={slika(k.slike[0])} alt={`Krevet ${k.ime}`} /></div>}
         <p className="pregled-traka" aria-live="polite">
           <b>{k.ime}</b>
           <span>{brojevi ? `${brojevi[0]}×${brojevi[1]}` : 'mjera?'}</span>

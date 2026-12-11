@@ -21,7 +21,7 @@ function PrviEkran() {
         <Link className="dugme veliko" to={`/slozi?m=${m}&s=${stof.id}`} viewTransition>Složite svoj krevet <Ikona ime="strelica" /></Link>
       </div>
       <figure className="prvi-foto">
-        <Platno model={m} boja={stof.hex} alt={`Krevet ${k.ime} u štofu ${stof.ime.toLowerCase()}`} fokus={k.fokus} prioritet />
+        <Platno model={m} boja={stof.hex} alt={`Krevet ${k.ime} u štofu ${stof.ime.toLowerCase()}`} prioritet />
         <figcaption><Link to={`/proizvod/${m}`} viewTransition>{k.ime}</Link> u štofu <span>{stof.ime.toLowerCase()}</span></figcaption>
       </figure>
       <div className="prvi-modeli" role="group" aria-label="Model na slici">
