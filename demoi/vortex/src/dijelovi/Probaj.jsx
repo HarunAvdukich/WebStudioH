@@ -12,7 +12,7 @@ export function Klizac({ slike, opisi, naziv, klasa = '' }) {
   const n = Math.round(v)
   return (
     <figure className={`klizac ${klasa}`}>
-      <div className="kadrovi">
+      <div className="kadrovi" onClick={() => setV((x) => (Math.round(x) + 1) % slike.length)}>
         {slike.map((s, i) => (
           <img key={s} src={slika(s)} alt={i === n ? opisi[i] : ''} aria-hidden={i !== n} loading="lazy"
             style={{ opacity: i === 0 ? 1 : Math.max(0, Math.min(1, v - (i - 1))) }} />

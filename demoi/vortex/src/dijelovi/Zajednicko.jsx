@@ -14,6 +14,7 @@ const PUTEVI = {
   minus: 'M5 12h14',
   plus: 'M5 12h14M12 5v14',
   kopiraj: 'M9 9h11v11H9zM5 15H4V4h11v1',
+  podijeli: 'M12 16V4M7 9l5-5 5 5M5 14v6h14v-6',
 }
 export const Ikona = ({ ime, v = 20 }) => (
   <svg viewBox="0 0 24 24" width={v} height={v} fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">

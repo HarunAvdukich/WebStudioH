@@ -22,6 +22,7 @@ function Sadrzaj({ p }) {
   const [dim, setDim] = useState(dims.includes('160×200') ? '160×200' : dims[dims.length - 1] || '')
   const [svoja, setSvoja] = useState('')
   const [boja, setBoja] = useState(p.boje?.[0][1] || '')
+  const [pokaziBoju, setPokaziBoju] = useState(false)
   const [mad, setMad] = useState('')
   const [kutije, setKutije] = useState('')
 
@@ -30,12 +31,13 @@ function Sadrzaj({ p }) {
   const greska = poMjeri && svoja !== '' && !svojaOk
   const c = cijena(p, dim)
   const tapacirano = p.vrsta === 'krevet' || p.vrsta === 'fotelja' || p.vrsta === 'tabure'
-  const glavna = p.boje && boja ? `${p.slug === 'lazy-bag' ? 'lazy' : 'puf'}-${p.boje.find(([, n]) => n === boja)[0]}` : p.slike[sl]
+  const slikaBoje = p.boje && `${p.slug === 'lazy-bag' ? 'lazy' : 'puf'}-${p.boje.find(([, n]) => n === boja)[0]}`
+  const glavna = pokaziBoju ? slikaBoje : p.slike[sl]
 
   const uUpit = () => {
     if (poMjeri && !svojaOk) { document.getElementById('svoja')?.focus(); return }
     dodaj({
-      slug: p.slug, ime: p.ime, img: p.boje ? glavna : p.slike[0],
+      slug: p.slug, ime: p.ime, img: slikaBoje || p.slike[0],
       mjera: poMjeri ? `${svojaOk[0]}×${svojaOk[1]} (po mjeri)` : dim || undefined,
       madrac: mad || undefined, boja: boja || undefined,
       stof: tapacirano ? stof.ime : undefined,
@@ -50,15 +52,15 @@ function Sadrzaj({ p }) {
     <>
       <article className="proizvod">
         <div className="galerija">
-          <div className="velika-foto" style={{ viewTransitionName: `foto-${p.slug}` }}>
+          <div className="velika-foto" style={{ viewTransitionName: `foto-${p.slug}`, '--pozadina': p.recolor && sl === 0 ? 'none' : `url(${slika(glavna)})` }}>
             {p.recolor && sl === 0
               ? <Platno model={p.slug} boja={stof.hex} alt={`Krevet ${p.ime} u štofu ${stof.ime.toLowerCase()}`} prioritet />
               : <img src={slika(glavna)} alt={`${p.ime}: ${p.crta}`} />}
           </div>
-          {p.slike.length > 1 && !p.boje && (
+          {p.slike.length > 1 && (
             <div className="umanjene" role="group" aria-label="Fotografije">
               {p.slike.map((s, i) => (
-                <button key={s} type="button" aria-pressed={i === sl} aria-label={`Fotografija ${i + 1}`} onClick={() => setSl(i)}>
+                <button key={s} type="button" aria-pressed={!pokaziBoju && i === sl} aria-label={`Fotografija ${i + 1}`} onClick={() => { setSl(i); setPokaziBoju(false) }}>
                   <img src={slika(s)} alt="" loading="lazy" />
                 </button>
               ))}
@@ -84,7 +86,7 @@ function Sadrzaj({ p }) {
             <div className="izbor">
               <h2>Boja</h2>
               <div className="mjere" role="group" aria-label="Boja">
-                {p.boje.map(([, n]) => <button key={n} type="button" aria-pressed={boja === n} onClick={() => setBoja(n)}>{n}</button>)}
+                {p.boje.map(([, n]) => <button key={n} type="button" aria-pressed={boja === n} onClick={() => { setBoja(n); setPokaziBoju(true) }}>{n}</button>)}
               </div>
             </div>
           )}
