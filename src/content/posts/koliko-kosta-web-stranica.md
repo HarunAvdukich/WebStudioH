@@ -5,7 +5,7 @@ updated: "2026-11-05"
 excerpt: "Cijena web stranice ide od nekoliko stotina do nekoliko hiljada KM. Od čega zavisi, šta se plaća jednom a šta svake godine, i kako izbjeći skrivene troškove."
 ---
 
-Najčešće pitanje koje dobijemo glasi: „Koliko košta web stranica?" Iskren odgovor je: zavisi. Jednostavna prezentacijska stranica i web trgovina sa hiljadama artikala nisu isti posao, kao što ni kuća i garaža nisu ista gradnja.
+Najčešće pitanje koje dobijemo glasi: „Koliko košta web stranica?“ Iskren odgovor je: zavisi. Jednostavna prezentacijska stranica i web trgovina sa hiljadama artikala nisu isti posao, kao što ni kuća i garaža nisu ista gradnja.
 
 Ali to ne znači da cijena mora biti misterija. U nastavku je sve od čega cijena zavisi, šta se plaća jednom, šta svake godine i kako uporediti dvije ponude.
 
@@ -55,7 +55,7 @@ Za prezentacijsku stranicu sa nekoliko stranica i kontakt obrascem ništa od tog
 - **Održavanje.** Ažuriranja, sigurnosne kopije, popravke i manje izmjene.
 - **Licence i dodaci.** Neki dodaci za WordPress i WooCommerce se plaćaju godišnje.
 
-Pitajte za svaku stavku posebno. Ponuda koja kaže samo „izrada stranice" često ne uključuje ništa od ovoga.
+Pitajte za svaku stavku posebno. Ponuda koja kaže samo „izrada stranice“ često ne uključuje ništa od ovoga.
 
 ## Skriveni troškovi na koje treba paziti
 

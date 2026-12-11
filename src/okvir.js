@@ -39,7 +39,7 @@ export const okvir = {
     zadano: 'Pozdrav, zanima me izrada web stranice ili web shopa.',
     gotovo: 'Poruka je kopirana.',
     oznakaReklame: 'Javljam se preko Vaše reklame.',
-    gotovoUput: 'Otvorite razgovor, dugo dodirnite polje za pisanje, pa Zalijepi i pošaljite.',
+    gotovoUput: 'Otvorite razgovor, dugo dodirnite polje za pisanje, pa „Zalijepi“ i pošaljite.',
     pozovite: 'Ili nas pozovite:',
     zatvori: 'Zatvori',
   },

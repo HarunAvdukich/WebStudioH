@@ -33,7 +33,7 @@ export const odmah = {
     { v: 'radnja', ime: 'Radnja, web trgovina' },
     { v: 'usluge', ime: 'Druge usluge' },
   ],
-  dugme: 'Pokaži skicu',
+  dugme: 'Pokažite skicu',
   oznaka: 'Osnovna skica iz šablona',
   cijeli: 'Otvorite preko cijelog ekrana',
   prazno: 'Ovdje se pojavi skica čim upišete naziv firme.',

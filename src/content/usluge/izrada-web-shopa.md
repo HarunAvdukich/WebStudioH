@@ -37,13 +37,13 @@ Za mrt.ba smo napravili trgovinu alata sa temom po mjeri, uvozom od više dobavl
 
 Na cijenu utiču priprema kataloga, filteri, načini plaćanja i dostave te veze sa drugim sistemima. Za razgovor pripremite okviran broj artikala, postojeći OLX ili shop i podatak o tome odakle dobijate cijene i zalihe.
 
-U [cjenovniku web shopa](/cijene) su početni iznosi za osnovni paket i Plus. U ponudi navedemo šta ulazi u izradu, a šta se posebno dogovara za hosting i održavanje. Ako trebate OLX vezu, uvoz ili veleprodaju, [pošaljite nam broj artikala i šta želite povezati](/kontakt).
+U [cjenovniku web shopa](/cijene) su početni iznosi za osnovni paket i Plus. U ponudi navedemo šta ulazi u izradu, a šta se posebno dogovara za hosting i održavanje. Ako Vam treba OLX veza, uvoz ili veleprodaja, [pošaljite nam broj artikala i šta želite povezati](/kontakt).
 
 ## Česta pitanja
 
 ### Može li postojeći web shop dobiti OLX vezu?
 
-Može biti moguće bez nove trgovine. Pošaljite adresu shopa i OLX nalog pa provjerimo tehnologiju, podatke i pristup API-ju. Tek nakon pregleda kažemo šta se može povezati i pod kojim uslovima.
+Često može i bez nove trgovine. Pošaljite adresu shopa i OLX nalog pa provjerimo tehnologiju, podatke i pristup API-ju. Tek nakon pregleda kažemo šta se može povezati i pod kojim uslovima.
 
 ### Može li kupac platiti pouzećem?
 

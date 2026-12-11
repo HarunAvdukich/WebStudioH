@@ -2,7 +2,7 @@
 title: "Šta pripremiti prije izrade web stranice: spisak za firme"
 seoTitle: "Šta pripremiti prije izrade web stranice"
 date: "2026-11-20"
-excerpt: "Tekst, slike, logo, domen i pristupi: šta skupiti prije nego što krene izrada web stranice, da posao ide brže i da stranica ne čeka na Vas."
+excerpt: "Tekst, slike, logo, domena i pristupi: šta skupiti prije nego što krene izrada web stranice, da posao ide brže i da stranica ne čeka na Vas."
 ---
 
 Izrada web stranice rijetko zapne zbog programiranja. Najčešće zapne jer čeka tekst o firmi, slike radnje ili šifru starog hostinga koju niko ne zna gdje je.
@@ -22,7 +22,7 @@ Od odgovora zavisi sve ostalo: šta ide na prvi ekran, koja dugmad su najveća i
 
 ## 2. Tekst o firmi i uslugama
 
-Niko ne zna Vaš posao bolje od Vas. Mi tekst možemo napisati i urediti, ali osnovu trebamo od Vas:
+Niko ne zna Vaš posao bolje od Vas. Mi tekst možemo napisati i urediti, ali osnovu moramo dobiti od Vas:
 
 - **Čime se bavite**, u dvije, tri rečenice, kako biste to rekli kupcu na vratima.
 - **Spisak usluga ili artikala**, sa kratkim opisom svake stavke.
@@ -49,15 +49,15 @@ Ako imate logo, pošaljite ga u najboljem obliku koji imate: vektor (SVG, PDF, A
 
 Ako logo nemate, recite nam. Stranica može krenuti i sa nazivom firme u lijepom slovu, a logo dođe kasnije.
 
-## 5. Domen i hosting
+## 5. Domena i hosting
 
-Domen je adresa stranice, na primjer imefirme.ba. Prije početka provjerite:
+Domena je adresa stranice, na primjer imefirme.ba. Prije početka provjerite:
 
-- **Imate li već domen** i kod koga je registrovan.
-- **Na koga glasi.** Domen treba da bude na firmu ili na vlasnika, a ne na nekoga ko je nekad radio stranicu. Inače svaka izmjena zavisi od te osobe.
+- **Imate li već domenu** i kod koga je registrovan.
+- **Na koga glasi.** Domena treba da bude na firmu ili na vlasnika, a ne na nekoga ko je nekad radio stranicu. Inače svaka izmjena zavisi od te osobe.
 - **Gdje je stari sajt i e-mail**, ako postoje. E-mail na domenu (info@imefirme.ba) ne smije prestati raditi kad se mijenja stranica.
 
-Ako domen još nemate, pomognemo da izaberete i registrujete ga na Vaše ime.
+Ako domenu još nemate, pomognemo Vam da je izaberete i registrujete na Vaše ime.
 
 ## 6. Pristupi
 

@@ -234,7 +234,7 @@ export default function Naslovna() {
 
         <ul className="obecanja">
           <li><b className="mono">24 h</b><div><h3>Odgovor u roku od 24 sata</h3><p>Na svaku poruku odgovorimo najkasnije sutradan.</p></div></li>
-          <li><b className="mono">30</b><div><h3>30 dana podrške poslije predaje</h3><p>Sitne izmjene i pitanja u prvih mjesec dana poslije predaje su uključeni.</p></div></li>
+          <li><b className="mono">30</b><div><h3>30 dana podrške poslije predaje</h3><p>Sitne izmjene i odgovori na pitanja ulaze u cijenu u prvih mjesec dana poslije predaje.</p></div></li>
           <li><b className="mono">0</b><div><h3>Bez skrivenih troškova</h3><p>U ponudi odvojeno stoji izrada, a odvojeno domena, hosting i održavanje.</p></div></li>
         </ul>
       </Sek>
@@ -321,7 +321,7 @@ export default function Naslovna() {
           </article>
         </div>
         <div className="jos">
-          <span><b>I još dosta projekata.</b> Pitajte nas za primjer iz Vaše branše, pokažemo ga u razgovoru.</span>
+          <span><b>I još dosta projekata.</b> Pitajte nas za primjer iz Vaše branše, pa Vam ga pokažemo u razgovoru.</span>
           <a className="dugme drugo" href="/radovi" style={{ height: 46 }}>Svi radovi</a>
         </div>
       </Sek>

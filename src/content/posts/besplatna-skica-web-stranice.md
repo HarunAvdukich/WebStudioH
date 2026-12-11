@@ -5,13 +5,13 @@ date: "2026-12-11"
 excerpt: "Šta je besplatna skica web stranice, po čemu se razlikuje od šablona, šta je dobro pitati prije nego je prihvatite i kako je tražiti u BiH."
 ---
 
-Prije nego platite stranicu, prirodno je da želite vidjeti kako će izgledati. Zato se sve češće nudi besplatna skica. Ovdje je kratko šta to znači i na šta paziti.
+Prije nego što platite stranicu, prirodno je da želite vidjeti kako će izgledati. Zato se sve češće nudi besplatna skica. Ovdje je kratko šta to znači i na šta paziti.
 
 ## Šta je besplatna skica
 
 Skica je prvi pogled na Vašu buduću stranicu: Vaše ime, Vaše usluge, raspored i boje. Ne mora biti gotova, ali treba biti dovoljno stvarna da je otvorite na telefonu i znate da li Vam se sviđa smjer.
 
-Besplatna znači da je ne plaćate i da ne morate ništa potpisati. Ako Vam se ne svidi, ništa ne dugujete.
+Besplatna znači da je ne plaćate i da ne morate ništa potpisati. Ako Vam se ne sviđa, ništa ne dugujete.
 
 ## Skica i šablon nisu isto
 

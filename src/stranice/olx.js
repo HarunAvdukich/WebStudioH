@@ -25,7 +25,7 @@ export const vrh = {
 export const snimak = {
   nad: 'Stvaran snimak, 6. 10. 2026.',
   naslov: '14 sekundi od klika do OLX-a.',
-  uvod: 'Na mrt.ba smo kosilici promijenili cijenu sa 1.399 na 1.400 KM i kliknuli Ažuriraj (6. 10. 2026). Oglas na OLX-u je novu cijenu pokazao 14 sekundi kasnije, bez ijednog klika na OLX-u. Cijenu smo odmah vratili, a OLX ju je pratio za 31 sekundu.',
+  uvod: 'Na mrt.ba smo kosilici promijenili cijenu sa 1.399 na 1.400 KM i kliknuli Ažuriraj (6. 10. 2026). Oglas na OLX-u je novu cijenu pokazao 14 sekundi kasnije, bez ijednog klika na OLX-u. Cijenu smo odmah vratili, a OLX je vraćenu cijenu pokazao za 31 sekundu.',
   video: '/olx/mrt-olx.mp4',
   slika: { src: '/olx/mrt-olx.webp', width: 720, height: 1280 },
   alt: 'Snimak: oglas za kosilicu na OLX-u pokazuje novu cijenu 14 sekundi poslije promjene na mrt.ba',
@@ -60,7 +60,7 @@ export const dobijate = {
     'Novi artikal iz shopa sam ode na OLX, sa kategorijom i atributima.',
     'Promjena cijene, zalihe ili opisa ode i na oglas.',
     'Provjera svakih 15 minuta uhvati izmjene koje bi inače promakle.',
-    'Artikal kojem fali obavezan podatak čeka, umjesto da ode na OLX napamet.',
+    'Artikal kojem nedostaje obavezan podatak čeka, umjesto da ode na OLX napamet.',
     'Kad objavite puno artikala odjednom, objava sama nastavi sljedeći dan, jer OLX prima najviše 350 novih oglasa dnevno.',
   ],
   brojke: [
