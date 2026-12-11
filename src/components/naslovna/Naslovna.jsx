@@ -224,13 +224,11 @@ export default function Naslovna() {
             <span className="ik3"><Ik d="M4 12a8 8 0 1 0 8-8v8z" /></span>
             <h3>30 % na početku, 70 % na kraju</h3>
             <p>Veći dio plaćate tek kad je stranica gotova i kad je vidite uživo.</p>
-            <span className="vise mono">Kako plaćate</span>
           </div>
           <div className="ponuda">
             <span className="ik3"><Ik d="M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h6" /></span>
             <h3>Pisana ponuda, tri paketa</h3>
             <p>Cijena, rok i spisak onoga što dobijate, crno na bijelo. Birate paket koji Vam odgovara.</p>
-            <span className="vise mono">Bez sitnih slova</span>
           </div>
         </div>
 
