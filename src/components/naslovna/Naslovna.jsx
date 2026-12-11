@@ -158,7 +158,7 @@ export default function Naslovna() {
               <p className="biljeska mono">Cijena po dogovoru, tek kad vidite skicu</p>
             </div>
 
-            <div className="scena-su"><SkicaUzivo /></div>
+            <div className="scena-skz"><SkicaUzivo /></div>
           </div>
         </div>
       </section>

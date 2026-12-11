@@ -915,8 +915,8 @@ body:has(.h){background:#131312}
 }
 
 /* Prvi ekran: skica uživo i registar radova (11. 12. 2026) */
-.h .scena-su{align-self:center;max-width:560px;width:100%;justify-self:end}
-.h .hero .scena-su{translate:none}
+.h .scena-skz{align-self:center;max-width:560px;width:100%;justify-self:end}
+.h .hero .scena-skz{translate:none}
 .h .reg{padding:12px 0 88px}
 .h .reg-zag{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:22px}
 .h .reg-zag h2{font-size:clamp(28px,3.2vw,40px);line-height:1.1;font-weight:600;letter-spacing:-.02em;text-wrap:balance}
@@ -938,4 +938,5 @@ body:has(.h){background:#131312}
   .h .reg-lista .reg-s{grid-column:1/-1;order:3}
   .h .reg-lista em{grid-row:1;grid-column:2}
 }
-@media (max-width:1100px){.h .scena-su{justify-self:stretch;max-width:none}}
+@media (max-width:1100px){.h .scena-skz{justify-self:stretch;max-width:none}}
+@media (min-width:1180px) and (max-height:760px){.h .hero{padding-top:24px;padding-bottom:40px}}
