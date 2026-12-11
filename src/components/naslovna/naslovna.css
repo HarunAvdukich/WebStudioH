@@ -895,3 +895,21 @@ body:has(.h){background:#131312}
 .h .nb{white-space:nowrap}
 .page--naslovna .ok-traka{--zelena:#1b1b19;--mint:#f4f1ea;background:rgba(27,27,25,.92)}
 .page--naslovna .ok-traka small i{background:#d8c39a}
+
+/* "Bez rizika": četiri ponude u jednom tamnom bloku, da se odvoje od krem podloge (11. 12. 2026) */
+.h .ponude{gap:0;margin-top:44px;border:0;background:#6b5428;border-radius:20px;padding:12px 8px;box-shadow:0 30px 60px -40px rgba(70,52,20,.6)}
+.h .ponuda,.h .ponuda:hover{color:#f4f1ea;padding:28px 28px 26px;position:relative}
+.h .ponuda::before{display:none}
+.h .ponuda + .ponuda::after{content:"";position:absolute;left:0;top:28px;bottom:28px;width:1px;background:rgba(244,241,234,.28)}
+.h .ponuda h3{color:#f4f1ea}
+.h .ponuda p{color:#efe6d0}
+.h .ponuda .vise{color:#fff;font-family:inherit;font-size:15px;font-weight:600}
+@media (max-width:1100px){
+  .h .ponude{grid-template-columns:repeat(2,1fr)}
+  .h .ponuda + .ponuda::after{display:none}
+  .h .ponuda:nth-child(n+3){border-top:1px solid rgba(244,241,234,.28)}
+}
+@media (max-width:720px){
+  .h .ponude{grid-template-columns:1fr}
+  .h .ponuda:nth-child(n+2){border-top:1px solid rgba(244,241,234,.28)}
+}

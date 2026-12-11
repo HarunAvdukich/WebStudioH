@@ -51,6 +51,7 @@ export const djelatnosti = [
 export const gradovi = sviGradovi.map((g) => ({ ime: g.ime, slug: g.slug, link: putGrada(g) }))
 
 export const pitanja = [
+  { q: 'Mogu li prvo vidjeti skicu, prije nego išta platim?', a: 'Možete. Besplatnu skicu stranice pravimo za svaku firmu iz BiH, prije ponude i prije plaćanja. Pošaljite naziv firme i čime se bavite, a mi Vam pošaljemo link koji otvorite na telefonu. Ako Vam se ne sviđa, ništa ne dugujete.' },
   { q: 'Koliko košta izrada web stranice?', a: 'Zavisi od broja stranica i od toga trebaju li Vam web shop, veza sa OLX-om ili uvoz od dobavljača. Poslije kratkog razgovora šaljemo pisanu ponudu sa cijenom i rokom.' },
   { q: 'Koliko traje izrada?', a: 'Rok pišemo u ponudi i držimo ga. Jednostavna stranica je gotova brže, a web shop sa vezama treba više vremena.' },
   { q: 'Da li je stranica moja?', a: 'Da. Stranica, domena i materijali su Vaši.' },

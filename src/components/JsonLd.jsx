@@ -26,7 +26,7 @@ const organizacija = {
   image: `${SITE_URL}/og/home.jpg`,
   sameAs: profili,
   description:
-    'Hunar je web studio iz Bosne i Hercegovine (hunar.ba, ranije WebStudioH). Pravimo web stranice, web trgovine i sisteme po mjeri: veze sa OLX-om, Ananasom i dobavljačima, zakazivanje termina i B2B portale.',
+    'Hunar je web studio iz Bosne i Hercegovine (hunar.ba, ranije WebStudioH). Svakoj firmi iz BiH besplatno pravimo skicu web stranice prije nego išta plati. Pravimo web stranice, web trgovine i sisteme po mjeri: veze sa OLX-om, Ananasom i dobavljačima, zakazivanje termina i B2B portale.',
   // "hunar" je i riječ (vještina); ovo kaže da je ovdje riječ o firmi.
   disambiguatingDescription: 'Web studio iz Bosne i Hercegovine na adresi hunar.ba.',
   foundingDate: osnovano,
@@ -57,6 +57,7 @@ const organizacija = {
     '@type': 'OfferCatalog',
     name: 'Usluge',
     itemListElement: [
+      ['Besplatna skica web stranice', 'Skica stranice za Vašu firmu, besplatno i bez obaveze, prije nego išta platite.', '/skica'],
       ['Izrada web stranica', 'Prezentacijske stranice za firme, sa kontaktom i po potrebi zakazivanjem termina.', '/izrada-web-stranica'],
       ['Izrada web trgovina', 'WooCommerce trgovine sa katalogom, korpom, naplatom i dostavom.', '/izrada-web-shopa'],
       ['Povezivanje sa OLX-om i Ananasom', 'OLX oglasi i Ananas feed koji se ažuriraju iz trgovine.', '/olx'],

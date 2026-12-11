@@ -55,9 +55,9 @@ export const ui = {
 }
 
 export const seo = {
-  naslov: 'Izrada web stranica i web trgovina u BiH · Hunar',
+  naslov: 'Izrada web stranica u BiH, skica besplatno · Hunar',
   // Počinje imenom, da Google i AI asistenti čitaju Hunar kao firmu (vidi o-hunaru.js).
-  opis: 'Hunar je web studio iz BiH. Pravimo web stranice, web shopove i sisteme po mjeri, povezane sa OLX-om, Ananasom i dobavljačima, i održavamo ih.',
+  opis: 'Hunar je web studio iz BiH. Besplatno napravimo skicu Vaše stranice prije nego išta platite. Pravimo web stranice, web shopove i veze sa OLX-om.',
 }
 
 // Prvi ekran: "Radimo [riječ] za firme u BiH." Riječ se smjenjuje kroz osam usluga
