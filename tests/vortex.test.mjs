@@ -2,7 +2,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync, existsSync, readdirSync } from 'node:fs'
-import { PROIZVODI, KREVETI, MADRACI, NADMADRAC, DIMENZIJE, STOFOVI, cijena, dimenzijeZa, mjera, prostor, porukaUpita, proizvod } from '../demoi/vortex/src/podaci.js'
+import { PROIZVODI, KREVETI, MADRACI, NADMADRAC, DIMENZIJE, STOFOVI, cijena, dimenzijeZa, mjera, prostor, proizvod, ukupno, brojNarudzbe, opisStavke, DOSTAVA } from '../demoi/vortex/src/podaci.js'
 
 const izlaz = new URL('../public/demo-vortex/', import.meta.url)
 const citaj = (p) => readFileSync(new URL(p, izlaz), 'utf8')
@@ -32,15 +32,34 @@ test('slojevi madraca ne prelaze visinu', () => {
   for (const m of MADRACI) assert.ok(m.slojevi.reduce((z, s) => z + s[2], 0) <= m.visina, m.slug)
 })
 
-test('cijene su samo one koje je firma objavila', () => {
+test('objavljene cijene su tačne, ostale su označene kao probne', () => {
   for (const d of DIMENZIJE) assert.ok(NADMADRAC.cijene[d] > 0)
   const diamond = proizvod('diamond')
-  assert.equal(cijena(diamond, '160×200', new Date('2026-12-12T12:00:00')).iznos, 960)
-  assert.equal(cijena(diamond, '160×200', new Date('2026-12-13T12:00:00')).iznos, 1200)
-  assert.equal(cijena(proizvod('king'), '160×200'), null)
+  assert.deepEqual(
+    [cijena(diamond, {}, new Date('2026-12-12T12:00:00')).iznos, cijena(diamond, {}, new Date('2026-12-13T12:00:00')).iznos],
+    [960, 1200],
+  )
+  assert.equal(cijena(diamond, {}, new Date('2026-12-13T12:00:00')).probna, false)
+  assert.equal(cijena(proizvod(NADMADRAC.slug), { dim: '160×200' }).probna, false)
+  assert.equal(cijena(proizvod('king')).probna, true)
+  for (const p of PROIZVODI) {
+    for (const dim of dimenzijeZa(p).length ? [...dimenzijeZa(p), 'po-mjeri'] : [undefined]) {
+      const c = cijena(p, { dim, svoja: [170, 210] })
+      assert.ok(Number.isInteger(c.iznos) && c.iznos > 0, `${p.slug} ${dim}`)
+    }
+  }
 })
 
-test('mjere, soba i poruka upita', () => {
+test('korpa: zbir, dostava i broj narudžbe', () => {
+  const korpa = [{ jed: 950, kol: 2 }, { jed: 90, kol: 1 }]
+  assert.equal(ukupno(korpa, 'dostava'), 1990 + DOSTAVA)
+  assert.equal(ukupno(korpa, 'showroom'), 1990)
+  assert.equal(ukupno([], 'dostava'), 0)
+  assert.equal(brojNarudzbe(new Date('2026-12-11T10:00:00'), 123), 'VX-261211-123')
+  assert.equal(opisStavke({ mjera: '160×200', madrac: 'Royal', stof: 'Petrolej' }), '160×200 · madrac Royal · štof Petrolej')
+})
+
+test('mjere i soba', () => {
   assert.deepEqual(mjera('165 x 210'), [165, 210])
   assert.equal(mjera('1650 x 210'), null)
   assert.equal(mjera('veliki'), null)
@@ -50,7 +69,4 @@ test('mjere, soba i poruka upita', () => {
   assert.equal(p.lijevo, 152)
   assert.equal(p.dno, 148)
   assert.equal(prostor({ s: 150, d: 360 }, [160, 200], 0).stane, false)
-  const poruka = porukaUpita([{ ime: 'Square', kol: 2, mjera: '160×200', stof: 'Petrolej' }], { ime: 'Test' })
-  assert.match(poruka, /1\. Square × 2 \(mjera 160×200, štof Petrolej\)/)
-  assert.match(poruka, /Ime: Test/)
 })

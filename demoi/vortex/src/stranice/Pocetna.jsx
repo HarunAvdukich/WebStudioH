@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import Platno from '../dijelovi/Platno.jsx'
 import { Uzorci, Kartica, Ikona } from '../dijelovi/Zajednicko.jsx'
 import { Klizac, Boje, UMjeri, Nadmadraci } from '../dijelovi/Probaj.jsx'
-import { KREVETI, FOTELJE, LAZY, PUF, FIRMA, proizvod, krevet } from '../podaci.js'
+import { KREVETI, FOTELJE, LAZY, PUF, FIRMA, KM, cijena, proizvod, krevet } from '../podaci.js'
 import { useStanje } from '../stanje.jsx'
 import { slika } from '../slike.js'
 
@@ -13,16 +13,17 @@ function PrviEkran() {
   const { stof } = useStanje()
   const [m, setM] = useState('diamond')
   const k = krevet(m)
+  const c = cijena({ ...k, vrsta: 'krevet' })
   return (
     <section className="prvi">
       <div className="prvi-tekst">
         <h1>Prvo štof.<br />Onda san.</h1>
-        <p>Dodirnite uzorak i krevet na slici mijenja boju. Krojimo ga u svojoj radionici u Tešnju, po Vašoj mjeri.</p>
-        <Link className="dugme veliko" to={`/slozi?m=${m}&s=${stof.id}`} viewTransition>Složite svoj krevet <Ikona ime="strelica" /></Link>
+        <p>Izaberite štof, mjeru i madrac, pa naručite online. Krojimo ga u svojoj radionici u Tešnju.</p>
+        <Link className="dugme veliko" to={`/slozi?m=${m}&s=${stof.id}`} viewTransition>Naručite svoj krevet <Ikona ime="strelica" /></Link>
       </div>
       <figure className="prvi-foto">
         <Platno model={m} boja={stof.hex} alt={`Krevet ${k.ime} u štofu ${stof.ime.toLowerCase()}`} prioritet />
-        <figcaption><Link to={`/proizvod/${m}`} viewTransition>{k.ime}</Link> u štofu <span>{stof.ime.toLowerCase()}</span></figcaption>
+        <figcaption><span><Link to={`/proizvod/${m}`} viewTransition>{k.ime}</Link> <b>{KM(c.iznos)}</b></span><Link className="naruci" to={`/slozi?m=${m}&s=${stof.id}`} viewTransition><Ikona ime="korpa" v={18} />Naruči</Link></figcaption>
       </figure>
       <div className="prvi-modeli" role="group" aria-label="Model na slici">
         {PRVI.map((x) => (
@@ -43,7 +44,7 @@ export default function Pocetna() {
       <section className="odjel" aria-labelledby="h-kreveti">
         <header className="naslov">
           <h2 id="h-kreveti">Kreveti iz naše radionice</h2>
-          <p>Vlastiti dizajn i proizvodnja. Svaki model radimo i po mjeri.</p>
+          <p>Naručite online. Vlastiti dizajn i proizvodnja, svaki model i po mjeri.</p>
         </header>
         <div className="mreza">
           {poredak.map((p, i) => <Kartica key={p.slug} p={p} velika={i < 2} />)}

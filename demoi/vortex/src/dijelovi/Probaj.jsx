@@ -1,7 +1,7 @@
 // Dijelovi koje kupac pipka: otvaranje kutije, razvlačenje fotelje, boje, madraci u mjeri.
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { MADRACI, NADMADRAC, KM, DIMENZIJE } from '../podaci.js'
+import { MADRACI, NADMADRAC, KM, DIMENZIJE, cijena } from '../podaci.js'
 import { useStanje } from '../stanje.jsx'
 import { slika } from '../slike.js'
 import { Ikona } from './Zajednicko.jsx'
@@ -43,6 +43,7 @@ export function Boje({ p, prefiks }) {
   const [b, setB] = useState(p.boje[0][0])
   const { dodaj } = useStanje()
   const ime = p.boje.find(([id]) => id === b)[1]
+  const { iznos } = cijena(p)
   return (
     <div className="boje">
       <Link to={`/proizvod/${p.slug}`} viewTransition className="boje-foto">
@@ -56,8 +57,9 @@ export function Boje({ p, prefiks }) {
           </button>
         ))}
       </div>
-      <button type="button" className="dugme tanko" onClick={() => dodaj({ slug: p.slug, ime: p.ime, boja: ime, img: `${prefiks}-${b}` })}>
-        <Ikona ime="plus" />U upit
+      <p className="cijena"><b>{KM(iznos)}</b> <small>probna cijena</small></p>
+      <button type="button" className="dugme" onClick={() => dodaj({ slug: p.slug, ime: p.ime, boja: ime, img: `${prefiks}-${b}`, jed: iznos, probna: true })}>
+        <Ikona ime="korpa" />U korpu
       </button>
     </div>
   )
@@ -111,8 +113,8 @@ export function Nadmadraci() {
             <button key={x} type="button" aria-pressed={x === d} onClick={() => setD(x)}>{x}<span>{KM(NADMADRAC.cijene[x])}</span></button>
           ))}
         </div>
-        <button type="button" className="dugme" onClick={() => dodaj({ slug: NADMADRAC.slug, ime: NADMADRAC.ime, mjera: d, cijena: NADMADRAC.cijene[d], img: 'nadmadrac' })}>
-          <Ikona ime="plus" />Dodaj {d} za {KM(NADMADRAC.cijene[d])}
+        <button type="button" className="dugme" onClick={() => dodaj({ slug: NADMADRAC.slug, ime: NADMADRAC.ime, mjera: d, jed: NADMADRAC.cijene[d], img: 'nadmadrac' })}>
+          <Ikona ime="korpa" />U korpu: {d} za {KM(NADMADRAC.cijene[d])}
         </button>
       </div>
     </div>

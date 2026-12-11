@@ -1,9 +1,9 @@
 import { useState } from 'react'
-import { Link, useParams } from 'react-router-dom'
+import { Link, useNavigate, useParams } from 'react-router-dom'
 import Platno from '../dijelovi/Platno.jsx'
 import { Uzorci, Cijena, Ikona, Kartica } from '../dijelovi/Zajednicko.jsx'
 import { Klizac } from '../dijelovi/Probaj.jsx'
-import { PROIZVODI, MADRACI, DIMENZIJE, proizvod, dimenzijeZa, cijena, mjera } from '../podaci.js'
+import { PROIZVODI, MADRACI, KM, DOPLATA, proizvod, dimenzijeZa, zadanaMjera, cijena, mjera } from '../podaci.js'
 import { useStanje } from '../stanje.jsx'
 import { slika } from '../slike.js'
 import Nema from './Nema.jsx'
@@ -17,9 +17,10 @@ export default function Proizvod() {
 
 function Sadrzaj({ p }) {
   const { stof, dodaj } = useStanje()
+  const idi = useNavigate()
   const dims = p.vrsta === 'krevet' || p.vrsta === 'madrac' || p.vrsta === 'nadmadrac' ? dimenzijeZa(p) : []
   const [sl, setSl] = useState(0)
-  const [dim, setDim] = useState(dims.includes('160×200') ? '160×200' : dims[dims.length - 1] || '')
+  const [dim, setDim] = useState(dims.length ? zadanaMjera(p) : '')
   const [svoja, setSvoja] = useState('')
   const [boja, setBoja] = useState(p.boje?.[0][1] || '')
   const [pokaziBoju, setPokaziBoju] = useState(false)
@@ -29,21 +30,23 @@ function Sadrzaj({ p }) {
   const poMjeri = dim === 'po-mjeri'
   const svojaOk = mjera(svoja)
   const greska = poMjeri && svoja !== '' && !svojaOk
-  const c = cijena(p, dim)
+  const izbor = { dim: dim || undefined, svoja: svojaOk || undefined, madrac: mad || undefined }
+  const c = cijena(p, izbor)
   const tapacirano = p.vrsta === 'krevet' || p.vrsta === 'fotelja' || p.vrsta === 'tabure'
   const slikaBoje = p.boje && `${p.slug === 'lazy-bag' ? 'lazy' : 'puf'}-${p.boje.find(([, n]) => n === boja)[0]}`
   const glavna = pokaziBoju ? slikaBoje : p.slike[sl]
 
-  const uUpit = () => {
+  const uKorpu = (odmah) => {
     if (poMjeri && !svojaOk) { document.getElementById('svoja')?.focus(); return }
     dodaj({
       slug: p.slug, ime: p.ime, img: slikaBoje || p.slike[0],
       mjera: poMjeri ? `${svojaOk[0]}×${svojaOk[1]} (po mjeri)` : dim || undefined,
-      madrac: mad || undefined, boja: boja || undefined,
+      madrac: MADRACI.find((m) => m.slug === mad)?.ime, boja: boja || undefined,
       stof: tapacirano ? stof.ime : undefined,
       kutije: kutije || undefined,
-      cijena: !mad && !poMjeri ? c?.iznos : undefined,
-    })
+      jed: c.iznos, probna: c.probna,
+    }, { otvori: !odmah })
+    if (odmah) idi('/narudzba', { viewTransition: true })
   }
 
   const slicni = PROIZVODI.filter((x) => x.vrsta === p.vrsta && x.slug !== p.slug).slice(0, 4)
@@ -72,7 +75,12 @@ function Sadrzaj({ p }) {
           <h1>{p.ime}</h1>
           <p className="crta">{p.crta}</p>
           {p.opis && <p>{p.opis}</p>}
-          <Cijena p={p} dimenzija={dim} velika />
+          <Cijena p={p} izbor={izbor} velika />
+          {p.komad && (
+            <p className="komad">{p.komad.tekst}: <b>{KM(p.komad.cijena)}</b>
+              <button type="button" className="veza" onClick={() => dodaj({ slug: p.slug, ime: p.ime, img: p.slike[0], mjera: '120×200', kutije: 'posljednji komad', jed: p.komad.cijena })}>Dodaj ovaj komad</button>
+            </p>
+          )}
 
           {tapacirano && (
             <div className="izbor">
@@ -113,7 +121,7 @@ function Sadrzaj({ p }) {
               <h2>Madrac</h2>
               <select value={mad} onChange={(e) => setMad(e.target.value)} aria-label="Madrac uz krevet">
                 <option value="">Madrac iz ponude modela</option>
-                {MADRACI.map((m) => <option key={m.slug} value={m.ime}>{m.ime}, {m.visina} cm</option>)}
+                {MADRACI.map((m) => <option key={m.slug} value={m.slug}>{m.ime}, {m.visina} cm{DOPLATA[m.slug] ? `, +${KM(DOPLATA[m.slug])}` : ''}</option>)}
               </select>
               {p.kutije && parseInt(dim, 10) >= 140 && (
                 <div className="mjere" role="group" aria-label="Kutije">
@@ -124,8 +132,9 @@ function Sadrzaj({ p }) {
           )}
 
           <div className="radnje">
-            <button type="button" className="dugme veliko" onClick={uUpit}><Ikona ime="plus" />Dodaj u upit</button>
-            {p.vrsta === 'krevet' && <Link className="dugme tanko" to={`/slozi?m=${p.slug}&s=${stof.id}`} viewTransition>Provjerite stane li u sobu</Link>}
+            <button type="button" className="dugme veliko" onClick={() => uKorpu(false)}><Ikona ime="korpa" />Dodaj u korpu</button>
+            <button type="button" className="dugme veliko tanko" onClick={() => uKorpu(true)}>Kupite odmah</button>
+            {p.vrsta === 'krevet' && <Link className="veza" to={`/slozi?m=${p.slug}&s=${stof.id}`} viewTransition>Stane li u moju sobu?</Link>}
           </div>
 
           <h2 className="spec-h">Od čega je</h2>

@@ -1,13 +1,13 @@
 // Mali dijelovi koje koriste sve stranice: ikone, uzorci štofa, cijena, kartica proizvoda.
 import { Link, useViewTransitionState } from 'react-router-dom'
-import { STOFOVI, KM, cijena } from '../podaci.js'
+import { STOFOVI, KM, cijena, zadanaMjera } from '../podaci.js'
 import { useStanje, tinta } from '../stanje.jsx'
 import { slika } from '../slike.js'
 
 const PUTEVI = {
   strelica: 'M4 12h15M13 5l7 7-7 7',
   kvacica: 'M4 12.5l5 5L20 6.5',
-  upit: 'M4 5h16v11H9l-5 4z',
+  korpa: 'M3 4h2.5l2 11h11l2-8H6.3M9.5 20.5a.6.6 0 1 0 0-1.2.6.6 0 0 0 0 1.2M17 20.5a.6.6 0 1 0 0-1.2.6.6 0 0 0 0 1.2',
   telefon: 'M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2C10 21 3 14 3 6a2 2 0 0 1 2-2z',
   meni: 'M4 7h16M4 12h16M4 17h16',
   zatvori: 'M6 6l12 12M18 6L6 18',
@@ -39,16 +39,12 @@ export function Uzorci({ vrijednost, onIzbor, klasa = '', naziv = 'Štof', ime =
   )
 }
 
-export function Cijena({ p, dimenzija, velika }) {
-  const c = cijena(p, dimenzija)
-  if (!c) {
-    if (p.komad) return <p className="cijena"><b>{KM(p.komad.cijena)}</b> <span>{p.komad.tekst}</span></p>
-    if (p.vrsta === 'nadmadrac') return <p className="cijena"><b>od {KM(Math.min(...Object.values(p.cijene)))}</b></p>
-    return <p className="cijena upitna">Cijena na upit</p>
-  }
+export function Cijena({ p, izbor, velika }) {
+  const c = cijena(p, izbor)
   return (
     <p className={`cijena${velika ? ' velika' : ''}`}>
       <b>{KM(c.iznos)}</b> {c.stara && <s><span className="sr">umjesto </span>{KM(c.stara)}</s>} {c.napomena && <span>{c.napomena}</span>}
+      {c.probna && <small>probna cijena</small>}
     </p>
   )
 }
@@ -56,6 +52,9 @@ export function Cijena({ p, dimenzija, velika }) {
 export function Kartica({ p, velika }) {
   const put = `/proizvod/${p.slug}`
   const prelaz = useViewTransitionState(put)
+  const { stof, dodaj } = useStanje()
+  // Bez izbora mjere ili boje ide pravo u korpu; ostalo se bira na stranici proizvoda.
+  const odmah = p.vrsta === 'fotelja' || p.vrsta === 'tabure'
   return (
     <article className={`kartica${velika ? ' velika' : ''}`}>
       <Link to={put} viewTransition>
@@ -67,6 +66,12 @@ export function Kartica({ p, velika }) {
       </Link>
       <p>{p.crta}</p>
       <Cijena p={p} />
+      {(p.vrsta === 'krevet' || p.vrsta === 'madrac') && <span className="za-mjeru">za {zadanaMjera(p)}</span>}
+      {odmah ? (
+        <button type="button" className="dugme kupi" onClick={() => dodaj({ slug: p.slug, ime: p.ime, img: p.slike[0], stof: p.vrsta === 'fotelja' ? stof.ime : undefined, jed: cijena(p).iznos, probna: true })}>
+          <Ikona ime="korpa" v={18} />U korpu
+        </button>
+      ) : <Link className="dugme kupi" to={put} viewTransition><Ikona ime="korpa" v={18} />Naručite</Link>}
     </article>
   )
 }
