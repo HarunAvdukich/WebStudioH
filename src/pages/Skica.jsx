@@ -6,6 +6,8 @@ import { Vrh, DioNaslov, Kvacice, CestaPitanja } from '../components/stranica/di
 import ZavrsniPoziv from '../components/stranica/ZavrsniPoziv.jsx'
 import SkicaOdmah from '../components/skica/SkicaOdmah.jsx'
 import SkicaObrazac from '../components/skica/SkicaObrazac.jsx'
+import PregledAdrese from '../components/skica/PregledAdrese.jsx'
+import { djelatnosti, putDjelatnosti } from '../stranice/djelatnosti.js'
 import * as t from '../stranice/skica.js'
 import '../components/stranica/stranica.css'
 import '../components/olx/olx.css'
@@ -63,6 +65,13 @@ export default function Skica() {
         <div className="st-sirina">
           <DioNaslov nad={t.odmah.nad} naslov={t.odmah.naslov} uvod={t.odmah.uvod} />
           <SkicaOdmah t={t.odmah} sablon={t.sablon} onSkica={naSkicu} />
+        </div>
+      </section>
+
+      <section className="st-dio sk-brzina-dio">
+        <div className="st-sirina">
+          <DioNaslov nad={t.brzina.nad} naslov={t.brzina.naslov} uvod={t.brzina.uvod} />
+          <PregledAdrese />
         </div>
       </section>
 

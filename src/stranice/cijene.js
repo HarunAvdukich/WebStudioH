@@ -83,6 +83,17 @@ export const odrzavanje = {
   mjerac: { vrijednost: 100, opis: 'Lighthouse, računar, početna hunar.ba', datum: 'mjereno 29. 9. 2026', izmjeri: 'https://hunar.ba/' },
 }
 
+export const troskovi = {
+  nad: 'Šta plaćate i kada',
+  naslov: 'Bez iznenađenja poslije izrade.',
+  stavke: [
+    { ime: 'Izrada, jednom', opis: '30 % na početku, 70 % kad je stranica gotova i kad je vidite uživo.' },
+    { ime: 'Domena i hosting, godišnje', opis: 'Iznos stoji u ponudi unaprijed, odvojeno od izrade. Kod paketa Plus je prva godina uključena, zavisno od usluge.' },
+    { ime: 'Održavanje, po želji', opis: 'Ažuriranja, kopije i pomoć. Ugovarate ga ako Vam treba, a ne morate.' },
+    { ime: 'Stranica je Vaša', opis: 'Domena, sadržaj i stranica pripadaju Vama. Ne vežemo Vas za našu platformu.' },
+  ],
+}
+
 export const pitanja = {
   nad: 'Česta pitanja',
   naslov: 'Šta nas najčešće pitate.',

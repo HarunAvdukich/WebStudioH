@@ -4,6 +4,7 @@ import * as oHunaru from './stranice/o-hunaru.js'
 import * as oHunaruEn from './stranice/o-hunaru.en.js'
 import { izrada } from './stranice/izrada.js'
 import { gradovi, putGrada } from './stranice/gradovi.js'
+import { djelatnosti, putDjelatnosti } from './stranice/djelatnosti.js'
 import * as usluge from './stranice/usluge.js'
 import * as uslugeEn from './stranice/usluge.en.js'
 import * as radovi from './stranice/radovi.js'
@@ -31,6 +32,7 @@ export const routes = [
       { path: 'usluge', lazy: () => import('./pages/Usluge.jsx').then(saPodacima({ t: usluge })) },
       ...izrada.map(t => ({ path: t.put.slice(1), lazy: () => import('./pages/Izrada.jsx').then(saPodacima({ t })) })),
       ...gradovi.map(g => ({ path: putGrada(g).slice(1), lazy: () => import('./pages/Grad.jsx').then(saPodacima({ g })) })),
+      ...djelatnosti.map(d => ({ path: putDjelatnosti(d).slice(1), lazy: () => import('./pages/Djelatnost.jsx').then(saPodacima({ d })) })),
       { path: 'en/services', lazy: () => import('./pages/Usluge.jsx').then(saPodacima({ t: uslugeEn })) },
       { path: 'radovi', lazy: () => import('./pages/Radovi.jsx').then(saPodacima({ t: radovi })) },
       { path: 'en/work', lazy: () => import('./pages/Radovi.jsx').then(saPodacima({ t: radoviEn })) },

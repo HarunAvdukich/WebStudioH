@@ -117,3 +117,11 @@
 /* Čitljivost (11. 12. 2026) */
 .rz__oznaka{font-size:14px}
 .rz__koraci li small{font-size:15px}
+
+/* Šta plaćate i kada (11. 12. 2026) */
+.ci-tr { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; margin: 28px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--linija); }
+.ci-tr li { display: grid; gap: 8px; align-content: start; padding: 22px 24px 8px 0; }
+.ci-tr li + li { padding-left: 24px; border-left: 1px solid var(--linija); }
+.ci-tr b { font-size: 19px; font-weight: 600; color: var(--krec); }
+.ci-tr span { font-size: 17px; line-height: 1.6; color: var(--tekst2); }
+@media (max-width: 900px) { .ci-tr { grid-template-columns: 1fr; } .ci-tr li, .ci-tr li + li { padding: 20px 0; border-left: 0; border-bottom: 1px solid var(--linija); } }
