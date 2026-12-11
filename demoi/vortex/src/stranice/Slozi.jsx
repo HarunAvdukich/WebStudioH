@@ -1,10 +1,10 @@
 // "Složite svoj krevet": štof, model, mjera, madrac i provjera stane li u sobu.
 // Izbor je u adresi, pa se link može poslati nekome na mišljenje.
 import { useEffect, useRef, useState } from 'react'
-import { Link, useSearchParams } from 'react-router-dom'
+import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import Platno from '../dijelovi/Platno.jsx'
 import { Uzorci, Ikona } from '../dijelovi/Zajednicko.jsx'
-import { KREVETI, MADRACI, krevet, madrac, dimenzijeZa, mjera, prostor } from '../podaci.js'
+import { KREVETI, MADRACI, KM, DOPLATA, cijena, krevet, madrac, dimenzijeZa, mjera, prostor } from '../podaci.js'
 import { useStanje } from '../stanje.jsx'
 import { slika } from '../slike.js'
 
@@ -20,13 +20,16 @@ export default function Slozi() {
   const md = madrac(q.get('md'))
   const brojevi = poMjeri ? mjera(svoja) : mjera(dim)
   const greska = poMjeri && svoja !== '' && !brojevi
+  const idi = useNavigate()
+  const c = cijena({ ...k, vrsta: 'krevet' }, { dim, svoja: brojevi || undefined, madrac: md?.slug })
 
   const postavi = (kljuc, v) => setQ((p) => { const n = new URLSearchParams(p); if (v) n.set(kljuc, v); else n.delete(kljuc); return n }, { replace: true, preventScrollReset: true })
   useEffect(() => { postavi('s', stof.id) }, [stof.id])
 
-  const uUpit = () => {
+  const uKorpu = (odmah) => {
     if (!brojevi) { document.getElementById('svoja-k')?.focus(); return }
-    dodaj({ slug: k.slug, ime: k.ime, img: k.slike[0], stof: stof.ime, mjera: `${brojevi[0]}×${brojevi[1]}${poMjeri ? ' (po mjeri)' : ''}`, madrac: md?.ime })
+    dodaj({ slug: k.slug, ime: k.ime, img: k.slike[0], stof: stof.ime, mjera: `${brojevi[0]}×${brojevi[1]}${poMjeri ? ' (po mjeri)' : ''}`, madrac: md?.ime, jed: c.iznos, probna: c.probna }, { otvori: !odmah })
+    if (odmah) idi('/narudzba', { viewTransition: true })
   }
 
   return (
@@ -85,7 +88,7 @@ export default function Slozi() {
           <h2 id="k4">4. Madrac</h2>
           <div className="mjere" role="group" aria-label="Madrac">
             <button type="button" aria-pressed={!md} onClick={() => postavi('md', '')}>Uz model</button>
-            {MADRACI.map((x) => <button key={x.slug} type="button" aria-pressed={md?.slug === x.slug} onClick={() => postavi('md', x.slug)}>{x.ime}<span>{x.visina} cm</span></button>)}
+            {MADRACI.map((x) => <button key={x.slug} type="button" aria-pressed={md?.slug === x.slug} onClick={() => postavi('md', x.slug)}>{x.ime}<span>{x.visina} cm{DOPLATA[x.slug] ? `, +${KM(DOPLATA[x.slug])}` : ''}</span></button>)}
           </div>
           {md && <p className="sitno">{md.crta} {md.tvrdoca}. <Link to={`/proizvod/${md.slug}`}>Detalji madraca</Link></p>}
         </section>
@@ -96,8 +99,9 @@ export default function Slozi() {
         </section>
 
         <div className="radnje lijepljivo">
-          <button type="button" className="dugme veliko" onClick={uUpit}><Ikona ime="plus" />Dodaj u upit</button>
-          <Link className="dugme tanko" to="/upit" viewTransition>Pogledajte upit</Link>
+          <p className="cijena" aria-live="polite"><b>{KM(c.iznos)}</b>{c.stara && <s>{KM(c.stara)}</s>}{c.probna && <small>probna cijena</small>}</p>
+          <button type="button" className="dugme" onClick={() => uKorpu(false)}><Ikona ime="korpa" />U korpu</button>
+          <button type="button" className="dugme tanko" onClick={() => uKorpu(true)}>Kupite odmah</button>
         </div>
       </div>
     </section>

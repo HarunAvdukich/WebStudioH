@@ -1,12 +1,13 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link, NavLink, Outlet, ScrollRestoration, useLocation } from 'react-router-dom'
 import { Ikona } from './dijelovi/Zajednicko.jsx'
-import { FIRMA, KATEGORIJE, proizvod } from './podaci.js'
+import Fioka from './dijelovi/Fioka.jsx'
+import { FIRMA, KATEGORIJE, KM, proizvod } from './podaci.js'
 import { useStanje } from './stanje.jsx'
 import { slika } from './slike.js'
 
 function Zaglavlje() {
-  const { broj } = useStanje()
+  const { broj, iznos, setOtvorena } = useStanje()
   const [meni, setMeni] = useState(false)
   const { pathname } = useLocation()
   useEffect(() => { setMeni(false) }, [pathname])
@@ -23,32 +24,10 @@ function Zaglavlje() {
         <NavLink to="/slozi" viewTransition>Složite krevet</NavLink>
         <Link to="/#radionica">Showroom</Link>
       </nav>
-      <NavLink to="/upit" viewTransition className="upit-dugme">
-        <Ikona ime="upit" />Upit <b aria-label={`${broj} stavki`}>{broj}</b>
-      </NavLink>
+      <button type="button" className="korpa-dugme" onClick={() => setOtvorena(true)} aria-haspopup="dialog">
+        <Ikona ime="korpa" /><span>{broj ? KM(iznos) : 'Korpa'}</span> <b aria-label={`${broj} u korpi`}>{broj}</b>
+      </button>
     </header>
-  )
-}
-
-function Dodano() {
-  const { dodano, zatvoriDodano } = useStanje()
-  const t = useRef(0)
-  const naUpitu = useLocation().pathname === '/upit'
-  useEffect(() => {
-    if (!dodano) return undefined
-    t.current = setTimeout(zatvoriDodano, 5000)
-    return () => clearTimeout(t.current)
-  }, [dodano])
-  return (
-    <div className="dodano" role="status">
-      {dodano && !naUpitu && (
-        <div key={dodano.n}>
-          <Ikona ime="kvacica" /><span><b>{dodano.ime}</b> je u upitu.</span>
-          <Link to="/upit" viewTransition onClick={zatvoriDodano}>Pošaljite</Link>
-          <button type="button" onClick={zatvoriDodano} aria-label="Zatvori"><Ikona ime="zatvori" v={16} /></button>
-        </div>
-      )}
-    </div>
   )
 }
 
@@ -65,7 +44,8 @@ function Podnozje() {
       </div>
       <div>
         <p><a href={`mailto:${FIRMA.mail}`}>{FIRMA.mail}</a><br /><a href={FIRMA.facebook} target="_blank" rel="noopener noreferrer">Facebook</a></p>
-        <p className="sitno">Skica web shopa. Izradio <a href="https://hunar.ba" target="_blank" rel="noopener">Hunar</a>. Slike i opisi su iz kataloga 2026 i s Facebooka.</p>
+        <p><Link to="/za-vortex">Za Vortex: pregled narudžbi</Link></p>
+        <p className="sitno">Skica web shopa, probne cijene su označene. Izradio <a href="https://hunar.ba" target="_blank" rel="noopener">Hunar</a>. Slike i opisi su iz kataloga 2026 i s Facebooka.</p>
       </div>
     </footer>
   )
@@ -75,7 +55,7 @@ function naslov(put) {
   const [, dio, id] = put.split('/')
   const ime = dio === 'proizvod' ? proizvod(id)?.ime
     : dio === 'ponuda' ? KATEGORIJE.find((k) => k.id === id)?.ime
-      : { slozi: 'Složite svoj krevet', upit: 'Vaš upit' }[dio]
+      : { slozi: 'Složite svoj krevet', narudzba: 'Online narudžba', potvrda: 'Narudžba primljena', 'za-vortex': 'Narudžbe' }[dio]
   return ime ? `${ime} · VORTEX namještaj` : 'VORTEX namještaj · Kreveti i madraci po mjeri · Tešanj'
 }
 
@@ -91,7 +71,7 @@ export default function App() {
       <Zaglavlje />
       <main id="sadrzaj" tabIndex={-1}><Outlet /></main>
       <Podnozje />
-      <Dodano />
+      <Fioka />
       <ScrollRestoration />
     </>
   )

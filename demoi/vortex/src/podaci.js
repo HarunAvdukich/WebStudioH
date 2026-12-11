@@ -149,14 +149,50 @@ export const KM = (n) => `${n.toLocaleString('de-DE')} KM`
 // Akcija vrijedi do navedenog dana uključivo; poslije se pokazuje samo redovna cijena.
 export const akcijaTraje = (a, danas = new Date()) => danas <= new Date(`${a.do}T23:59:59`)
 
-export function cijena(p, dimenzija, danas = new Date()) {
-  if (p.vrsta === 'nadmadrac') {
-    const c = p.cijene[dimenzija]
-    return c ? { iznos: c } : null
-  }
-  if (p.akcija) return akcijaTraje(p.akcija, danas) ? { iznos: p.akcija.nova, stara: p.akcija.stara, napomena: 'Akcija do 12. 12.' } : { iznos: p.akcija.stara, napomena: 'Redovna cijena' }
-  return null
+// PROBNE cijene (odluka vlasnika Hunara, 11. 12. 2026), dok Vortex ne pošalje cjenovnik.
+// Objavljene su samo: nadmadraci, Diamond (1.200 KM, akcija 960) i Laura posljednji komad.
+const KREVET_160 = { diamond: 1200, butterfly: 1300, king: 1250, castle: 1200, cloud: 1150, aria: 1100, kosmos: 1050, bravo: 990, luna: 990, square: 950, hellena: 950, rino: 890, laura: 800 }
+const POMAK = { '90×200': -300, '120×200': -180, '140×200': -80, '160×200': 0, '180×200': 120, '200×200': 220 }
+const MADRAC_160 = { basic: 250, comfort: 390, royal: 450, prestige: 520, majestic: 690 }
+const FAKTOR = { '90×200': 0.62, '120×200': 0.8, '140×200': 0.9, '160×200': 1, '180×200': 1.15, '200×200': 1.3 }
+export const DOPLATA = { basic: 0, comfort: 90, royal: 150, prestige: 220, majestic: 390 }
+const OSTALO = { relax: 320, cosy: 340, 'lazy-bag': 90, puf: 70, tabure: 50 }
+export const DOSTAVA = 30
+
+const na10 = (n) => Math.round(n / 10) * 10
+
+export const zadanaMjera = (p) => {
+  const d = dimenzijeZa(p)
+  return d.includes('160×200') ? '160×200' : d[d.length - 1]
 }
+
+// izbor: { dim: '160×200' | 'po-mjeri', svoja: [s, d], madrac: slug }
+export function cijena(p, izbor = {}, danas = new Date()) {
+  if (p.vrsta !== 'krevet' && p.vrsta !== 'madrac' && p.vrsta !== 'nadmadrac') return { iznos: OSTALO[p.slug], probna: true }
+  const poMjeri = izbor.dim === 'po-mjeri'
+  // po mjeri: sljedeća veća standardna širina, uz 10% više
+  const dim = poMjeri
+    ? DIMENZIJE.find((d) => parseInt(d, 10) >= (izbor.svoja?.[0] ?? 160)) || '200×200'
+    : izbor.dim || zadanaMjera(p)
+  const vise = poMjeri ? 1.1 : 1
+  if (p.vrsta === 'nadmadrac') return { iznos: p.cijene[dim], probna: false }
+  if (p.vrsta === 'madrac') return { iznos: na10(MADRAC_160[p.slug] * FAKTOR[dim] * vise), probna: true }
+  const doplata = DOPLATA[izbor.madrac] || 0
+  const redovna = na10((KREVET_160[p.slug] + POMAK[dim]) * vise)
+  const probna = !(p.slug === 'diamond' && dim === '160×200' && !doplata && !poMjeri)
+  if (p.akcija && akcijaTraje(p.akcija, danas)) {
+    return { iznos: na10(redovna * (p.akcija.nova / p.akcija.stara)) + doplata, stara: redovna + doplata, napomena: 'Akcija do 12. 12.', probna }
+  }
+  return { iznos: redovna + doplata, probna }
+}
+
+export const zbir = (stavke) => stavke.reduce((z, x) => z + x.jed * x.kol, 0)
+export const ukupno = (stavke, nacin) => zbir(stavke) + (nacin === 'dostava' && stavke.length ? DOSTAVA : 0)
+export const opisStavke = (x) => [x.mjera, x.madrac && `madrac ${x.madrac}`, x.stof && `štof ${x.stof}`, x.boja, x.kutije].filter(Boolean).join(' · ')
+export const brojNarudzbe = (d = new Date(), n = Math.floor(Math.random() * 900) + 100) =>
+  `VX-${String(d.getFullYear()).slice(2)}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}-${n}`
+export const STATUSI = ['Nova', 'Potvrđena', 'U izradi', 'Isporučena']
+export const PLACANJA = { pouzece: 'Pouzećem', racun: 'Uplatom na račun' }
 
 export function dimenzijeZa(p) {
   return DIMENZIJE.filter((d) => {
@@ -182,11 +218,3 @@ export function prostor(soba, dim, pomak) {
   return { sirina, duzina, x, lijevo: x, desno: soba.s - sirina - x, dno: soba.d - duzina, stane: sirina <= soba.s && duzina <= soba.d }
 }
 
-export function porukaUpita(stavke, kupac = {}) {
-  const redovi = stavke.map((x, i) => {
-    const dio = [x.mjera && `mjera ${x.mjera}`, x.madrac && `madrac ${x.madrac}`, x.stof && `štof ${x.stof}`, x.boja && `boja ${x.boja}`, x.kutije && x.kutije].filter(Boolean).join(', ')
-    return `${i + 1}. ${x.ime}${x.kol > 1 ? ` × ${x.kol}` : ''}${dio ? ` (${dio})` : ''}${x.cijena ? `, ${KM(x.cijena)}` : ''}`
-  })
-  const ko = [kupac.ime && `Ime: ${kupac.ime}`, kupac.grad && `Grad: ${kupac.grad}`, kupac.telefon && `Telefon: ${kupac.telefon}`, kupac.napomena && `Napomena: ${kupac.napomena}`].filter(Boolean)
-  return ['Dobar dan, zanima me ponuda:', ...redovi, ...(ko.length ? ['', ...ko] : [])].join('\n')
-}
