@@ -44,7 +44,7 @@ export const radovi = [
       opis: 'Kako smo napravili mrt.ba: trgovina alata sa hiljadama artikala, OLX oglasima koji se sami ažuriraju, uvozom od dobavljača, Ananas feedom i B2B portalom.',
     },
     naslov: 'mrt.ba: hiljade artikala, a OLX se drži ažurnim sam.',
-    uvod: 'Motor Remont Trade prodaje alate, mašine, vrtnu i poljoprivrednu opremu. Trebala im je trgovina koja nosi hiljade artikala od više dobavljača i sama ih drži ažurnim na OLX-u, a da je vlasnik uređuje bez programera.',
+    uvod: `Motor Remont Trade prodaje alate, mašine, vrtnu i poljoprivrednu opremu. Gotovo cijeli katalog povezali smo sa OLX-om. Na dan ${olx.o.datum} imali su ${olx.o.broj} ${olx.aktivni}, a cijene, zalihe i opise uređuju iz web shopa.`,
     napravili: [
       'WooCommerce trgovinu sa temom pisanom samo za mrt.ba',
       'Uvoz kataloga, cijena i zaliha od više dobavljača',

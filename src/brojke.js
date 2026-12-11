@@ -40,7 +40,10 @@ export function katalogMrt(jezik = 'bs') {
 
 export function oglasiMrt(jezik = 'bs') {
   const o = brojka('mrtOlx', jezik)
-  return { o, imenica: jezik === 'en' ? 'OLX listings' : `OLX ${oblik(o.vrijednost, ['oglas', 'oglasa', 'oglasa'])}` }
+  if (jezik === 'en') return { o, imenica: 'OLX listings', aktivni: 'active listings' }
+  const imenica = oblik(o.vrijednost, ['oglas', 'oglasa', 'oglasa'])
+  const pridjev = oblik(o.vrijednost, ['aktivan', 'aktivna', 'aktivnih'])
+  return { o, imenica: `OLX ${imenica}`, aktivni: `${pridjev} ${imenica}` }
 }
 
 export function satoviSmarttime(jezik = 'bs') {
