@@ -23,7 +23,7 @@
    ispuna, pa je znak tačan; --pk-ispuna i --pk-linija mijenjaju kraj (npr. obris sa blagom ispunom).
    Selektor je običan path: [pathLength] Chrome ne poklapa na SVG-u u HTML-u. */
 .pokret [data-pokret='crtaj'].pk-spremno path {
-  stroke: var(--pk-crta, #19b07e);
+  stroke: var(--pk-crta, #d8c39a);
   stroke-width: var(--pk-debljina, 5);
   stroke-dasharray: 1 1;
   stroke-dashoffset: 1;

@@ -14,7 +14,7 @@ export const seo = {
 
 export const vrh = {
   nad: 'Besplatna skica',
-  naslov: 'Pogledajte svoju stranicu prije nego platite išta.',
+  naslov: 'Pogledajte svoju stranicu prije nego što išta platite.',
   uvod: 'Upišite naziv firme, grad i djelatnost, pa odmah dobijete osnovnu skicu. Ako Vam se smjer sviđa, pošaljite kratku formu i napravimo skicu po mjeri Vaše firme, besplatno i bez obaveze.',
   probaj: 'Napravite skicu odmah',
   trazi: 'Tražite skicu po mjeri',

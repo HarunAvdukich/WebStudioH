@@ -24,14 +24,14 @@
   margin-bottom: 26vh;
   padding: 26px;
   border-radius: 24px;
-  background: linear-gradient(160deg, #1b4637, #122f25);
+  background: linear-gradient(160deg, #2e2d29, #1b1b19);
   border: 1px solid var(--linija);
   box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.3);
 }
 .ir__k svg { width: 34px; height: 34px; color: var(--svijetli); }
 .ir__k b { margin-top: 8px; font-size: 24px; letter-spacing: -0.02em; }
 .ir__k small { font-size: 15px; color: var(--siva); }
-.ir__str { align-self: flex-start; margin-top: 12px; padding: 5px 12px; border-radius: 14px; background: rgba(240, 180, 76, 0.14); color: #f3cf8f; font-size: 13px; font-weight: 700; }
+.ir__str { align-self: flex-start; margin-top: 12px; padding: 5px 12px; border-radius: 14px; background: rgba(240, 180, 76, 0.14); color: #d8c39a; font-size: 13px; font-weight: 700; }
 .ir__jedna {
   position: relative;
   display: flex;
@@ -47,7 +47,7 @@
 .ir__jedna b { font-size: clamp(28px, 3vw, 40px); line-height: 1.05; letter-spacing: -0.03em; }
 .ir__jedna p { font-size: 18px; line-height: 1.5; }
 .ir__jedna ul { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 0; padding: 0; list-style: none; }
-.ir__jedna li { padding: 6px 12px; border-radius: 14px; background: rgba(15, 36, 29, 0.08); font-size: 15px; font-weight: 700; opacity: 0.35; transition: opacity 0.4s, background-color 0.4s, color 0.4s; }
+.ir__jedna li { padding: 6px 12px; border-radius: 14px; background: rgba(19, 19, 18, 0.08); font-size: 15px; font-weight: 700; opacity: 0.35; transition: opacity 0.4s, background-color 0.4s, color 0.4s; }
 .ir__jedna li.je-gotovo { opacity: 1; background: var(--smaragd); color: #fff; }
 
 /* ---------- iz jedne ruke: zakačena scena (širok ekran, uz .pokret) ---------- */
@@ -96,8 +96,8 @@
 
 /* ---------- kako radimo ---------- */
 .on-kako__mreza { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
-.on-k { height: 100%; padding: 28px; border-radius: 26px; background: rgba(227, 241, 234, 0.04); border: 1px solid var(--linija); transition: background-color 0.3s, border-color 0.3s; }
-.on-k:hover { background: rgba(227, 241, 234, 0.07); border-color: rgba(227, 241, 234, 0.24); }
+.on-k { height: 100%; padding: 28px; border-radius: 26px; background: rgba(244, 241, 234, 0.04); border: 1px solid var(--linija); transition: background-color 0.3s, border-color 0.3s; }
+.on-k:hover { background: rgba(244, 241, 234, 0.07); border-color: rgba(244, 241, 234, 0.24); }
 .on-k__br { font-size: 14px; font-weight: 800; color: var(--svijetli); }
 .on-k h3 { margin: 18px 0 0; font-size: 24px; line-height: 1.15; }
 .on-k p { margin-top: 10px; font-size: 16px; line-height: 1.55; color: var(--tekst2); }
@@ -108,7 +108,7 @@
 .on-u__red { display: grid; gap: 6px; padding: 20px 0; border-bottom: 1px solid var(--linija); }
 .on-u dt { font-size: 13px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--siva); }
 .on-u dd { margin: 0; max-width: 760px; font-size: clamp(17px, 1.5vw, 20px); line-height: 1.55; color: var(--tekst2); }
-.on-u a { color: var(--krec); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(227, 241, 234, 0.4); transition: text-decoration-color 0.2s; }
+.on-u a { color: var(--krec); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(244, 241, 234, 0.4); transition: text-decoration-color 0.2s; }
 .on-u a:hover { text-decoration-color: currentColor; }
 @media (min-width: 760px) {
   .on-u__red { grid-template-columns: 200px 1fr; gap: 32px; align-items: baseline; padding: 24px 0; }

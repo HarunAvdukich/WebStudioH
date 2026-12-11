@@ -45,14 +45,14 @@
   font-size: 16px;
 }
 .ss__prozor { grid-area: prozor; position: relative; width: 34em; height: 26em; border-radius: 0.9em; overflow: hidden; background: var(--krec); color: var(--zelena); box-shadow: 0 1.9em 4.4em rgba(0, 0, 0, 0.45); }
-.ss__traka { display: flex; align-items: center; gap: 0.4em; height: 1.9em; padding: 0 0.75em; background: #dfe7e3; }
-.ss__traka i { width: 0.5em; height: 0.5em; border-radius: 50%; background: #b9c8c1; }
-.ss__traka span { margin-left: 0.6em; padding: 0.15em 0.7em; border-radius: 0.4em; background: #fff; font-size: 0.7em; color: #56706a; }
+.ss__traka { display: flex; align-items: center; gap: 0.4em; height: 1.9em; padding: 0 0.75em; background: #e6e1d6; }
+.ss__traka i { width: 0.5em; height: 0.5em; border-radius: 50%; background: #c4bfb3; }
+.ss__traka span { margin-left: 0.6em; padding: 0.15em 0.7em; border-radius: 0.4em; background: #fff; font-size: 0.7em; color: #6b665c; }
 .ss__ekran { position: relative; height: 24.1em; padding: 0.75em 1em; }
 .ss__zag { display: flex; align-items: center; gap: 0.9em; height: 1.4em; }
 .ss__logo { width: 3.6em; height: 0.75em; border-radius: 0.4em; background: var(--smaragd); }
 .ss__nav { display: flex; gap: 0.6em; margin-left: auto; }
-.ss__nav i { width: 2.1em; height: 0.45em; border-radius: 0.25em; background: #c9d6cf; }
+.ss__nav i { width: 2.1em; height: 0.45em; border-radius: 0.25em; background: #d8d3c7; }
 .ss__b2b { padding: 0.2em 0.5em; border-radius: 0.4em; background: var(--zelena); color: #fff; }
 .ss__b2b span { display: block; font-size: 0.62em; font-weight: 800; }
 .ss__korpa { position: relative; display: inline-flex; width: 1.15em; height: 1.15em; color: var(--zelena); }
@@ -62,13 +62,13 @@
 .ss__l { display: block; height: 0.8em; border-radius: 0.4em; background: var(--zelena); transform-origin: 0 50%; }
 .ss__l1 { width: 72%; }
 .ss__l2 { width: 48%; }
-.ss__l3 { width: 62%; height: 0.45em; background: #a9bdb4; }
+.ss__l3 { width: 62%; height: 0.45em; background: #b5b0a4; }
 .ss__wa { align-self: flex-start; margin-top: 0.4em; padding: 0.4em 0.75em; border-radius: 0.75em; background: var(--smaragd); color: #fff; transform-origin: 0 50%; }
 .ss__wa span { display: block; font-size: 0.62em; font-weight: 700; }
 .ss__grid { position: absolute; left: 1em; right: 1em; top: 8.4em; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.6em; }
-.ss__art { padding: 0.4em; border-radius: 0.6em; background: #fff; box-shadow: 0 0.25em 0.9em rgba(15, 36, 29, 0.08); }
-.ss__slika { display: block; height: 4em; border-radius: 0.4em; background: linear-gradient(135deg, #dfe7e3, #c9d6cf); }
-.ss__n { display: block; width: 80%; height: 0.4em; margin-top: 0.45em; border-radius: 0.2em; background: #c9d6cf; }
+.ss__art { padding: 0.4em; border-radius: 0.6em; background: #fff; box-shadow: 0 0.25em 0.9em rgba(19, 19, 18, 0.08); }
+.ss__slika { display: block; height: 4em; border-radius: 0.4em; background: linear-gradient(135deg, #e6e1d6, #d8d3c7); }
+.ss__n { display: block; width: 80%; height: 0.4em; margin-top: 0.45em; border-radius: 0.2em; background: #d8d3c7; }
 .ss__cij { display: inline-block; margin-top: 0.35em; padding: 0.05em 0.3em; border-radius: 0.3em; font-size: 0.7em; font-weight: 800; transition: background-color 0.4s, color 0.4s; }
 .ss__cij.je-nova { background: var(--svijetli); color: #fff; }
 .ss__pouzece { position: absolute; left: 1em; top: 15.9em; padding: 0.25em 0.55em; border-radius: 0.5em; background: var(--mint); }
@@ -76,7 +76,7 @@
 .ss__kal { position: absolute; left: 1em; bottom: 0.9em; width: 46%; padding: 0.6em; border-radius: 0.6em; background: var(--zelena); color: var(--krec); }
 .ss__kal b { display: block; font-size: 0.7em; }
 .ss__kal-g { display: grid; grid-template-columns: repeat(7, 1fr); gap: 0.2em; margin-top: 0.4em; }
-.ss__kal-g i { height: 0.62em; border-radius: 0.2em; background: #24453a; transition: background-color 0.3s; }
+.ss__kal-g i { height: 0.62em; border-radius: 0.2em; background: #2e2d29; transition: background-color 0.3s; }
 .ss__kal-g i.je-da { background: var(--svijetli); }
 .ss__kal small { display: block; margin-top: 0.4em; font-size: 0.62em; color: var(--mint); }
 .ss__ai { position: absolute; right: 8.4em; bottom: 1.1em; max-width: 30%; padding: 0.5em 0.7em; border-radius: 0.75em 0.75em 0.15em 0.75em; background: var(--smaragd); color: #fff; transform-origin: 100% 100%; }
@@ -109,16 +109,16 @@
   height: 12.4em;
   padding: 0.9em 0.5em 0.5em;
   border-radius: 1.2em;
-  border: 0.35em solid #1d332b;
+  border: 0.35em solid #2a2926;
   background: var(--krec);
   box-shadow: 0 1.2em 2.6em rgba(0, 0, 0, 0.45);
 }
 .ss-app__zag { display: block; height: 0.9em; border-radius: 0.35em; background: var(--smaragd); }
-.ss-app__k { display: block; height: 3.4em; border-radius: 0.45em; background: linear-gradient(135deg, #dfe7e3, #c9d6cf); }
+.ss-app__k { display: block; height: 3.4em; border-radius: 0.45em; background: linear-gradient(135deg, #e6e1d6, #d8d3c7); }
 .ss-app__ime { margin-top: auto; font-size: 0.62em; font-weight: 800; color: var(--zelena); text-align: center; }
 
 .ss-odr { grid-area: odr; position: relative; display: flex; align-items: center; height: 2.6em; margin-top: 0.9em; padding: 0 1em; border-radius: 0.75em; border: 1px solid var(--linija); overflow: hidden; }
-.ss-odr__pun { position: absolute; inset: 0; background: rgba(25, 176, 126, 0.25); transform-origin: 0 50%; }
+.ss-odr__pun { position: absolute; inset: 0; background: rgba(216, 195, 154, 0.25); transform-origin: 0 50%; }
 .ss-odr__tx { position: relative; font-size: 0.85em; font-weight: 700; color: var(--krec); }
 
 /* mali preglednik uz stepenicu (telefon, ili bez zakačene scene) */
@@ -145,7 +145,7 @@
   gap: 8px;
   padding: 8px 14px;
   border-radius: 20px;
-  background: rgba(10, 26, 21, 0.72);
+  background: rgba(14, 14, 13, 0.72);
   -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
   border: 1px solid var(--linija);
@@ -173,14 +173,14 @@
 @media (min-width: 900px) and (min-height: 820px) and (max-aspect-ratio: 1536/820), (min-width: 2304px) and (min-height: 1230px) {
   .us-korak__lijevo { position: sticky; top: 150px; }
 }
-.us-korak__broj { margin-top: 28px; font-size: clamp(64px, 9vw, 128px); line-height: 0.9; font-weight: 800; letter-spacing: -0.05em; color: transparent; -webkit-text-stroke: 1.5px rgba(227, 241, 234, 0.28); }
+.us-korak__broj { margin-top: 28px; font-size: clamp(64px, 9vw, 128px); line-height: 0.9; font-weight: 800; letter-spacing: -0.05em; color: transparent; -webkit-text-stroke: 1.5px rgba(244, 241, 234, 0.28); }
 .us-korak .st-nad { margin-top: 18px; color: var(--svijetli); }
 .us-korak .st-h2 { font-size: clamp(30px, 3.8vw, 52px); }
 .us-korak .st-uvod { font-size: 18px; }
 .us-pitaj { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
 .us-korak__desno { display: flex; flex-direction: column; gap: 44px; padding-top: 8px; }
 .us-korak__desno .kv li { font-size: 18px; }
-.us-igra { padding: clamp(22px, 3vw, 32px); border-radius: 28px; background: rgba(227, 241, 234, 0.04); border: 1px solid var(--linija); }
+.us-igra { padding: clamp(22px, 3vw, 32px); border-radius: 28px; background: rgba(244, 241, 234, 0.04); border: 1px solid var(--linija); }
 .us-igra__naslov { margin: 8px 0 22px; font-size: clamp(22px, 2.2vw, 28px); line-height: 1.15; font-weight: 700; }
 .us-igra__napomena { margin-top: 18px !important; font-size: 13px; line-height: 1.5; color: var(--siva); }
 .us-odrzavanje__desno { align-items: flex-start; }

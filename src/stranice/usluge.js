@@ -23,7 +23,7 @@ export const vrh = {
     rijeci: ['web stranice', 'web shopove', 'mobilne aplikacije', 'SEO optimizaciju', 'online rezervacije', 'AI chatbotove', 'redizajn stranica', 'održavanje i hosting'],
     poslije: '.',
   },
-  uvod: 'Radnji koja tek hoće sajt treba nešto drugo nego firmi kojoj treba sistem. Zato usluge idu stepenicama: krenite od one koja Vam treba danas, a sljedeću dodajte kad posao poraste.',
+  uvod: 'Mala radnja i firma sa velikim sistemom ne trebaju isto. Zato usluge idu redom: počnite od one koja Vam treba danas, a sljedeću dodajte kad posao poraste.',
 }
 
 // "Pitajte za ovo": WhatsApp poruka sa imenom usluge.
@@ -37,7 +37,7 @@ export const stepenice = [
     id: 'stranica',
     oznaka: 'Web stranica',
     ime: 'Web stranica i redizajn',
-    naslov: 'Da Vas kupci nađu i shvate za pola minute.',
+    naslov: 'Stranica na kojoj kupac za pola minute shvati šta radite.',
     opis: 'Za firme, radnje i udruženja kojima treba uredna i brza stranica, ili nova umjesto stare.',
     stavke: [
       'Dizajn po mjeri Vaše firme, ne iz šablona',
@@ -55,8 +55,8 @@ export const stepenice = [
     id: 'shop',
     oznaka: 'Web shop',
     ime: 'Web shop',
-    naslov: 'Radnja koja je otvorena i kad ste Vi zatvorili.',
-    opis: 'Za prodavnice koje hoće prodavati i preko interneta, ozbiljno i bez komplikacija.',
+    naslov: 'Prodajete i kad je radnja zatvorena.',
+    opis: 'Za prodavnice koje hoće prodavati i preko interneta, bez komplikacija.',
     stavke: [
       'Katalog sa kategorijama, filterima i pretragom',
       'Korpa koja radi na telefonu',
@@ -71,8 +71,8 @@ export const stepenice = [
     id: 'seo',
     oznaka: 'SEO i veze',
     ime: 'SEO i veze sa bh. tržištem',
-    naslov: 'Manje kucanja, više vremena za kupce.',
-    opis: 'Da Vas nađu na Googleu, a artikli sami stignu na OLX i Ananas. Veze pravljene baš za bh. tržište.',
+    naslov: 'Artikal unesete jednom, a pojavi se svugdje.',
+    opis: 'Da Vas kupci nađu na Googleu, a da artikli sami stignu na OLX i Ananas. Sve je prilagođeno bh. tržištu.',
     stavke: [
       'SEO optimizacija: brzina, naslovi i opisi, strukturirani podaci i Google Search Console',
       'Artikli se sami objavljuju i ažuriraju na OLX-u kad promijenite cijenu ili zalihu',
@@ -87,8 +87,8 @@ export const stepenice = [
     id: 'sistemi',
     oznaka: 'Sistemi',
     ime: 'Sistemi i aplikacije',
-    naslov: 'Kad Vam treba više od trgovine.',
-    opis: 'Za firme koje hoće da im web radi dio posla.',
+    naslov: 'Kad Vam treba više od web shopa.',
+    opis: 'Za firme koje hoće da im internet radi dio posla umjesto njih.',
     stavke: [
       'Online rezervacije: kupac sam bira uslugu i vrijeme (primjer: smarttime.ba)',
       'AI chatbot na stranici (primjer: asistent Kobi na mrt.ba)',
@@ -109,7 +109,7 @@ export const odrzavanje = {
   oznaka: 'Održavanje',
   ime: 'Održavanje i hosting',
   nad: 'Uvijek uz stranicu',
-  naslov: 'Stranica je gotova tek kad radi i sutra.',
+  naslov: 'Stranica mora raditi i za godinu dana.',
   stavke: [
     'Hosting, domena i poslovni mail',
     'Ažuriranja i redovne sigurnosne kopije',
@@ -152,7 +152,7 @@ export const trake = [
 export const igre = {
   olx: {
     nad: 'Probajte sami',
-    naslov: 'Promijenite cijenu, a oglas se ažurira sam.',
+    naslov: 'Promijenite cijenu, a OLX oglas se ažurira sam.',
     trgovina: 'Vaša trgovina',
     oglas: 'Oglas na OLX-u',
     artikal: 'Kosilica, 46 cm',
@@ -181,7 +181,7 @@ export const igre = {
 
 export const vodic = {
   nad: 'Vodič',
-  naslov: 'Ne znate koja Vam stepenica treba?',
+  naslov: 'Ne znate odakle da krenete?',
   uvod: 'Dva pitanja, pa Vam kažemo odakle da krenete.',
   prvo: {
     pitanje: 'Šta prodajete?',
@@ -219,8 +219,8 @@ export const vodic = {
 
 export const poziv = {
   nad: 'Pišite nam',
-  naslov: 'Opišite posao u dvije rečenice.',
-  opis: 'A mi predložimo odakle da krenete. Odgovaramo lično.',
+  naslov: 'Opišite čime se bavite u dvije rečenice.',
+  opis: 'Mi predložimo odakle da krenete. Odgovaramo lično.',
   dugme: 'Pišite nam na WhatsApp',
   ili: 'ili nazovite',
 }
