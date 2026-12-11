@@ -94,3 +94,9 @@
   from = "/demo-masterfitness/*"
   to = "/demo-masterfitness/index.html"
   status = 200
+
+# Isto za skicu web shopa Vortex namještaj (Tešanj): demoi/vortex.
+[[redirects]]
+  from = "/demo-vortex/*"
+  to = "/demo-vortex/index.html"
+  status = 200
