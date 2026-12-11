@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, Outlet, ScrollRestoration, useLocation } from 'react-router-dom'
 import { Ikona } from './dijelovi/Zajednicko.jsx'
-import { FIRMA, KATEGORIJE } from './podaci.js'
+import { FIRMA, KATEGORIJE, proizvod } from './podaci.js'
 import { useStanje } from './stanje.jsx'
 import { slika } from './slike.js'
 
@@ -71,8 +71,17 @@ function Podnozje() {
   )
 }
 
+function naslov(put) {
+  const [, dio, id] = put.split('/')
+  const ime = dio === 'proizvod' ? proizvod(id)?.ime
+    : dio === 'ponuda' ? KATEGORIJE.find((k) => k.id === id)?.ime
+      : { slozi: 'Složite svoj krevet', upit: 'Vaš upit' }[dio]
+  return ime ? `${ime} · VORTEX namještaj` : 'VORTEX namještaj · Kreveti i madraci po mjeri · Tešanj'
+}
+
 export default function App() {
   const { pathname, hash } = useLocation()
+  useEffect(() => { document.title = naslov(pathname) }, [pathname])
   useEffect(() => {
     if (hash) requestAnimationFrame(() => document.getElementById(hash.slice(1))?.scrollIntoView())
   }, [pathname, hash])

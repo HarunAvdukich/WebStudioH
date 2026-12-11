@@ -2,7 +2,7 @@
 Materijal je u Documents/Hunar/klijenti/vortex (katalog/orig/kNN.jpg, facebook/fNN.jpg, logo.jpg).
 """
 import sys, pathlib
-from PIL import Image
+from PIL import Image, ImageFilter
 import numpy as np
 
 M = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else r"C:\Users\h4r4p\Documents\Hunar\klijenti\vortex")
@@ -14,6 +14,10 @@ def izvor(ime):
     return Image.open(p).convert("RGB")
 
 def spremi(ime, im, maks=1200, q=82):
+    if ime == "majestic-presjek":  # ostatak naslova iz kataloga u uglu
+        im.paste(im.getpixel((60, 4)), (0, 0, 44, 22))
+    if max(im.size) < 400:  # mali isječci iz kataloga: uvećaj i blago izoštri
+        im = im.resize((im.width * 2, im.height * 2), Image.LANCZOS).filter(ImageFilter.UnsharpMask(1.6, 60, 2))
     if max(im.size) > maks:
         im.thumbnail((maks, maks), Image.LANCZOS)
     im.save(OUT / f"{ime}.webp", "WEBP", quality=q, method=6)

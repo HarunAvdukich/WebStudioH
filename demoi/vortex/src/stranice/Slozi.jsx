@@ -41,6 +41,7 @@ export default function Slozi() {
           <span>{stof.ime}</span>
           {md && <span>{md.ime}</span>}
           {!k.recolor && <em>Za ovaj model boju na slici ne mijenjamo.</em>}
+          <Podijeli ime={k.ime} />
         </p>
       </div>
 
@@ -100,6 +101,26 @@ export default function Slozi() {
         </div>
       </div>
     </section>
+  )
+}
+
+// Cijeli izbor je u adresi: kupac ga pošalje ukućanima ili nama.
+function Podijeli({ ime }) {
+  const [poruka, setPoruka] = useState('')
+  const javi = (t) => { setPoruka(t); setTimeout(() => setPoruka(''), 2500) }
+  const klik = async () => {
+    const url = location.href
+    try {
+      if (navigator.share && matchMedia('(pointer: coarse)').matches) await navigator.share({ title: `Vortex krevet ${ime}`, url })
+      else { await navigator.clipboard.writeText(url); javi('Link kopiran') }
+    } catch (e) {
+      if (e?.name !== 'AbortError') javi('Kopirajte adresu') // AbortError: kupac je odustao
+    }
+  }
+  return (
+    <button type="button" className="podijeli" onClick={klik}>
+      <Ikona ime={poruka === 'Link kopiran' ? 'kvacica' : 'podijeli'} v={18} /><span role="status">{poruka || 'Podijelite'}</span>
+    </button>
   )
 }
 
