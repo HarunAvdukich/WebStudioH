@@ -6,6 +6,18 @@
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
 
+  /* ---------- Na vrh: logo, "Na vrh" i osvježavanje ---------- */
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+  window.scrollTo(0, 0);
+  $$('a[href="#vrh"]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+      window.scrollTo({ top: 0, behavior: smanjeno ? 'auto' : 'smooth' });
+    });
+  });
+
   /* ---------- Gorenje ---------- */
   var komora = $('[data-komora]');
   if (komora) {
