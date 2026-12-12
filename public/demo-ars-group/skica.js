@@ -10,10 +10,10 @@
   var komora = $('[data-komora]');
   if (komora) {
     var GORIVA = {
-      drvo:   { uzorak: 'drvo',   ukupno: 30, jedinica: 'sati', opis: 'Jedno loženje drvetom, bez dokladanja.', kap: 'S20U do 50 kg, S40U do 80 kg' },
-      briket: { uzorak: 'briket', ukupno: 48, jedinica: 'sati', opis: 'Briket od piljevine ili treseta gori sporo i ravnomjerno.', kap: 'S20U do 60 kg, S40U do 100 kg' },
-      pelet:  { uzorak: 'pelet',  ukupno: 48, jedinica: 'sati', opis: 'Pelet u istom kotlu, uz preklopnik zraka na univerzalnom modelu.', kap: 'S20U do 130 kg, S40U do 220 kg' },
-      ugalj:  { uzorak: 'ugalj',  ukupno: 7,  jedinica: 'dana', opis: 'Ugalj drži najduže: cijela sedmica na jedno punjenje.', kap: 'S20U do 130 kg, S40U do 220 kg' }
+      drvo:   { uzorak: 'drvo',   ukupno: 30, jedinica: 'sati', opis: 'Jedno loženje drvetom, bez dokladanja.', kap: 'S20U do 50 kg, S30U do 65 kg, S40U do 80 kg' },
+      briket: { uzorak: 'briket', ukupno: 48, jedinica: 'sati', opis: 'Briket od piljevine ili treseta gori sporo i ravnomjerno.', kap: 'S20U do 60 kg, S30U do 80 kg, S40U do 100 kg' },
+      pelet:  { uzorak: 'pelet',  ukupno: 48, jedinica: 'sati', opis: 'Pelet u istom kotlu, uz preklopnik zraka na univerzalnom modelu.', kap: 'S20U do 130 kg, S30U do 180 kg, S40U do 220 kg' },
+      ugalj:  { uzorak: 'ugalj',  ukupno: 7,  jedinica: 'dana', opis: 'Ugalj drži najduže: cijela sedmica na jedno punjenje.', kap: 'S20U do 130 kg, S30U do 180 kg, S40U do 220 kg' }
     };
     var VISINA = 328, TRAJANJE = 4600;
     var gorivo = $('[data-gorivo]', komora), plamen = $('[data-plamen]', komora);
@@ -65,22 +65,27 @@
   var skala = $('[data-skala]');
   var m2 = $('#m2');
   var forma = $('[data-forma]');
-  var preMod = { naziv: 'Stropuva S20U', model: 'Pomozite mi da izaberem' };
+  var NEJASNO = 'Pomozite mi da izaberem';
+  var preMod = { naziv: 'Stropuva S20U', model: NEJASNO };
   if (skala && m2) {
     var izlaz = $('#m2-izlaz'), pModel = $('[data-pre-model]'), pTekst = $('[data-pre-tekst]'), pVeza = $('[data-pre-veza]');
-    var s20 = $('.skala-s20', skala), s40 = $('.skala-s40', skala);
+    var s20 = $('.skala-s20', skala), s30 = $('.skala-s30', skala), s40 = $('.skala-s40', skala);
     var MIN = +m2.min, MAX = +m2.max;
 
     function izracun(v) {
-      if (v < 100) return { naziv: 'Pozovite nas', model: 'Pomozite mi da izaberem', a: 0, b: 0,
-        tekst: 'Za površine ispod 100 m² savjetujemo se prije izbora, jer univerzalni modeli S20U i S40U počinju od 100 m².' };
-      if (v < 200) return { naziv: 'Stropuva S20U', model: 'S20U', a: 1, b: 0,
+      if (v < 100) return { naziv: 'Pozovite nas', model: NEJASNO,
+        tekst: 'Za površine ispod 100 m² savjetujemo se prije izbora, jer univerzalni modeli S20U, S30U i S40U počinju od 100 m².' };
+      if (v < 150) return { naziv: 'Stropuva S20U', model: 'S20U',
         tekst: 'Odgovara za kuće i objekte od 100 do 250 m². Ložište od 230 l, do 50 kg drva po loženju, a pelet i ugalj drže i do nekoliko dana.' };
-      if (v <= 250) return { naziv: 'S20U ili S40U', model: 'Pomozite mi da izaberem', a: 1, b: 1,
-        tekst: 'Oba modela odgovaraju. S40U ima veće ložište i duže loženje: u kući od 200 m² oko 35 do 40 sati drvetom, naspram 20 do 24 sata u S20U. Izbor zavisi od izolacije kuće i koliko često želite ložiti.' };
-      if (v <= 400) return { naziv: 'Stropuva S40U', model: 'S40U', a: 0, b: 1,
+      if (v <= 200) return { naziv: 'S20U ili S30U', model: NEJASNO,
+        tekst: 'Oba modela odgovaraju. S30U ima veće ložište (295 l) i do 65 kg drva po loženju, a S20U je dovoljan za manju ili dobro izolovanu kuću.' };
+      if (v <= 250) return { naziv: 'Stropuva S30U', model: 'S30U',
+        tekst: 'Odgovara za kuće i objekte od 150 do 300 m². Ložište od 295 l i do 65 kg drva po loženju. S20U je ovdje na gornjoj granici, a S40U daje dodatnu rezervu.' };
+      if (v <= 300) return { naziv: 'S30U ili S40U', model: NEJASNO,
+        tekst: 'Oba modela odgovaraju. S40U ima veće ložište (320 l) i do 80 kg drva po loženju, pa se rjeđe loži. Izbor zavisi od izolacije kuće.' };
+      if (v <= 400) return { naziv: 'Stropuva S40U', model: 'S40U',
         tekst: 'Odgovara za kuće i objekte od 200 do 400 m². Ložište od 320 l i do 80 kg drva po loženju.' };
-      return { naziv: 'Pozovite nas', model: 'Pomozite mi da izaberem', a: 0, b: 0,
+      return { naziv: 'Pozovite nas', model: NEJASNO,
         tekst: 'Za površine preko 400 m² razgovaramo o većem kotlu ili o dva kotla.' };
     }
     function osvjezi() {
@@ -88,8 +93,10 @@
       skala.style.setProperty('--p', p.toFixed(4));
       izlaz.textContent = v;
       pModel.textContent = r.naziv; pTekst.textContent = r.tekst;
-      s20.classList.toggle('je-aktivan', !!r.a); s40.classList.toggle('je-aktivan', !!r.b);
-      pVeza.firstChild.textContent = r.naziv === 'Pozovite nas' ? 'Pošaljite upit ' : 'Pošaljite upit za ' + (r.model === 'Pomozite mi da izaberem' ? 'oba modela ' : r.model + ' ');
+      s20.classList.toggle('je-aktivan', v >= 100 && v <= 250);
+      s30.classList.toggle('je-aktivan', v >= 150 && v <= 300);
+      s40.classList.toggle('je-aktivan', v >= 200 && v <= 400);
+      pVeza.firstChild.textContent = r.naziv === 'Pozovite nas' ? 'Pošaljite upit ' : 'Pošaljite upit za ' + (r.model === NEJASNO ? 'oba modela ' : r.model + ' ');
       preMod = r;
     }
     m2.addEventListener('input', osvjezi);
@@ -99,6 +106,34 @@
       $('#f-m2').value = m2.value;
       $('#f-model').value = preMod.model;
     });
+  }
+
+  /* ---------- Godišnja potreba za gorivom ---------- */
+  var ust = $('[data-ustede]');
+  if (ust && m2) {
+    var GOR = [{ k: 'drvo', h: 4.0 }, { k: 'briket', h: 4.7 }, { k: 'pelet', h: 4.8 }, { k: 'ugalj', h: 5.0 }];
+    var izol = $('#u-izol'), ukm2 = $('[data-u-m2]', ust), zbir = $('[data-u-zbir]', ust);
+    var fmt = function (n, d) { return n.toLocaleString('de-DE', { maximumFractionDigits: d || 0 }); };
+    var racun = function () {
+      var kwh = +m2.value * +izol.value, najm = Infinity, naj = null;
+      ukm2.textContent = m2.value;
+      GOR.forEach(function (g) {
+        var red = $('[data-u-red="' + g.k + '"]', ust), cij = +$('input', red).value || 0;
+        var t = kwh / (0.85 * g.h) / 1000, trosak = t * cij;
+        $('[data-u-t]', red).textContent = fmt(t, 1) + ' t';
+        $('[data-u-km]', red).textContent = cij ? fmt(Math.round(trosak / 10) * 10) + ' KM' : 'upišite cijenu';
+        red.classList.remove('najpovoljnije');
+        if (cij && trosak < najm) { najm = trosak; naj = red; }
+      });
+      if (naj) {
+        naj.classList.add('najpovoljnije');
+        zbir.textContent = 'Najpovoljnije uz ove cijene: ' + naj.getAttribute('data-naziv') + ', oko ' + fmt(Math.round(najm / 10) * 10) + ' KM za zimu.';
+      } else { zbir.textContent = ''; }
+    };
+    m2.addEventListener('input', racun);
+    izol.addEventListener('change', racun);
+    $$('input', ust).forEach(function (i) { i.addEventListener('input', racun); });
+    racun();
   }
 
   $$('[data-upit-gorivo]').forEach(function (a) {
@@ -128,7 +163,8 @@
       }
       tel.removeAttribute('aria-invalid'); greska.hidden = true;
       var ime = $('#f-ime').value.trim(), kv = $('#f-m2').value.trim(), g = $('#f-gorivo').value, mod = $('#f-model').value;
-      var tekst = 'Poštovanje, zanima me kotao Stropuva' + (mod.indexOf('S') === 0 ? ' ' + mod : '') + '.' +
+      var poziv = e.submitter && e.submitter.getAttribute('data-nacin') === 'poziv';
+      var tekst = (poziv ? 'Poštovanje, molim Vas da me nazovete. Zanima me kotao Stropuva' : 'Poštovanje, zanima me kotao Stropuva') + (mod.indexOf('S') === 0 ? ' ' + mod : '') + '.' +
         (kv ? ' Grijana površina oko ' + kv + ' m².' : '') + ' Gorivo: ' + g.toLowerCase() + '.' +
         (mod.indexOf('S') !== 0 ? ' Pomozite mi da izaberem model.' : '') +
         (ime ? ' Ime: ' + ime + '.' : '') + ' Telefon: ' + tel.value.trim() + '.';
@@ -139,7 +175,7 @@
 
   /* ---------- Pojavljivanje ---------- */
   if ('IntersectionObserver' in window && !smanjeno) {
-    var CILJEVI = ['.gorenje-glava', '.model', '.kalkulator-glava', '.skala', '.razlozi-lijevo h2', '.razlozi-lista li', '.radionica-slika', '.galerija-lista li', '.radionica-tekst', '.koraci-mreza h2', '.koraci-lista li', '.pitanja-mreza h2', '.pitanja-lista', '.upit-tekst', '.forma'];
+    var CILJEVI = ['.gorenje-glava', '.model', '.kalkulator-glava', '.skala', '.razlozi-lijevo h2', '.razlozi-lista li', '.radionica-slika', '.galerija-lista li', '.presjek-slika', '.presjek-tekst', '.ustede', '.utisci-lista li', '.radionica-tekst', '.koraci-mreza h2', '.koraci-lista li', '.pitanja-mreza h2', '.pitanja-lista', '.upit-tekst', '.forma'];
     var po = new IntersectionObserver(function (zapisi) {
       zapisi.forEach(function (z) { if (z.isIntersecting) { z.target.classList.add('vidljivo'); po.unobserve(z.target); } });
     }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
