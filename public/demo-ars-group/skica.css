@@ -383,3 +383,13 @@ h2 { font-size: clamp(2.1rem, 4.2vw, 3.7rem); line-height: 1.02; font-weight: 80
 }
 
 .gorivo-jos { margin-top: 16px; font-size: .98rem; font-weight: 600; color: var(--noc); }
+
+/* Galerija: pravi kotlovi kod kupaca */
+.galerija { background: var(--noc); padding-block: 0 clamp(72px, 9vw, 130px); }
+.galerija h2 { max-width: 14em; }
+.galerija-lista { list-style: none; margin: clamp(28px, 3.5vw, 48px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(12px, 1.6vw, 22px); }
+.galerija-lista li { margin: 0; overflow: hidden; background: var(--noc-3); }
+.galerija-lista img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; transition: transform .7s var(--lakat); }
+.galerija-lista li:hover img { transform: scale(1.04); }
+.galerija-izvor { margin-top: 18px; font-size: .92rem; color: var(--kost); opacity: .7; }
+@media (max-width: 760px) { .galerija-lista { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
