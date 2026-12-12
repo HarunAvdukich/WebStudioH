@@ -64,7 +64,33 @@
           <ul class="uvod-cinjenice" aria-label="Ukratko">
             <li><strong>4 godine</strong> garancije</li>
             <li><strong>7 godina</strong> na tržištu</li>
+            <li><strong>Na kredit</strong>, do 18 mjeseci bez kamate</li>
             <li><strong>Drvo, briket, pelet, piljevina, ugalj</strong> u istom kotlu</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Kredit -->
+    <section class="kredit" id="kredit" aria-labelledby="kredit-naslov">
+      <div class="okvir kredit-mreza">
+        <div class="kredit-tekst">
+          <p class="kredit-oznaka">Plaćanje na rate</p>
+          <h2 id="kredit-naslov">Kotao na kredit, <em>do 18 mjeseci bez kamate.</em></h2>
+          <p class="kredit-opis">Ne morate odjednom izdvojiti cijeli iznos. Izaberete kotao, a otplaćujete ga mjesečno, do 18 mjeseci, bez kamate.</p>
+          <div class="pozivi">
+            <a class="dugme dugme-tamno-puno" href="#upit" data-upit-kredit>Pitajte za kredit <span aria-hidden="true">↗</span></a>
+            <a class="tekst-link tekst-link-tamno" href="tel:+38762749549">ili pozovite 062 749 549</a>
+          </div>
+        </div>
+        <div class="kredit-partner">
+          <p class="kredit-partner-uz">Kredit odobrava naš partner</p>
+          <img class="kredit-partner-logo" src="./demo-ars-group/mikrofin-logo.svg" alt="Mikrofin" width="228" height="27">
+          <p class="kredit-partner-opis">Kreditna organizacija koju poznaje cijela BiH.</p>
+          <ul class="kredit-tacke">
+            <li><strong>Do 18 mjeseci</strong> otplate</li>
+            <li><strong>Bez kamate</strong></li>
+            <li><span class="prazno">[Najmanji i najveći iznos, dokumenti i rok odobrenja: potvrditi s Mikrofinom]</span></li>
           </ul>
         </div>
       </div>
@@ -223,7 +249,7 @@
               <div><dt>Mjere i težina</dt><dd>2100 × ø560 mm, 243 kg</dd></div>
             </dl>
             <div class="model-red">
-              <span class="cijena"><span class="prazno">[Cijena]</span></span>
+              <span class="cijena"><span class="prazno">[Cijena]</span><small class="cijena-kredit">Na kredit, do 18 mjeseci bez kamate</small></span>
               <a class="dugme dugme-tamno" href="#upit" data-model="S20U">Upit za S20U <span aria-hidden="true">↗</span></a>
               <a class="tekst-link" href="./demo-ars-group/ars-stropuva-s20u.pdf" download>Tehnički list (PDF)</a>
             </div>
@@ -248,7 +274,7 @@
               <div><dt>Visina i težina</dt><dd>1750 mm, 273 kg</dd></div>
             </dl>
             <div class="model-red">
-              <span class="cijena"><span class="prazno">[Cijena]</span></span>
+              <span class="cijena"><span class="prazno">[Cijena]</span><small class="cijena-kredit">Na kredit, do 18 mjeseci bez kamate</small></span>
               <a class="dugme dugme-tamno" href="#upit" data-model="S30U">Upit za S30U <span aria-hidden="true">↗</span></a>
               <a class="tekst-link" href="./demo-ars-group/ars-stropuva-s30u.pdf" download>Tehnički list (PDF)</a>
             </div>
@@ -273,7 +299,7 @@
               <div><dt>Mjere i težina</dt><dd>2100 × ø680 mm, 346,5 kg</dd></div>
             </dl>
             <div class="model-red">
-              <span class="cijena"><span class="prazno">[Cijena]</span></span>
+              <span class="cijena"><span class="prazno">[Cijena]</span><small class="cijena-kredit">Na kredit, do 18 mjeseci bez kamate</small></span>
               <a class="dugme dugme-tamno" href="#upit" data-model="S40U">Upit za S40U <span aria-hidden="true">↗</span></a>
               <a class="tekst-link" href="./demo-ars-group/ars-stropuva-s40u.pdf" download>Tehnički list (PDF)</a>
             </div>
@@ -499,6 +525,9 @@
             <select id="f-model" name="model">
               <option>Pomozite mi da izaberem</option><option>S20U</option><option>S30U</option><option>S40U</option>
             </select>
+          </div>
+          <div class="polje polje-kredit">
+            <label class="potvrda" for="f-kredit"><input id="f-kredit" name="kredit" type="checkbox"> <span>Zanima me kupovina na kredit, do 18 mjeseci bez kamate (Mikrofin)</span></label>
           </div>
           <button class="dugme dugme-puno" type="submit" data-nacin="poruka">Pošalji upit na WhatsApp <span aria-hidden="true">↗</span></button>
           <button class="dugme dugme-obrub dugme-puno" type="submit" data-nacin="poziv">Nazovite me <span aria-hidden="true">☎</span></button>
