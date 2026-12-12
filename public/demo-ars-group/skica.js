@@ -139,7 +139,7 @@
 
   /* ---------- Pojavljivanje ---------- */
   if ('IntersectionObserver' in window && !smanjeno) {
-    var CILJEVI = ['.gorenje-glava', '.model', '.kalkulator-glava', '.skala', '.razlozi-lijevo h2', '.razlozi-lista li', '.radionica-slika', '.radionica-tekst', '.koraci-mreza h2', '.koraci-lista li', '.pitanja-mreza h2', '.pitanja-lista', '.upit-tekst', '.forma'];
+    var CILJEVI = ['.gorenje-glava', '.model', '.kalkulator-glava', '.skala', '.razlozi-lijevo h2', '.razlozi-lista li', '.radionica-slika', '.galerija-lista li', '.radionica-tekst', '.koraci-mreza h2', '.koraci-lista li', '.pitanja-mreza h2', '.pitanja-lista', '.upit-tekst', '.forma'];
     var po = new IntersectionObserver(function (zapisi) {
       zapisi.forEach(function (z) { if (z.isIntersecting) { z.target.classList.add('vidljivo'); po.unobserve(z.target); } });
     }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
