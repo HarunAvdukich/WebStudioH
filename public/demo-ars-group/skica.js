@@ -11,8 +11,8 @@
   if (komora) {
     var GORIVA = {
       drvo:   { uzorak: 'drvo',   ukupno: 30, jedinica: 'sati', opis: 'Jedno loženje drvetom, bez dokladanja.', kap: 'S20U do 50 kg, S40U do 80 kg' },
-      briket: { uzorak: 'briket', ukupno: 4,  jedinica: 'dana', opis: 'Briket od piljevine ili treseta gori sporo i ravnomjerno.', kap: 'S20U do 60 kg, S40U do 100 kg' },
-      pelet:  { uzorak: 'pelet',  ukupno: 4,  jedinica: 'dana', opis: 'Pelet u istom kotlu, uz preklopnik zraka na univerzalnom modelu.', kap: 'S20U do 130 kg, S40U do 220 kg' },
+      briket: { uzorak: 'briket', ukupno: 48, jedinica: 'sati', opis: 'Briket od piljevine ili treseta gori sporo i ravnomjerno.', kap: 'S20U do 60 kg, S40U do 100 kg' },
+      pelet:  { uzorak: 'pelet',  ukupno: 48, jedinica: 'sati', opis: 'Pelet u istom kotlu, uz preklopnik zraka na univerzalnom modelu.', kap: 'S20U do 130 kg, S40U do 220 kg' },
       ugalj:  { uzorak: 'ugalj',  ukupno: 7,  jedinica: 'dana', opis: 'Ugalj drži najduže: cijela sedmica na jedno punjenje.', kap: 'S20U do 130 kg, S40U do 220 kg' }
     };
     var VISINA = 328, TRAJANJE = 4600;
