@@ -136,6 +136,19 @@
     racun();
   }
 
+  var vid = $('.presjek-video');
+  if (vid) {
+    if (smanjeno || !('IntersectionObserver' in window)) { vid.controls = true; }
+    else {
+      new IntersectionObserver(function (zapisi) {
+        zapisi.forEach(function (z) {
+          if (z.isIntersecting) { var p = vid.play(); if (p && p.catch) p.catch(function () { vid.controls = true; }); }
+          else vid.pause();
+        });
+      }, { threshold: 0.35 }).observe(vid);
+    }
+  }
+
   $$('[data-upit-kredit]').forEach(function (a) {
     a.addEventListener('click', function () { var k = $('#f-kredit'); if (k) k.checked = true; });
   });
