@@ -2,7 +2,7 @@
 title: "Koliko zaista košta web stranica u 2026?"
 date: "2026-06-18"
 updated: "2026-12-13"
-excerpt: "Cijena web stranice ide od nekoliko stotina do nekoliko hiljada KM. Od čega zavisi, šta se plaća jednom a šta svake godine, i kako izbjeći skrivene troškove."
+excerpt: "Web stranica košta od 399 KM, Plus paket od 799 KM. Od čega zavisi cijena, šta se plaća jednom a šta svake godine i kako izbjeći skrivene troškove."
 ---
 
 Web stranica kod nas košta od 399 KM, web shop od 899 KM, a online zakazivanje od 499 KM (početne cijene, stanje 13. 12. 2026, vidi [Cijene](/cijene)). Koliko će koštati Vaša, zavisi od broja stranica, pripreme sadržaja i funkcija.
@@ -10,6 +10,15 @@ Web stranica kod nas košta od 399 KM, web shop od 899 KM, a online zakazivanje 
 Najčešće pitanje koje dobijemo glasi: „Koliko košta web stranica?“ Iskren odgovor je: zavisi. Jednostavna prezentacijska stranica i web trgovina sa hiljadama artikala nisu isti posao, kao što ni kuća i garaža nisu ista gradnja.
 
 Ali to ne znači da cijena mora biti misterija. U nastavku je sve od čega cijena zavisi, šta se plaća jednom, šta svake godine i kako uporediti dvije ponude.
+
+## Cijene web stranice po paketima
+
+| Paket | Početna cijena | Šta ulazi |
+|---|---|---|
+| Web stranica (osnovno) | od 399 KM | Dizajn po mjeri, za telefon i računar, kontakt, mapa i poruke na WhatsApp, osnovni SEO |
+| Web stranica Plus | od 799 KM | Sve iz osnovnog, plus više stranica, galerija i novosti, prevod na engleski ili njemački, podešen Google profil i jači SEO, domena i hosting za prvu godinu, 3 mjeseca održavanja |
+
+Stanje 13. 12. 2026, izvor: [Cijene](/cijene). Osnovna cijena je trenutno snižena (redovna je 669 KM). Web shop počinje od 899 KM, a detalji su u članku [koliko košta web shop](/savjeti/koliko-kosta-web-shop). Stranicu dobijete gotovu za 2 dana od kad pošaljete tekst i slike.
 
 ## Tri vrste stranica, tri različita posla
 
