@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import Seo from '../components/Seo.jsx'
 import { Vrh, DioNaslov, Mjerac, CestaPitanja } from '../components/stranica/dijelovi.jsx'
 import ZavrsniPoziv from '../components/stranica/ZavrsniPoziv.jsx'
+import Povezano from '../components/stranica/Povezano.jsx'
 import Razgovor from '../components/cijene/Razgovor.jsx'
 import Kalkulator from '../components/cijene/Kalkulator.jsx'
 import { PAROVI } from '../lib/jezik.js'
@@ -160,6 +161,7 @@ export default function Cijene({ t }) {
         </div>
       </section>
 
+      <Povezano kontekst={{ tip: 'cijene' }} />
       <ZavrsniPoziv {...t.poziv} />
     </div>
   )

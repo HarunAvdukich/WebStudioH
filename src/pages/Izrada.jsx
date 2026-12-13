@@ -3,6 +3,7 @@ import Seo from '../components/Seo.jsx'
 import { mrvice, usluga } from '../components/JsonLd.jsx'
 import { Vrh } from '../components/stranica/dijelovi.jsx'
 import ZavrsniPoziv from '../components/stranica/ZavrsniPoziv.jsx'
+import Povezano from '../components/stranica/Povezano.jsx'
 import { waLink } from '../lib/whatsapp.js'
 import '../components/stranica/stranica.css'
 
@@ -35,6 +36,7 @@ export default function Izrada({ t }) {
           <article className="st-tekst" dangerouslySetInnerHTML={{ __html: html[t.put.slice(1)] }} />
         </div>
       </section>
+      <Povezano kontekst={{ tip: 'izrada' }} />
       <ZavrsniPoziv nad="Razgovarajmo o Vašem poslu" naslov="Šta treba Vašoj firmi?" opis="Pošaljite šta nudite i šta Vam treba. Odgovaramo lično i pripremamo ponudu prema obimu." dugme="Pišite nam na WhatsApp" ili="ili nazovite" poruka={t.poruka} />
     </div>
   )

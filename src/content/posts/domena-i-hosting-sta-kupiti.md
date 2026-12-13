@@ -1,0 +1,38 @@
+---
+title: "Domena i hosting: šta kupiti i kome treba da pripadaju"
+seoTitle: "Domena i hosting: šta kupiti za firmu"
+date: "2026-12-13"
+excerpt: "Šta su domena i hosting, koliko često se plaćaju i zašto domena treba da bude na Vaše ime. Kratak vodič za firme koje prvi put naručuju web stranicu."
+---
+
+Domena i hosting su dva pojma koja se najčešće miješaju, a oba se obnavljaju svake godine. Ako ih ne razumijete na početku, dešava se da stranica jedan dan prestane raditi jer je neko zaboravio uplatu, ili da ne možete preuzeti vlastitu adresu kad promijenite firmu koja Vam je pravila stranicu.
+
+## Domena je adresa
+
+Domena je ime stranice, na primjer vasafirma.ba. Kupuje se na godinu i obnavlja se. Dok je plaćate, adresa je Vaša. Ako ne obnovite, adresa se oslobađa i neko drugi je može registrovati. Zato je važno znati ko je upisan kao vlasnik.
+
+**Pravilo broj jedan:** domena treba da bude upisana na Vaše ime ili ime Vaše firme, ne na ime studija koji Vam pravi stranicu. Tada je možete prenijeti kad poželite.
+
+## Hosting je prostor
+
+Hosting je računar na kojem stranica stoji, da bi je neko mogao otvoriti u bilo koje doba dana. Kvalitet hostinga utiče na brzinu i sigurnost. Jeftin hosting sa mnogo stranica na istom serveru zna biti spor, pa stranica koja je brza na slici radi sporo na telefonu kupca. Više o brzini je u vodiču [brzina web stranice](/savjeti/brzina-web-stranice).
+
+## Šta stoji u ponudi
+
+U ponudi treba odvojeno pisati izrada, domena i hosting, svako sa iznosom i rokom obnove. Tako znate šta plaćate jednom, a šta svake godine. Kod nas je tako: iznos domene i hostinga stoji u ponudi unaprijed, odvojeno od izrade. Kod paketa Plus je prva godina uključena, zavisno od usluge. Pregled paketa je na stranici [Cijene](/cijene), a razliku između stavki objašnjava i vodič [šta ulazi u cijenu web stranice](/savjeti/sta-ulazi-u-cijenu-web-stranice).
+
+## Šta pitati prije nego prihvatite ponudu
+
+- Na čije ime je upisana domena?
+- Koliko košta obnova i kada se plaća?
+- Gdje stoji stranica i mogu li je prenijeti na drugi hosting?
+- Ko ima pristup i mogu li ga dobiti i ja?
+- Da li se prave sigurnosne kopije i koliko često?
+
+## Šta ako već imate domenu
+
+Ako već imate domenu, ne treba Vam nova. Samo javite ko je upravlja, pa se stranica poveže. Ako je domena na ime nekog drugog, pokušajte je prvo prebaciti na sebe, a tek onda graditi stranicu na njoj.
+
+## Kratko
+
+Domena je adresa, hosting je prostor, i obje stvari treba da pripadaju Vama. Provjerite to prije izrade, a ne kad nešto pukne. Ako imate već stranicu pa niste sigurni da li je u redu sa postavkama, [besplatna provjera sajta](/provjera) pokaže sigurnu vezu, brzinu odgovora i mapu sajta.

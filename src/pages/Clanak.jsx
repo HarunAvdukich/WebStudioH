@@ -5,6 +5,7 @@ import Seo from '../components/Seo.jsx'
 import { clanak as clanakLd, mrvice } from '../components/JsonLd.jsx'
 import Citanje from '../components/stranica/Citanje.jsx'
 import ZavrsniPoziv from '../components/stranica/ZavrsniPoziv.jsx'
+import Povezano from '../components/stranica/Povezano.jsx'
 import NotFound from './NotFound.jsx'
 import { posts } from '../posts.js'
 import { formatDate } from '../data.js'
@@ -72,6 +73,7 @@ export default function Clanak() {
         </div>
       </section>
 
+      <Povezano kontekst={{ tip: 'clanak', slug: post.slug }} />
       <ZavrsniPoziv {...poziv} />
     </div>
   )

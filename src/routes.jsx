@@ -52,6 +52,7 @@ export const routes = [
       { path: 'olx', lazy: () => import('./pages/Olx.jsx').then(komponenta) },
       { path: 'zakazivanje', lazy: () => import('./pages/Zakazivanje.jsx').then(komponenta) },
       { path: 'skica', lazy: () => import('./pages/Skica.jsx').then(komponenta) },
+      { path: 'provjera', lazy: () => import('./pages/Provjera.jsx').then(komponenta) },
       // Skrivena evidencija rada za klijenta: van menija, sitemapa i indeksa (vidi src/pages/Sati.jsx).
       { path: 'sati', lazy: () => import('./pages/Sati.jsx').then(komponenta) },
       {
