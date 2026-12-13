@@ -12,6 +12,9 @@ const RED = [
   { ime: 'Restorani i kafići', brans: 'Ugostiteljstvo', sta: 'Meni, rezervacije i lokacija', status: 'Skica', put: '/web-stranice-za/restorane' },
   { ime: 'Trgovine', brans: 'Trgovina', sta: 'Katalog, korpa i veza sa OLX-om', status: 'Skica', put: '/web-stranice-za/trgovine' },
   { ime: 'Majstori i zanatlije', brans: 'Usluge', sta: 'Usluge, referentne slike i upit', status: 'Skica', put: '/web-stranice-za/majstore' },
+  { ime: 'Autoservisi i vulkanizeri', brans: 'Auto', sta: 'Usluge, cijene i termini za gume', status: 'Skica', put: '/web-stranice-za/autoservise' },
+  { ime: 'Autoškole', brans: 'Obuka', sta: 'Kategorije, cijene i upis', status: 'Skica', put: '/web-stranice-za/autoskole' },
+  { ime: 'Veterinari i pet shopovi', brans: 'Ljubimci', sta: 'Pregledi, hitni broj i katalog', status: 'Skica', put: '/web-stranice-za/veterinare' },
 ]
 const FILTERI = [['sve', 'Sve'], ['Objavljeno', 'Objavljeno'], ['Skica', 'Skice po djelatnosti']]
 

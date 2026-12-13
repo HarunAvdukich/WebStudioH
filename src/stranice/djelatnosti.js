@@ -74,6 +74,39 @@ export const djelatnosti = [
       { q: 'Kako me kupci nađu na Googleu?', a: 'Stranica sa jasnim uslugama i gradom, uz uređen Google profil, daje najbolju šansu. Postavimo osnove pretrage u okviru izrade.' },
     ],
   },
+  {
+    slug: 'autoservise', vrsta: 'usluge', ime: 'autoservise i vulkanizere', nominativ: 'Autoservisi i vulkanizeri', primjer: 'Autoservis Adnan',
+    uvod: 'Stranica koja kaže šta popravljate, koliko otprilike košta i kako zakazati termin, da vozač ne mora zvati od servisa do servisa.',
+    kupci: 'Vozač kojem je auto zakazao ide na prvi servis koji mu djeluje pouzdano i koji može primiti odmah. Traži „servis blizu mene“, gleda ocjene, spisak usluga i može li doći sutra. Servis koji nema ništa od toga na telefonu gubi kupca prije nego što je ijednom zazvonio.',
+    ima: ['Spisak usluga (servis, gume, kočnice, dijagnostika) sa okvirnom cijenom', 'Zakazivanje termina za vulkanizera, posebno u sezoni zamjene guma', 'Marke vozila koje radite, da vozač zna da je na pravom mjestu', 'Fotografije radionice i urađenih poslova', 'Dugme za poziv i WhatsApp, i lokacija na mapi'],
+    rad: { naslov: 'Isti sistem termina', tekst: 'Zakazivanje termina po uslugama i slobodnim satima radimo na SmartTimeu. Isti princip stoji i iza termina u servisu ili kod vulkanizera.', put: '/radovi/smarttime', ime: 'Pogledajte SmartTime' },
+    pitanja: [
+      { q: 'Može li vulkanizer primati termine za zamjenu guma?', a: 'Može. Kupac izabere dan i sat, a Vi na telefonu vidite raspored, pa se u sezoni ne okupljaju redovi pred radionicom.' },
+      { q: 'Moram li objaviti cijene?', a: 'Ne moramo, ali okvir („od“ cijena) za česte usluge štedi mnogo poziva. Vi odlučujete šta stoji na stranici.' },
+    ],
+  },
+  {
+    slug: 'autoskole', vrsta: 'usluge', ime: 'autoškole', nominativ: 'Autoškole', primjer: 'Autoškola Sigurna vožnja',
+    uvod: 'Stranica sa kategorijama, cijenom kursa i rasporedom upisa, na kojoj se kandidat može javiti odmah, bez dolaska u kancelariju.',
+    kupci: 'Kandidat za vozača bira autoškolu po tri stvari: cijeni, rasporedu i povjerenju. Poredi dvije ili tri škole u gradu, najčešće sa telefona, i javlja se onoj koja odmah kaže koliko košta kurs i kada počinje nova grupa. Škola koja to krije, a ima samo broj telefona, ostaje bez upita.',
+    ima: ['Kategorije (B, A, C...) sa cijenom i trajanjem kursa', 'Datumi početka novih grupa i broj slobodnih mjesta', 'Upis ili upit sa telefona, bez dolaska u kancelariju', 'Instruktori, vozni park i stopa prolaznosti, ako je želite objaviti', 'Mapa, radno vrijeme i dugme za WhatsApp'],
+    rad: { naslov: 'Dokaz prije obećanja', tekst: 'Na našim stranicama brojke imaju datum i izvor. Isto vrijedi za Vašu: ako objavljujete prolaznost, stoji uz nju period na koji se odnosi.', put: '/radovi', ime: 'Pogledajte radove' },
+    pitanja: [
+      { q: 'Može li se upis raditi preko stranice?', a: 'Može upit sa podacima kandidata i željenom kategorijom. Plaćanje i potpisivanje ugovora ostaju u školi, kako i treba.' },
+      { q: 'Kako se promijeni datum nove grupe?', a: 'Sami, za minut, bez programera. Datume i broj mjesta mijenjate kao obični tekst.' },
+    ],
+  },
+  {
+    slug: 'veterinare', vrsta: 'stomatolog', ime: 'veterinare i pet shopove', nominativ: 'Veterinari i pet shopovi', primjer: 'Veterinarska ambulanta Šapa',
+    uvod: 'Stranica sa uslugama, radnim vremenom i hitnim brojem, na kojoj vlasnik ljubimca zakaže pregled ili pronađe hranu koju traži.',
+    kupci: 'Vlasnik ljubimca traži veterinara kad mu je životinja bolesna ili kad treba vakcinu, pa mu je najvažnije da odmah vidi radno vrijeme, hitni broj i da li prima nove pacijente. Pet shop gleda drugo: ima li hrane koju njegov ljubimac jede. Stranica odgovori na oba pitanja prije nego što neko stigne zvati.',
+    ima: ['Usluge ambulante (pregled, vakcinacija, hirurgija) i okvirne cijene', 'Zakazivanje pregleda i posebno istaknut hitni broj', 'Katalog hrane i opreme, ako imate pet shop', 'Savjeti za vlasnike (vakcinacije, paraziti), koji dovode ljude sa Googlea', 'Radno vrijeme, lokacija i dežurstva na vidnom mjestu'],
+    rad: { naslov: 'Katalog i termini', tekst: 'Web shop sa velikim katalogom radimo na mrt.ba, a termine po satima na SmartTimeu. Oba rješenja se mogu spojiti u jednu stranicu.', put: '/radovi/mrt', ime: 'Pogledajte mrt.ba' },
+    pitanja: [
+      { q: 'Može li pet shop imati web shop?', a: 'Može. Katalog sa filterima po životinji i vrsti hrane, korpa i plaćanje pouzećem. Artikle možemo uvesti iz Vašeg popisa.' },
+      { q: 'Kako istaknuti hitne slučajeve?', a: 'Broj za hitne slučajeve i dežurstva stoji na vrhu svake stranice, uz dugme za poziv. Vlasnik u panici ne treba tražiti.' },
+    ],
+  },
 ]
 
 export const opisDjelatnosti = (d) => `Besplatna skica web stranice za ${d.ime} iz BiH, prije nego išta platite. Web stranica ${cijeneOd.stranica}. Hunar.`

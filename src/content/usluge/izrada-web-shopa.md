@@ -18,7 +18,7 @@ Trgovini sa većim katalogom često je važnije izbjeći prepisivanje nego dodat
 
 ## Povezivanje web shopa sa OLX-om
 
-Veza šalje artikle iz trgovine na OLX oglase i prenosi promjene cijene, zalihe i opisa. Prije uključivanja provjerimo pristup API-ju, pravila kategorija i obavezne atribute. Veza zavisi od mogućnosti i ograničenja Vašeg OLX naloga; nije dovoljno samo kopirati naziv i cijenu.
+OLX.ba je danas PIK.ba; vezu radimo za oba imena. Veza šalje artikle iz trgovine na OLX oglase i prenosi promjene cijene, zalihe i opisa. Prije uključivanja provjerimo pristup API-ju, pravila kategorija i obavezne atribute. Veza zavisi od mogućnosti i ograničenja Vašeg OLX naloga; nije dovoljno samo kopirati naziv i cijenu.
 
 Gotovo cijeli katalog Motorremonta povezan je sa OLX-om. Na [snimku integracije](/olx) nova cijena kosilice pojavila se na OLX-u 14 sekundi nakon izmjene na mrt.ba, u testu 6. 10. 2026. Za pripremu podataka i ograničenja pogledajte [vodič za povezivanje trgovine i OLX-a](/savjeti/povezivanje-web-shopa-sa-olx-om).
 

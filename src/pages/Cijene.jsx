@@ -1,8 +1,10 @@
 import { useState } from 'react'
+import { Link } from 'react-router-dom'
 import Seo from '../components/Seo.jsx'
 import { Vrh, DioNaslov, Mjerac, CestaPitanja } from '../components/stranica/dijelovi.jsx'
 import ZavrsniPoziv from '../components/stranica/ZavrsniPoziv.jsx'
 import Razgovor from '../components/cijene/Razgovor.jsx'
+import Kalkulator from '../components/cijene/Kalkulator.jsx'
 import { PAROVI } from '../lib/jezik.js'
 import '../components/stranica/stranica.css'
 import '../components/cijene/cijene.css'
@@ -108,9 +110,16 @@ export default function Cijene({ t }) {
                 </article>
               ))}
             </div>
+            {t.plus.dokaz && (
+              <p className="ci-dokaz">
+                {t.plus.dokaz.tekst} <Link to={t.plus.dokaz.put}>{t.plus.dokaz.ime}</Link>
+              </p>
+            )}
           </div>
         </section>
       )}
+
+      {t.kalkulator && <Kalkulator t={t.kalkulator} />}
 
       <Razgovor t={t.razgovor} />
 
@@ -129,6 +138,16 @@ export default function Cijene({ t }) {
         <div className="st-sirina ci-odrzavanje__in">
           <div>
             <DioNaslov nad={t.odrzavanje.nad} naslov={t.odrzavanje.naslov} uvod={t.odrzavanje.opis} />
+            {t.odrzavanje.stavke && (
+              <>
+                <strong className="ci-odr__cijena">{t.odrzavanje.cijena}</strong>
+                <ul className="ci-odr__stavke">
+                  {t.odrzavanje.stavke.map((x) => (
+                    <li key={x}>{x}</li>
+                  ))}
+                </ul>
+              </>
+            )}
           </div>
           <Mjerac {...t.odrzavanje.mjerac} />
         </div>
