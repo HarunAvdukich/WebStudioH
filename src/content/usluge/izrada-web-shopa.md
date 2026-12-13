@@ -1,5 +1,7 @@
 ## Od prve online narudžbe do povezanog kataloga
 
+Web shop (web trgovina, online prodavnica) kod nas počinje od 899 KM, a Plus paket sa OLX vezom i uvozom od dobavljača od 1.799 KM (početne cijene, stanje 13. 12. 2026, vidi [Cijene](/cijene)). Izrada web shopa po mjeri traje koliko traje priprema kataloga, pa je konačan rok i cijena u ponudi.
+
 Ako danas prodajete u radnji, preko OLX-a ili društvenih mreža, vlastiti web shop daje katalog koji kupac može pretražiti i naručiti bez dopisivanja za svaki artikal. Zajedno dogovorimo kategorije, podatke o proizvodima, načine plaćanja i dostave te poruke koje kupac dobija poslije narudžbe.
 
 Trgovini sa većim katalogom često je važnije izbjeći prepisivanje nego dodati još jedan prodajni kanal. Zato prije izrade provjerimo odakle dolaze artikli, cijene i zalihe, ko ih uređuje i šta treba slati na druga mjesta. Shop postaje izvor podataka, a veze se prilagođavaju Vašem načinu rada.
