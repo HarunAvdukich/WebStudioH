@@ -11,7 +11,7 @@ const olx = oglasiMrt('bs')
 export const put = '/cijene'
 
 export const seo = {
-  naslov: 'Cijena izrade web stranice i web shopa · Hunar',
+  naslov: 'Cijena web stranice od 399 KM i web shopa od 899 KM · Hunar',
   opis: 'Web stranica od 399 KM, web shop od 899 KM, online zakazivanje od 499 KM. Gotova za 2 dana, uz besplatnu skicu unaprijed.',
 }
 

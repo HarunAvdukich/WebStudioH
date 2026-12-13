@@ -2,6 +2,7 @@
 // prije objave se mjere ponovo. Glas: studio (mi, Hunar), kupcu se obraća sa "Vi".
 // Bez dugih crta. Engleska verzija je u pocetna.en.js, istog oblika.
 import { contact } from './data.js'
+import { cijeneOd } from './stranice/gradovi.js'
 import { pitanja as pitanjaCijene } from './stranice/cijene.js'
 import { katalogMrt, oglasiMrt, satoviSmarttime } from './brojke.js'
 import { radovi as radoviStranice, studija } from './stranice/radovi.js'
@@ -55,7 +56,7 @@ export const ui = {
 }
 
 export const seo = {
-  naslov: 'Izrada web stranica i web shopova u BiH · Hunar',
+  naslov: `Izrada web stranica i web shopova u BiH ${cijeneOd.stranica} · Hunar`,
   // Počinje imenom, da Google i AI asistenti čitaju Hunar kao firmu (vidi o-hunaru.js).
   opis: 'Hunar je web studio iz BiH: izrada web stranica, web shopova i veza sa OLX-om. Skicu Vaše stranice napravimo besplatno, prije nego išta platite.',
 }

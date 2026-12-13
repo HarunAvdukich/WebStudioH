@@ -5,7 +5,7 @@ import { Vrh } from '../components/stranica/dijelovi.jsx'
 import ZavrsniPoziv from '../components/stranica/ZavrsniPoziv.jsx'
 import Povezano from '../components/stranica/Povezano.jsx'
 import { waLink } from '../lib/whatsapp.js'
-import { cijenaGrada, opisGrada, pitanjaGrada, putGrada, tekstGrada } from '../stranice/gradovi.js'
+import { cijeneOd, cijenaGrada, opisGrada, pitanjaGrada, putGrada, tekstGrada } from '../stranice/gradovi.js'
 import '../components/stranica/stranica.css'
 
 // Izrada web stranica za firme iz jednog grada (/izrada-web-stranica/<slug>).
@@ -26,7 +26,7 @@ export default function Grad({ g }) {
   return (
     <div className="st st-izrada">
       <Seo
-        punNaslov={`Izrada web stranica ${g.ime} · Hunar`}
+        punNaslov={`Izrada web stranica ${g.ime} ${cijeneOd.stranica} · Hunar`}
         description={opis}
         path={put}
         image="/og/izrada-web-stranica.png"

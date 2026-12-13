@@ -1,6 +1,6 @@
 ---
 title: "Uvoz artikala od dobavljača u web shop: šta zaista treba"
-seoTitle: "Web shop sa više dobavljača: uvoz kataloga artikala"
+seoTitle: "Uvoz artikala od dobavljača: šifre, slike, barkodovi"
 date: "2026-10-01"
 updated: "2026-12-13"
 excerpt: "Hiljade artikala od više dobavljača, svaki u svom obliku. Kako ih uvesti tako da cijene, slike, barkodovi i opisi budu tačni, iz prakse sa mrt.ba."
@@ -11,6 +11,8 @@ Web shop sa više dobavljača radi tako što se katalog svakog dobavljača (API,
 Trgovina koja prodaje robu od više dobavljača ne može artikle unositi ručno. Kod [mrt.ba](/radovi/mrt) katalog je 1. 10. 2026. imao 7.447 artikala u 262 kategorije, od više dobavljača. Ručni unos tolikog kataloga bi trajao mjesecima, a cijene bi zastarjele prije nego što se završi.
 
 Uvoz zvuči jednostavno: uzmeš dobavljačev spisak i ubaciš ga u trgovinu. U praksi svaki dobavljač šalje podatke na svoj način, i tu nastaje većina problema.
+
+Kako se web shop povezuje sa više dobavljača odjednom, uz pravila za iste artikle i cijene, opisano je u vodiču [Web shop sa više dobavljača](/savjeti/web-shop-sa-vise-dobavljaca).
 
 ## Odakle podaci dolaze
 

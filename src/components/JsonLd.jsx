@@ -1,6 +1,7 @@
 import { Head } from 'vite-react-ssg'
 import { contact, profili, osnovano } from '../data.js'
 import { SITE_URL, SITE_NAME, ogImageFor } from './Seo.jsx'
+import { cijeneOd } from '../stranice/gradovi.js'
 
 // Strukturirani podaci (schema.org, JSON-LD). Firma je na svakoj stranici, a sajt,
 // članci i mrvice puta idu kroz <Seo podaci={...}> na stranici kojoj pripadaju.
@@ -83,6 +84,29 @@ const organizacija = {
   },
 }
 
+// Isto poslovanje kao usluga (ProfessionalService), da pretraživači vide cijenu i područje rada.
+// Nema adrese jer firma radi na terenu (vidi Organization); cijena se čita sa stranice Cijene.
+const poslovanje = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  '@id': `${SITE_URL}/#poslovanje`,
+  name: SITE_NAME,
+  url: `${SITE_URL}/`,
+  image: `${SITE_URL}/og/home.jpg`,
+  description: 'Izrada web stranica i web trgovina za firme u Bosni i Hercegovini, uz besplatnu skicu prije plaćanja.',
+  telephone: telefon,
+  email: contact.email,
+  priceRange: cijeneOd.stranica,
+  areaServed: { '@type': 'Country', name: 'Bosna i Hercegovina' },
+  knowsLanguage: ['bs', 'en'],
+  parentOrganization: { '@id': ORGANIZACIJA_ID },
+  makesOffer: [
+    ['Izrada web stranica', '/izrada-web-stranica'],
+    ['Izrada web trgovina', '/izrada-web-shopa'],
+    ['Povezivanje web trgovine sa dobavljačima', '/savjeti/web-shop-sa-vise-dobavljaca'],
+  ].map(([name, path]) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name, url: SITE_URL + path } })),
+}
+
 // Samo na početnoj: Google iz nje čita ime sajta.
 export function sajt(jezik = 'bs') {
   return {
@@ -144,6 +168,16 @@ export function usluga({ path, naziv, opis, grad }) {
   }
 }
 
+// FAQPage članka: pitanja iz dijela "Česta pitanja" (vidi pitanjaIz u posts.js).
+export function pitanjaClanka(post) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    inLanguage: 'bs',
+    mainEntity: post.pitanja.map((x) => ({ '@type': 'Question', name: x.p, acceptedAnswer: { '@type': 'Answer', text: x.o } })),
+  }
+}
+
 export function clanak(post) {
   const path = `/savjeti/${post.slug}`
   const autor = { '@type': 'Organization', '@id': ORGANIZACIJA_ID, name: SITE_NAME, url: `${SITE_URL}/` }
@@ -167,6 +201,7 @@ export default function JsonLd() {
   return (
     <Head>
       <script type="application/ld+json">{JSON.stringify(organizacija)}</script>
+      <script type="application/ld+json">{JSON.stringify(poslovanje)}</script>
     </Head>
   )
 }

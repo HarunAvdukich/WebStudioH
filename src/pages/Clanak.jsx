@@ -2,7 +2,7 @@ import { useRef } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { Head } from 'vite-react-ssg'
 import Seo from '../components/Seo.jsx'
-import { clanak as clanakLd, mrvice } from '../components/JsonLd.jsx'
+import { clanak as clanakLd, mrvice, pitanjaClanka } from '../components/JsonLd.jsx'
 import Citanje from '../components/stranica/Citanje.jsx'
 import ZavrsniPoziv from '../components/stranica/ZavrsniPoziv.jsx'
 import Povezano from '../components/stranica/Povezano.jsx'
@@ -36,6 +36,7 @@ export default function Clanak() {
             { ime: t.mrvice.savjeti, path: '/savjeti' },
             { ime: post.title, path: `/savjeti/${post.slug}` },
           ]),
+          ...(post.pitanja.length ? [pitanjaClanka(post)] : []),
         ]}
       />
       <Head>

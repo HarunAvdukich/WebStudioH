@@ -45,12 +45,24 @@ function naslovi(html) {
   return { html: sa, naslovi: lista }
 }
 
+// Pitanja i odgovori iz dijela "Česta pitanja" (h2, pa h3 pitanje i tekst ispod), za FAQPage.
+function pitanjaIz(html) {
+  const dio = html.split(/<h2[^>]*>\s*Česta pitanja\s*<\/h2>/)[1]
+  if (!dio) return []
+  const gotov = dio.split(/<h2/)[0]
+  const cist = (t) => t.replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/\s+/g, ' ').trim()
+  return [...gotov.matchAll(/<h3[^>]*>(.*?)<\/h3>([\s\S]*?)(?=<h3|$)/g)]
+    .map((m) => ({ p: cist(m[1]), o: cist(m[2]) }))
+    .filter((x) => x.p && x.o)
+}
+
 export const posts = Object.entries(files)
   .map(([path, raw]) => {
     const slug = path.split('/').pop().replace(/\.md$/, '')
     const { data, body } = parseFrontmatter(raw)
     // Vrijeme čitanja iz broja riječi (oko 200 u minuti), da ne zastari kad se tekst dopuni.
     const rijeci = body.replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length
+    const html = marked.parse(body.trim())
     return {
       slug,
       title: data.title || slug,
@@ -62,7 +74,8 @@ export const posts = Object.entries(files)
       excerpt: data.excerpt || '',
       read: `${Math.max(2, Math.round(rijeci / 200))} min`,
       minuta: Math.max(2, Math.round(rijeci / 200)),
-      ...naslovi(marked.parse(body.trim())),
+      pitanja: pitanjaIz(html),
+      ...naslovi(html),
     }
   })
   .sort((a, b) => b.date.localeCompare(a.date))
