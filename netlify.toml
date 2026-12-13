@@ -100,3 +100,9 @@
   from = "/demo-vortex/*"
   to = "/demo-vortex/index.html"
   status = 200
+
+# Skica web shopa za TechZone (Sarajevo): demoi/techzone.
+[[redirects]]
+  from = "/demo-techzone/*"
+  to = "/demo-techzone/index.html"
+  status = 200

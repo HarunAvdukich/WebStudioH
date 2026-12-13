@@ -103,6 +103,8 @@ export function napravi(dist) {
     for (const put of p) pravila.push([put, csp])
   }
   for (const put of DODATNE_BLAZE) pravila.push([put, blaziCsp()])
+  // TechZone skica smije čitati WooCommerce (Store API) sa bilo kojeg HTTPS WordPressa: stranica /headless.
+  pravila.push(['/demo-techzone/*', blaziCsp().replace("connect-src 'self'", "connect-src 'self' https:")])
   return pravila
 }
 
