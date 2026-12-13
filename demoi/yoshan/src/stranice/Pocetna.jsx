@@ -4,11 +4,11 @@ import { useKatalog, slika, tisuce } from '../podaci.js'
 import { Lupa, Strelica, WhatsApp } from '../ikone.jsx'
 import { FIRMA, whatsapp } from '../firma.js'
 import { useVidljivo } from '../pokret.js'
-import ZidKamera from '../dijelovi/ZidKamera.jsx'
+import Mozaik from '../dijelovi/Mozaik.jsx'
 import Planer from '../dijelovi/Planer.jsx'
 import Kartica from '../dijelovi/Kartica.jsx'
 
-const BRZO = [['Kamere', '/katalog?vrsta=kamere'], ['Snimači', '/katalog?vrsta=snimaci'], ['Interfoni', '/katalog?vrsta=interfoni'], ['Alarmi', '/katalog?vrsta=alarmi'], ['Samsung', '/katalog?br=samsung']]
+const BRZO = [['Kamere', '/katalog?vrsta=kamere'], ['Mobiteli', '/katalog?vrsta=mobiteli'], ['Laptopi', '/katalog?vrsta=laptopi'], ['Televizori', '/katalog?vrsta=tvovi'], ['Kućanski aparati', '/katalog?odjel=dom']]
 
 function Red({ k, o, i }) {
   const [ref, v] = useVidljivo()
@@ -37,8 +37,8 @@ export default function Pocetna() {
       <section className="hero">
         <div className="sirina hero-u">
           <div className="hero-tekst">
-            <h1>Sigurnost i tehnika za Vaš dom i firmu</h1>
-            <p>Hikvision kamere i snimači, kontrola pristupa, interfoni, alarmi, pa mobiteli i kućanski aparati. <strong>{tisuce(k.ukupno)} artikala</strong> iz Cazina, a cijenu sistema nam jednostavno zatražite.</p>
+            <h1>Sva tehnika za <em>dom</em> i firmu</h1>
+            <p>Mobiteli, računari, televizori i kućanski aparati, uz Hikvision video nadzor, interfone i alarme. <strong>{tisuce(k.ukupno)} artikala</strong> iz Cazina, a za ono bez cijene zatražite ponudu.</p>
             <form className="hero-trazi" role="search" onSubmit={(e) => { e.preventDefault(); idi(`/katalog${q.trim() ? `?q=${encodeURIComponent(q.trim())}` : ''}`) }}>
               <Lupa />
               <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Šta tražite? Npr. kamera 4 MP, DS-7604" aria-label="Pretraga artikala" enterKeyHint="search" autoComplete="off" />
@@ -46,20 +46,20 @@ export default function Pocetna() {
             </form>
             <ul className="brzo">{BRZO.map(([t, u]) => <li key={t}><Link to={u}>{t}</Link></li>)}</ul>
             <div className="hero-dugmad">
-              <a className="dugme akc" href="#planer">Složi sistem nadzora <Strelica /></a>
-              <a className="dugme duh" href={whatsapp('Poštovani, trebala bi mi ponuda za video nadzor.')} target="_blank" rel="noopener"><WhatsApp /> Pišite nam</a>
+              <Link className="dugme akc" to="/katalog">Pogledaj katalog <Strelica /></Link>
+              <a className="dugme duh" href={whatsapp('Poštovani, zanima me ponuda.')} target="_blank" rel="noopener"><WhatsApp /> Pišite nam</a>
             </div>
           </div>
-          <ZidKamera k={k} />
+          <Mozaik k={k} />
         </div>
       </section>
-
-      <Planer k={k} />
 
       <section className="sirina odjeli-sek" aria-labelledby="h-odjeli">
         <h2 id="h-odjeli">Pregled po odjelima</h2>
         <ul className="odjeli-lista">{k.odjeli.map((o, i) => <Red key={o.s} k={k} o={o} i={i} />)}</ul>
       </section>
+
+      <Planer k={k} />
 
       <section className="sirina odmah" aria-labelledby="h-odmah">
         <div className="sek-glava"><h2 id="h-odmah">Odmah za naručiti</h2><Link to="/katalog?cijena=da" className="veza">Svi sa cijenom <Strelica /></Link></div>
