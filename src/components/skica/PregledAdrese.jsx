@@ -32,6 +32,7 @@ export default function PregledAdrese() {
         <a className="ok-dugme" href={url ? `https://pagespeed.web.dev/analysis?url=${encodeURIComponent(url)}&form_factor=mobile` : 'https://pagespeed.web.dev/'} target="_blank" rel="noopener" data-treba="1" onClick={otvori}>Izmjerite na Googleu</a>
         <a className="ox-link" href={waLink(url ? `Zdravo, imam stranicu ${url}. Možete li je pregledati i reći šta je usporava i šta Vam odnosi upite?` : 'Zdravo, imam stranicu i želim besplatan pregled. Možete li je pregledati?')} target="_blank" rel="noopener" onClick={otvori}>Pošaljite nam adresu, mi pregledamo</a>
       </div>
+      <p className="pa-nap"><a href="/provjera">Besplatna provjera sajta</a> pokaže za nekoliko sekundi i šta Vam odnosi upite: naslov, opis, telefon i kontakt.</p>
       <p className="pa-nap">Mjerenje na Googleu traje pola minute i pokazuje ocjenu za telefon. Ako rezultat nije dobar, pošaljite nam ga.</p>
     </div>
   )

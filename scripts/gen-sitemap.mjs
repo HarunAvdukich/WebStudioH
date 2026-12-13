@@ -39,6 +39,7 @@ const urls = [
   ['/olx', nova('Olx', 'olx', ['src/components/olx', 'src/components/igre', 'public/olx'])],
   ['/zakazivanje', nova('Zakazivanje', 'zakazivanje', ['src/components/zakazivanje', 'src/components/olx', 'public/demo-termini.html'])],
   ['/skica', nova('Skica', 'skica', ['src/components/skica', 'src/components/kontakt', 'public/demoskica.html'])],
+  ['/provjera', nova('Provjera', 'provjera', ['src/components/provjera', 'src/lib/provjera.js', 'netlify/functions/provjera.mjs'])],
   ['/kontakt', nova('Kontakt', 'kontakt', ['src/components/kontakt'])],
   ['/en/contact', nova('Kontakt', 'kontakt.en', ['src/components/kontakt'])],
   ['/politika-privatnosti', nova('Privatnost', 'privatnost', ['src/components/savjeti'])],

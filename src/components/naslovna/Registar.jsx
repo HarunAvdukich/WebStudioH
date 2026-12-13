@@ -12,6 +12,12 @@ const RED = [
   { ime: 'Restorani i kafići', brans: 'Ugostiteljstvo', sta: 'Meni, rezervacije i lokacija', status: 'Skica', put: '/web-stranice-za/restorane' },
   { ime: 'Trgovine', brans: 'Trgovina', sta: 'Katalog, korpa i veza sa OLX-om', status: 'Skica', put: '/web-stranice-za/trgovine' },
   { ime: 'Majstori i zanatlije', brans: 'Usluge', sta: 'Usluge, referentne slike i upit', status: 'Skica', put: '/web-stranice-za/majstore' },
+  { ime: 'Autoservisi i vulkanizeri', brans: 'Auto', sta: 'Usluge, cijene i termini za servis', status: 'Skica', put: '/web-stranice-za/autoservise' },
+  { ime: 'Trgovine autodijelovima', brans: 'Auto', sta: 'Pretraga po vozilu i veza sa OLX-om', status: 'Skica', put: '/web-stranice-za/autodijelove' },
+  { ime: 'Klima servisi i grijanje', brans: 'Usluge', sta: 'Usluge i upit sa slikom uređaja', status: 'Skica', put: '/web-stranice-za/klima-servise' },
+  { ime: 'Trgovine odjećom i obućom', brans: 'Trgovina', sta: 'Katalog sa veličinama i korpa', status: 'Skica', put: '/web-stranice-za/odjecu-i-obucu' },
+  { ime: 'Pekare i poslastičarnice', brans: 'Ugostiteljstvo', sta: 'Ponuda i narudžba torti', status: 'Skica', put: '/web-stranice-za/pekare' },
+  { ime: 'Prijevoz i selidbe', brans: 'Usluge', sta: 'Upit za procjenu sa slikama', status: 'Skica', put: '/web-stranice-za/prijevoz-i-selidbe' },
 ]
 const FILTERI = [['sve', 'Sve'], ['Objavljeno', 'Objavljeno'], ['Skica', 'Skice po djelatnosti']]
 

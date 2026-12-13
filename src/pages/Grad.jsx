@@ -3,6 +3,7 @@ import Seo from '../components/Seo.jsx'
 import { mrvice, usluga } from '../components/JsonLd.jsx'
 import { Vrh } from '../components/stranica/dijelovi.jsx'
 import ZavrsniPoziv from '../components/stranica/ZavrsniPoziv.jsx'
+import Povezano from '../components/stranica/Povezano.jsx'
 import { waLink } from '../lib/whatsapp.js'
 import { cijenaGrada, opisGrada, pitanjaGrada, putGrada, tekstGrada } from '../stranice/gradovi.js'
 import '../components/stranica/stranica.css'
@@ -47,6 +48,7 @@ export default function Grad({ g }) {
           <article className="st-tekst" dangerouslySetInnerHTML={{ __html: marked.parse(tekstGrada(g)) }} />
         </div>
       </section>
+      <Povezano kontekst={{ tip: 'grad', g }} />
       <ZavrsniPoziv nad={`Za firme ${g.iz}`} naslov="Šta treba Vašoj firmi?" opis="Pošaljite šta nudite i šta Vam treba. Odgovaramo lično i pripremamo ponudu prema obimu." dugme="Pišite nam na WhatsApp" ili="ili nazovite" poruka={poruka} />
     </div>
   )

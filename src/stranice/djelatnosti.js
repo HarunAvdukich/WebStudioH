@@ -74,6 +74,72 @@ export const djelatnosti = [
       { q: 'Kako me kupci nađu na Googleu?', a: 'Stranica sa jasnim uslugama i gradom, uz uređen Google profil, daje najbolju šansu. Postavimo osnove pretrage u okviru izrade.' },
     ],
   },
+  {
+    slug: 'autoservise', vrsta: 'usluge', ime: 'autoservise i vulkanizere', nominativ: 'Autoservisi i vulkanizeri', primjer: 'Autoservis Marić',
+    uvod: 'Stranica na kojoj vlasnik vozila vidi šta radite, otprilike koliko košta i kako da zakaže servis ili promjenu guma, bez čekanja na telefonu.',
+    kupci: 'Vozač traži „servis blizu mene“ obično kad je nešto puklo ili kad je sezona guma, pa mu treba odgovor odmah: radite li njegovu marku, kad ima termin i gdje ste. Servis koji nema stranicu ili ima samo broj telefona gubi te vozače jer ih prije nazove neko ko je jasniji. Termin za promjenu guma zna biti pun za par dana, pa zakazivanje na stranici rasterećuje telefon baš kad je najgušće.',
+    ima: ['Spisak usluga (veliki i mali servis, dijagnostika, gume, klima) sa okvirom cijene', 'Zakazivanje termina za servis i promjenu guma, uz podsjetnik vozaču', 'Marke i vrste vozila koje radite, da pozivi budu pravi', 'Slike radionice i urađenih poslova', 'Mapa, radno vrijeme i dugme za poziv na svakom ekranu'],
+    rad: { naslov: 'Termini koji se potvrde sami', tekst: 'Zakazivanje radimo za SmartTime: kupac bira uslugu, dan i sat, a nudi mu se samo slobodan termin. Isti princip radi za servisne i vulkanizerske termine.', put: '/zakazivanje', ime: 'Pogledajte zakazivanje' },
+    pitanja: [
+      { q: 'Može li vozač zakazati i prije sezone guma?', a: 'Može. Termini se otvore unaprijed za onoliko dana koliko Vi odredite, pa se najveća gužva rasporedi, umjesto da stigne u jednoj sedmici.' },
+      { q: 'Moram li objaviti cijene?', a: 'Ne moraju sve. Okvirna cijena za česte usluge, na primjer promjenu guma i mali servis, smanji broj pozivâ koji završe samo pitanjem „koliko košta“.' },
+    ],
+  },
+  {
+    slug: 'autodijelove', vrsta: 'radnja', ime: 'trgovine autodijelovima', nominativ: 'Trgovine autodijelovima', primjer: 'Autodijelovi Kovač',
+    uvod: 'Web shop u kojem kupac nađe dio po marki, modelu i šifri, naruči ga i vidi da li je na stanju, uz vezu sa OLX-om ako već tamo prodajete.',
+    kupci: 'Kupac autodijela ne traži „trgovinu“, nego tačan dio za svoje vozilo, često po šifri ili broju šasije. Ako stranica nema pretragu po marki, modelu i broju, a cijena i stanje ne stoje uz dio, nastavlja do sljedeće. Trgovcima koji prodaju na OLX-u najveća muka je isti dio unijeti na više mjesta i paziti da se ne proda dvaput.',
+    ima: ['Pretraga po marki, modelu, godištu i kataloškom broju', 'Stranica dijela sa slikom, cijenom, stanjem i za koja vozila odgovara', 'Upit po broju šasije za dijelove koji nisu na stanju', 'OLX veza: cijena i stanje se prate iz shopa', 'Korpa sa pouzećem i uplatom na račun, prilagođena telefonu'],
+    rad: { naslov: 'Katalog i OLX već radimo', tekst: 'mrt.ba je web shop sa više hiljada artikala i vezom sa OLX-om, pa promjena cijene u shopu ode na oglas. Isto vrijedi za trgovinu dijelovima.', put: '/olx', ime: 'Pogledajte snimak OLX veze' },
+    pitanja: [
+      { q: 'Mogu li u shop prenijeti artikle koje već imam na OLX-u?', a: 'U mnogim slučajevima mogu, ako se oglasi mogu pročitati sa Vašeg naloga. Prvo provjerimo koliko podataka (naslov, cijena, slike, atributi) možemo preuzeti, pa dogovorimo šta ide automatski.' },
+      { q: 'Kako rješavate dijelove koje nemam na stanju?', a: 'Dio ostaje u katalogu sa dugmetom „pošaljite upit“, a kupac upiše marku, model i broj šasije. Upit stiže Vama na poruku, pa odgovorite sa cijenom i rokom.' },
+    ],
+  },
+  {
+    slug: 'klima-servise', vrsta: 'usluge', ime: 'klima servise i grijanje', nominativ: 'Klima servisi i grijanje', primjer: 'Klima servis Terzić',
+    uvod: 'Stranica koja pokazuje šta ugrađujete i servisirate, kako se dogovara posjeta i kome da se javi kupac kad mu hitno zatreba majstor.',
+    kupci: 'Većina upita za klimu stigne u dva talasa: pred ljeto, kad svi žele ugradnju, i usred sezone, kad nešto ne hladi. Kupac traži majstora koji će doći, pa mu odgovara stranica koja kaže koje marke radite, šta ulazi u servis, koliko otprilike košta i koliko brzo se javljate. Ako to ne vidi, zove prvi broj koji nađe.',
+    ima: ['Spisak usluga: ugradnja, servis, čišćenje, popravka, grijanje', 'Okvirna cijena ugradnje i servisa, bez iznenađenja', 'Forma za upit sa mjestom, vrstom uređaja i slikom natpisne pločice', 'Područje na kojem radite i brz telefonski kontakt', 'Slike ugrađenih uređaja i recenzije kupaca'],
+    rad: { naslov: 'Dokaz prije obećanja', tekst: 'Na našim stranicama brojke imaju datum i izvor. Isto prenosimo na majstorsku stranicu: slike i podaci koje kupac može provjeriti.', put: '/radovi', ime: 'Pogledajte radove' },
+    pitanja: [
+      { q: 'Treba li mi stranica ako me kupci nađu preko preporuke?', a: 'Preporuka je najbolji put, ali ljudi je provjere prije poziva. Stranica sa uslugama i brojem koji se može pozvati dodirom pretvori preporuku u poziv.' },
+      { q: 'Mogu li primati upite i van radnog vremena?', a: 'Možete. Forma sakupi marku uređaja, mjesto i opis kvara, pa ujutro znate ko čeka i s čime, umjesto da slušate propuštene pozive.' },
+    ],
+  },
+  {
+    slug: 'odjecu-i-obucu', vrsta: 'radnja', ime: 'trgovine odjećom i obućom', nominativ: 'Trgovine odjećom i obućom', primjer: 'Butik Lana',
+    uvod: 'Web shop u kojem kupac vidi veličine na stanju, izabere boju, stavi u korpu i naruči s telefona, bez dopisivanja o svakom komadu.',
+    kupci: 'Kupac odjeće i obuće odlučuje očima i veličinom. Ako ne vidi dobre slike i da li ima njegov broj, ne kupuje, a ako mora pitati u poruci, često odustane. Trgovinama koje danas prodaju preko Instagrama i Vibera najviše vremena odlazi na odgovaranje na isto pitanje o veličini i cijeni.',
+    ima: ['Katalog sa filterima po veličini, boji, marki i cijeni', 'Stranica artikla sa više slika i stanjem po veličini', 'Korpa i narudžba sa pouzećem, prilagođena telefonu', 'Obavijest o narudžbi na Vaš telefon', 'Stranice za dostavu, zamjenu i povrat sa Vašim uslovima'],
+    rad: { naslov: 'Korpa i narudžba već rade', tekst: 'mrt.ba je web shop sa korpom, pouzećem i narudžbama na telefonu. Za odjeću dodajemo veličine i boje, a ostalo je isti tok.', put: '/radovi/mrt', ime: 'Pogledajte mrt.ba' },
+    pitanja: [
+      { q: 'Mogu li pratiti zalihu po veličinama?', a: 'Možete. Svaka veličina ima svoje stanje, pa kupac vidi samo ono što zaista imate, a prodan komad nestaje iz ponude.' },
+      { q: 'Treba li mi shop ako već prodajem preko Instagrama?', a: 'Instagram je dobar za pokazati kolekciju, ali slabo prima narudžbe i ne pamti ko je šta pitao. Shop uzima narudžbu, a Instagram ostaje izlog koji vodi na njega.' },
+    ],
+  },
+  {
+    slug: 'pekare', vrsta: 'restoran', ime: 'pekare i poslastičarnice', nominativ: 'Pekare i poslastičarnice', primjer: 'Poslastičarnica Dunja',
+    uvod: 'Stranica sa ponudom, cijenama i narudžbom torti i peciva za unaprijed, da kupac ne mora zvati i pitati šta imate i do kad.',
+    kupci: 'Kupac slatkiša traži tačno dvije stvari: šta imate i može li naručiti za datum. Torta za rođendan ili pecivo za slavlje naručuje se dan ili dva ranije, najčešće s telefona i često uvečer, kad Vi ne podižete slušalicu. Stranica koja pokaže ponudu sa cijenama i dopusti narudžbu bez poziva spašava te narudžbe.',
+    ima: ['Ponuda sa slikama i cijenama po komadu ili kilogramu', 'Forma za narudžbu torte: datum, broj osoba, okus, poruka', 'Radno vrijeme i meni dana, koji mijenjate za minut', 'Mapa i dugme za poziv na svakom ekranu', 'Galerija torti i fotografije proizvodnje'],
+    rad: { naslov: 'Narudžba bez zvanja', tekst: 'Isti tok koristimo na web shopu mrt.ba: kupac izabere, ostavi podatke i narudžba stiže Vama. Za pekaru je to forma za narudžbu torte ili većih količina.', put: '/radovi/mrt', ime: 'Pogledajte mrt.ba' },
+    pitanja: [
+      { q: 'Mogu li primati narudžbe samo za određene dane?', a: 'Možete. Datumi koje ne primate se zatvore, pa kupac ne naruči tortu za dan kad ne radite.' },
+      { q: 'Treba li mi cijeli web shop?', a: 'Ne mora. Za mnoge pekare dovoljna je stranica sa ponudom i formom za narudžbu, a shop sa plaćanjem dodamo kasnije, ako Vam zatreba.' },
+    ],
+  },
+  {
+    slug: 'prijevoz-i-selidbe', vrsta: 'usluge', ime: 'prijevoz i selidbe', nominativ: 'Prijevoz i selidbe', primjer: 'Selidbe Hodžić',
+    uvod: 'Stranica na kojoj kupac opiše posao, pošalje slike i dobije procjenu, a Vi vidite sve što Vam treba prije prvog poziva.',
+    kupci: 'Kupac selidbe ili prijevoza želi okvirnu cijenu i sigurnost da će firma doći na dogovoreni dan. Zove više firmi, a odgovora onoj koja odmah pita pravo: odakle, kuda, koliko stvari i koji sprat. Forma koja to skupi prije poziva štedi Vam telefoniranje i daje kupcu osjećaj da je upit shvaćen ozbiljno.',
+    ima: ['Forma za procjenu: adresa polaska i dolaska, spratovi, obim stvari', 'Slanje fotografija stvari za tačniju ponudu', 'Opis usluga: selidbe, prijevoz, montaža, pakovanje', 'Područje rada i vozila kojima raspolažete', 'Recenzije kupaca i broj telefona koji se zove dodirom'],
+    rad: { naslov: 'Upit koji stiže potpun', tekst: 'Na ovoj i drugim stranicama forma šalje upit direktno na mail i poruku, sa svim poljima koja Vam trebaju za procjenu.', put: '/kontakt', ime: 'Pogledajte kako izgleda upit' },
+    pitanja: [
+      { q: 'Mogu li dati cijenu na stranici?', a: 'Možete dati okvir, na primjer početnu cijenu po satu ili po vrsti selidbe. Tačna ponuda ide nakon forme, kad znate obim posla.' },
+      { q: 'Kako se vodi kalendar zauzetosti?', a: 'Možemo dodati kalendar sa zauzetim danima, da kupac odmah vidi kad ste slobodni. Ako Vam to ne treba, dovoljna je forma sa željenim datumom.' },
+    ],
+  },
 ]
 
 export const opisDjelatnosti = (d) => `Besplatna skica web stranice za ${d.ime} iz BiH, prije nego išta platite. Web stranica ${cijeneOd.stranica}. Hunar.`
