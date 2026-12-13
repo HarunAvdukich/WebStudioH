@@ -1,6 +1,6 @@
 ---
 title: "Uvoz artikala od dobavljača u web shop: šta zaista treba"
-seoTitle: "Web shop sa više dobavljača: uvoz kataloga artikala"
+seoTitle: "Uvoz artikala od dobavljača: šifre, slike, barkodovi"
 date: "2026-10-01"
 updated: "2026-12-13"
 excerpt: "Hiljade artikala od više dobavljača, svaki u svom obliku. Kako ih uvesti tako da cijene, slike, barkodovi i opisi budu tačni, iz prakse sa mrt.ba."
