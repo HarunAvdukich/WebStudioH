@@ -8,7 +8,7 @@
   top: -35%;
   width: 1000px;
   height: 900px;
-  background: radial-gradient(closest-side, rgba(14, 138, 100, 0.3), rgba(14, 138, 100, 0) 70%);
+  background: radial-gradient(closest-side, rgba(138, 109, 53, 0.3), rgba(138, 109, 53, 0) 70%);
   transform: translate(calc(var(--px, 0) * -40px), calc(var(--py, 0) * -30px));
   transition: transform 0.6s var(--e);
   pointer-events: none;
@@ -52,8 +52,8 @@
 .kt-izbori button.je-izabran { background: var(--mint); border-color: var(--mint); color: var(--zelena); transform: scale(1.04); }
 
 /* telefon sa porukom */
-.kt-tel { position: relative; justify-self: center; width: 330px; max-width: 100%; height: min(520px, calc(100vh - 170px)); min-height: 420px; border-radius: 42px; border: 10px solid #1d332b; background: #0b1d17; overflow: hidden; box-shadow: 0 32px 80px rgba(0, 0, 0, 0.5); }
-.kt-tel__zag { display: flex; align-items: center; gap: 10px; padding: 18px 16px 12px; background: #13302a; border-bottom: 1px solid var(--linija); }
+.kt-tel { position: relative; justify-self: center; width: 330px; max-width: 100%; height: min(520px, calc(100vh - 170px)); min-height: 420px; border-radius: 42px; border: 10px solid #2a2926; background: #101010; overflow: hidden; box-shadow: 0 32px 80px rgba(0, 0, 0, 0.5); }
+.kt-tel__zag { display: flex; align-items: center; gap: 10px; padding: 18px 16px 12px; background: #1f1e1b; border-bottom: 1px solid var(--linija); }
 .kt-tel__zag svg { width: 36px; height: auto; }
 .kt-tel__zag b { display: block; font-size: 16px; }
 .kt-tel__zag small { display: block; font-size: 12px; color: var(--svijetli); }
@@ -63,7 +63,7 @@
 @keyframes kt-poslano { from { opacity: 0; transform: translateY(80px) scale(0.86); } }
 @keyframes kt-isporuceno { from { opacity: 0; } }
 .kt-tel__unos { position: absolute; left: 12px; right: 12px; bottom: 14px; display: flex; align-items: flex-end; gap: 8px; }
-.kt-tel__polje { flex: 1; min-height: 46px; max-height: 128px; padding: 11px 14px; border-radius: 22px; background: #1d3b31; font-size: 14px; line-height: 1.45; color: var(--krec); overflow: hidden; }
+.kt-tel__polje { flex: 1; min-height: 46px; max-height: 128px; padding: 11px 14px; border-radius: 22px; background: #2e2d29; font-size: 14px; line-height: 1.45; color: var(--krec); overflow: hidden; }
 .kt-tel__polje.je-pise::after { content: ''; display: inline-block; width: 1.5px; height: 15px; margin-left: 1px; vertical-align: -2px; background: var(--mint); animation: kt-kursor 1s steps(1) infinite; }
 @keyframes kt-kursor { 50% { opacity: 0; } }
 .kt-tel__salji { flex: none; display: flex; align-items: center; justify-content: center; width: 46px; height: 46px; border-radius: 50%; background: var(--smaragd); transition: transform 0.2s; }
@@ -71,13 +71,13 @@
 @media (prefers-reduced-motion: no-preference) {
   .pokret .kt-tel__salji.je-spremno { animation: kt-puls 1.6s ease-out infinite; }
 }
-@keyframes kt-puls { 0% { box-shadow: 0 0 0 0 rgba(25, 176, 126, 0.55); } 100% { box-shadow: 0 0 0 16px rgba(25, 176, 126, 0); } }
+@keyframes kt-puls { 0% { box-shadow: 0 0 0 0 rgba(216, 195, 154, 0.55); } 100% { box-shadow: 0 0 0 16px rgba(216, 195, 154, 0); } }
 
 /* ---------- kanali ---------- */
 .kt-kanali { padding: 0 0 clamp(40px, 6vw, 80px); }
 .kt-kanali__red { display: grid; gap: 12px; margin-top: 16px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
-.kt-kanal { display: flex; align-items: center; gap: 14px; height: 100%; padding: 18px 20px; border-radius: 22px; border: 1px solid var(--linija); background: rgba(227, 241, 234, 0.03); text-decoration: none; transition: border-color 0.25s, background-color 0.25s; }
-a.kt-kanal:hover { border-color: var(--mint); background: rgba(227, 241, 234, 0.06); }
+.kt-kanal { display: flex; align-items: center; gap: 14px; height: 100%; padding: 18px 20px; border-radius: 22px; border: 1px solid var(--linija); background: rgba(244, 241, 234, 0.03); text-decoration: none; transition: border-color 0.25s, background-color 0.25s; }
+a.kt-kanal:hover { border-color: var(--mint); background: rgba(244, 241, 234, 0.06); }
 .kt-kanal__ik { display: flex; flex: none; align-items: center; justify-content: center; width: 46px; height: 46px; border-radius: 50%; background: var(--mint); color: var(--zelena); }
 .kt-kanal__ime { font-size: 14px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--siva); }
 .kt-kanal__vr, .kt-kanal .ok-broj { margin-left: auto; font-size: 17px; font-weight: 700; color: var(--krec); }
@@ -100,14 +100,14 @@ a.kt-kanal:hover { border-color: var(--mint); background: rgba(227, 241, 234, 0.
   padding: 26px 16px 10px;
   border-radius: 16px;
   border: 1.5px solid var(--linija);
-  background: rgba(227, 241, 234, 0.04);
+  background: rgba(244, 241, 234, 0.04);
   color: var(--krec);
   font: inherit;
   font-size: 16px;
   resize: vertical;
   transition: border-color 0.25s, background-color 0.25s, box-shadow 0.25s;
 }
-.ob__p input:focus, .ob__p textarea:focus { outline: none; border-color: var(--svijetli); background: rgba(227, 241, 234, 0.07); box-shadow: 0 0 0 4px rgba(25, 176, 126, 0.15); }
+.ob__p input:focus, .ob__p textarea:focus { outline: none; border-color: var(--svijetli); background: rgba(244, 241, 234, 0.07); box-shadow: 0 0 0 4px rgba(216, 195, 154, 0.15); }
 .ob__p > span { position: absolute; left: 17px; top: 18px; font-size: 16px; color: var(--siva); pointer-events: none; transform-origin: 0 0; transition: transform 0.3s var(--e), color 0.3s; }
 .ob__p input:focus + span, .ob__p input:not(:placeholder-shown) + span,
 .ob__p textarea:focus + span, .ob__p textarea:not(:placeholder-shown) + span { transform: translateY(-11px) scale(0.76); color: var(--svijetli); }
@@ -160,3 +160,5 @@ a.kt-kanal:hover { border-color: var(--mint); background: rgba(227, 241, 234, 0.
   .kt-poruka__sjaj, .kt-poruka__znak { transition: none; transform: none; }
   .kt-tel__m, .kt-tel__m small, .ob-hvala path { animation: none; }
 }
+/* Čitljivost (11. 12. 2026) */
+.ob__primjer,.ob__dno small{font-size:14.5px}

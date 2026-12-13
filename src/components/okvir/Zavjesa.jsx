@@ -55,7 +55,7 @@ export default function Zavjesa() {
   return (
     <div ref={ref} className="ok-zavjesa" aria-hidden="true">
       <svg viewBox="0 0 170 124">
-        <ZnakPetlja boja="#E3F1EA" />
+        <ZnakPetlja boja="#F4F1EA" />
       </svg>
     </div>
   )

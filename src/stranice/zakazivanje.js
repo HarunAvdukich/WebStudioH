@@ -27,7 +27,7 @@ export const probajte = {
   dijelovi: [
     {
       naslov: 'Mušterija zakazuje',
-      opis: 'Usluga, berber ili "prvi slobodan", pa dan i sat. Nude se samo slobodni termini, sa tačnim trajanjem usluge.',
+      opis: 'Usluga, berber ili „prvi slobodan“, pa dan i sat. Nude se samo slobodni termini, sa tačnim trajanjem usluge.',
       link: 'Zakažite termin',
       put: '',
     },
@@ -56,7 +56,7 @@ export const probajte = {
 
 export const koraci = {
   nad: 'Kako radi',
-  naslov: 'Link u bio, termin u rasporedu.',
+  naslov: 'Zakazivanje sa Instagrama i Googlea, termin u rasporedu.',
   lista: [
     {
       naslov: 'Link gdje Vas traže',
@@ -79,7 +79,7 @@ export const dobijate = {
   stavke: [
     'Usluge sa trajanjem i cijenom, pa Fade dobije 45 minuta, a brada 30.',
     'Svaki berber sa svojim radnim vremenom, pauzom i slobodnim danima.',
-    'Izbor "prvi slobodan" za mušteriju kojoj je svejedno kod koga.',
+    'Izbor „prvi slobodan“ za mušteriju kojoj je svejedno kod koga.',
     'Potvrda i podsjetnik na Viber ili SMS, sa linkom za otkazivanje.',
     'Termini sa telefona i sa stranice u istom rasporedu.',
     'Stranica berbernice sa cjenovnikom, adresom i radnim vremenom, ako je još nemate.',

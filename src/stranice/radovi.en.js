@@ -43,7 +43,7 @@ export const radovi = [
       opis: 'How we built mrt.ba: a tool store with thousands of products, OLX listings that update themselves, supplier import, a marketplace feed and a B2B portal.',
     },
     naslov: 'mrt.ba: thousands of products, and OLX keeps itself up to date.',
-    uvod: 'Motor Remont Trade sells tools, machines, garden and farm equipment in Bosnia and Herzegovina. They needed a store that carries thousands of products from several suppliers and keeps them current on OLX, the largest classifieds site in the country, while the owner edits it without a developer.',
+    uvod: `Motor Remont Trade sells tools, machines, garden and farm equipment in Bosnia and Herzegovina. We linked almost the entire catalogue to OLX. They had ${olx.o.broj} ${olx.aktivni} on ${olx.o.datum}, and manage prices, stock and descriptions from the online store.`,
     napravili: [
       'A WooCommerce store with a theme written only for mrt.ba',
       'Import of catalogue, prices and stock from several suppliers',

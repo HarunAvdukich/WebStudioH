@@ -5,7 +5,7 @@ date: "2026-11-20"
 excerpt: "Besplatan Google profil firme često donese više poziva od same stranice. Kako ga popuniti, kako doći do recenzija i kako ga povezati sa web stranicom."
 ---
 
-Kad neko na telefonu ukuca „frizer Sarajevo" ili „servis bicikala blizu mene", prvo vidi mapu sa nekoliko firmi, a tek ispod nje web stranice. Te firme na mapi imaju Google profil (Google Business Profile).
+Kad neko na telefonu ukuca „frizer Sarajevo“ ili „servis bicikala blizu mene“, prvo vidi mapu sa nekoliko firmi, a tek ispod nje web stranice. Te firme na mapi imaju Google profil (Google Business Profile).
 
 Profil je besplatan i često je prvo što kupac vidi o Vama, prije Vaše web stranice. Zato ga vrijedi popuniti kako treba.
 
@@ -19,7 +19,7 @@ Ako profil za Vašu firmu već postoji, jer ga je neko dodao na mapu, ne pravite
 
 ## Šta popuniti
 
-- **Naziv.** Tačno kako se firma zove i kako piše na tabli. Bez dodavanja riječi kao „najbolji" ili spiska usluga u naziv, jer je to protiv Googleovih pravila i profil može biti suspendovan.
+- **Naziv.** Tačno kako se firma zove i kako piše na tabli. Bez dodavanja riječi kao „najbolji“ ili spiska usluga u naziv, jer je to protiv Googleovih pravila i profil može biti suspendovan.
 - **Kategorija.** Glavna kategorija je najvažnija stavka za to kad ćete se pojaviti. Izaberite onu koja najtačnije opisuje posao, pa dodajte sporedne.
 - **Adresa ili područje rada.** Ako kupci dolaze kod Vas, adresa. Ako Vi idete kod kupaca (majstori, prevoz, čišćenje), adresu možete sakriti i upisati gradove u kojima radite.
 - **Radno vrijeme**, uključujući posebno radno vrijeme za praznike. Kupac koji dođe pred zatvorena vrata više ne vjeruje profilu.

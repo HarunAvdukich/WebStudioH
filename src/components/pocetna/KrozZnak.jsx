@@ -209,6 +209,8 @@ function RadoviPotpis({ potpis }) {
   )
 }
 
+const PRICA_KACI = false
+
 export default function KrozZnak({ t = bosanski }) {
   const prica = useRef(null)
   const scena = useRef(null)
@@ -223,10 +225,14 @@ export default function KrozZnak({ t = bosanski }) {
   // Priča u slovu samo na širokom ekranu uz pokrete; inače stranica teče (TokPocetne).
   useEffect(() => {
     const html = document.documentElement
-    if (!html.classList.contains('pokret')) {
+    // Priča se više ne kači ni na jednom ekranu (odluka vlasnika, 11. 12. 2026): stranica teče.
+    if (!PRICA_KACI) {
       // Obična stranica: snimci stranica se učitaju kao i svaka slika ispod prvog ekrana.
       for (const img of prica.current.querySelectorAll('img[data-src]')) img.src = img.dataset.src
-      return undefined
+      html.dataset.kz = 'tok'
+      return () => {
+        delete html.dataset.kz
+      }
     }
     const mq = window.matchMedia(SIROKO)
     const prebaci = () => {

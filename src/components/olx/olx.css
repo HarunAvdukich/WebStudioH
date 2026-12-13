@@ -13,7 +13,7 @@
   color: var(--tekst2);
   text-decoration: underline;
   text-underline-offset: 4px;
-  text-decoration-color: rgba(227, 241, 234, 0.35);
+  text-decoration-color: rgba(244, 241, 234, 0.35);
   transition: text-decoration-color 0.3s;
 }
 .ox-link:hover { text-decoration-color: var(--svijetli); }
@@ -35,7 +35,7 @@
   aspect-ratio: 9 / 16;
   overflow: hidden;
   border-radius: 34px;
-  border: 6px solid #1d332b;
+  border: 6px solid #2a2926;
   background: var(--zelena);
   box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5), 0 0 0 1px var(--linija);
 }
@@ -73,7 +73,7 @@
 .ox-koraci li {
   padding: clamp(24px, 3vw, 34px);
   border-radius: 26px;
-  background: rgba(227, 241, 234, 0.04);
+  background: rgba(244, 241, 234, 0.04);
   border: 1px solid var(--linija);
 }
 .ox-koraci__br { display: block; font-size: 15px; font-weight: 800; letter-spacing: 0.08em; color: var(--svijetli); font-variant-numeric: tabular-nums; }
@@ -82,7 +82,7 @@
 
 /* brojke sa mrt.ba */
 .ox-dobijate-dio .ox-dva { align-items: start; }
-.ox-brojke { padding: clamp(26px, 3vw, 38px); border-radius: 28px; background: rgba(227, 241, 234, 0.04); border: 1px solid var(--linija); }
+.ox-brojke { padding: clamp(26px, 3vw, 38px); border-radius: 28px; background: rgba(244, 241, 234, 0.04); border: 1px solid var(--linija); }
 .ox-brojke dl { display: grid; gap: 26px; margin: 22px 0 0; }
 .ox-brojke dl div { display: grid; gap: 6px; }
 .ox-brojke dt { font-size: clamp(48px, 5.6vw, 76px); line-height: 1; font-weight: 800; letter-spacing: -0.04em; color: var(--svijetli); font-variant-numeric: tabular-nums; }
@@ -91,10 +91,12 @@
 
 /* igra */
 .ox-igra-dio { background: var(--zelena-dublja); }
-.ox-igra { padding: clamp(22px, 3vw, 32px); border-radius: 28px; background: rgba(227, 241, 234, 0.04); border: 1px solid var(--linija); }
+.ox-igra { padding: clamp(22px, 3vw, 32px); border-radius: 28px; background: rgba(244, 241, 234, 0.04); border: 1px solid var(--linija); }
 .ox-igra__napomena { margin-top: 18px !important; font-size: 13px; line-height: 1.5; color: var(--siva); }
 
 /* pitanja i linkovi */
 .ox-pitanja-dio .ox-dva { align-items: start; }
 .ox-vise { display: grid; justify-items: start; gap: 12px; margin-top: 34px; }
 .ox-vise .st-nad { margin-bottom: 4px; }
+/* Čitljivost (11. 12. 2026) */
+.ox-brojke small,.ox-igra__napomena,.ox-snimak figcaption{font-size:14.5px}

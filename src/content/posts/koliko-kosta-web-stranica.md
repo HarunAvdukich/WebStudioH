@@ -1,13 +1,24 @@
 ---
 title: "Koliko zaista košta web stranica u 2026?"
 date: "2026-06-18"
-updated: "2026-11-05"
-excerpt: "Cijena web stranice ide od nekoliko stotina do nekoliko hiljada KM. Od čega zavisi, šta se plaća jednom a šta svake godine, i kako izbjeći skrivene troškove."
+updated: "2026-12-13"
+excerpt: "Web stranica košta od 399 KM, Plus paket od 799 KM. Od čega zavisi cijena, šta se plaća jednom a šta svake godine i kako izbjeći skrivene troškove."
 ---
 
-Najčešće pitanje koje dobijemo glasi: „Koliko košta web stranica?" Iskren odgovor je: zavisi. Jednostavna prezentacijska stranica i web trgovina sa hiljadama artikala nisu isti posao, kao što ni kuća i garaža nisu ista gradnja.
+Web stranica kod nas košta od 399 KM, web shop od 899 KM, a online zakazivanje od 499 KM (početne cijene, stanje 13. 12. 2026, vidi [Cijene](/cijene)). Koliko će koštati Vaša, zavisi od broja stranica, pripreme sadržaja i funkcija.
+
+Najčešće pitanje koje dobijemo glasi: „Koliko košta web stranica?“ Iskren odgovor je: zavisi. Jednostavna prezentacijska stranica i web trgovina sa hiljadama artikala nisu isti posao, kao što ni kuća i garaža nisu ista gradnja.
 
 Ali to ne znači da cijena mora biti misterija. U nastavku je sve od čega cijena zavisi, šta se plaća jednom, šta svake godine i kako uporediti dvije ponude.
+
+## Cijene web stranice po paketima
+
+| Paket | Početna cijena | Šta ulazi |
+|---|---|---|
+| Web stranica (osnovno) | od 399 KM | Dizajn po mjeri, za telefon i računar, kontakt, mapa i poruke na WhatsApp, osnovni SEO |
+| Web stranica Plus | od 799 KM | Sve iz osnovnog, plus više stranica, galerija i novosti, prevod na engleski ili njemački, podešen Google profil i jači SEO, domena i hosting za prvu godinu, 3 mjeseca održavanja |
+
+Stanje 13. 12. 2026, izvor: [Cijene](/cijene). Osnovna cijena je trenutno snižena (redovna je 669 KM). Web shop počinje od 899 KM, a detalji su u članku [koliko košta web shop](/savjeti/koliko-kosta-web-shop). Stranicu dobijete gotovu za 2 dana od kad pošaljete tekst i slike.
 
 ## Tri vrste stranica, tri različita posla
 
@@ -19,7 +30,7 @@ Može imati i [zakazivanje termina](/savjeti/online-zakazivanje-termina), ako ra
 
 ### Web trgovina (web shop)
 
-Katalog artikala, korpa, naplata i dostava. Posao raste sa brojem artikala i sa tim odakle oni dolaze. Trgovina sa 50 artikala koje sami unesete je jedan posao. Trgovina sa hiljadama artikala od više dobavljača je sasvim drugi, jer treba [uvoz od dobavljača](/savjeti/uvoz-artikala-od-dobavljaca).
+Katalog artikala, korpa, naplata i dostava. Posao raste sa brojem artikala i sa tim odakle oni dolaze. Trgovina sa 50 artikala koje sami unesete je jedan posao. Trgovina sa hiljadama artikala od više dobavljača je sasvim drugi (cijene su u članku [koliko košta web shop](/savjeti/koliko-kosta-web-shop)), jer treba [uvoz od dobavljača](/savjeti/uvoz-artikala-od-dobavljaca).
 
 ### Sistem po mjeri
 
@@ -55,7 +66,7 @@ Za prezentacijsku stranicu sa nekoliko stranica i kontakt obrascem ništa od tog
 - **Održavanje.** Ažuriranja, sigurnosne kopije, popravke i manje izmjene.
 - **Licence i dodaci.** Neki dodaci za WordPress i WooCommerce se plaćaju godišnje.
 
-Pitajte za svaku stavku posebno. Ponuda koja kaže samo „izrada stranice" često ne uključuje ništa od ovoga.
+Pitajte za svaku stavku posebno. Ponuda koja kaže samo „izrada stranice“ često ne uključuje ništa od ovoga.
 
 ## Skriveni troškovi na koje treba paziti
 
@@ -77,9 +88,9 @@ Ne poredite samo konačan iznos. Stavite ponude jednu pored druge i pitajte:
 
 Posljednje pitanje je najvažnije. Stranice koje rade govore više od svake ponude.
 
-## Zašto ne objavljujemo cjenovnik
+## Zašto cijenu potvrđujemo tek u ponudi
 
-Zato što bi bio netačan za većinu poslova. Cijenu dajemo poslije kratkog razgovora o tome šta Vam treba. Ponuda onda jasno kaže šta je uključeno, šta se plaća godišnje i ko je vlasnik čega, bez iznenađenja na kraju.
+Početne cijene objavljujemo na stranici [Cijene](/cijene), ali konačna zavisi od obima: broja stranica, artikala i veza sa drugim sistemima. Cijenu potvrđujemo poslije kratkog razgovora o tome šta Vam treba. Ponuda onda jasno kaže šta je uključeno, šta se plaća godišnje i ko je vlasnik čega, bez iznenađenja na kraju.
 
 ## Česta pitanja
 

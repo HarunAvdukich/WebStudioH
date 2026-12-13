@@ -12,30 +12,30 @@ html.ima-kursor input, html.ima-kursor textarea, html.ima-kursor select { cursor
 .hk__tacka, .hk__prsten { position: absolute; left: 0; top: 0; will-change: transform; }
 .hk__tacka::before {
   content: ''; position: absolute; left: -4px; top: -4px; width: 8px; height: 8px; border-radius: 50%;
-  background: #e3f1ea; box-shadow: 0 0 0 1px rgba(15, 36, 29, .55);
+  background: #f4f1ea; box-shadow: 0 0 0 1px rgba(19, 19, 18, .55);
   transition: transform .2s ease;
 }
 .hk__krug {
   position: absolute; left: 0; top: 0; width: 36px; height: 36px; box-sizing: border-box;
   display: flex; align-items: center; justify-content: center;
-  border: 1.5px solid rgba(227, 241, 234, .75); border-radius: 50%;
-  box-shadow: 0 0 0 1px rgba(15, 36, 29, .22);
+  border: 1.5px solid rgba(244, 241, 234, .75); border-radius: 50%;
+  box-shadow: 0 0 0 1px rgba(19, 19, 18, .22);
   transform: translate(-50%, -50%);
   transition: width .3s cubic-bezier(.2, .8, .2, 1), height .3s cubic-bezier(.2, .8, .2, 1),
     background-color .25s, border-color .25s, transform .15s ease;
 }
 .hk__natpis {
-  opacity: 0; color: #0f241d; font: 700 12px/1.1 'Urbanist Variable', 'Urbanist', system-ui, sans-serif;
+  opacity: 0; color: #131312; font: 700 12px/1.1 'Urbanist Variable', 'Urbanist', system-ui, sans-serif;
   letter-spacing: .06em; text-transform: uppercase; text-align: center; white-space: nowrap;
   transition: opacity .2s;
 }
-.hk.je-nad .hk__krug { width: 58px; height: 58px; border-color: #e3f1ea; background: rgba(227, 241, 234, .14); }
+.hk.je-nad .hk__krug { width: 58px; height: 58px; border-color: #f4f1ea; background: rgba(244, 241, 234, .14); }
 .hk.je-nad .hk__tacka::before { transform: scale(.5); }
-.hk.ima-natpis .hk__krug { width: 116px; height: 116px; border-color: #e3f1ea; background: #e3f1ea; }
+.hk.ima-natpis .hk__krug { width: 116px; height: 116px; border-color: #f4f1ea; background: #f4f1ea; }
 .hk.ima-natpis .hk__natpis { opacity: 1; }
 .hk.ima-natpis .hk__tacka::before { transform: scale(0); }
 .hk.je-pritisnut .hk__krug { transform: translate(-50%, -50%) scale(.86); }
-.hk.je-citanje .hk__krug { width: 3px; height: 28px; border-radius: 2px; border-color: transparent; background: #e3f1ea; }
+.hk.je-citanje .hk__krug { width: 3px; height: 28px; border-radius: 2px; border-color: transparent; background: #f4f1ea; }
 .hk.je-citanje .hk__tacka::before { transform: scale(0); }
 `
 

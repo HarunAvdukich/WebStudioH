@@ -18,7 +18,7 @@ export const vrh = {
   nad: 'O Hunaru',
   naslov: 'Hunar znači vještina.',
   uvod: 'Hunar je web studio iz Bosne i Hercegovine. Dizajn, kod, hosting i održavanje radimo sami, iz jedne ruke, pa nema prebacivanja između dizajnera, programera i hosting firme. Kad nas zovete, javlja se onaj ko je pravio Vašu stranicu.',
-  uvod2: 'Radimo za firme u BiH i govorimo jezikom posla: OLX, pouzeće, dobavljač, zaliha, termin. Ne prodajemo "digitalna rješenja", nego stranice i trgovine koje rade za Vaš posao i skidaju Vam ručni rad s leđa.',
+  uvod2: 'Radimo za firme u BiH i govorimo jezikom posla: OLX, pouzeće, dobavljač, zaliha, termin. Ne prodajemo „digitalna rješenja“, nego stranice i trgovine koje rade za Vaš posao i skidaju Vam ručni rad s leđa.',
 }
 
 // Veliki trenutak "Iz jedne ruke".

@@ -30,7 +30,7 @@ OLX asks for its own category and its own attributes for every listing. So for e
 
 Everything runs on the server: no computer needs to be switched on and nobody needs to click. Every 15 minutes a check catches changes that would otherwise slip through. OLX accepts at most 350 new listings a day, so a large publication simply continues the next day.
 
-On 29 Sep 2026, mrt.ba had 4,453 OLX listings updated this way.
+Almost the entire mrt.ba catalogue is now connected to OLX. The [OLX integration page](/olx) shows the verified active listing count and a recording of a price change on a live listing (in Bosnian).
 
 ## A feed for Ananas
 

@@ -49,7 +49,7 @@ Trgovina ima sigurnu naplatu, svoj nalog za kupca i stranice za dostavu, povrat 
 
 ### Može li zakazivanje raditi i za moju radnju?
 
-Može, za svaku uslugu koja ima trajanje i termin: servis, salon, ordinaciju, radionicu. Trebaju nam spisak usluga sa trajanjem i cijenom, radno vrijeme i ko prima termine.
+Može, za svaku uslugu koja ima trajanje i termin: servis, salon, ordinaciju, radionicu. Treba nam spisak usluga sa trajanjem i cijenom, radno vrijeme i podatak ko prima termine.
 
 ### Mogu li trgovina i zakazivanje biti na istoj stranici?
 

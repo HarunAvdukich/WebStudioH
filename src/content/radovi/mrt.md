@@ -28,11 +28,13 @@ Kupac traži po nazivu, po šifri ili po EAN barkodu sa kutije. Filteri se slaž
 
 Trgovina je izvor istine, a OLX je prati. Kad vlasnik objavi artikal na mrt.ba, server ga u pozadini pripremi i pošalje na OLX. Kad promijeni cijenu, zalihu ili opis, promjena ode i na oglas.
 
-OLX za svaki oglas traži svoju kategoriju i svoje atribute. Zato za svaku kategoriju trgovine jednom ručno provjerimo jedan artikal i od njega napravimo pravilo. Svi sljedeći artikli te kategorije dobiju OLX kategoriju, atribute i brend sami. Ako pravilo ili obavezan podatak fali, artikal čeka, umjesto da ode na OLX napamet.
+OLX za svaki oglas traži svoju kategoriju i svoje atribute. Zato za svaku kategoriju trgovine jednom ručno provjerimo jedan artikal i od njega napravimo pravilo. Svi sljedeći artikli te kategorije dobiju OLX kategoriju, atribute i brend sami. Ako pravilo ili obavezan podatak nedostaje, artikal čeka, umjesto da ode na OLX napamet.
 
 Sve radi na serveru: ne treba upaljen računar i ne treba niko da klikne. Svakih 15 minuta provjera uhvati izmjene koje bi inače promakle. OLX prima najviše 350 novih oglasa dnevno, pa velika objava sama nastavi sljedeći dan.
 
-Na dan 29. 9. 2026. mrt.ba je na OLX-u imao 4.453 oglasa koji se ovako ažuriraju. Kako takva veza radi i šta treba pripremiti opisali smo u vodiču [Kako povezati web shop sa OLX-om](/savjeti/povezivanje-web-shopa-sa-olx-om).
+Gotovo cijeli katalog danas je povezan sa OLX-om. Na stranici [OLX integracije](/olx) možete vidjeti broj aktivnih oglasa sa datumom provjere i snimak promjene cijene na stvarnom oglasu. Kako takva veza radi i šta treba pripremiti opisali smo u vodiču [Kako povezati web shop sa OLX-om](/savjeti/povezivanje-web-shopa-sa-olx-om).
+
+Pogledajte [snimak ažuriranja OLX oglasa i ponudu povezivanja](/olx) da vidite kako promjena cijene iz ove trgovine stiže na oglas.
 
 ## Feed za Ananas
 

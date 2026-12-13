@@ -114,6 +114,17 @@ export default function Cijene({ t }) {
 
       <Razgovor t={t.razgovor} />
 
+      <section className="st-dio ci-troskovi">
+        <div className="st-sirina">
+          <DioNaslov nad={t.troskovi.nad} naslov={t.troskovi.naslov} />
+          <ul className="ci-tr">
+            {t.troskovi.stavke.map((x) => (
+              <li key={x.ime}><b>{x.ime}</b><span>{x.opis}</span></li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
       <section className="st-dio ci-odrzavanje">
         <div className="st-sirina ci-odrzavanje__in">
           <div>

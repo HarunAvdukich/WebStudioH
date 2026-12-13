@@ -24,7 +24,7 @@ export const vrh = {
 // Veliki trenutak "Razgovor": primjer, ne prepiska sa stvarnim klijentom.
 export const razgovor = {
   nad: 'Kako nastaje ponuda',
-  naslov: 'Od prve poruke do ponude, u četiri koraka.',
+  naslov: 'Od prve poruke do ponude u četiri koraka.',
   koraci: [
     { naslov: 'Napišete šta prodajete i šta Vam treba.', opis: 'WhatsApp, telefon ili mail, kako Vam je lakše.' },
     { naslov: 'Kratko razgovaramo.', opis: 'Pitamo samo ono što mijenja posao: broj artikala, OLX, dobavljači, termini.' },
@@ -48,7 +48,7 @@ export const razgovor = {
 
 export const narudzba = {
   nad: 'Šta možete naručiti',
-  naslov: 'Jasne početne cijene, gotovo za 2 dana.',
+  naslov: 'Početne cijene, a stranica gotova za 2 dana.',
   akcija: { oznaka: 'Sniženo', tekst: 'Web stranica od 399 KM umjesto 669 KM (-40%). Uz svaku narudžbu dobijete besplatnu skicu unaprijed, pa odlučite.' },
   bilo: 'bilo',
   rok: 'gotovo za 2 dana',
@@ -70,8 +70,8 @@ export const plus = {
   oznaka: 'Plus',
   sve: 'Sve iz osnovnog, i:',
   paketi: [
-    { ime: 'Web stranica Plus', cijena: 'od 799 KM', stavke: ['više stranica, galerija i novosti', 'prevod na engleski ili njemački, za dijasporu i strane kupce', 'podešen Google profil, jači SEO i statistika posjeta', 'domen i hosting prvu godinu', '3 mjeseca održavanja'] },
-    { ime: 'Web shop Plus', cijena: 'od 1.799 KM', stavke: ['OLX koji se sam ažurira i feed za Ananas', 'uvoz artikala od dobavljača', 'plaćanje karticom, kad imate ugovor sa bankom', 'artikle unosimo mi', 'kuponi i akcije', 'obavijest o narudžbi na Viber ili WhatsApp', 'domen i hosting prvu godinu, 3 mjeseca održavanja'] },
+    { ime: 'Web stranica Plus', cijena: 'od 799 KM', stavke: ['više stranica, galerija i novosti', 'prevod na engleski ili njemački, za dijasporu i strane kupce', 'podešen Google profil, jači SEO i statistika posjeta', 'domena i hosting za prvu godinu', '3 mjeseca održavanja'] },
+    { ime: 'Web shop Plus', cijena: 'od 1.799 KM', stavke: ['OLX koji se sam ažurira i feed za Ananas', 'uvoz artikala od dobavljača', 'plaćanje karticom, kad imate ugovor sa bankom', 'artikle unosimo mi', 'kuponi i akcije', 'obavijest o narudžbi na Viber ili WhatsApp', 'domena i hosting za prvu godinu, 3 mjeseca održavanja'] },
     { ime: 'Online zakazivanje Plus', cijena: 'od 999 KM', stavke: ['više radnika i stolica', 'podsjetnik klijentu dan ranije', 'akontacija i poklon-bonovi', 'statistika termina za vlasnika', 'web stranica salona uz zakazivanje'] },
   ],
 }
@@ -83,12 +83,23 @@ export const odrzavanje = {
   mjerac: { vrijednost: 100, opis: 'Lighthouse, računar, početna hunar.ba', datum: 'mjereno 29. 9. 2026', izmjeri: 'https://hunar.ba/' },
 }
 
+export const troskovi = {
+  nad: 'Šta plaćate i kada',
+  naslov: 'Bez iznenađenja poslije izrade.',
+  stavke: [
+    { ime: 'Izrada, jednom', opis: '30 % na početku, 70 % kad je stranica gotova i kad je vidite uživo.' },
+    { ime: 'Domena i hosting, godišnje', opis: 'Iznos stoji u ponudi unaprijed, odvojeno od izrade. Kod paketa Plus je prva godina uključena, zavisno od usluge.' },
+    { ime: 'Održavanje, po želji', opis: 'Ažuriranja, kopije i pomoć. Ugovarate ga ako Vam treba, a ne morate.' },
+    { ime: 'Stranica je Vaša', opis: 'Domena, sadržaj i stranica pripadaju Vama. Ne vežemo Vas za našu platformu.' },
+  ],
+}
+
 export const pitanja = {
   nad: 'Česta pitanja',
-  naslov: 'Šta nas najčešće pitaju.',
+  naslov: 'Šta nas najčešće pitate.',
   lista: [
     { p: 'Šta ulazi u cijenu od 399 KM?', o: 'Stranica po mjeri za telefon i računar, kontakt, mapa i poruke na WhatsApp, uz besplatnu skicu unaprijed. Ako Vam treba više, kažemo cijenu prije nego počnemo, bez skrivenih troškova.' },
-    { p: 'Šta je paket Plus?', o: 'Jači paket za svaku uslugu: sve iz osnovnog, plus prevod, više stranica, OLX veza, podsjetnici, domen i hosting prvu godinu i 3 mjeseca održavanja, zavisno od usluge. Web stranica Plus je od 799 KM, web shop Plus od 1.799 KM, a zakazivanje Plus od 999 KM.' },
+    { p: 'Šta je paket Plus?', o: 'Jači paket za svaku uslugu: sve iz osnovnog, plus prevod, više stranica, OLX veza, podsjetnici, domena i hosting za prvu godinu i 3 mjeseca održavanja, zavisno od usluge. Web stranica Plus je od 799 KM, web shop Plus od 1.799 KM, a zakazivanje Plus od 999 KM.' },
     { p: 'Koliko traje izrada?', o: 'Stranica, web shop ili zakazivanje dobijete gotove za 2 dana od kad pošaljete tekst i slike. Trgovina sa OLX vezom i uvozom od dobavljača traje duže, a rok stoji u ponudi.' },
     { p: 'Da li je stranica moja?', o: 'Da. Stranica i materijali su Vaši.' },
     { p: 'Mogu li sam mijenjati sadržaj?', o: 'Da. Tekst, slike i artikle mijenjate sami, a uz predaju dobijete kratku obuku.' },
@@ -99,7 +110,7 @@ export const pitanja = {
 
 export const poziv = {
   nad: 'Ponuda',
-  naslov: 'Recite šta Vam treba, a mi Vam kažemo koliko košta.',
+  naslov: 'Recite šta Vam treba, a mi kažemo koliko košta.',
   opis: 'Napišite šta prodajete i šta Vam treba. Odgovaramo lično.',
   dugme: 'Pišite nam na WhatsApp',
   ili: 'ili nazovite',

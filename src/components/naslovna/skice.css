@@ -11,9 +11,9 @@
 .h .sk-cij em{grid-area:1/1}
 .h .sk-cij em:first-child{opacity:0}
 .h .sk-kur{position:absolute;width:16px;height:16px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.5));pointer-events:none}
-.h .sk-bar{display:flex;align-items:center;gap:4px;height:18px;padding:0 8px;border-bottom:1px solid var(--linija);background:rgba(244,244,242,.03)}
-.h .sk-bar i{width:5px;height:5px;border-radius:50%;background:rgba(244,244,242,.18)}
-.h .sk-bar span{flex:1;height:7px;margin-left:6px;border-radius:4px;background:rgba(244,244,242,.07)}
+.h .sk-bar{display:flex;align-items:center;gap:4px;height:18px;padding:0 8px;border-bottom:1px solid var(--linija);background:rgba(244,241,234,.03)}
+.h .sk-bar i{width:5px;height:5px;border-radius:50%;background:rgba(244,241,234,.18)}
+.h .sk-bar span{flex:1;height:7px;margin-left:6px;border-radius:4px;background:rgba(244,241,234,.07)}
 
 /* mjesto u karticama */
 .h .stub .sk-om{margin-bottom:22px}
@@ -28,14 +28,14 @@
 /* ===== Zašto Hunar ===== */
 /* OLX veza */
 .h .sk-veza{display:grid;grid-template-columns:minmax(0,1fr) 22px minmax(0,1.12fr);align-items:center;padding:12px 10px 12px 12px}
-.h .sv-art{border:1px solid var(--linija2);border-radius:9px;padding:6px;background:rgba(244,244,242,.05);display:flex;flex-direction:column;gap:3px}
+.h .sv-art{border:1px solid var(--linija2);border-radius:9px;padding:6px;background:rgba(244,241,234,.05);display:flex;flex-direction:column;gap:3px}
 .h .sv-sl{display:block;height:40px;border-radius:6px;background:radial-gradient(circle at 35% 40%,color-mix(in oklab,var(--b) 70%,#fff 10%) 0 14%,transparent 15%),linear-gradient(135deg,color-mix(in oklab,var(--b) 38%,transparent),color-mix(in oklab,var(--b) 8%,transparent))}
 .h .sv-art>span:not(.sk-cij){color:var(--tekst);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .h .sv-art .sk-cij{color:var(--b);font-weight:700;font-size:11.5px}
 .h .sv-zice{align-self:stretch;width:22px;height:100%}
 .h .sv-zice path{fill:none;stroke:color-mix(in oklab,var(--b) 60%,transparent);stroke-width:1.4;stroke-dasharray:3 3;vector-effect:non-scaling-stroke}
 .h .sv-kan{display:flex;flex-direction:column;gap:6px}
-.h .sv-kan div{display:flex;justify-content:space-between;gap:4px;border:1px solid var(--linija);border-radius:7px;padding:4px 6px;background:rgba(244,244,242,.03);white-space:nowrap}
+.h .sv-kan div{display:flex;justify-content:space-between;gap:4px;border:1px solid var(--linija);border-radius:7px;padding:4px 6px;background:rgba(244,241,234,.03);white-space:nowrap}
 .h .sv-kan span{color:var(--tekst);overflow:hidden;text-overflow:ellipsis}
 .h .sv-kan .sk-cij{color:var(--b);flex:none}
 
@@ -50,7 +50,7 @@
 .h .sn-gore{display:flex;align-items:center;justify-content:space-between;color:var(--tise)}
 .h .sn-mj{display:block;width:12px;height:12px;border-radius:50%;box-shadow:inset 4px -2px 0 0 #f5d77a}
 .h .sn-k,.h .sn-b{max-width:88%;padding:5px 8px;border-radius:10px}
-.h .sn-k{align-self:flex-start;background:rgba(244,244,242,.09);color:var(--tekst);border-bottom-left-radius:3px}
+.h .sn-k{align-self:flex-start;background:rgba(244,241,234,.09);color:var(--tekst);border-bottom-left-radius:3px}
 .h .sn-b{align-self:flex-end;background:color-mix(in oklab,var(--b) 22%,transparent);color:var(--tekst);border-bottom-right-radius:3px}
 .h .sn-b b{display:block;color:var(--b);font-size:9.5px;margin-bottom:1px}
 .h .sn-t{position:absolute;right:12px;bottom:12px;display:flex;gap:3px;padding:7px 9px;border-radius:10px;background:color-mix(in oklab,var(--b) 18%,transparent);opacity:0}
@@ -60,7 +60,7 @@
 .h .sk-brzina{display:flex;flex-direction:column;align-items:center;justify-content:center;padding-top:6px}
 .h .sk-brzina svg{width:124px;height:68px;overflow:visible}
 .h .sk-brzina path{fill:none;stroke-width:9;stroke-linecap:round}
-.h .sb-pod{stroke:rgba(244,244,242,.09)}
+.h .sb-pod{stroke:rgba(244,241,234,.09)}
 .h .sb-luk{stroke:var(--b);stroke-dasharray:100;stroke-dashoffset:1;filter:drop-shadow(0 0 6px color-mix(in oklab,var(--b) 50%,transparent))}
 .h .sb-br{position:absolute;left:0;right:0;top:46px;text-align:center;font-family:Urbanist,system-ui,sans-serif;font-size:28px;font-weight:800;color:var(--tekst);letter-spacing:-.02em;line-height:1}
 .h .sb-br::after{counter-reset:skn var(--sk-n);content:counter(skn);font-variant-numeric:tabular-nums}
@@ -68,19 +68,19 @@
 
 /* ===== Usluge ===== */
 .h .sw-t{padding:10px 12px 0;display:flex;flex-direction:column;gap:5px}
-.h .sw-t b{display:block;height:7px;border-radius:4px;background:rgba(244,244,242,.16)}
-.h .sw-t .sw-n{width:72%;height:9px;background:rgba(244,244,242,.3)}
+.h .sw-t b{display:block;height:7px;border-radius:4px;background:rgba(244,241,234,.16)}
+.h .sw-t .sw-n{width:72%;height:9px;background:rgba(244,241,234,.3)}
 .h .sw-t .sw-n2{width:48%}
 .h .sw-t .sw-d{width:52px;height:14px;margin-top:3px;border-radius:5px;background:var(--b)}
 .h .sw-k{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:9px 12px 0}
-.h .sw-k b{display:block;height:30px;border-radius:6px;background:rgba(244,244,242,.06);border:1px solid var(--linija)}
+.h .sw-k b{display:block;height:30px;border-radius:6px;background:rgba(244,241,234,.06);border:1px solid var(--linija)}
 .h .sk-web .sk-kur{left:58px;top:56px}
 
 .h .sk-shop{padding:12px}
 .h .sh-art{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:22px}
-.h .sh-art div{border:1px solid var(--linija);border-radius:7px;padding:5px;background:rgba(244,244,242,.04)}
+.h .sh-art div{border:1px solid var(--linija);border-radius:7px;padding:5px;background:rgba(244,241,234,.04)}
 .h .sh-art i{display:block;height:32px;border-radius:5px;background:color-mix(in oklab,var(--b) 20%,transparent)}
-.h .sh-art b{display:block;height:5px;width:80%;margin-top:5px;border-radius:3px;background:rgba(244,244,242,.18)}
+.h .sh-art b{display:block;height:5px;width:80%;margin-top:5px;border-radius:3px;background:rgba(244,241,234,.18)}
 .h .sh-art em{display:block;height:5px;width:45%;margin-top:4px;border-radius:3px;background:var(--b)}
 .h .sh-korpa{position:absolute;right:12px;top:9px;display:flex;align-items:center;gap:4px;color:var(--tekst)}
 .h .sh-korpa svg{width:16px;height:16px}
@@ -96,32 +96,32 @@
 .h .sk-sati{display:flex;flex-direction:column;gap:4px}
 .h .sk-sati span{display:grid;place-items:center;height:17px;border-radius:5px;border:1px solid var(--linija);font-size:10px}
 .h .sk-sati .izabran{border-color:transparent}
-.h .sk-ok{display:flex;align-items:center;justify-content:center;gap:3px;height:19px;margin-top:2px;border-radius:5px;color:var(--svijetli);background:rgba(79,214,160,.12);font-size:9.5px;white-space:nowrap}
+.h .sk-ok{display:flex;align-items:center;justify-content:center;gap:3px;height:19px;margin-top:2px;border-radius:5px;color:var(--svijetli);background:rgba(216,195,154,.12);font-size:9.5px;white-space:nowrap}
 .h .sk-ok svg{width:10px;height:10px;flex:none}
 
 .h .sb-str{padding:10px 12px 0;display:flex;flex-direction:column;gap:6px}
-.h .sb-str b{display:block;height:7px;border-radius:4px;background:rgba(244,244,242,.14)}
-.h .sb-str b:first-child{width:60%;height:9px;background:rgba(244,244,242,.26)}
+.h .sb-str b{display:block;height:7px;border-radius:4px;background:rgba(244,241,234,.14)}
+.h .sb-str b:first-child{width:60%;height:9px;background:rgba(244,241,234,.26)}
 .h .sb-str b:last-child{width:40%}
 .h .sb-prozor{position:absolute;right:10px;bottom:36px;width:66%;display:flex;flex-direction:column;gap:4px;padding:7px;border-radius:10px;border:1px solid var(--linija2);background:#13291f;box-shadow:0 10px 24px -10px rgba(0,0,0,.7);transform-origin:100% 100%}
 .h .sb-prozor span{padding:4px 7px;border-radius:8px;font-size:9.5px;line-height:1.25}
-.h .sb-p1{align-self:flex-end;background:rgba(244,244,242,.1);color:var(--tekst)}
+.h .sb-p1{align-self:flex-end;background:rgba(244,241,234,.1);color:var(--tekst)}
 .h .sb-p2{align-self:flex-start;background:color-mix(in oklab,var(--b) 25%,transparent);color:var(--tekst)}
 .h .sb-dug{position:absolute;right:10px;bottom:8px;width:22px;height:22px;border-radius:50%;background:var(--b);box-shadow:0 0 0 4px color-mix(in oklab,var(--b) 20%,transparent)}
 
 /* ===== Kako radimo ===== */
 .h .sk-raz{display:flex;flex-direction:column;justify-content:center;gap:6px;padding:10px}
 .h .sk-raz span{max-width:86%;padding:5px 8px;border-radius:10px;color:var(--tekst)}
-.h .kr-a{align-self:flex-start;background:rgba(244,244,242,.09);border-bottom-left-radius:3px}
+.h .kr-a{align-self:flex-start;background:rgba(244,241,234,.09);border-bottom-left-radius:3px}
 .h .kr-b{align-self:flex-end;background:color-mix(in oklab,var(--b) 24%,transparent);border-bottom-right-radius:3px}
 
 .h .sk-pon{display:flex;align-items:center;justify-content:center}
 .h .kp-list{position:relative;width:62%;height:70px;padding:9px 10px;border-radius:6px;background:var(--krema);display:flex;flex-direction:column;gap:5px}
-.h .kp-list b{display:block;height:4px;border-radius:2px;background:rgba(16,35,28,.22)}
-.h .kp-list b:first-child{width:55%;height:6px;background:rgba(16,35,28,.55)}
+.h .kp-list b{display:block;height:4px;border-radius:2px;background:rgba(26,25,22,.22)}
+.h .kp-list b:first-child{width:55%;height:6px;background:rgba(26,25,22,.55)}
 .h .kp-list b.kr{width:70%}
 .h .kp-list span{position:absolute;right:9px;bottom:7px;color:var(--tamno);font-weight:700;font-size:10px}
-.h .kp-pecat{position:absolute;right:12px;top:10px;padding:3px 6px;border:2px solid var(--b);border-radius:6px;color:var(--b);font-weight:700;rotate:-12deg;background:rgba(15,36,29,.6)}
+.h .kp-pecat{position:absolute;right:12px;top:10px;padding:3px 6px;border:2px solid var(--b);border-radius:6px;color:var(--b);font-weight:700;rotate:-12deg;background:rgba(19,19,18,.6)}
 
 .h .ki-t{display:grid;grid-template-columns:1.3fr 1fr;gap:6px;padding:9px 10px}
 .h .ki-t b{display:block;height:22px;border-radius:5px;background:color-mix(in oklab,var(--b) 22%,transparent);transform-origin:left}
@@ -129,12 +129,12 @@
 .h .ki-oz{position:absolute;right:8px;bottom:7px;padding:2px 6px;border-radius:999px;border:1px dashed color-mix(in oklab,var(--b) 70%,transparent);color:var(--b)}
 
 .h .sk-obj{display:flex;flex-direction:column;justify-content:center;gap:9px;padding:10px 12px}
-.h .ko-url{display:flex;align-items:center;gap:6px;height:24px;padding:0 9px;border-radius:999px;background:rgba(244,244,242,.07);color:var(--tekst)}
+.h .ko-url{display:flex;align-items:center;gap:6px;height:24px;padding:0 9px;border-radius:999px;background:rgba(244,241,234,.07);color:var(--tekst)}
 .h .ko-url svg{width:12px;height:12px;color:var(--svijetli);flex:none}
-.h .ko-tr{height:4px;border-radius:2px;background:rgba(244,244,242,.08);overflow:hidden}
+.h .ko-tr{height:4px;border-radius:2px;background:rgba(244,241,234,.08);overflow:hidden}
 .h .ko-tr i{display:block;height:100%;background:var(--b);transform-origin:left}
 .h .ko-st{display:flex;align-items:center;gap:6px;color:var(--svijetli)}
-.h .ko-st i{width:7px;height:7px;border-radius:50%;background:var(--svijetli);box-shadow:0 0 0 3px rgba(79,214,160,.2)}
+.h .ko-st i{width:7px;height:7px;border-radius:50%;background:var(--svijetli);box-shadow:0 0 0 3px rgba(216,195,154,.2)}
 
 .h .sk-odr svg{position:absolute;left:0;right:0;bottom:0;width:100%;height:62%}
 .h .od-pod{fill:color-mix(in oklab,var(--b) 16%,transparent)}
@@ -144,9 +144,9 @@
 
 /* ===== Djelatnosti ===== */
 .h .sk-trg{display:flex;align-items:center;gap:12px;padding:12px}
-.h .bt-sl{flex:none;width:82px;height:82px;border-radius:9px;background:radial-gradient(circle at 50% 45%,color-mix(in oklab,var(--b) 55%,transparent) 0 22%,transparent 23%),linear-gradient(150deg,color-mix(in oklab,var(--b) 26%,transparent),rgba(244,244,242,.03))}
+.h .bt-sl{flex:none;width:82px;height:82px;border-radius:9px;background:radial-gradient(circle at 50% 45%,color-mix(in oklab,var(--b) 55%,transparent) 0 22%,transparent 23%),linear-gradient(150deg,color-mix(in oklab,var(--b) 26%,transparent),rgba(244,241,234,.03))}
 .h .bt-tx{flex:1;display:flex;flex-direction:column;gap:6px}
-.h .bt-tx b{display:block;width:80%;height:7px;border-radius:4px;background:rgba(244,244,242,.25)}
+.h .bt-tx b{display:block;width:80%;height:7px;border-radius:4px;background:rgba(244,241,234,.25)}
 .h .bt-tx span{color:var(--tekst);font-weight:700;font-size:13px}
 .h .bt-tx em{align-self:flex-start;padding:5px 10px;border-radius:7px;background:var(--b);color:var(--tamno);font-weight:700}
 .h .bt-olx{position:absolute;right:10px;top:9px;padding:2px 7px;border-radius:999px;border:1px solid var(--linija2);color:var(--tiho)}
@@ -169,7 +169,7 @@
 .h .sk-fri .novi{background:var(--b);border-color:transparent;color:var(--tamno);font-weight:700}
 
 .h .sk-sto{display:flex;flex-direction:column;justify-content:center;gap:7px;padding:10px 12px}
-.h .bs-obav{display:flex;align-items:center;gap:8px;padding:7px 9px;border-radius:10px;background:rgba(244,244,242,.07);border:1px solid var(--linija)}
+.h .bs-obav{display:flex;align-items:center;gap:8px;padding:7px 9px;border-radius:10px;background:rgba(244,241,234,.07);border:1px solid var(--linija)}
 .h .bs-obav>i{flex:none;display:grid;place-items:center;width:22px;height:22px;border-radius:6px;background:var(--b);color:var(--tamno)}
 .h .bs-obav>i svg{width:12px;height:12px}
 .h .bs-obav b{display:block;color:var(--tekst);font-size:10.5px}
@@ -179,15 +179,15 @@
 .h .sk-res{padding:10px 12px}
 .h .br-meni{display:flex;flex-direction:column;gap:7px;margin-top:22px}
 .h .br-meni div{display:flex;align-items:baseline;gap:6px;color:var(--tekst)}
-.h .br-meni div::after{content:"";order:1;flex:1;border-bottom:1px dotted rgba(244,244,242,.25);transform:translateY(-3px)}
+.h .br-meni div::after{content:"";order:1;flex:1;border-bottom:1px dotted rgba(244,241,234,.25);transform:translateY(-3px)}
 .h .br-meni b{order:2;color:var(--b)}
 .h .br-sto{position:absolute;left:12px;top:8px;padding:2px 8px;border-radius:999px;border:1px solid color-mix(in oklab,var(--b) 60%,transparent);color:var(--b);font-weight:700}
 
 /* ===== Mapa BiH ===== */
 .h .gradovi{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:44px;align-items:center}
 .h .mapa svg{display:block;width:100%;height:auto;overflow:visible}
-.h .mapa-obris{fill:rgba(79,214,160,.05);stroke:color-mix(in oklab,var(--svijetli) 45%,transparent);stroke-width:1.5;stroke-linejoin:round}
-.h .mapa pattern circle{fill:rgba(244,244,242,.1)}
+.h .mapa-obris{fill:rgba(216,195,154,.05);stroke:color-mix(in oklab,var(--svijetli) 45%,transparent);stroke-width:1.5;stroke-linejoin:round}
+.h .mapa pattern circle{fill:rgba(244,241,234,.1)}
 .h .mjesto{cursor:pointer;outline:none;--c:var(--svijetli)}
 .h .mjesto circle{transform-box:fill-box;transform-origin:center}
 .h .m-tac{fill:var(--c);stroke:var(--bg2);stroke-width:2;transition:transform .25s cubic-bezier(.2,.8,.2,1),fill .25s}
@@ -297,7 +297,7 @@
   @keyframes sk-napredak{0%,6%{transform:scaleX(0)}40%,90%{transform:none}96%,100%{transform:scaleX(0)}}
   .h .sk-ide .ko-st{animation:sk-p3 var(--t) ease infinite both}
   .h .sk-ide .ko-st i{animation:sk-disi 1.6s ease-out infinite both}
-  @keyframes sk-disi{0%{box-shadow:0 0 0 0 rgba(79,214,160,.5)}100%{box-shadow:0 0 0 7px rgba(79,214,160,0)}}
+  @keyframes sk-disi{0%{box-shadow:0 0 0 0 rgba(216,195,154,.5)}100%{box-shadow:0 0 0 7px rgba(216,195,154,0)}}
   .h .sk-ide .od-lin{animation:sk-linija var(--t) cubic-bezier(.4,0,.2,1) infinite both}
   @keyframes sk-linija{0%,4%{stroke-dashoffset:100}40%,90%{stroke-dashoffset:0}100%{stroke-dashoffset:100}}
   .h .sk-ide .od-pod{animation:sk-p2 var(--t) ease infinite both}

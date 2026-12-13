@@ -10,12 +10,12 @@
   height: 100%;
   padding: clamp(24px, 3vw, 34px);
   border-radius: 26px;
-  background: rgba(227, 241, 234, 0.04);
+  background: rgba(244, 241, 234, 0.04);
   border: 1px solid var(--linija);
   text-decoration: none;
   transition: background-color 0.3s, border-color 0.3s;
 }
-.sv-k:hover { background: rgba(227, 241, 234, 0.07); border-color: rgba(227, 241, 234, 0.26); }
+.sv-k:hover { background: rgba(244, 241, 234, 0.07); border-color: rgba(244, 241, 234, 0.26); }
 .sv-k__br { font-size: 14px; font-weight: 800; color: var(--svijetli); }
 .sv-k__naslov { margin: 16px 0 0; font-size: clamp(24px, 2.3vw, 32px); line-height: 1.12; font-weight: 700; color: var(--krec); }
 .sv-k__opis { margin-top: 12px !important; font-size: 16px; line-height: 1.55; color: var(--tekst2); }

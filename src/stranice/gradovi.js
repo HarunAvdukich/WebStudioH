@@ -17,7 +17,7 @@ export const gradovi = [
     uvod: 'Pravimo web stranice i web trgovine za firme iz Sarajeva i okoline, od Ilidže i Vogošće do Ilijaša. Jedna od njih je SmartTime, radnja satova sa tri poslovnice.',
     lokalno: {
       naslov: 'Na najjačem tržištu u BiH pobjeđuje jasna stranica',
-      tekst: 'Kad kupac ukuca „frizer Sarajevo" ili „servis klima Sarajevo", dobije desetine firmi. Tada ne odlučuje samo izgled, nego to da li stranica za svaku uslugu ima svoj tekst, okvir cijene i jasan put do poziva. Firma sa više poslovnica treba za svaku adresu, radno vrijeme i telefon, isto kao na Google profilu. Sarajevo ima i mnogo gostiju iz inostranstva i dijaspore, pa ugostiteljima, smještaju i radnjama često treba i engleska verzija.',
+      tekst: 'Kad kupac ukuca „frizer Sarajevo“ ili „servis klima Sarajevo“, dobije desetine firmi. Tada ne odlučuje samo izgled, nego to da li stranica za svaku uslugu ima svoj tekst, okvir cijene i jasan put do poziva. Firma sa više poslovnica treba za svaku adresu, radno vrijeme i telefon, isto kao na Google profilu. Sarajevo ima i mnogo gostiju iz inostranstva i dijaspore, pa ugostiteljima, smještaju i radnjama često treba i engleska verzija.',
     },
     pitanje: {
       q: 'Imamo više poslovnica. Kako ih prikazati?',
@@ -141,7 +141,7 @@ export const gradovi = [
     uvod: 'Pravimo web stranice za firme iz Doboja i okoline, od Maglaja i Tešnja do Dervente i Modriče. I za one koje rade u više općina odjednom.',
     lokalno: {
       naslov: 'Kad radite u više općina',
-      tekst: 'Mnoge firme iz Doboja rade i u Maglaju, Tešnju, Derventi ili Modriči. Kupac iz tih mjesta pretražuje sa imenom svog mjesta, pa stranica treba jasno reći gdje radite, a ne samo „Doboj i okolina". Pomaže i da svaka glavna usluga ima svoju stranicu sa opisom, primjerom i cijenom ili okvirom cijene. Na Google profilu u područje rada upišete ista mjesta kao na stranici.',
+      tekst: 'Mnoge firme iz Doboja rade i u Maglaju, Tešnju, Derventi ili Modriči. Kupac iz tih mjesta pretražuje sa imenom svog mjesta, pa stranica treba jasno reći gdje radite, a ne samo „Doboj i okolina“. Pomaže i da svaka glavna usluga ima svoju stranicu sa opisom, primjerom i cijenom ili okvirom cijene. Na Google profilu u područje rada upišete ista mjesta kao na stranici.',
     },
     pitanje: {
       q: 'Trebamo li posebnu stranicu za svako mjesto?',
@@ -151,8 +151,8 @@ export const gradovi = [
   {
     slug: 'cazin', ime: 'Cazin', gen: 'Cazina', iz: 'iz Cazina', u: 'u Cazinu',
     podrucje: 'Unsko-sanski kanton', susjedi: ['bihac', 'prijedor', 'banja-luka'],
-    opis: 'Izrada web stranica i web shopa za firme iz Cazina: kupci iz dijaspore, njemački jezik, plaćanje karticom, dizajn za telefon. Ponuda po dogovoru.',
-    uvod: 'Pravimo web stranice i web trgovine za firme iz Cazina i okoline, od Bužima do Velike Kladuše i Bosanske Krupe. I za one čiji su kupci u dijaspori.',
+    opis: 'Izrada internet stranica i web shopa u Cazinu: kupci iz dijaspore, njemački jezik, plaćanje karticom, dizajn za telefon. Ponuda po dogovoru.',
+    uvod: 'Pravimo internet stranice, web shopove i web trgovine za firme iz Cazina i okoline, od Bužima do Velike Kladuše i Bosanske Krupe. I za one čiji su kupci u dijaspori.',
     lokalno: {
       naslov: 'Kupci iz dijaspore',
       tekst: 'Krajina ima veliku dijasporu, pa dobar dio kupaca firmi iz Cazina živi u Njemačkoj, Austriji ili Sloveniji. Takav kupac naručuje za porodicu, rezerviše termin za ljeto ili traži majstora za kuću na koju dolazi jednom godišnje. Njemu treba stranica na njegovom jeziku, plaćanje karticom ili uplatom iz inostranstva i brz odgovor na WhatsApp, bez obzira na vremensku razliku.',
@@ -161,6 +161,10 @@ export const gradovi = [
       q: 'Može li kupac iz inostranstva platiti karticom?',
       a: 'Da, uz dogovor sa Vašom bankom o naplati karticom. Za usluge kojima ne treba naplata unaprijed dovoljni su rezervacija ili upit, a plaćanje ide na licu mjesta.',
     },
+    jos: [{
+      q: 'Pravite li web shop za firmu iz Cazina?',
+      a: 'Da. Web shop radimo za trgovine iz cijele BiH: katalog, korpa, pouzeće i uplata na račun, a po potrebi i veza sa OLX-om. Početne cijene su na stranici [Cijene](/cijene), a za trgovinu sa više dobavljača pročitajte [kako izgleda uvoz artikala](/savjeti/uvoz-artikala-od-dobavljaca).',
+    }],
   },
   {
     slug: 'bihac', ime: 'Bihać', gen: 'Bihaća', iz: 'iz Bihaća', u: 'u Bihaću',

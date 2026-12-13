@@ -26,7 +26,7 @@ export const poruka = {
   tekst: 'Zdravo, imam firmu i zanima me {x}. Možemo li se čuti?',
   tekstNeZnam: 'Zdravo, imam firmu i još ne znam šta mi treba. Možemo li se čuti?',
   telefon: { ime: 'Hunar', status: 'odgovaramo lično' },
-  posalji: 'Otvori WhatsApp sa ovom porukom',
+  posalji: 'Otvorite WhatsApp sa ovom porukom',
   otvara: '✓✓ otvara se WhatsApp',
   polje: 'Poruka za WhatsApp',
 }
@@ -55,7 +55,7 @@ export const obrazac = {
   },
   izbori: ['Web stranica', 'Web shop', 'Veza sa OLX-om', 'Mobilna aplikacija', 'Sistem', 'Još ne znam'],
   primjer: 'Npr. prodajem alate, imam oko 500 artikala i oglase na OLX-u.',
-  dugme: 'Pošalji',
+  dugme: 'Pošaljite',
   saljem: 'Šaljem',
   ispod: 'Podatke koristimo samo da Vam odgovorimo.',
   hvala: { naslov: 'Hvala! Poruka je stigla.', opis: 'Javljamo se lično.' },

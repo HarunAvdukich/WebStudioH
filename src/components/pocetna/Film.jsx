@@ -22,7 +22,7 @@ export default function Film({ vrsta, predmet, dio, film, jezik }) {
   useEffect(() => {
     // Film samo uz pokrete i kad priča u slovu ne radi (telefon, uski prozor).
     const mq = window.matchMedia('(min-width: 1180px) and (min-height: 600px)')
-    const provjeri = () => setZivo(document.documentElement.classList.contains('pokret') && !mq.matches)
+    const provjeri = () => setZivo(false) // film se više ne kači (odluka vlasnika, 11. 12. 2026)
     provjeri()
     mq.addEventListener('change', provjeri)
     return () => mq.removeEventListener('change', provjeri)

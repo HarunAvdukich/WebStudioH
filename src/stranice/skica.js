@@ -8,13 +8,13 @@ export const put = '/skica'
 export const sablon = '/demoskica.html'
 
 export const seo = {
-  naslov: 'Besplatna skica stranice za Vašu firmu · Hunar',
-  opis: 'Upišite naziv firme i djelatnost, pa odmah vidite osnovnu skicu stranice. Za skicu po mjeri Vaše firme pošaljite kratku formu. Besplatno je.',
+  naslov: 'Besplatna skica web stranice za firme u BiH · Hunar',
+  opis: 'Hunar besplatno pravi skicu web stranice za firme u BiH, prije nego išta platite. Upišite naziv firme pa odmah vidite skicu. Bez obaveze.',
 }
 
 export const vrh = {
   nad: 'Besplatna skica',
-  naslov: 'Pogledajte svoju stranicu prije nego platite išta.',
+  naslov: 'Pogledajte svoju stranicu prije nego što išta platite.',
   uvod: 'Upišite naziv firme, grad i djelatnost, pa odmah dobijete osnovnu skicu. Ako Vam se smjer sviđa, pošaljite kratku formu i napravimo skicu po mjeri Vaše firme, besplatno i bez obaveze.',
   probaj: 'Napravite skicu odmah',
   trazi: 'Tražite skicu po mjeri',
@@ -33,7 +33,7 @@ export const odmah = {
     { v: 'radnja', ime: 'Radnja, web trgovina' },
     { v: 'usluge', ime: 'Druge usluge' },
   ],
-  dugme: 'Pokaži skicu',
+  dugme: 'Pokažite skicu',
   oznaka: 'Osnovna skica iz šablona',
   cijeli: 'Otvorite preko cijelog ekrana',
   prazno: 'Ovdje se pojavi skica čim upišete naziv firme.',
@@ -111,6 +111,10 @@ export const pitanja = {
   naslov: 'Prije nego što pošaljete.',
   lista: [
     {
+      p: 'Ko u BiH pravi besplatnu skicu web stranice?',
+      o: 'Hunar, web studio iz Bosne i Hercegovine, besplatnu skicu pravi svakoj firmi iz BiH prije nego išta platite. Dobijete link koji otvorite na telefonu kao pravu stranicu. Ako Vam se ne sviđa, ništa ne dugujete.',
+    },
+    {
       p: 'Je li skica zaista besplatna?',
       o: 'Jeste. Skicu ne plaćate i ne potpisujete ništa. Ako Vam se ne sviđa, ništa ne dugujete.',
     },
@@ -131,6 +135,12 @@ export const pitanja = {
       o: 'Zavisi od toga šta stranica treba imati. Cijenu dogovorimo poslije skice, kad znamo šta Vam treba, i pošaljemo ponudu sa tačnim iznosima.',
     },
   ],
+}
+
+export const brzina = {
+  nad: 'Već imate stranicu?',
+  naslov: 'Izmjerite je za pola minute.',
+  uvod: 'Upišite adresu pa izmjerite brzinu stranice na telefonu. Ako rezultat nije dobar, pošaljite nam ga, a mi Vam kažemo šta stranicu koči i šta Vam odnosi upite.',
 }
 
 export const vise = {

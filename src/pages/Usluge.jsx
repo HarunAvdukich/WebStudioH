@@ -16,7 +16,7 @@ import '../components/igre/igre.css'
 import '../components/usluge/usluge.css'
 
 // Boja pozadine po stepenici (pretapa se dok skrolate) i oznaka "02 / 05 · Web shop".
-const BOJE = ['#0f241d', '#0c2a22', '#12271f', '#0b1f1a', '#0a1a15']
+const BOJE = ['#131312', '#161513', '#141412', '#12120f', '#0e0e0d']
 
 // Stavka sa linkovima (npr. "Kako to izgleda uživo: mrt.ba i smarttime.ba").
 function Uzivo({ uzivo }) {

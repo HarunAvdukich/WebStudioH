@@ -20,8 +20,8 @@ svg[width="20"] { width: 20px; height: 20px; }
 svg[width="22"] { width: 22px; height: 22px; }
 
 body {
-  background: #0f241d;
-  color: #f4f4f2;
+  background: #131312;
+  color: #f4f1ea;
   font-family: 'Urbanist Variable', 'Urbanist', system-ui, -apple-system, 'Segoe UI', sans-serif;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
@@ -30,12 +30,12 @@ body {
 h1, h2, h3, h4, p { margin: 0; }
 img { max-width: 100%; display: block; }
 a { color: inherit; text-decoration: none; }
-::selection { background: rgba(25, 176, 126, 0.35); color: #fff; }
+::selection { background: rgba(216, 195, 154, 0.35); color: #fff; }
 
 .page { overflow-x: clip; }
 
 :focus-visible {
-  outline: 2px solid #e3f1ea;
+  outline: 2px solid #f4f1ea;
   outline-offset: 3px;
   border-radius: 6px;
 }

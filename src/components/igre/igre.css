@@ -3,7 +3,7 @@
 
 /* OLX veza */
 .ig-olx { display: flex; align-items: center; width: 100%; max-width: 560px; }
-.ig-olx__k { flex: 1; min-width: 0; padding: 18px; border-radius: 20px; background: rgba(227, 241, 234, 0.06); border: 1px solid var(--linija); }
+.ig-olx__k { flex: 1; min-width: 0; padding: 18px; border-radius: 20px; background: rgba(244, 241, 234, 0.06); border: 1px solid var(--linija); }
 .ig-olx__k b { display: block; font-size: 17px; }
 .ig-olx__red { display: flex; align-items: center; gap: 6px; margin-top: 12px; font-size: 14px; color: var(--tekst2); }
 .ig-olx__red span { flex: 1; }
@@ -14,11 +14,11 @@
 .ig-olx__veza { position: relative; flex: none; width: 54px; height: 2px; background: repeating-linear-gradient(90deg, var(--linija) 0 6px, transparent 6px 11px); }
 .ig-olx__puls { position: absolute; left: 0; top: -5px; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; background: var(--svijetli); box-shadow: 0 0 14px var(--svijetli); opacity: 0; }
 .ig-olx__oglas { background: var(--krec); color: var(--zelena); border-color: transparent; transition: opacity 0.4s, filter 0.4s, transform 0.4s cubic-bezier(0.22, 1, 0.36, 1); }
-.ig-olx__oglas .ig-lbl { color: #56706a; }
-.ig-olx__slika { height: 64px; border-radius: 10px; background: linear-gradient(135deg, #dfe7e3, #c9d6cf); }
+.ig-olx__oglas .ig-lbl { color: #6b665c; }
+.ig-olx__slika { height: 64px; border-radius: 10px; background: linear-gradient(135deg, #e6e1d6, #d8d3c7); }
 .ig-olx__oglas b { margin-top: 10px; }
 .ig-olx__cijena { display: inline-block; margin-top: 4px; padding: 1px 6px; border-radius: 6px; font-size: 20px; font-weight: 800; font-variant-numeric: tabular-nums; transition: background-color 1.2s, color 1.2s; }
-.ig-olx__oglas small { display: block; margin-top: 4px; font-size: 12px; color: #56706a; }
+.ig-olx__oglas small { display: block; margin-top: 4px; font-size: 12px; color: #6b665c; }
 .ig-olx__oglas.je-svjeze { transform: scale(1.03); }
 .ig-olx__oglas.je-svjeze .ig-olx__cijena { background: var(--svijetli); color: #fff; transition: none; }
 .ig-olx__oglas.je-nema { opacity: 0.55; filter: grayscale(1); }
@@ -34,7 +34,7 @@
   height: 42px;
   border-radius: 12px;
   border: 1px solid var(--linija);
-  background: rgba(227, 241, 234, 0.04);
+  background: rgba(244, 241, 234, 0.04);
   color: var(--krec);
   font: inherit;
   font-size: 13px;
@@ -66,7 +66,7 @@
 
 /* vodič */
 .vd { width: 100%; max-width: 560px; padding: clamp(22px, 3vw, 34px); border-radius: 28px; background: var(--zelena-svjetlija); border: 1px solid var(--linija); }
-.vd__traka { height: 4px; border-radius: 2px; background: rgba(227, 241, 234, 0.1); overflow: hidden; }
+.vd__traka { height: 4px; border-radius: 2px; background: rgba(244, 241, 234, 0.1); overflow: hidden; }
 .vd__traka span { display: block; height: 100%; background: var(--svijetli); transform-origin: 0 50%; transition: transform 0.6s var(--e); }
 .vd__ekran { margin-top: 22px; }
 .pokret .vd__ekran { animation: vd-ulaz 0.55s var(--e) both; }
@@ -93,7 +93,7 @@
   cursor: pointer;
   transition: border-color 0.2s, background-color 0.2s;
 }
-.vd__odgovori button:hover { border-color: var(--mint); background: rgba(227, 241, 234, 0.05); }
+.vd__odgovori button:hover { border-color: var(--mint); background: rgba(244, 241, 234, 0.05); }
 .vd__odgovori button svg { flex: none; transition: transform 0.3s var(--e); }
 .vd__odgovori button:hover svg { transform: translateX(4px); }
 .vd__stepenice { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 20px 0 0; padding: 0; list-style: none; }

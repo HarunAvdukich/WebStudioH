@@ -83,6 +83,24 @@
   to = "/demo-taxi-crnalic/index.html"
   status = 200
 
+# Demo web shopa autodijelova AUTODOM (Sarajevo): demoi/autodom.
+[[redirects]]
+  from = "/demo-autodom/*"
+  to = "/demo-autodom/index.html"
+  status = 200
+
+# Isto za skicu sajta Master Fitness (Mostar): demoi/masterfitness.
+[[redirects]]
+  from = "/demo-masterfitness/*"
+  to = "/demo-masterfitness/index.html"
+  status = 200
+
+# Isto za skicu web shopa Vortex namještaj (Tešanj): demoi/vortex.
+[[redirects]]
+  from = "/demo-vortex/*"
+  to = "/demo-vortex/index.html"
+  status = 200
+
 # Skica web shopa za TechZone (Sarajevo): demoi/techzone.
 [[redirects]]
   from = "/demo-techzone/*"
