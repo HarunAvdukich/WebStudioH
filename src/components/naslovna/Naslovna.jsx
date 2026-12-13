@@ -169,8 +169,8 @@ export default function Naslovna() {
         <div className="okvir">
           <p className="lbl">Firme koje rade{' '}<br />sa nama</p>
           <ul className="logoi">
-            <li><a href="https://mrt.ba" {...van}><img src="/klijenti/mrt.webp" width="125" height="96" alt="" loading="lazy" decoding="async" /><span>mrt.ba</span></a></li>
-            <li><a href="https://smarttime.ba" {...van}><img src="/klijenti/smarttime.webp" width="90" height="96" alt="" loading="lazy" decoding="async" /><span>SmartTime</span></a></li>
+            <li><a href="https://mrt.ba" {...van}><img src="/klijenti/mrt.webp" width="125" height="96" alt="Logo web shopa mrt.ba" loading="lazy" decoding="async" /><span>mrt.ba</span></a></li>
+            <li><a href="https://smarttime.ba" {...van}><img src="/klijenti/smarttime.webp" width="90" height="96" alt="Logo web shopa SmartTime" loading="lazy" decoding="async" /><span>SmartTime</span></a></li>
             <li><a href="https://caneras.ba" {...van}><img className="rijec" src="/klijenti/caneras.webp" width="410" height="96" alt="Caneras" loading="lazy" decoding="async" /></a></li>
             <li><span className="cip tih">i još dosta projekata</span></li>
           </ul>

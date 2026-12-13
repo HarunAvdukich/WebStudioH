@@ -21,7 +21,7 @@ Može imati i [zakazivanje termina](/savjeti/online-zakazivanje-termina), ako ra
 
 ### Web trgovina (web shop)
 
-Katalog artikala, korpa, naplata i dostava. Posao raste sa brojem artikala i sa tim odakle oni dolaze. Trgovina sa 50 artikala koje sami unesete je jedan posao. Trgovina sa hiljadama artikala od više dobavljača je sasvim drugi, jer treba [uvoz od dobavljača](/savjeti/uvoz-artikala-od-dobavljaca).
+Katalog artikala, korpa, naplata i dostava. Posao raste sa brojem artikala i sa tim odakle oni dolaze. Trgovina sa 50 artikala koje sami unesete je jedan posao. Trgovina sa hiljadama artikala od više dobavljača je sasvim drugi (cijene su u članku [koliko košta web shop](/savjeti/koliko-kosta-web-shop)), jer treba [uvoz od dobavljača](/savjeti/uvoz-artikala-od-dobavljaca).
 
 ### Sistem po mjeri
 
