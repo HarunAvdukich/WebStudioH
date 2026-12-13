@@ -69,6 +69,7 @@ export const plus = {
   uvod: 'Svaka usluga ima i jači paket. Dobijete sve iz osnovnog paketa, i dosta više uz to.',
   oznaka: 'Plus',
   sve: 'Sve iz osnovnog, i:',
+  dokaz: { tekst: `Web shop sa OLX vezom radimo za mrt.ba: ${olx.o.broj} ${olx.aktivni ?? olx.imenica} (provjereno ${olx.o.datum}).`, ime: 'Pogledajte studiju', put: '/radovi/mrt' },
   paketi: [
     { ime: 'Web stranica Plus', cijena: 'od 799 KM', stavke: ['više stranica, galerija i novosti', 'prevod na engleski ili njemački, za dijasporu i strane kupce', 'podešen Google profil, jači SEO i statistika posjeta', 'domena i hosting za prvu godinu', '3 mjeseca održavanja'] },
     { ime: 'Web shop Plus', cijena: 'od 1.799 KM', stavke: ['OLX koji se sam ažurira i feed za Ananas', 'uvoz artikala od dobavljača', 'plaćanje karticom, kad imate ugovor sa bankom', 'artikle unosimo mi', 'kuponi i akcije', 'obavijest o narudžbi na Viber ili WhatsApp', 'domena i hosting za prvu godinu, 3 mjeseca održavanja'] },
@@ -76,10 +77,37 @@ export const plus = {
   ],
 }
 
+// Kalkulator (/cijene): iznosi su isti kao u karticama i paketu Plus iznad.
+export const kalkulator = {
+  nad: 'Izračunajte sami',
+  naslov: 'Šta Vas to košta?',
+  uvod: 'Izaberite uslugu i paket. Cijena je početna, a tačan iznos kažemo prije nego što počnemo.',
+  usluge: [
+    { id: 'stranica', ime: 'Web stranica', osnovno: 399, plus: 799 },
+    { id: 'shop', ime: 'Web shop', osnovno: 899, plus: 1799 },
+    { id: 'zakazivanje', ime: 'Online zakazivanje', osnovno: 499, plus: 999 },
+  ],
+  paketi: { osnovno: 'Osnovno', plus: 'Plus' },
+  uslugaOznaka: 'Usluga',
+  paketOznaka: 'Paket',
+  odrzavanje: { ime: 'Dodaj održavanje i hosting', mjesecno: 99 },
+  jednokratno: 'Izrada, jednom',
+  mjesecno: 'Održavanje, mjesečno',
+  nema: 'ne treba',
+  od: 'od',
+  valuta: 'KM',
+  napomena: 'Plus paketi web stranice i web shopa uključuju hosting za prvu godinu i 3 mjeseca održavanja.',
+  dugme: 'Pošaljite ovaj izbor na WhatsApp',
+  poruka: 'Zdravo, zanima me {usluga} ({paket}) od {cijena} KM{odrzavanje}. Možemo li razgovarati?',
+  uzOdrzavanje: ', uz održavanje od {mj} KM mjesečno',
+}
+
 export const odrzavanje = {
   nad: 'Održavanje',
-  naslov: 'Mjesečno, po dogovoru.',
-  opis: 'Ažuriranja, sigurnosne kopije, keš i praćenje brzine, nadzor maila i narudžbi, manje izmjene i pomoć kad nešto zapne.',
+  naslov: 'Održavanje i hosting, 99 KM mjesečno.',
+  opis: 'Jedna mjesečna cijena, bez ugovaranja svake sitnice. Možete ga uzeti kad Vam zatreba, a ne morate.',
+  cijena: '99 KM mjesečno',
+  stavke: ['hosting i domena', 'ažuriranja i sigurnosne kopije', 'praćenje brzine, nadzor maila i narudžbi', 'manje izmjene sadržaja', 'pomoć kad nešto zapne'],
   mjerac: { vrijednost: 100, opis: 'Lighthouse, računar, početna hunar.ba', datum: 'mjereno 29. 9. 2026', izmjeri: 'https://hunar.ba/' },
 }
 
@@ -89,7 +117,7 @@ export const troskovi = {
   stavke: [
     { ime: 'Izrada, jednom', opis: '30 % na početku, 70 % kad je stranica gotova i kad je vidite uživo.' },
     { ime: 'Domena i hosting, godišnje', opis: 'Iznos stoji u ponudi unaprijed, odvojeno od izrade. Kod paketa Plus je prva godina uključena, zavisno od usluge.' },
-    { ime: 'Održavanje, po želji', opis: 'Ažuriranja, kopije i pomoć. Ugovarate ga ako Vam treba, a ne morate.' },
+    { ime: 'Održavanje, 99 KM mjesečno', opis: 'Hosting, domena, kopije, manje izmjene i pomoć. Ugovarate ga ako Vam treba, a ne morate.' },
     { ime: 'Stranica je Vaša', opis: 'Domena, sadržaj i stranica pripadaju Vama. Ne vežemo Vas za našu platformu.' },
   ],
 }
@@ -101,10 +129,11 @@ export const pitanja = {
     { p: 'Šta ulazi u cijenu od 399 KM?', o: 'Stranica po mjeri za telefon i računar, kontakt, mapa i poruke na WhatsApp, uz besplatnu skicu unaprijed. Ako Vam treba više, kažemo cijenu prije nego počnemo, bez skrivenih troškova.' },
     { p: 'Šta je paket Plus?', o: 'Jači paket za svaku uslugu: sve iz osnovnog, plus prevod, više stranica, OLX veza, podsjetnici, domena i hosting za prvu godinu i 3 mjeseca održavanja, zavisno od usluge. Web stranica Plus je od 799 KM, web shop Plus od 1.799 KM, a zakazivanje Plus od 999 KM.' },
     { p: 'Koliko traje izrada?', o: 'Stranica, web shop ili zakazivanje dobijete gotove za 2 dana od kad pošaljete tekst i slike. Trgovina sa OLX vezom i uvozom od dobavljača traje duže, a rok stoji u ponudi.' },
+    { p: 'Plaćam li nešto svaki mjesec?', o: 'Izradu plaćate jednom, 30 % na početku i 70 % kad je gotova. Održavanje sa hostingom je 99 KM mjesečno i ugovarate ga samo ako Vam treba. Kod paketa Plus za web stranicu i web shop prva godina hostinga i 3 mjeseca održavanja su uključeni.' },
     { p: 'Da li je stranica moja?', o: 'Da. Stranica i materijali su Vaši.' },
     { p: 'Mogu li sam mijenjati sadržaj?', o: 'Da. Tekst, slike i artikle mijenjate sami, a uz predaju dobijete kratku obuku.' },
     { p: 'Radite li redizajn postojeće stranice?', o: 'Da. Pošaljite link, pa Vam kažemo šta bismo promijenili i zašto.' },
-    { p: 'Možete li povezati trgovinu sa OLX-om?', o: `Da. Na mrt.ba tako radi ${olx.o.broj} ${olx.imenica} (provjereno ${olx.o.datum}).` },
+    { p: 'Možete li povezati trgovinu sa OLX-om (PIK.ba)?', o: `Da. OLX.ba je danas PIK.ba, a vezu radimo za oba imena. Na mrt.ba tako radi ${olx.o.broj} ${olx.imenica} (provjereno ${olx.o.datum}).` },
   ],
 }
 

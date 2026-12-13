@@ -125,3 +125,31 @@
 .ci-tr b { font-size: 19px; font-weight: 600; color: var(--krec); }
 .ci-tr span { font-size: 17px; line-height: 1.6; color: var(--tekst2); }
 @media (max-width: 900px) { .ci-tr { grid-template-columns: 1fr; } .ci-tr li, .ci-tr li + li { padding: 20px 0; border-left: 0; border-bottom: 1px solid var(--linija); } }
+
+/* ---------- kalkulator ---------- */
+.kal { display: grid; gap: 24px; margin-top: 8px; }
+@media (min-width: 900px) { .kal { grid-template-columns: 1.2fr 1fr; align-items: stretch; } }
+.kal__lijevo, .kal__desno { padding: 28px 26px; border-radius: 26px; border: 1px solid var(--linija); background: linear-gradient(160deg, #2e2d29, #1b1b19); }
+.kal__lijevo { display: grid; gap: 22px; align-content: start; }
+.kal__grupa { margin: 0; padding: 0; border: 0; }
+.kal__grupa legend { margin-bottom: 10px; padding: 0; font-size: 14px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--siva); }
+.kal__izbor { display: flex; flex-wrap: wrap; gap: 10px; }
+.kal__opcija, .kal__odr { position: relative; display: inline-flex; align-items: center; padding: 11px 18px; border-radius: 999px; border: 1px solid var(--linija); font-size: 17px; font-weight: 600; cursor: pointer; transition: background-color 0.2s, color 0.2s, border-color 0.2s; }
+.kal__opcija input, .kal__odr input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.kal__opcija.je-izabrano, .kal__odr.je-izabrano { background: var(--mint); border-color: var(--mint); color: var(--zelena); }
+.kal__opcija:focus-within, .kal__odr:focus-within { outline: 2px solid var(--mint); outline-offset: 3px; }
+.kal__odr { align-self: start; justify-self: start; }
+.kal__desno { display: flex; flex-direction: column; gap: 14px; }
+.kal__red { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 4px 12px; margin: 0; padding-bottom: 14px; border-bottom: 1px solid var(--linija); font-size: 17px; color: var(--siva); }
+.kal__red strong { font-size: 30px; line-height: 1; font-weight: 800; letter-spacing: -0.02em; color: var(--svijetli); }
+.kal__napomena { margin: 0; font-size: 15px; line-height: 1.5; color: var(--siva); }
+.kal__dugme { align-self: flex-start; margin-top: auto; }
+
+/* ---------- održavanje: cijena i stavke ---------- */
+.ci-odr__cijena { display: block; margin-top: 20px; font-size: 34px; line-height: 1; font-weight: 800; letter-spacing: -0.02em; }
+.ci-odr__stavke { margin: 18px 0 0; padding: 0; list-style: none; display: grid; gap: 8px; font-size: 17px; line-height: 1.45; }
+.ci-odr__stavke li { position: relative; padding-left: 26px; }
+.ci-odr__stavke li::before { content: ''; position: absolute; left: 2px; top: 6px; width: 12px; height: 7px; border-left: 2.5px solid currentColor; border-bottom: 2.5px solid currentColor; transform: rotate(-45deg); }
+
+.ci-dokaz { margin: 28px 0 0; font-size: 17px; line-height: 1.5; color: var(--siva); }
+.ci-dokaz a { color: var(--svijetli); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }

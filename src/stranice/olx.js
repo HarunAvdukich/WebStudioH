@@ -17,7 +17,7 @@ export const seo = {
 export const vrh = {
   nad: 'OLX veza za trgovine',
   naslov: 'Povezivanje web shopa sa OLX-om.',
-  uvod: 'Za trgovinu mrt.ba smo napravili web shop koji sam drži njihove OLX oglase ažurnim. Pogledajte snimak od 40 sekundi sa stvarnim artiklom.',
+  uvod: 'Za trgovinu mrt.ba smo napravili web shop koji sam drži njihove OLX oglase ažurnim (OLX.ba je danas PIK.ba, a vezu radimo za oba imena). Pogledajte snimak od 40 sekundi sa stvarnim artiklom.',
   snimak: 'Pogledajte snimak',
   pitaj: 'Pitajte za svoju trgovinu',
 }

@@ -65,6 +65,7 @@ export const plus = {
   uvod: 'Every service also comes as a stronger package. You get everything in the basic package, and a lot more on top.',
   oznaka: 'Plus',
   sve: 'Everything in basic, and:',
+  dokaz: { tekst: `We built the OLX-linked online store for mrt.ba: ${olx.o.broj} ${olx.aktivni} (checked ${olx.o.datum}).`, ime: 'See the case study', put: '/en/work/mrt' },
   paketi: [
     { ime: 'Website Plus', cijena: 'from 799 KM', stavke: ['more pages, a gallery and news', 'an English or German version, for the diaspora and foreign buyers', 'a set up Google profile, stronger SEO and visitor statistics', 'domain and hosting for the first year', '3 months of maintenance'] },
     { ime: 'Online store Plus', cijena: 'from 1,799 KM', stavke: ['OLX listings that update themselves and a feed for Ananas', 'product import from suppliers', 'card payments, once you have a contract with a bank', 'we enter the products for you', 'coupons and sales', 'order alerts on Viber or WhatsApp', 'domain and hosting for the first year, 3 months of maintenance'] },
@@ -72,10 +73,37 @@ export const plus = {
   ],
 }
 
+// Calculator (/en/pricing): amounts are the same as in the cards and the Plus package above.
+export const kalkulator = {
+  nad: 'Work it out yourself',
+  naslov: 'What will it cost you?',
+  uvod: 'Pick a service and a package. The price is a starting price, and we give the exact amount before we begin.',
+  usluge: [
+    { id: 'stranica', ime: 'Website', osnovno: 399, plus: 799 },
+    { id: 'shop', ime: 'Online store', osnovno: 899, plus: 1799 },
+    { id: 'zakazivanje', ime: 'Online booking', osnovno: 499, plus: 999 },
+  ],
+  paketi: { osnovno: 'Basic', plus: 'Plus' },
+  uslugaOznaka: 'Service',
+  paketOznaka: 'Package',
+  odrzavanje: { ime: 'Add maintenance and hosting', mjesecno: 99 },
+  jednokratno: 'Build, once',
+  mjesecno: 'Maintenance, monthly',
+  nema: 'not needed',
+  od: 'from',
+  valuta: 'KM',
+  napomena: 'The Plus packages for the website and the online store include hosting for the first year and 3 months of maintenance.',
+  dugme: 'Send this choice on WhatsApp',
+  poruka: 'Hello, I am interested in {usluga} ({paket}) from {cijena} KM{odrzavanje}. Can we talk?',
+  uzOdrzavanje: ', with maintenance at {mj} KM a month',
+}
+
 export const odrzavanje = {
   nad: 'Maintenance',
-  naslov: 'Monthly, by agreement.',
-  opis: 'Updates, backups, caching and speed monitoring, email and order monitoring, small changes and help when something gets stuck.',
+  naslov: 'Maintenance and hosting, 99 KM a month.',
+  opis: 'One monthly price, with no haggling over small jobs. Take it when you need it, or not at all.',
+  cijena: '99 KM a month',
+  stavke: ['hosting and domain', 'updates and backups', 'speed monitoring, email and order monitoring', 'small content changes', 'help when something gets stuck'],
   mjerac: { vrijednost: 100, opis: 'Lighthouse, desktop, hunar.ba home page', datum: 'measured 29 Sep 2026', izmjeri: 'https://hunar.ba/' },
 }
 
@@ -85,7 +113,7 @@ export const troskovi = {
   stavke: [
     { ime: 'Build, once', opis: '30% at the start, 70% when the site is done and you have seen it live.' },
     { ime: 'Domain and hosting, yearly', opis: 'The amount is in the quote up front, separate from the build. The first year is included in the Plus package, depending on the service.' },
-    { ime: 'Maintenance, optional', opis: 'Updates, backups and help. You sign up only if you want it.' },
+    { ime: 'Maintenance, 99 KM a month', opis: 'Hosting, domain, backups, small changes and help. You sign up only if you want it.' },
     { ime: 'The site is yours', opis: 'The domain, content and site belong to you. We do not lock you into our platform.' },
   ],
 }
@@ -97,10 +125,11 @@ export const pitanja = {
     { p: 'What does the 399 KM website include?', o: 'A custom website for phone and desktop, contact, map and WhatsApp messages, with a free sketch first. If you need more, we tell you the price before we start, with no hidden costs.' },
     { p: 'What is the Plus package?', o: 'A stronger package for each service: everything in basic, plus a second language, more pages, OLX links, reminders, domain and hosting for the first year and 3 months of maintenance, depending on the service. Website Plus is from 799 KM, online store Plus from 1,799 KM and booking Plus from 999 KM.' },
     { p: 'How long does it take?', o: 'A website, an online store or booking is ready in 2 days after you send the text and photos. A store with marketplace links and supplier import takes longer, and the deadline is in the quote.' },
+    { p: 'Do I pay anything every month?', o: 'You pay for the build once, 30% at the start and 70% when it is done. Maintenance with hosting is 99 KM a month and you sign up only if you need it. With the Plus package for a website or an online store, the first year of hosting and 3 months of maintenance are included.' },
     { p: 'Is the website mine?', o: 'Yes. The website and the materials are yours.' },
     { p: 'Can I change the content myself?', o: 'Yes. You edit text, images and products yourself, and you get a short training at handover.' },
     { p: 'Do you redesign existing websites?', o: 'Yes. Send us the link and we tell you what we would change and why.' },
-    { p: 'Can you connect a store to OLX?', o: `Yes. On mrt.ba this runs ${olx.o.broj} listings (checked ${olx.o.datum}). OLX is the largest classifieds site in Bosnia and Herzegovina.` },
+    { p: 'Can you connect a store to OLX?', o: `Yes. On mrt.ba this runs ${olx.o.broj} listings (checked ${olx.o.datum}). OLX is the largest classifieds site in Bosnia and Herzegovina, and OLX.ba is now called PIK.ba. We connect stores to both names.` },
   ],
 }
 
