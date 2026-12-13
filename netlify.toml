@@ -106,3 +106,9 @@
   from = "/demo-techzone/*"
   to = "/demo-techzone/index.html"
   status = 200
+
+# Skica web shopa za YOSHAN (Cazin, video nadzor i tehnika): demoi/yoshan.
+[[redirects]]
+  from = "/demo-yoshan/*"
+  to = "/demo-yoshan/index.html"
+  status = 200
