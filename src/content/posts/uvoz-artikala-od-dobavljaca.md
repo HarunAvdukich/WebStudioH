@@ -1,9 +1,12 @@
 ---
 title: "Uvoz artikala od dobavljača u web shop: šta zaista treba"
-seoTitle: "Uvoz artikala od dobavljača u web shop"
+seoTitle: "Web shop sa više dobavljača: uvoz kataloga artikala"
 date: "2026-10-01"
+updated: "2026-12-13"
 excerpt: "Hiljade artikala od više dobavljača, svaki u svom obliku. Kako ih uvesti tako da cijene, slike, barkodovi i opisi budu tačni, iz prakse sa mrt.ba."
 ---
+
+Web shop sa više dobavljača radi tako što se katalog svakog dobavljača (API, njegova stranica ili tabela) svede na isti oblik i automatski uveze: naziv, kategorija, cijena, zaliha, slike i barkod. Taj uvoz kataloga proizvoda se ponavlja, pa treba unaprijed dogovoriti šta smije mijenjati automatika, a šta ostaje Vaš ručni tekst.
 
 Trgovina koja prodaje robu od više dobavljača ne može artikle unositi ručno. Kod [mrt.ba](/radovi/mrt) katalog je 1. 10. 2026. imao 7.447 artikala u 262 kategorije, od više dobavljača. Ručni unos tolikog kataloga bi trajao mjesecima, a cijene bi zastarjele prije nego što se završi.
 
@@ -79,6 +82,10 @@ Isto pravilo važi i za veze dalje, na OLX i Ananas: uvoz sam ne treba da šalje
 ### Može li uvoz raditi sam svaki dan?
 
 Za cijene i zalihe može, ako dobavljač ima stalan izvor podataka. Za opise i slike ne preporučujemo, jer bi prepisali ono što ste sami uredili.
+
+### Kako se katalog proizvoda uveze u web shop?
+
+Najprije se podaci dobavljača svedu na isti oblik (naziv, kategorija, cijena, zaliha, slike, barkod), pa se uvoze u WooCommerce po dobavljačevoj šifri, da ponovni uvoz ne pravi duplikate. Cijeli postupak je opisan gore, a [za veće kataloge pišite nam](/kontakt).
 
 ### Šta ako dobavljač nema ni API ni tabelu?
 

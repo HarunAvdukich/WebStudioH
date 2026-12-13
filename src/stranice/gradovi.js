@@ -151,8 +151,8 @@ export const gradovi = [
   {
     slug: 'cazin', ime: 'Cazin', gen: 'Cazina', iz: 'iz Cazina', u: 'u Cazinu',
     podrucje: 'Unsko-sanski kanton', susjedi: ['bihac', 'prijedor', 'banja-luka'],
-    opis: 'Izrada web stranica i web shopa za firme iz Cazina: kupci iz dijaspore, njemački jezik, plaćanje karticom, dizajn za telefon. Ponuda po dogovoru.',
-    uvod: 'Pravimo web stranice i web trgovine za firme iz Cazina i okoline, od Bužima do Velike Kladuše i Bosanske Krupe. I za one čiji su kupci u dijaspori.',
+    opis: 'Izrada internet stranica i web shopa u Cazinu: kupci iz dijaspore, njemački jezik, plaćanje karticom, dizajn za telefon. Ponuda po dogovoru.',
+    uvod: 'Pravimo internet stranice, web shopove i web trgovine za firme iz Cazina i okoline, od Bužima do Velike Kladuše i Bosanske Krupe. I za one čiji su kupci u dijaspori.',
     lokalno: {
       naslov: 'Kupci iz dijaspore',
       tekst: 'Krajina ima veliku dijasporu, pa dobar dio kupaca firmi iz Cazina živi u Njemačkoj, Austriji ili Sloveniji. Takav kupac naručuje za porodicu, rezerviše termin za ljeto ili traži majstora za kuću na koju dolazi jednom godišnje. Njemu treba stranica na njegovom jeziku, plaćanje karticom ili uplatom iz inostranstva i brz odgovor na WhatsApp, bez obzira na vremensku razliku.',
@@ -161,6 +161,10 @@ export const gradovi = [
       q: 'Može li kupac iz inostranstva platiti karticom?',
       a: 'Da, uz dogovor sa Vašom bankom o naplati karticom. Za usluge kojima ne treba naplata unaprijed dovoljni su rezervacija ili upit, a plaćanje ide na licu mjesta.',
     },
+    jos: [{
+      q: 'Pravite li web shop za firmu iz Cazina?',
+      a: 'Da. Web shop radimo za trgovine iz cijele BiH: katalog, korpa, pouzeće i uplata na račun, a po potrebi i veza sa OLX-om. Početne cijene su na stranici [Cijene](/cijene), a za trgovinu sa više dobavljača pročitajte [kako izgleda uvoz artikala](/savjeti/uvoz-artikala-od-dobavljaca).',
+    }],
   },
   {
     slug: 'bihac', ime: 'Bihać', gen: 'Bihaća', iz: 'iz Bihaća', u: 'u Bihaću',
