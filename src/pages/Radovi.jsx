@@ -59,9 +59,9 @@ export default function Radovi({ t }) {
       <div ref={vrh} className="rd-vrh">
         <Vrh nad={t.vrh.nad} naslov={t.vrh.naslov} uvod={t.vrh.uvod} />
         <div className="rd-dubina" aria-hidden="true">
-          <img className="rd-dubina__1" src={mrt.slika.src} width={mrt.slika.width} height={mrt.slika.height} alt="" loading="lazy" decoding="async" />
-          <img className="rd-dubina__2" src={smarttime.snimci[0].src} width="780" height="1688" alt="" loading="lazy" decoding="async" />
-          <img className="rd-dubina__3" src={mrt.snimci[1].src} width="780" height="1688" alt="" loading="lazy" decoding="async" />
+          <img className="rd-dubina__1" src={mrt.slika.src} width={mrt.slika.width} height={mrt.slika.height} alt="Početna stranica web shopa mrt.ba na računaru" loading="lazy" decoding="async" />
+          <img className="rd-dubina__2" src={smarttime.snimci[0].src} width="780" height="1688" alt="Stranica artikla na smarttime.ba, snimak sa telefona" loading="lazy" decoding="async" />
+          <img className="rd-dubina__3" src={mrt.snimci[1].src} width="780" height="1688" alt="OLX oglas povezan sa trgovinom mrt.ba, snimak sa telefona" loading="lazy" decoding="async" />
         </div>
       </div>
 

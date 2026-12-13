@@ -7,7 +7,7 @@ export const izrada = [
     naslov: 'Izrada web stranica za firme u BiH.',
     seo: {
       naslov: 'Izrada web stranica za firme u BiH · Hunar',
-      opis: 'Web stranice za firme u BiH: dizajn, sadržaj, prilagodba telefonu, SEO, hosting i održavanje. Pogledajte radove Hunara i zatražite ponudu.',
+      opis: `Izrada web stranica za firme u BiH: dizajn, sadržaj, telefon, SEO i održavanje. Web stranica ${cijeneOd.stranica}, gotova za 2 dana. Besplatna skica.`,
     },
     uvod: 'Kupac treba brzo shvatiti šta nudite, vidjeti da Vam može vjerovati i pronaći način da se javi. Pravimo web stranice koje ga vode od prvog ekrana do poziva, WhatsApp poruke ili upita.',
     poruka: 'Zdravo, zanima me izrada web stranice za firmu. Možemo li se čuti?',
