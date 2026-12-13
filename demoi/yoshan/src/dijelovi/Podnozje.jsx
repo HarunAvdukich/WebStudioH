@@ -11,7 +11,7 @@ export default function Podnozje() {
       <div className="sirina podnozje-u">
         <div className="pod-firma">
           <Logo velik />
-          <p>Video nadzor, kontrola pristupa, alarmi i tehnika za dom i firmu. Registrovani trgovac na PIK.ba.</p>
+          <p>Mobiteli, računari, kućanski aparati i video nadzor za dom i firmu. Registrovani trgovac na PIK.ba.</p>
           <a className="dugme akc" href={whatsapp('Poštovani, zanima me ponuda.')} target="_blank" rel="noopener"><WhatsApp /> Pišite na WhatsApp</a>
         </div>
         <ul className="pod-kontakt">
