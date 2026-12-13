@@ -20,7 +20,7 @@ Osnovna cijena je trenutno snižena (redovna je 1.499 KM); aktuelni iznos uvijek
 ## Od čega zavisi cijena web shopa
 
 - **Broj artikala i način unosa.** Trgovina sa 50 artikala koje sami unesete je jedan posao, a trgovina sa hiljadama artikala je drugi. Kod [mrt.ba](/radovi/mrt) katalog je 1. 10. 2026. imao 7.447 artikala u 262 kategorije.
-- **Odakle dolaze artikli.** Ako uzimate robu od više dobavljača, treba [uvoz kataloga](/savjeti/uvoz-artikala-od-dobavljaca), a on se prilagođava svakom izvoru.
+- **Odakle dolaze artikli.** Ako uzimate robu od više dobavljača, treba [uvoz kataloga](/savjeti/uvoz-artikala-od-dobavljaca), a on se prilagođava svakom izvoru ([kako se povezuje](/savjeti/web-shop-sa-vise-dobavljaca)).
 - **Veze sa drugim mjestima.** OLX, Ananas i B2B portal su dodatni obim. Pogledajte [kako se trgovina povezuje sa OLX-om](/savjeti/povezivanje-web-shopa-sa-olx-om).
 - **Plaćanje karticom.** Traži ugovor sa bankom ili procesorom plaćanja i odgovarajuću integraciju. Pouzeće i uplata na račun ne traže ništa dodatno.
 

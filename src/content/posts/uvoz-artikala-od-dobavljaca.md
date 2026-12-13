@@ -12,6 +12,8 @@ Trgovina koja prodaje robu od više dobavljača ne može artikle unositi ručno.
 
 Uvoz zvuči jednostavno: uzmeš dobavljačev spisak i ubaciš ga u trgovinu. U praksi svaki dobavljač šalje podatke na svoj način, i tu nastaje većina problema.
 
+Kako se web shop povezuje sa više dobavljača odjednom, uz pravila za iste artikle i cijene, opisano je u vodiču [Web shop sa više dobavljača](/savjeti/web-shop-sa-vise-dobavljaca).
+
 ## Odakle podaci dolaze
 
 Kod mrt.ba imamo više vrsta izvora:
