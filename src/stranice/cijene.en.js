@@ -111,7 +111,7 @@ export const troskovi = {
   nad: 'What you pay and when',
   naslov: 'No surprises after launch.',
   stavke: [
-    { ime: 'Build, once', opis: '30% at the start, 70% when the site is done and you have seen it live.' },
+    { ime: 'Build, once', opis: 'Once the site is done, everything is yours: the site, content and access are handed over to you.' },
     { ime: 'Domain and hosting, yearly', opis: 'The amount is in the quote up front, separate from the build. The first year is included in the Plus package, depending on the service.' },
     { ime: 'Maintenance, 99 KM a month', opis: 'Hosting, domain, backups, small changes and help. You sign up only if you want it.' },
     { ime: 'The site is yours', opis: 'The domain, content and site belong to you. We do not lock you into our platform.' },
@@ -125,7 +125,7 @@ export const pitanja = {
     { p: 'What does the 399 KM website include?', o: 'A custom website for phone and desktop, contact, map and WhatsApp messages, with a free sketch first. If you need more, we tell you the price before we start, with no hidden costs.' },
     { p: 'What is the Plus package?', o: 'A stronger package for each service: everything in basic, plus a second language, more pages, OLX links, reminders, domain and hosting for the first year and 3 months of maintenance, depending on the service. Website Plus is from 799 KM, online store Plus from 1,799 KM and booking Plus from 999 KM.' },
     { p: 'How long does it take?', o: 'A website, an online store or booking is ready in 2 days after you send the text and photos. A store with marketplace links and supplier import takes longer, and the deadline is in the quote.' },
-    { p: 'Do I pay anything every month?', o: 'You pay for the build once, 30% at the start and 70% when it is done. Maintenance with hosting is 99 KM a month and you sign up only if you need it. With the Plus package for a website or an online store, the first year of hosting and 3 months of maintenance are included.' },
+    { p: 'Do I pay anything every month?', o: 'You pay for the build once. Maintenance with hosting is 99 KM a month and you sign up only if you need it. With the Plus package for a website or an online store, the first year of hosting and 3 months of maintenance are included.' },
     { p: 'Is the website mine?', o: 'Yes. The website and the materials are yours.' },
     { p: 'Can I change the content myself?', o: 'Yes. You edit text, images and products yourself, and you get a short training at handover.' },
     { p: 'Do you redesign existing websites?', o: 'Yes. Send us the link and we tell you what we would change and why.' },
