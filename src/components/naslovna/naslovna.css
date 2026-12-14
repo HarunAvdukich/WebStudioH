@@ -931,6 +931,9 @@ body:has(.h){background:#131312}
 .h .reg-lista .reg-b,.h .reg-lista .reg-s{font-size:16px;color:var(--tiho)}
 .h .reg-lista em{justify-self:end;font-style:normal;font-size:14px;padding:4px 12px;border-radius:999px;border:1px solid var(--linija2);color:var(--tiho);white-space:nowrap}
 .h .reg-lista em.je-obj{background:var(--svijetli);border-color:var(--svijetli);color:#161513;font-weight:600}
+.h .reg-lista li[hidden]{display:none}
+.h .reg-vise{margin-top:16px;height:44px;padding:0 20px;border-radius:999px;border:1px solid var(--linija2);background:transparent;color:var(--tekst);font:inherit;font-size:15px;cursor:pointer;transition:background .25s}
+.h .reg-vise:hover{background:rgba(244,241,234,.06)}
 .h .reg-nap{margin-top:16px;font-size:15px;color:var(--tise);max-width:62ch;line-height:1.6}
 @media (max-width:900px){
   .h .reg-lista a{grid-template-columns:1fr auto;gap:4px 14px}
