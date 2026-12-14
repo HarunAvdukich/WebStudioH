@@ -115,7 +115,7 @@ export const troskovi = {
   nad: 'Šta plaćate i kada',
   naslov: 'Bez iznenađenja poslije izrade.',
   stavke: [
-    { ime: 'Izrada, jednom', opis: '30 % na početku, 70 % kad je stranica gotova i kad je vidite uživo.' },
+    { ime: 'Izrada, jednom', opis: 'Kad je stranica gotova, sve je Vaše: stranica, sadržaj i pristup prelaze na Vas.' },
     { ime: 'Domena i hosting, godišnje', opis: 'Iznos stoji u ponudi unaprijed, odvojeno od izrade. Kod paketa Plus je prva godina uključena, zavisno od usluge.' },
     { ime: 'Održavanje, 99 KM mjesečno', opis: 'Hosting, domena, kopije, manje izmjene i pomoć. Ugovarate ga ako Vam treba, a ne morate.' },
     { ime: 'Stranica je Vaša', opis: 'Domena, sadržaj i stranica pripadaju Vama. Ne vežemo Vas za našu platformu.' },
@@ -129,7 +129,7 @@ export const pitanja = {
     { p: 'Šta ulazi u cijenu od 399 KM?', o: 'Stranica po mjeri za telefon i računar, kontakt, mapa i poruke na WhatsApp, uz besplatnu skicu unaprijed. Ako Vam treba više, kažemo cijenu prije nego počnemo, bez skrivenih troškova.' },
     { p: 'Šta je paket Plus?', o: 'Jači paket za svaku uslugu: sve iz osnovnog, plus prevod, više stranica, OLX veza, podsjetnici, domena i hosting za prvu godinu i 3 mjeseca održavanja, zavisno od usluge. Web stranica Plus je od 799 KM, web shop Plus od 1.799 KM, a zakazivanje Plus od 999 KM.' },
     { p: 'Koliko traje izrada?', o: 'Stranica, web shop ili zakazivanje dobijete gotove za 2 dana od kad pošaljete tekst i slike. Trgovina sa OLX vezom i uvozom od dobavljača traje duže, a rok stoji u ponudi.' },
-    { p: 'Plaćam li nešto svaki mjesec?', o: 'Izradu plaćate jednom, 30 % na početku i 70 % kad je gotova. Održavanje sa hostingom je 99 KM mjesečno i ugovarate ga samo ako Vam treba. Kod paketa Plus za web stranicu i web shop prva godina hostinga i 3 mjeseca održavanja su uključeni.' },
+    { p: 'Plaćam li nešto svaki mjesec?', o: 'Izradu plaćate jednom. Održavanje sa hostingom je 99 KM mjesečno i ugovarate ga samo ako Vam treba. Kod paketa Plus za web stranicu i web shop prva godina hostinga i 3 mjeseca održavanja su uključeni.' },
     { p: 'Da li je stranica moja?', o: 'Da. Stranica i materijali su Vaši.' },
     { p: 'Mogu li sam mijenjati sadržaj?', o: 'Da. Tekst, slike i artikle mijenjate sami, a uz predaju dobijete kratku obuku.' },
     { p: 'Radite li redizajn postojeće stranice?', o: 'Da. Pošaljite link, pa Vam kažemo šta bismo promijenili i zašto.' },

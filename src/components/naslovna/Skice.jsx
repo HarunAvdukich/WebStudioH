@@ -98,7 +98,7 @@ const KORACI = [
   () => (
     <div className="sk sk-k sk-pon">
       <div className="kp-list"><b /><b /><b className="kr" /><b /><span>KM</span></div>
-      <span className="kp-pecat">30 / 70</span>
+      <span className="kp-pecat">ponuda</span>
     </div>
   ),
   () => (

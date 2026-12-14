@@ -16,7 +16,7 @@ const van = { target: '_blank', rel: 'noopener' }
 const POVJERENJE = [
   ['Potpis na svakom sajtu', 'U podnožju mrt.ba, smarttime.ba i caneras.ba piše „Izradio hunar“. Otvorite i pogledajte.'],
   ['Klijenti ostaju', 'Stranice koje smo napravili i danas održavamo, za iste firme.'],
-  ['Veći dio na kraju', 'Veći dio cijene plaćate tek kad je stranica gotova i kad je pregledate.'],
+  ['Kad završimo, sve je Vaše', 'Stranica, sadržaj, slike i pristup prelaze na Vas. Ne vežemo Vas za sebe.'],
   ['Brojke sa datumom', 'Svaka brojka na ovoj stranici ima datum i izvor, pa je možete provjeriti.'],
 ]
 
@@ -211,8 +211,8 @@ export default function Naslovna() {
           </a>
           <div className="ponuda">
             <span className="ik3"><Ik d="M4 12a8 8 0 1 0 8-8v8z" /></span>
-            <h3>30 % na početku, 70 % na kraju</h3>
-            <p>Veći dio plaćate tek kad je stranica gotova i kad je vidite uživo.</p>
+            <h3>Kad završimo, sve je Vaše</h3>
+            <p>Stranica, sadržaj, slike i pristup prelaze na Vas. Ne vežemo Vas za sebe.</p>
           </div>
           <div className="ponuda">
             <span className="ik3"><Ik d="M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h6" /></span>
