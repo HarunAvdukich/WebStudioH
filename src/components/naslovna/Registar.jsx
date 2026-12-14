@@ -21,11 +21,14 @@ const RED = [
   { ime: 'Autoškole', brans: 'Obuka', sta: 'Kategorije, cijene i upis', status: 'Skica', put: '/web-stranice-za/autoskole' },
   { ime: 'Veterinari i pet shopovi', brans: 'Ljubimci', sta: 'Pregledi, hitni broj i katalog', status: 'Skica', put: '/web-stranice-za/veterinare' },
 ]
+const VIDLJIVO = 5 // sklopljeno: tri rada i dvije skice, ostalo se otvara dugmetom
 const FILTERI = [['sve', 'Sve'], ['Objavljeno', 'Objavljeno'], ['Skica', 'Skice po djelatnosti']]
 
 export default function Registar() {
   const [f, setF] = useState('sve')
+  const [otvoreno, setOtvoreno] = useState(false)
   const lista = RED.filter((r) => f === 'sve' || r.status === f)
+  const skriveno = lista.length - VIDLJIVO
   return (
     <section className="reg" aria-labelledby="reg-h">
       <div className="okvir">
@@ -33,13 +36,13 @@ export default function Registar() {
           <h2 id="reg-h" className="n2">Radovi i skice <span>na jednom mjestu.</span></h2>
           <div className="reg-filteri" role="group" aria-label="Prikaži">
             {FILTERI.map(([k, t]) => (
-              <button type="button" key={k} className={f === k ? 'je-izabran' : ''} aria-pressed={f === k} onClick={() => setF(k)}>{t}</button>
+              <button type="button" key={k} className={f === k ? 'je-izabran' : ''} aria-pressed={f === k} onClick={() => { setF(k); setOtvoreno(false) }}>{t}</button>
             ))}
           </div>
         </div>
         <ul className="reg-lista">
-          {lista.map((r) => (
-            <li key={r.ime}>
+          {lista.map((r, i) => (
+            <li key={r.ime} hidden={!otvoreno && i >= VIDLJIVO}>
               <a href={r.put}>
                 <b>{r.ime}</b>
                 <span className="reg-b">{r.brans}</span>
@@ -49,6 +52,11 @@ export default function Registar() {
             </li>
           ))}
         </ul>
+        {skriveno > 0 && (
+          <button type="button" className="reg-vise" aria-expanded={otvoreno} onClick={() => setOtvoreno((o) => !o)}>
+            {otvoreno ? 'Sklopi popis' : `Prikaži još ${skriveno}`}
+          </button>
+        )}
         <p className="reg-nap">Objavljeno su stranice koje rade i koje možete otvoriti. Skice su primjeri po djelatnosti, a pravu skicu za Vašu firmu pravimo besplatno.</p>
       </div>
     </section>
