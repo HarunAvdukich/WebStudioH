@@ -505,3 +505,8 @@ h2 { font-size: clamp(2.1rem, 4.2vw, 3.7rem); line-height: 1.02; font-weight: 80
   .noc-okvir { padding-block: 32px 44px; }
   .noc-tekst { max-width: 32em; }
 }
+
+/* Generalni zastupnik */
+.uvod-oznaka { display: inline-flex; align-items: center; gap: 12px; margin-bottom: 22px; font-size: 13.5px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--zlato-sv); }
+.uvod-oznaka::before { content: ""; width: 28px; height: 2px; background: var(--senf); flex: none; }
+@media (max-width: 640px) { .uvod-oznaka { font-size: 12px; letter-spacing: .09em; align-items: flex-start; } .uvod-oznaka::before { margin-top: 8px; } }
