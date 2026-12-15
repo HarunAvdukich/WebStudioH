@@ -131,7 +131,6 @@ h3{font-size:clamp(24px,2.15vw,38px);line-height:1.16;letter-spacing:-.035em;mar
 .kuca:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0e130ee0,transparent 56%)}
 .opis{position:absolute;left:var(--pad);top:50%;transform:translateY(-50%)}
 .opis h2{margin-bottom:0}
-.kuca small,figure small{position:absolute;right:14px;bottom:14px;background:#111a;color:white;padding:4px 8px;font-size:11px}
 .tacke button,.legenda button{border-radius:50%;width:48px;height:48px;font-weight:700;display:grid;place-items:center}
 .tacke button{position:absolute;transform:translate(-50%,-50%);background:var(--papir);color:var(--crna);outline:6px solid #fff5}
 .tacke button:focus-visible{outline:4px solid #188bff}
