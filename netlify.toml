@@ -112,3 +112,9 @@
   from = "/demo-yoshan/*"
   to = "/demo-yoshan/index.html"
   status = 200
+
+# Skica web shopa za MOTO SHOP MS (Banja Luka, dijelovi za skutere i motocikle): demoi/motoshop.
+[[redirects]]
+  from = "/demo-motoshop/*"
+  to = "/demo-motoshop/index.html"
+  status = 200

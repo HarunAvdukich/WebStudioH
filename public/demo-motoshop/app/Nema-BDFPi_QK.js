@@ -1,0 +1,1 @@
+import{j as a,L as e}from"./index-BzXUWNno.js";function r(){return a.jsxs("div",{className:"sirina prazna-stranica",children:[a.jsx("h1",{children:"Ovog dijela nema."}),a.jsx("p",{children:"Možda je prodan ili je adresa pogrešna. Potražite ga u katalogu."}),a.jsx(e,{className:"dugme tamno",to:"/katalog",children:"Cijeli katalog"})]})}export{r as default};

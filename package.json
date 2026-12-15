@@ -30,6 +30,8 @@
     "demo:vortex:dev": "vite --config demoi/vortex/vite.config.js",
     "demo:yoshan": "node -e \"require('fs').rmSync('public/demo-yoshan/app',{recursive:true,force:true})\" && vite build --config demoi/yoshan/vite.config.js",
     "demo:yoshan:dev": "vite --config demoi/yoshan/vite.config.js",
+    "demo:motoshop": "node -e \"require('fs').rmSync('public/demo-motoshop/app',{recursive:true,force:true})\" && vite build --config demoi/motoshop/vite.config.js",
+    "demo:motoshop:dev": "vite --config demoi/motoshop/vite.config.js",
     "demo:mafashion": "node -e \"require('fs').rmSync('public/demo-mafashion/app',{recursive:true,force:true})\" && vite build --config demoi/mafashion/vite.config.js",
     "demo:mafashion:dev": "vite --config demoi/mafashion/vite.config.js",
     "demo:abrol": "node -e \"require('fs').rmSync('public/demo-abrol/app',{recursive:true,force:true})\" && vite build --config demoi/abrol/vite.config.js",
