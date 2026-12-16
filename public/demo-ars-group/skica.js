@@ -124,27 +124,38 @@
   var ust = $('[data-ustede]');
   if (ust && m2) {
     var GOR = [{ k: 'drvo', h: 4.0 }, { k: 'briket', h: 4.7 }, { k: 'pelet', h: 4.8 }, { k: 'ugalj', h: 5.0 }];
-    var izol = $('#u-izol'), ukm2 = $('[data-u-m2]', ust), zbir = $('[data-u-zbir]', ust);
+    var izol = $('#u-izol'), um2 = $('#u-m2'), zbir = $('[data-u-zbir]', ust);
     var fmt = function (n, d) { return n.toLocaleString('de-DE', { maximumFractionDigits: d || 0 }); };
     var racun = function () {
-      var kwh = +m2.value * +izol.value, najm = Infinity, naj = null;
-      ukm2.textContent = m2.value;
+      var kv = +um2.value, kwh = kv * +izol.value, najm = Infinity, naj = null;
       GOR.forEach(function (g) {
         var red = $('[data-u-red="' + g.k + '"]', ust), cij = +$('input', red).value || 0;
         var t = kwh / (0.85 * g.h) / 1000, trosak = t * cij;
+        red.classList.remove('najpovoljnije');
+        if (!(kv > 0)) { $('[data-u-t]', red).textContent = '–'; $('[data-u-km]', red).textContent = '–'; return; }
         $('[data-u-t]', red).textContent = fmt(t, 1) + ' t';
         $('[data-u-km]', red).textContent = cij ? fmt(Math.round(trosak / 10) * 10) + ' KM' : 'upišite cijenu';
-        red.classList.remove('najpovoljnije');
         if (cij && trosak < najm) { najm = trosak; naj = red; }
       });
+      if (!(kv > 0)) { zbir.textContent = 'Upišite površinu koju grijete.'; return; }
       if (naj) {
         naj.classList.add('najpovoljnije');
-        zbir.textContent = 'Najpovoljnije uz ove cijene: ' + naj.getAttribute('data-naziv') + ', oko ' + fmt(Math.round(najm / 10) * 10) + ' KM za zimu.';
+        zbir.textContent = 'Za ' + fmt(kv) + ' m² najpovoljnije uz ove cijene: ' + naj.getAttribute('data-naziv') + ', oko ' + fmt(Math.round(najm / 10) * 10) + ' KM za zimu.';
       } else { zbir.textContent = ''; }
     };
-    m2.addEventListener('input', racun);
+    // polje u tabeli i klizač iznad idu zajedno: što se promijeni na jednom, vidi se na drugom
+    var usklada = false;
+    um2.value = m2.value;
+    m2.addEventListener('input', function () { if (!usklada) um2.value = m2.value; racun(); });
+    um2.addEventListener('input', function () {
+      var v = +um2.value;
+      if (v >= +m2.min && v <= +m2.max) {
+        usklada = true; m2.value = v; m2.dispatchEvent(new Event('input')); usklada = false;
+      }
+      racun();
+    });
     izol.addEventListener('change', racun);
-    $$('input', ust).forEach(function (i) { i.addEventListener('input', racun); });
+    $$('.u-cijena', ust).forEach(function (i) { i.addEventListener('input', racun); });
     racun();
   }
 

@@ -370,7 +370,11 @@
       <div class="okvir ustede" data-ustede>
         <div class="ustede-glava">
           <h3 id="ustede-naslov">Koliko goriva i novca za jednu zimu?</h3>
-          <p>Račun za površinu sa klizača: <strong><span data-u-m2>180</span> m²</strong>. Upišite cijene goriva koje Vi plaćate, jer se razlikuju od kraja do kraja.</p>
+          <p>Upišite površinu koju grijete i cijene goriva koje Vi plaćate, jer se razlikuju od kraja do kraja.</p>
+          <div class="polje">
+            <label for="u-m2">Grijana površina, m²</label>
+            <input id="u-m2" type="number" inputmode="numeric" min="20" max="1000" step="5" value="180">
+          </div>
           <div class="polje">
             <label for="u-izol">Izolacija kuće</label>
             <select id="u-izol">
