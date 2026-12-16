@@ -474,6 +474,13 @@ h2 { font-size: clamp(2.1rem, 4.2vw, 3.7rem); line-height: 1.02; font-weight: 80
 .kredit-tacke { list-style: none; margin: 22px 0 0; padding: 0; }
 .kredit-tacke li { padding: 12px 0; border-top: 1px solid var(--noc-3); font-size: 1.05rem; }
 .kredit-tacke strong { font-weight: 800; }
+.kredit-kontakt { margin-top: 8px; padding-top: 18px; border-top: 1px solid var(--noc-3); display: grid; gap: 2px; justify-items: start; }
+.kredit-kontakt a { font-size: clamp(1.9rem, 3vw, 2.5rem); line-height: 1.15; font-weight: 800; font-stretch: 80%; color: var(--senf); text-decoration: none; padding-block: 4px; }
+.kredit-kontakt a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.kredit-kontakt small, .kredit-napomena { font-size: .9rem; color: var(--tekst-sv); }
+.kredit-kontakt small { margin-top: 6px; }
+.kredit-napomena { margin-top: 16px; }
+.kredit-napomena a { color: inherit; }
 .cijena-kredit { display: block; margin-top: 4px; font-size: .85rem; font-weight: 700; font-stretch: 100%; color: var(--senf); }
 .polje-kredit { margin-top: -4px; }
 .potvrda { display: flex !important; align-items: flex-start; gap: 12px; cursor: pointer; font-size: .98rem !important; color: var(--kost) !important; letter-spacing: 0 !important; font-weight: 500 !important; }
