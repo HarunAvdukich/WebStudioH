@@ -116,8 +116,8 @@
   var ust = $('[data-ustede]');
   if (ust) {
     var GOR = [{ k: 'drvo', h: 4.0 }, { k: 'briket', h: 4.7 }, { k: 'pelet', h: 4.8 }, { k: 'ugalj', h: 5.0 }];
-    // jedna stalna kuća (100 m², 130 kWh po m²), da količine ne skaču s klizačem
-    var KWH = 100 * 130, zbir = $('[data-u-zbir]', ust);
+    // jedna stalna kuća (180 m², 130 kWh po m²), da količine ne skaču s klizačem
+    var KWH = 180 * 130, zbir = $('[data-u-zbir]', ust);
     var fmt = function (n, d) { return n.toLocaleString('de-DE', { maximumFractionDigits: d || 0 }); };
     var racun = function () {
       var najm = Infinity, naj = null;
