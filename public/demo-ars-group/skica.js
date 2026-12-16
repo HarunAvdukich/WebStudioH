@@ -196,7 +196,7 @@
       var tekst = (poziv ? 'Poštovanje, molim Vas da me nazovete. Zanima me kotao Stropuva' : 'Poštovanje, zanima me kotao Stropuva') + (mod.indexOf('S') === 0 ? ' ' + mod : '') + '.' +
         (kv ? ' Grijana površina oko ' + kv + ' m².' : '') + ' Gorivo: ' + g.toLowerCase() + '.' +
         (mod.indexOf('S') !== 0 ? ' Pomozite mi da izaberem model.' : '') +
-        ($('#f-kredit').checked ? ' Zanima me kupovina na kredit (do 18 mjeseci bez kamate).' : '') +
+        ($('#f-kredit').checked ? ' Zanima me kupovina na mikrokredit (do 18 mjeseci bez kamate, uz 10 % provizije).' : '') +
         (ime ? ' Ime: ' + ime + '.' : '') + ' Telefon: ' + tel.value.trim() + '.';
       window.open('https://wa.me/' + BROJ + '?text=' + encodeURIComponent(tekst), '_blank', 'noopener');
     });
