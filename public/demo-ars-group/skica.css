@@ -124,6 +124,8 @@ h2 { font-size: clamp(2.1rem, 4.2vw, 3.7rem); line-height: 1.02; font-weight: 80
 .kotlovi-glava { max-width: 52rem; margin-bottom: clamp(48px, 6vw, 90px); }
 .kotlovi-opis { margin-top: 18px; color: var(--tekst-sv); max-width: 36em; }
 .kotlovi-opis strong { color: var(--kost); }
+.asortiman { margin: 0 auto clamp(36px, 5vw, 64px); max-width: 980px; }
+.asortiman img { display: block; width: 100%; height: auto; }
 .ponuda { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
 .ponuda th, .ponuda td { padding: 10px 12px 10px 0; border-bottom: 1px solid var(--noc-3); text-align: left; vertical-align: middle; }
 .ponuda thead th { font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--zlato-sv); }
