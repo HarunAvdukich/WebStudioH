@@ -122,6 +122,21 @@ h2 { font-size: clamp(2.1rem, 4.2vw, 3.7rem); line-height: 1.02; font-weight: 80
 /* Kotlovi */
 .kotlovi { background: var(--noc); padding-block: clamp(72px, 9vw, 130px); border-top: 1px solid var(--noc-3); }
 .kotlovi-glava { max-width: 52rem; margin-bottom: clamp(48px, 6vw, 90px); }
+.kotlovi-opis { margin-top: 18px; color: var(--tekst-sv); max-width: 36em; }
+.kotlovi-opis strong { color: var(--kost); }
+.ponuda { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.ponuda th, .ponuda td { padding: 10px 12px 10px 0; border-bottom: 1px solid var(--noc-3); text-align: left; vertical-align: middle; }
+.ponuda thead th { font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--zlato-sv); }
+.ponuda tbody th { font-size: clamp(1.3rem, 2.6vw, 2.1rem); font-weight: 800; font-stretch: 80%; color: var(--senf); white-space: nowrap; }
+.ponuda td:nth-child(n+3), .ponuda thead th:nth-child(n+3) { width: 20%; padding-right: 0; padding-left: 8px; }
+.ponuda a { display: flex; align-items: center; justify-content: center; min-height: 46px; padding: 6px 4px; border: 1.5px solid var(--zlato); color: var(--kost); font-weight: 700; text-decoration: none; white-space: nowrap; transition: background .25s, color .25s; }
+.ponuda a:hover { background: var(--senf); color: var(--noc); }
+.detaljno { margin-top: clamp(56px, 7vw, 100px); margin-bottom: 8px; font-size: clamp(1.6rem, 3vw, 2.4rem); font-weight: 800; font-stretch: 80%; letter-spacing: -.015em; }
+@media (max-width: 480px) {
+  .ponuda th, .ponuda td { padding-right: 6px; }
+  .ponuda-povrsina { font-size: .84rem; }
+  .ponuda a { font-size: .9rem; }
+}
 .prazno-napomena { margin-top: 18px; font-size: .95rem; color: var(--zlato-sv); }
 .model { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(32px, 6vw, 96px); align-items: center; padding-block: clamp(32px, 4vw, 56px); border-top: 1px solid var(--noc-3); }
 .model-obrnut { grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); }
@@ -156,13 +171,13 @@ h2 { font-size: clamp(2.1rem, 4.2vw, 3.7rem); line-height: 1.02; font-weight: 80
 .klizac::-moz-range-thumb { width: 20px; height: 20px; border-radius: 50%; background: var(--senf); border: 4px solid var(--noc); box-shadow: 0 3px 8px rgba(14, 26, 40, .3); }
 .klizac:focus-visible { outline-offset: 6px; }
 
-.skala-traka { position: relative; margin-top: 18px; display: grid; gap: 8px; }
-.skala-model { position: relative; height: 46px; }
+.skala-traka { position: relative; margin-top: 18px; display: grid; gap: 5px; }
+.skala-model { position: relative; height: 28px; }
 .skala-model::before { content: ""; position: absolute; left: calc(var(--a) * (100% - 28px) + 14px); width: calc((var(--b) - var(--a)) * (100% - 28px)); top: 0; bottom: 0; background: var(--noc); transition: background .3s, opacity .3s; opacity: .22; }
 .skala-model.je-aktivan::before { opacity: 1; }
-.skala-model b, .skala-model i { position: absolute; top: 50%; transform: translateY(-50%); left: calc(var(--a) * (100% - 28px) + 14px + 14px); color: var(--noc); font-style: normal; white-space: nowrap; transition: color .3s; }
+.skala-model b, .skala-model i { position: absolute; top: 50%; transform: translateY(-50%); left: calc(var(--a) * (100% - 28px) + 14px + 6px); color: var(--noc); font-style: normal; white-space: nowrap; transition: color .3s; }
 .skala-model.je-aktivan b { color: var(--kost); }
-.skala-model b { font-weight: 800; font-size: 1.05rem; }
+.skala-model b { z-index: 1; font-weight: 800; font-size: .82rem; }
 .skala-model i { left: auto; right: calc((1 - var(--b)) * (100% - 28px) + 14px + 14px); font-size: .88rem; color: #3a4757; }
 .skala-model.je-aktivan i { color: var(--zlato-sv); }
 .skala-oznaka { position: absolute; top: -10px; bottom: -10px; width: 3px; margin-left: -1.5px; left: calc(var(--p, .3) * (100% - 28px) + 14px); background: var(--senf-tamni); box-shadow: 0 0 0 1.5px var(--kost); pointer-events: none; }
@@ -173,7 +188,7 @@ h2 { font-size: clamp(2.1rem, 4.2vw, 3.7rem); line-height: 1.02; font-weight: 80
 .preporuka { margin-top: 30px; padding: 28px 30px 30px; background: var(--noc); color: var(--kost); }
 .preporuka-model { font-size: clamp(1.8rem, 3vw, 2.5rem); font-weight: 800; font-stretch: 80%; letter-spacing: -.015em; line-height: 1.05; color: var(--senf); }
 .preporuka-tekst { margin-top: 12px; color: var(--tekst-sv); max-width: 38em; min-height: 4.6em; text-wrap: pretty; }
-.preporuka .dugme { margin-top: 22px; }
+.preporuka-dugmad { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
 
 /* Razlozi */
 .razlozi { background: var(--senf); color: var(--noc); padding-block: clamp(72px, 9vw, 130px); }

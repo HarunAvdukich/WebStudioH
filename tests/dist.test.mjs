@@ -53,7 +53,9 @@ const FORBIDDEN = [
 
 for (const [needle, why] of FORBIDDEN) {
   test(`nigdje "${needle}" (${why})`, () => {
-    const hits = pages.filter((p) => p.html.includes(needle) || p.text.includes(needle))
+    // ARS Group prodaje kotao "40+ kW": to je naziv modela, a ne brojka iz predloška.
+    const stvarni = (p) => needle === '40+' && p.file.includes('demo-ars-group')
+    const hits = pages.filter((p) => !stvarni(p) && (p.html.includes(needle) || p.text.includes(needle)))
     assert.deepEqual(hits.map((p) => p.file), [])
   })
 }
