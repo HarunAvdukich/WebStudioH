@@ -113,6 +113,12 @@
   to = "/demo-yoshan/index.html"
   status = 200
 
+# Skica web shopa za NP Originali Nino (Kozarska Dubica, brendirana garderoba): demoi/nino1805.
+[[redirects]]
+  from = "/demo-nino1805/*"
+  to = "/demo-nino1805/index.html"
+  status = 200
+
 # Skica web shopa za MOTO SHOP MS (Banja Luka, dijelovi za skutere i motocikle): demoi/motoshop.
 [[redirects]]
   from = "/demo-motoshop/*"
