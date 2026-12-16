@@ -114,16 +114,16 @@
 
   /* ---------- Godišnja potreba za gorivom ---------- */
   var ust = $('[data-ustede]');
-  if (ust && m2) {
+  if (ust) {
     var GOR = [{ k: 'drvo', h: 4.0 }, { k: 'briket', h: 4.7 }, { k: 'pelet', h: 4.8 }, { k: 'ugalj', h: 5.0 }];
-    var izol = $('#u-izol'), ukm2 = $('[data-u-m2]', ust), zbir = $('[data-u-zbir]', ust);
+    // jedna stalna kuća (100 m², 130 kWh po m²), da količine ne skaču s klizačem
+    var KWH = 100 * 130, zbir = $('[data-u-zbir]', ust);
     var fmt = function (n, d) { return n.toLocaleString('de-DE', { maximumFractionDigits: d || 0 }); };
     var racun = function () {
-      var kwh = +m2.value * +izol.value, najm = Infinity, naj = null;
-      ukm2.textContent = m2.value;
+      var najm = Infinity, naj = null;
       GOR.forEach(function (g) {
         var red = $('[data-u-red="' + g.k + '"]', ust), cij = +$('input', red).value || 0;
-        var t = kwh / (0.85 * g.h) / 1000, trosak = t * cij;
+        var t = KWH / (0.85 * g.h) / 1000, trosak = t * cij;
         $('[data-u-t]', red).textContent = fmt(t, 1) + ' t';
         $('[data-u-km]', red).textContent = cij ? fmt(Math.round(trosak / 10) * 10) + ' KM' : 'upišite cijenu';
         red.classList.remove('najpovoljnije');
@@ -134,8 +134,6 @@
         zbir.textContent = 'Najpovoljnije uz ove cijene: ' + naj.getAttribute('data-naziv') + ', oko ' + fmt(Math.round(najm / 10) * 10) + ' KM za zimu.';
       } else { zbir.textContent = ''; }
     };
-    m2.addEventListener('input', racun);
-    izol.addEventListener('change', racun);
     $$('input', ust).forEach(function (i) { i.addEventListener('input', racun); });
     racun();
   }
