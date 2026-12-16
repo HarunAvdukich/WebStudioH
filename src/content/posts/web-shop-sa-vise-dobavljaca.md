@@ -66,7 +66,7 @@ Uvoz se ne pokreće jednom, nego svaki dan ili svakih nekoliko sati. Svaki put m
 | Web shop Plus | od 1.799 KM | Sve iz osnovnog, plus uvoz artikala od dobavljača, OLX koji se sam ažurira, feed za Ananas, unos artikala od nas, domena i hosting za prvu godinu |
 | Trgovina sa više dobavljača i B2B portalom | po dogovoru | Uvoz za svakog dobavljača posebno, po Vašem obimu |
 
-Cijena uvoza zavisi od broja dobavljača i oblika u kom šalju podatke: API je jednostavniji od čitanja web stranice. Zato tačan iznos pišemo u ponudi, poslije pregleda Vaših dobavljača. Prije toga dobijete besplatnu skicu. Opšti pregled je u članku [Koliko košta web shop u BiH](/savjeti/koliko-kosta-web-shop).
+Cijena uvoza zavisi od broja dobavljača i oblika u kom šalju podatke: API je jednostavniji od čitanja web stranice. Zato tačan iznos pišemo u ponudi, poslije pregleda Vaših dobavljača. Prije toga dobijete besplatnu skicu. Pogledajte šta uključuje [izrada web shopa s uvozom od dobavljača](/izrada-web-shopa) ili uporedite pakete u vodiču [Koliko košta web shop u BiH](/savjeti/koliko-kosta-web-shop).
 
 ## Šta pripremiti prije razgovora
 
