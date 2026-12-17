@@ -1,8 +1,4 @@
-// Meta piksel za reklame (5. 12. 2026). Meta ne vidi poruke u Messengeru, na Instagramu ni na
-// WhatsAppu iz Evrope, pa ne zna kome reklamu da pokaže. Kad posjetilac sa reklame dođe na sajt
-// i klikne WhatsApp, Viber, poziv, mail ili Instagram, piksel to javi Meti kao "Contact", pa
-// reklama na sajt može da uči na tome.
-//
+// Contact je klik na kanal, a Lead uspješno poslan obrazac za kontakt ili skicu.
 // Piksel koristi kolačiće, zato se pita za pristanak, i to samo posjetioca koji je došao sa
 // Meta reklame (fbclid ili utm_source). Ostali ne vide traku i piksel im se ne učitava.
 // Radi samo na hunar.ba, kao i Umami (statistika.js). Provjera: tests/meta-piksel.test.mjs.
@@ -128,4 +124,15 @@ export function pratiStranicu() {
     return
   }
   if (ucitano && window.fbq) window.fbq('track', 'PageView')
+}
+
+// Bez sadržaja obrasca i bez procjene prihoda od upita.
+export function pratiUpit(obrazac) {
+  if (!ucitano || pristanak() !== 'da') return
+  if (obrazac !== 'kontakt' && obrazac !== 'skica') return
+  try {
+    window.fbq('track', 'Lead', { content_name: obrazac })
+  } catch {
+    // Greška analitike ne smije prikazati već poslanu poruku kao neuspješnu.
+  }
 }
