@@ -532,3 +532,38 @@ h2 { font-size: clamp(2.1rem, 4.2vw, 3.7rem); line-height: 1.02; font-weight: 80
 .uvod-oznaka { display: inline-flex; align-items: center; gap: 12px; margin-bottom: 22px; font-size: 13.5px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--zlato-sv); }
 .uvod-oznaka::before { content: ""; width: 28px; height: 2px; background: var(--senf); flex: none; }
 @media (max-width: 640px) { .uvod-oznaka { font-size: 12px; letter-spacing: .09em; align-items: flex-start; } .uvod-oznaka::before { margin-top: 8px; } }
+
+/* Količinska tablica i uputstvo */
+.gorivo-tablica { margin-top: clamp(56px, 7vw, 100px); }
+.gorivo-tablica .detaljno { margin-top: 0; }
+.tablica-uvod { margin-bottom: 22px; color: var(--tekst-sv); max-width: 40em; }
+.tablica-savjet { display: none; margin-bottom: 8px; font-size: .85rem; color: var(--zlato-sv); }
+.tablica-okvir { overflow-x: auto; -webkit-overflow-scrolling: touch; border-top: 1px solid var(--noc-3); }
+.tablica-okvir:focus-visible { outline: 2px solid var(--senf); outline-offset: 3px; }
+.gorivo { width: 100%; min-width: 600px; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.gorivo th, .gorivo td { padding: 11px 16px 11px 0; border-bottom: 1px solid var(--noc-3); text-align: right; white-space: nowrap; }
+.gorivo th:first-child, .gorivo td:first-child { text-align: left; }
+.gorivo thead th { font-size: 12px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--zlato-sv); vertical-align: bottom; line-height: 1.3; }
+.gorivo thead th small { display: block; font-size: 11px; letter-spacing: .04em; font-weight: 600; opacity: .75; }
+.gorivo tbody th[scope="row"] { position: sticky; left: 0; background: var(--noc); font-size: 1.2rem; font-weight: 800; font-stretch: 85%; color: var(--senf); }
+.gorivo .grupa th { padding: 24px 0 8px; text-align: left; font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--zlato-sv); border-bottom: 1.5px solid var(--zlato); }
+.gorivo .nema { color: var(--tekst-sv); opacity: .55; }
+.tablica-napomena { margin-top: 12px; font-size: .9rem; color: var(--tekst-sv); max-width: 52em; }
+.tablica-napomena strong { color: var(--kost); }
+
+.uputstvo { margin-top: clamp(48px, 6vw, 88px); display: grid; grid-template-columns: minmax(0, 220px) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); align-items: center; padding: clamp(20px, 3vw, 36px); border: 1.5px solid var(--zlato); background: var(--noc-2); }
+.uputstvo-slika { display: block; box-shadow: 0 18px 40px rgba(0, 0, 0, .45); transition: transform .3s var(--lakat); }
+.uputstvo-slika:hover { transform: translateY(-4px); }
+.uputstvo-slika img { display: block; width: 100%; height: auto; }
+.uputstvo h3 { font-size: clamp(1.6rem, 3vw, 2.4rem); font-weight: 800; font-stretch: 80%; letter-spacing: -.015em; line-height: 1.05; text-wrap: balance; }
+.uputstvo-tekst p { margin-top: 14px; color: var(--tekst-sv); max-width: 38em; }
+.uputstvo-sadrzaj { margin: 16px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
+.uputstvo-sadrzaj li { padding: 5px 12px; border: 1px solid var(--noc-3); font-size: .9rem; color: var(--kost); }
+.uputstvo-red { margin-top: 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 26px; }
+.uputstvo-tekst .uputstvo-meta { margin-top: 12px; font-size: .88rem; opacity: .7; }
+@media (max-width: 640px) {
+  .tablica-savjet { display: block; }
+  .uputstvo { grid-template-columns: 1fr; }
+  .uputstvo-slika { max-width: 200px; }
+  .gorivo th, .gorivo td { padding-right: 12px; }
+}
