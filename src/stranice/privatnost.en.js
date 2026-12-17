@@ -51,7 +51,7 @@ export const dijelovi = [
     naslov: 'Cookies',
     p: [
       'We use no cookies for statistics. The only cookies are the Meta pixel (Meta Platforms), and only for visitors who came from our ad on Facebook or Instagram and allowed it in the bar at the bottom of the page.',
-      'With your consent, Meta learns that you opened a page and that you clicked WhatsApp, Viber, call, email or Instagram. This tells us whether the ad helps, and Meta shows the ad to people who find it useful. We do not send your name, phone number or the content of messages. Meta processes this data under its own privacy rules.',
+      'With your consent, Meta records page views, contact clicks (WhatsApp, Viber, Messenger, Instagram, phone or email) and successful submissions of the contact or design preview form. This tells us whether the ad helps, and Meta shows the ad to people who find it useful. We do not send your name, phone number or the content of messages. Meta processes this data under its own privacy rules.',
       'Without consent the pixel is not loaded. You can change your choice by clearing this site’s data in your browser; the bar will ask again the next time you come from an ad.',
     ],
   },
