@@ -567,3 +567,9 @@ h2 { font-size: clamp(2.1rem, 4.2vw, 3.7rem); line-height: 1.02; font-weight: 80
   .uputstvo-slika { max-width: 200px; }
   .gorivo-tab th, .gorivo-tab td { padding-right: 12px; }
 }
+
+/* Slogan: Evropski, a naš */
+.uvod-slogan { margin-top: 20px; font-size: clamp(1.05rem, 1.7vw, 1.45rem); font-weight: 800; font-stretch: 85%; letter-spacing: .14em; text-transform: uppercase; color: var(--zlato-sv); }
+.zvjezdica { color: var(--senf); font-weight: 800; margin-left: .12em; }
+.uvod-napomena { margin-top: 14px; max-width: 38em; font-size: .88rem; color: var(--tekst-sv); }
+.uvod-napomena .zvjezdica { margin: 0 .3em 0 0; }
