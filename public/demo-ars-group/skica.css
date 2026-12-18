@@ -223,7 +223,7 @@ h2 { font-size: clamp(2.1rem, 4.2vw, 3.7rem); line-height: 1.02; font-weight: 80
 .kontakt span { color: var(--tekst-sv); }
 .kontakt a { font-weight: 800; font-size: 1.25rem; text-decoration: none; color: var(--senf); }
 .kontakt a:hover { text-decoration: underline; text-underline-offset: 4px; }
-.kontakt em { color: var(--zlato-sv); }
+.kontakt em { color: var(--zlato-sv); font-style: normal; }
 
 .forma { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; padding: clamp(24px, 3vw, 36px); background: var(--noc-2); border: 1px solid var(--noc-3); }
 .polje { grid-column: 1 / -1; display: grid; gap: 6px; }
