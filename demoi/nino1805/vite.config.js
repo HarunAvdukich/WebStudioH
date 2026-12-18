@@ -9,14 +9,14 @@ import { join, extname } from 'node:path'
 
 const ovdje = fileURLToPath(new URL('.', import.meta.url))
 const izlaz = fileURLToPath(new URL('../../public/demo-nino1805', import.meta.url))
-const TIP = { '.json': 'application/json', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.png': 'image/png' }
+const TIP = { '.json': 'application/json', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.png': 'image/png', '.svg': 'image/svg+xml' }
 
 // U razvoju služi podatke i slike iz public/demo-nino1805.
 const podaci = {
   name: 'nino1805-podaci',
   configureServer(server) {
     server.middlewares.use((req, res, next) => {
-      const m = req.url.match(/^\/demo-nino1805\/((podaci|slike)\/[^?]+)/)
+      const m = req.url.match(/^\/demo-nino1805\/((podaci|slike|logo)\/[^?]+)/)
       if (!m) return next()
       const f = join(izlaz, decodeURIComponent(m[1]))
       if (!existsSync(f) || !statSync(f).isFile()) return next()

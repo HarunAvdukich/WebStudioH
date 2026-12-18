@@ -57,3 +57,20 @@ test('nino1805: lokalne slike postoje i nema brojeva telefona', () => {
   for (const [, s] of sve.matchAll(/"slike\/([^"]+)"/g)) assert.ok(slike.has(s), `nema ${s}`)
   assert.doesNotMatch(sve, /(\b0|\+38[17][\s/-]?)6\d[\s/-]?\d{3}[\s/-]?\d{3,4}\b/)
 })
+
+test('nino1805: originalni logotipi brendova postoje i nisu prazni', async () => {
+  const { LOGO, RAVNO } = await import('../demoi/nino1805/src/logotipi.js')
+  const fajlovi = new Set(readdirSync(`${D}/logo`))
+  const brendovi = new Set(k.brendovi.map((b) => b.s))
+  assert.ok(Object.keys(LOGO).length >= 25, 'premalo logotipa')
+  for (const [s, f] of Object.entries(LOGO)) {
+    assert.ok(brendovi.has(s), `${s} nije brend u katalogu`)
+    assert.ok(fajlovi.has(f), `nema ${f}`)
+    const t = readFileSync(`${D}/logo/${f}`)
+    assert.ok(t.length > 250, `${f} je prazan`)
+    if (f.endsWith('.svg')) assert.match(t.toString('utf8'), /viewBox=/, `${f} nema viewBox`)
+  }
+  for (const f of RAVNO) assert.ok(fajlovi.has(f), `RAVNO: nema ${f}`)
+  // brendovi sa najviše komada moraju imati logotip, jer su na početnoj
+  for (const s of ['tommy-hilfiger', 'hugo-boss', 'calvin-klein', 'guess', 'emporio-armani']) assert.ok(LOGO[s], `nema logotipa ${s}`)
+})

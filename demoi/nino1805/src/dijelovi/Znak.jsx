@@ -1,4 +1,6 @@
-// Njihov logo je u boji na bijelom, pa puni stoji samo na etiketi; u zaglavlju i podnožju je ispisan.
+import { BAZA } from '../podaci.js'
+
+// Njihov pravi logo (znak sa slova NP). Bijela pozadina logotipa je dio njega, pa u podnožju stoji na bijeloj ploči.
 export default function Znak() {
-  return <span className="znak"><b>NP</b><span>Originali Nino</span></span>
+  return <span className="znak"><img src={BAZA + 'slike/logo-znak.webp'} alt="NP Originali Nino" /></span>
 }

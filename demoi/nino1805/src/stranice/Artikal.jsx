@@ -4,6 +4,7 @@ import Ikona from '../ikone.jsx'
 import Nema from './Nema.jsx'
 import { Mrvice } from './Katalog.jsx'
 import { Mreza, Cijena } from '../dijelovi/Kartica.jsx'
+import Logo, { imaLogo } from '../dijelovi/Logo.jsx'
 import { useKorpa } from '../korpa.jsx'
 import { useMjera } from '../mjera.jsx'
 import { FIRMA } from '../firma.js'
@@ -58,7 +59,7 @@ function Sadrzaj({ a, k }) {
       <div className="artikal">
         <Galerija a={a} sl={d?.sl?.length ? d.sl : a.sl} />
         <div className="art-info">
-          <h1>{a.b && <Link to={'/brend/' + k.sBrenda.get(a.b)}>{a.b}</Link>}<span>{a.n}{a.d ? `, ${a.d}` : ''}</span></h1>
+          <h1>{a.b && <Link to={'/brend/' + a.bs} className={imaLogo(a.bs) ? 'art-logo' : ''}>{imaLogo(a.bs) ? <><Logo s={a.bs} n={a.b} alt={false} /><span className="sr">{a.b}</span></> : a.b}</Link>}<span>{a.n}{a.d ? `, ${a.d}` : ''}</span></h1>
           <p className="art-cijena"><Cijena a={a} veliko /><span>Fiksna cijena</span></p>
           {a.v.length > 0 && (
             <fieldset className="velicine" aria-describedby={greska ? 'vel-g' : undefined}>
