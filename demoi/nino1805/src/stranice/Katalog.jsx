@@ -3,6 +3,7 @@ import { Link, useSearchParams } from 'react-router-dom'
 import Ikona from '../ikone.jsx'
 import Nema from './Nema.jsx'
 import { Mreza } from '../dijelovi/Kartica.jsx'
+import Logo, { imaLogo } from '../dijelovi/Logo.jsx'
 import { useMjera } from '../mjera.jsx'
 import { useKatalog, trazi, sortiraj, uBroju, poredaj, komada, POL } from '../podaci.js'
 
@@ -73,12 +74,19 @@ export default function Katalog({ vrsta, s }) {
   const nas = (O?.m === 'obuca' ? [mj.b] : O?.m ? [mj.o] : [mj.o, mj.b]).filter(Boolean).join(' i ')
 
   return (
-    <div className="omot stranica">
+    <div className={'omot stranica' + (B ? ' brend-str' : '')}>
       <Mrvice dijelovi={[...(B ? [['Brendovi', '/brendovi']] : []), [naslov]]} />
-      <header className="kat-glava">
-        <h1>{naslov}</h1>
-        <p role="status">{komada(lista.length)}</p>
-      </header>
+      {B && imaLogo(B.s) ? (
+        <header className="brend-ploca">
+          <span className="brend-ploca-logo"><Logo s={B.s} n={B.n} ton="boje" alt={false} /></span>
+          <div><h1>{naslov}</h1><p role="status">{komada(lista.length)}, sve originalno</p></div>
+        </header>
+      ) : (
+        <header className="kat-glava">
+          <h1>{naslov}</h1>
+          <p role="status">{komada(lista.length)}</p>
+        </header>
+      )}
 
       <div className="filteri" role="group" aria-label="Filteri">
         {vrsta !== 'odjel' && odjeli.length > 1 && (

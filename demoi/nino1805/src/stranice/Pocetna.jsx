@@ -1,49 +1,166 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import Brojevi, { useMoji } from '../dijelovi/Brojevi.jsx'
 import { Mreza, Cijena } from '../dijelovi/Kartica.jsx'
+import Logo, { imaLogo, svojLogo } from '../dijelovi/Logo.jsx'
+import { LOGO, RAVNO } from '../logotipi.js'
 import { useMjera } from '../mjera.jsx'
 import { FIRMA } from '../firma.js'
-import { BAZA, useKatalog, slika, komada, brojka } from '../podaci.js'
+import { useKatalog, slika, komada, brojka, km } from '../podaci.js'
 
-// Dva komada koja vise pored etikete dok broj nije izabran.
-const IZLOG = [75909600, 79085200]
 const POKLON = new Set(['torbice', 'novcanici', 'dodaci'])
 const DO = [['50', 'do 50 KM'], ['100', 'do 100 KM'], ['150', 'do 150 KM'], ['', 'svi']]
+// Poglavlja brendova: boja podloge, boja teksta i ton logotipa (na tamnoj podlozi logotip je bijel).
+const POGLAVLJA = [
+  { s: 'hugo-boss', bg: '#0b0b0c', tekst: '#fff', ton: 'bijeli' },
+  { s: 'tommy-hilfiger', bg: '#0b1f4a', tekst: '#fff', ton: 'bijeli' },
+  { s: 'calvin-klein', bg: '#dedad2', tekst: '#111', ton: 'tamni' },
+  { s: 'guess', bg: '#e8d3a2', tekst: '#1b1407', ton: 'tamni' },
+  { s: 'emporio-armani', bg: '#26332f', tekst: '#fff', ton: 'bijeli' },
+]
 
-function Viseci({ a, klasa }) {
+// Sekcija se pojavi tek kad dođe na ekran; bez JavaScripta i uz smanjene pokrete stoji odmah.
+function useDolazak() {
+  const ref = useRef(null)
+  useEffect(() => {
+    const el = ref.current
+    if (!el || matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return
+    const r = el.getBoundingClientRect()
+    if (r.top < innerHeight * 0.9) return
+    el.classList.add('dolazi')
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { el.classList.add('stigao'); io.disconnect() } }, { rootMargin: '0px 0px -12% 0px' })
+    io.observe(el)
+    return () => io.disconnect()
+  }, [])
+  return ref
+}
+
+// Tri stupca komada koji klize, svaki na svoju stranu; izabrani broj prvo dovede komade u tom broju.
+function Zid({ k, moji, ima }) {
+  const stupci = useMemo(() => {
+    const dobri = (a) => a.sl[0] && imaLogo(a.bs) && a.m
+    const prvi = ima ? moji.filter(dobri) : []
+    const ostali = k.artikli.filter((a) => dobri(a) && !prvi.includes(a)).sort((x, y) => y.c - x.c)
+    // po jedan komad iz svakog odjela redom, da stupac ne bude sve patike
+    const poOdjelu = new Map()
+    for (const a of [...prvi, ...ostali]) poOdjelu.set(a.o, [...(poOdjelu.get(a.o) || []), a])
+    const mijesano = [], poBrendu = new Map()
+    for (let i = 0; mijesano.length < 24 && i < 12; i++) for (const l of poOdjelu.values()) {
+      const a = l[i]
+      if (a && (poBrendu.get(a.bs) || 0) < 2) { mijesano.push(a); poBrendu.set(a.bs, (poBrendu.get(a.bs) || 0) + 1) }
+    }
+    const s = [[], [], []]
+    mijesano.slice(0, 18).forEach((a, i) => s[i % 3].push(a))
+    return s
+  }, [k, moji, ima])
   return (
-    <Link to={'/artikal/' + a.s} className={'viseci ' + klasa} key={a.id}>
-      <span className="viseci-slika"><img src={slika(a.sl[0])} alt={a.pun} /></span>
-      <span className="viseci-tekst"><b>{a.b}</b><span>{a.v.join(', ')}</span></span>
-    </Link>
+    <div className="zid" aria-label="Izbor iz ponude">
+      {stupci.map((l, i) => (
+        <div key={i} className={'zid-stupac s' + i}>
+          <div className="zid-tok">
+            {[false, true].map((kopija) => (
+              <ul key={kopija} aria-hidden={kopija || undefined}>
+                {l.map((a) => (
+                  <li key={a.id}>
+                    <Link to={'/artikal/' + a.s} tabIndex={kopija ? -1 : undefined}>
+                      <img src={slika(a.sl[0], 'sm')} alt={kopija ? '' : a.pun} loading="lazy" decoding="async" />
+                      <span className="zid-logo-c"><Logo s={a.bs} n={a.b} alt={false} /></span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
   )
 }
 
-function Sipka({ k, moji }) {
-  const { mj, ima } = useMjera()
-  const par = useMemo(() => {
-    const odj = moji.find((a) => a.m === 'odjeca' && a.o !== 'ves'), ob = moji.find((a) => a.m === 'obuca')
-    const rez = [k.poId.get(IZLOG[1]) || k.artikli.find((a) => a.o === 'jakne'), k.poId.get(IZLOG[0]) || k.artikli.find((a) => a.o === 'patike')]
-    return [odj || (ima ? ob && moji.filter((a) => a.m === 'obuca')[1] : null) || rez[0], ob || (ima ? moji.filter((a) => a.m === 'odjeca' && a.o !== 'ves')[1] : null) || rez[1]]
-  }, [k, moji, ima])
+// Beskrajna traka sa originalnim logotipima, bijelim na tamnoj podlozi.
+function Traka({ k }) {
+  const lista = useMemo(() => {
+    const vidjeni = new Set()
+    return k.brendovi.filter((b) => LOGO[b.s] && !RAVNO.includes(LOGO[b.s]) && !vidjeni.has(LOGO[b.s]) && vidjeni.add(LOGO[b.s])).slice(0, 24)
+  }, [k])
+  const red = (skriven) => (
+    <ul aria-hidden={skriven || undefined}>
+      {lista.map((b) => <li key={b.s}><Link to={'/brend/' + b.s} tabIndex={skriven ? -1 : undefined}><Logo s={b.s} n={b.n} ton="bijeli" alt={!skriven} /></Link></li>)}
+    </ul>
+  )
   return (
-    <div className="sipka">
-      <Viseci key={'l' + par[0].id} a={par[0]} klasa="lijevi" />
-      <div className="privjesak" key={mj.o + '/' + mj.b} data-zanjihan={ima ? '' : undefined}>
-        <span className="konac" aria-hidden="true" />
-        <div className="papir">
-          <span className="rupa" aria-hidden="true" />
-          <img src={BAZA + 'slike/logo.webp'} alt="NP Originali Nino" width="256" height="276" />
-          <dl>
-            <div><dt>Odjeća</dt><dd className={mj.o ? 'upisan' : ''}>{mj.o || <span className="sr">nije izabrana</span>}</dd></div>
-            <div><dt>Obuća</dt><dd className={mj.b ? 'upisan' : ''}>{mj.b || <span className="sr">nije izabrana</span>}</dd></div>
-          </dl>
-          <p aria-live="polite">{ima ? <><b>{komada(moji.length)}</b> u Vašem broju</> : <><b>{komada(k.artikli.length)}</b> u ponudi</>}</p>
+    <section className="traka-brendova" aria-label="Brendovi u ponudi">
+      <div className="traka-kliz"><div className="traka-tok">{red(false)}{red(true)}</div></div>
+    </section>
+  )
+}
+
+// Jedan brend preko cijelog ekrana, u boji svoga logotipa. Poglavlja se slažu jedno preko drugog kako se skroluje.
+function Poglavlje({ k, t, n, moji, ima }) {
+  const b = k.brend[t.s]
+  const sve = useMemo(() => k.artikli.filter((a) => a.bs === t.s && a.sl[0]), [k, t.s])
+  const lista = useMemo(() => {
+    const m = ima ? sve.filter((a) => moji.includes(a)) : []
+    return [...m, ...sve.filter((a) => !m.includes(a)).sort((x, y) => y.c - x.c)].slice(0, 3)
+  }, [sve, moji, ima])
+  if (!b || !lista.length) return null
+  const od = Math.min(...sve.map((a) => a.c))
+  return (
+    <section className="poglavlje" style={{ '--pg': t.bg, '--pt': t.tekst, '--n': n }} aria-labelledby={'pg-' + t.s}>
+      <div className="omot poglavlje-mreza">
+        <div className="poglavlje-glava">
+          <span className="poglavlje-broj" aria-hidden="true">{String(n + 1).padStart(2, '0')}</span>
+          <h2 id={'pg-' + t.s}><Logo s={t.s} n={b.n} ton={t.ton} /></h2>
+          <p><b>{komada(sve.length)}</b><span>cijene od {km(od)}</span></p>
+          <Link to={'/brend/' + t.s} className="poglavlje-veza">Sve od {b.n}</Link>
         </div>
+        <Mreza lista={lista} />
       </div>
-      <Viseci key={'d' + par[1].id} a={par[1]} klasa="desni" />
-    </div>
+    </section>
+  )
+}
+
+function ZidBrendova({ k }) {
+  const ref = useDolazak()
+  const lista = useMemo(() => k.brendovi.filter((b) => svojLogo(b.s)).slice(0, 12), [k])
+  return (
+    <section className="omot odjeljak dolazak" ref={ref} aria-labelledby="zid-n">
+      <div className="odj-glava"><h2 id="zid-n">Svi brendovi</h2><Link to="/brendovi">Svih {k.brendovi.length}</Link></div>
+      <ul className="zid-brendova">
+        {lista.map((b) => (
+          <li key={b.s}>
+            <Link to={'/brend/' + b.s}>
+              <span className="zid-logo"><Logo s={b.s} n={b.n} ton="boje" /></span>
+              <span className="zid-red"><b>{b.n}</b><small>{komada(b.k)}</small></span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}
+
+function Odjeli({ k }) {
+  const ref = useDolazak()
+  // Po jedan komad iz svakog odjela, sa slikom koja stoji u kadru; nikad komad bez slike.
+  const plocice = useMemo(() => {
+    const sa = (o) => k.artikli.filter((a) => a.o === o && a.sl[0] && imaLogo(a.bs)).sort((x, y) => y.c - x.c)
+    return k.odjeli.filter((o) => ['majice', 'patike', 'torbice', 'jakne', 'duksevi', 'trenerke', 'hlace', 'cipele'].includes(o.s)).map((o) => ({ o, a: sa(o.s)[1] || sa(o.s)[0] })).filter((p) => p.a)
+  }, [k])
+  return (
+    <section className="omot odjeljak dolazak" ref={ref} aria-labelledby="odj-n">
+      <div className="odj-glava"><h2 id="odj-n">Šta tražite</h2><Link to="/sve">Cijela ponuda</Link></div>
+      <ul className="plocice">
+        {plocice.map(({ o, a }) => (
+          <li key={o.s}>
+            <Link to={'/odjel/' + o.s}>
+              <img src={slika(a.sl[0])} alt="" loading="lazy" decoding="async" />
+              <span className="plocica-tekst"><b>{o.n}</b><small>{komada(o.k)}</small></span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </section>
   )
 }
 
@@ -64,7 +181,13 @@ function Pokloni({ k }) {
         </div>
         <ul className="pokloni-red">
           {izbor.map((a) => (
-            <li key={a.id}><Link to={'/artikal/' + a.s}><img src={slika(a.sl[0])} alt="" loading="lazy" /><span><b>{a.b}</b>{a.n}</span><Cijena a={a} /></Link></li>
+            <li key={a.id}>
+              <Link to={'/artikal/' + a.s}>
+                <img src={slika(a.sl[0])} alt="" loading="lazy" />
+                <span><b>{imaLogo(a.bs) ? <Logo s={a.bs} n={a.b} ton="bijeli" /> : a.b}</b>{a.n}</span>
+                <Cijena a={a} />
+              </Link>
+            </li>
           ))}
         </ul>
         <Link to={'/pokloni' + (gr ? '?do=' + gr : '')} className="dugme svijetlo">Pogledajte {komada(svi.length)}</Link>
@@ -77,7 +200,7 @@ export default function Pocetna() {
   const k = useKatalog()
   const { mj, ima } = useMjera()
   const moji = useMoji()
-  useEffect(() => { document.title = 'NP Originali Nino · Garderoba u Vašem broju · Kozarska Dubica' }, [])
+  useEffect(() => { document.title = 'NP Originali Nino · Originalni brendovi u Vašem broju · Kozarska Dubica' }, [])
   const red = useMemo(() => {
     if (!k) return []
     if (!ima) return k.artikli.filter((a) => a.m && a.o !== 'ves').slice(0, 10)
@@ -86,22 +209,28 @@ export default function Pocetna() {
     for (let i = 0; r.length < 10 && (o[i] || b[i]); i++) { if (o[i]) r.push(o[i]); if (b[i]) r.push(b[i]) }
     return r.slice(0, 10)
   }, [k, moji, ima])
+  const novoRef = useDolazak()
   const P = FIRMA.pik
   return (
     <>
-      <section className="uvod">
-        <div className="omot uvod-mreza">
-          <div className="uvod-tekst">
-            <h1>Recite broj. Pokazaćemo šta ima.</h1>
-            <p>Skoro svaki komad imamo u jednom ili dva broja. Izaberite svoj jednom, a prodavnica pokaže samo ono što možete obući.</p>
+      <section className="izlog">
+        <div className="omot izlog-mreza">
+          <div className="izlog-tekst">
+            <p className="uvod-nadnaslov">Kozarska Dubica · uvoz iz Austrije</p>
+            <h1><span>Originali</span><span>u Vašem</span><span className="zlatno">broju.</span></h1>
+            <p className="uvod-opis">{komada(k?.artikli.length || 621)} novih, brendiranih komada. Izaberite broj jednom, a prodavnica pokaže samo ono što možete obući.</p>
             <Brojevi />
             <Link to="/sve" className="dugme veliko">{ima ? `Pokaži ${komada(moji.length)}` : 'Cijela ponuda'}</Link>
           </div>
-          {k ? <Sipka k={k} moji={moji} /> : <div className="sipka" aria-hidden="true" />}
+          {k ? <Zid k={k} moji={moji} ima={ima} /> : <div className="zid" aria-hidden="true" />}
         </div>
       </section>
 
-      <section className="omot odjeljak" aria-labelledby="novo-n">
+      {k && <Traka k={k} />}
+
+      {k && <div className="poglavlja">{POGLAVLJA.map((t, i) => <Poglavlje key={t.s} k={k} t={t} n={i} moji={moji} ima={ima} />)}</div>}
+
+      <section className="omot odjeljak dolazak" ref={novoRef} aria-labelledby="novo-n">
         <div className="odj-glava">
           <h2 id="novo-n">{ima ? `Novo u broju ${[mj.o, mj.b].filter(Boolean).join(' i ')}` : 'Posljednje stiglo'}</h2>
           <Link to="/sve">{ima ? 'Sve u Vašem broju' : 'Cijela ponuda'}</Link>
@@ -109,16 +238,9 @@ export default function Pocetna() {
         <Mreza lista={red} />
       </section>
 
+      {k && <Odjeli k={k} />}
+      {k && <ZidBrendova k={k} />}
       {k && <Pokloni k={k} />}
-
-      {k && (
-        <section className="omot odjeljak" aria-labelledby="br-n">
-          <div className="odj-glava"><h2 id="br-n">Brendovi</h2><Link to="/brendovi">Svih {k.brendovi.length}</Link></div>
-          <ul className="brendovi-zid">
-            {k.brendovi.slice(0, 22).map((b) => <li key={b.s}><Link to={'/brend/' + b.s}>{b.n}<small>{b.k}</small></Link></li>)}
-          </ul>
-        </section>
-      )}
 
       <section className="povjerenje">
         <div className="omot povjerenje-mreza">

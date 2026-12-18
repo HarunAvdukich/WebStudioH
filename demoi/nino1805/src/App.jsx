@@ -23,6 +23,7 @@ export default function App() {
   return (
     <>
       <a className="preskoci" href="#sadrzaj">Preskoči na sadržaj</a>
+      <div className="info-traka"><ul className="omot"><li>Uvoz iz Austrije</li><li>Nova roba skoro svaki dan</li><li>Cijena na etiketi je fiksna</li></ul></div>
       <Zaglavlje />
       <main id="sadrzaj" tabIndex={-1}>
         <Routes>

@@ -31,6 +31,7 @@ export function ucitajKatalog() {
     k.sBrenda = new Map(k.brendovi.map((b) => [b.n, b.s]))
     for (const a of k.artikli) {
       a.m = k.odjel[a.o].m
+      a.bs = k.sBrenda.get(a.b) || ''
       a.pun = [a.b, a.n].filter(Boolean).join(' ')
       a._t = normal(`${a.pun} ${a.d || ''} ${k.odjel[a.o].n} ${a.bo || ''} ${a.p === 'zene' ? 'zenske zenska za zene' : a.p === 'muskarci' ? 'muske muska za muskarce' : ''} ${a.v.join(' ')}`)
     }
