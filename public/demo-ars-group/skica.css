@@ -573,3 +573,13 @@ h2 { font-size: clamp(2.1rem, 4.2vw, 3.7rem); line-height: 1.02; font-weight: 80
 .zvjezdica { color: var(--senf); font-weight: 800; margin-left: .12em; }
 .uvod-napomena { margin-top: 14px; max-width: 38em; font-size: .88rem; color: var(--tekst-sv); }
 .uvod-napomena .zvjezdica { margin: 0 .3em 0 0; }
+
+/* Subvencija za BIO kotlove */
+.subvencija { margin: 0 0 clamp(40px, 5vw, 72px); padding: clamp(22px, 3vw, 36px); border: 1.5px solid var(--senf); background: linear-gradient(90deg, rgba(224, 189, 85, .12), rgba(224, 189, 85, .03)); max-width: 52rem; }
+.subvencija-oznaka { font-size: 13px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--senf); }
+.subvencija h3 { margin-top: 8px; font-size: clamp(1.6rem, 3vw, 2.4rem); font-weight: 800; font-stretch: 80%; letter-spacing: -.015em; line-height: 1.05; }
+.subvencija p:not(.subvencija-oznaka) { margin-top: 12px; max-width: 40em; color: var(--tekst-sv); }
+.subvencija-lista { margin: 16px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
+.subvencija-lista li { padding: 5px 12px; border: 1px solid var(--zlato); font-size: .92rem; font-weight: 600; color: var(--kost); }
+.subvencija-lista li::before { content: "✓"; margin-right: 8px; color: var(--senf); font-weight: 800; }
+.subvencija .tekst-link { display: inline-block; margin-top: 20px; }
