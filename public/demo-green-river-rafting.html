@@ -604,7 +604,7 @@ form.poslano .poruka{display:block}
 
   /* ---------- start ---------- */
   var q=new URLSearchParams(location.search).get('lang'),sp=null;try{sp=localStorage.getItem('grr-jezik')}catch(e){}
-  var start=q||sp||((navigator.language||'').toLowerCase().indexOf('bs')===0||/^(hr|sr)/.test((navigator.language||'').toLowerCase())?'bs':'en');
+  var start=q||sp||'bs';
   postavi(start==='en'?'en':'bs');
   osvjezi();
 })();
