@@ -1,7 +1,7 @@
 /* ARS Group: skica. Prikaz gorenja, kalkulator kvadrature i upit na WhatsApp. */
 (function () {
   'use strict';
-  var BROJ = '38762749549';
+  var BROJ = '38767122334';
   var smanjeno = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
