@@ -3,7 +3,7 @@ title: "WordPress ili izrada po mjeri: šta odabrati?"
 seoTitle: "WordPress ili custom web stranica: šta odabrati"
 date: "2026-05-30"
 updated: "2026-12-20"
-excerpt: "WordPress ili custom web stranica: WordPress je pravi izbor za većinu firmi i web shopova, a izrada po mjeri kad treba posebna logika ili najveća brzina. Poređenje sa primjerima."
+excerpt: "WordPress ili custom web stranica: WordPress je pravi izbor za većinu firmi i shopova, izrada po mjeri kad treba posebna logika ili najveća brzina."
 ---
 
 WordPress je pravi izbor za većinu firmi i web shopova, jer je brži i jeftiniji za izradu, a izrada po mjeri (custom) se isplati kad Vam treba nešto što WordPress ne radi dobro, na primjer posebna logika ili najveća brzina. Kad pravite web stranicu, jedna od prvih odluka je tehnologija. Za većinu firmi izbor se svodi na dva puta: WordPress, najrašireniji sistem za stranice i trgovine, ili izradu po mjeri (custom), gdje se stranica programira za Vas.
