@@ -1,9 +1,9 @@
 ---
 title: "Brzina web stranice: kako je izmjeriti i šta je usporava"
-seoTitle: "Brzina web stranice: kako je izmjeriti"
+seoTitle: "Brzina sajta: kako je izmjeriti i ubrzati"
 date: "2026-11-20"
-updated: "2026-12-13"
-excerpt: "Kako sami izmjeriti brzinu svoje web stranice u PageSpeed Insightsu, šta znače brojke i šta stranicu najčešće usporava. Bez tehničkog znanja."
+updated: "2026-12-20"
+excerpt: "Brzina sajta se mjeri besplatno u PageSpeed Insightsu. Šta znače brojke, šta stranicu najčešće usporava i šta možete ubrzati sami, bez tehničkog znanja."
 ---
 
 Brzinu web stranice izmjerite besplatno u Googleovom PageSpeed Insightsu: upišete adresu i dobijete ocjenu od 0 do 100 za telefon i računar, uz spisak onoga što stranicu usporava. Kupac koji čeka da se stranica otvori ne čeka dugo. Vrati se na pretragu i otvori sljedeću firmu. Zato je brzina dio posla stranice, isto kao tekst i slike.
