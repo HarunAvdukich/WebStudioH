@@ -2,8 +2,12 @@
 export const TEL = '+38766900222'
 export const TEL_T = '066 900 222'
 export const MAIL = 'info@emporium-nekretnine.com'
+// Njihov Google profil, link sa njihove stranice Kontakt.
+export const GOOGLE = 'https://maps.app.goo.gl/RD3qXxySfkN1qh8x8'
 export const wa = (t) => `https://wa.me/38766900222?text=${encodeURIComponent(t)}`
 
+// Zvanje sa njihovih stranica oglasa.
+export const ZVANJE = 'Savjetnik za nekretnine u prometu'
 export const AGENTICE = [
   { k: 'Gorana', koga: 'Goranu', ime: 'Gorana Tanasić', slika: 'gorana', tel: '+38766900222', telT: '066 900 222', mail: 'gorana.tanasic@emporium-nekretnine.com' },
   { k: 'Božana', koga: 'Božanu', ime: 'Božana Mirić', slika: 'bozica', tel: '+38766900222', telT: '066 900 222', mail: 'bozica.miric@emporium-nekretnine.com' },
