@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { poc, km, OSNOVA } from './podaci'
-import { AGENTICE, GLAVNA_RECENZIJA, RECENZIJE, PITANJA, MAIL, TEL, TEL_T, GOOGLE, wa, radi } from './firma'
+import { AGENTICE, RECENZIJE, PITANJA, MAIL, TEL, TEL_T, GOOGLE, wa, radi } from './firma'
 import { Brojke } from './Brojke'
 
 // Klizač sa dugmadima minus i plus, za one kojima je povlačenje teško.
@@ -58,12 +58,33 @@ export const Agentice = () => (
   </section>
 )
 
-const Recenzija = ({ r, cls }) => { const l = /[\u0400-\u04ff]/; return <figure className={cls}><blockquote lang={l.test(r.t) ? 'sr-Cyrl' : undefined}>{r.t}</blockquote><figcaption lang={l.test(r.i) ? 'sr-Cyrl' : undefined}>{r.i}</figcaption></figure> }
+const ZVIJEZDA = 'M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z'
+// Znak Googlea i zvjezdica su jednom u stranici (symbol), a recenzije ih samo ponove (use).
+const Simboli = () => (
+  <svg width="0" height="0" style={{ position: 'absolute' }} aria-hidden="true">
+    <symbol id="zv" viewBox="0 0 24 24"><path d={ZVIJEZDA} /></symbol>
+    <symbol id="g-znak" viewBox="0 0 48 48"><path fill="#4285F4" d="M45.1 24.5c0-1.6-.1-3.1-.4-4.5H24v8.5h11.8c-.5 2.7-2.1 5-4.4 6.6v5.5h7.1c4.2-3.8 6.6-9.5 6.6-16.1z" /><path fill="#34A853" d="M24 46c5.9 0 10.9-2 14.5-5.3l-7.1-5.5c-2 1.3-4.5 2.1-7.4 2.1-5.7 0-10.6-3.9-12.3-9.1H4.4v5.7C8 41.1 15.4 46 24 46z" /><path fill="#FBBC05" d="M11.7 28.2c-.4-1.3-.7-2.7-.7-4.2s.3-2.9.7-4.2v-5.7H4.4C2.9 17.1 2 20.4 2 24s.9 6.9 2.4 9.9l7.3-5.7z" /><path fill="#EA4335" d="M24 10.7c3.2 0 6.1 1.1 8.4 3.3l6.3-6.3C34.9 4.1 29.9 2 24 2 15.4 2 8 6.9 4.4 14.1l7.3 5.7c1.7-5.2 6.6-9.1 12.3-9.1z" /></symbol>
+  </svg>
+)
+const Recenzija = ({ r, cls }) => (
+  <figure className={cls}>
+    <blockquote>{r.t.split('\n\n').map((p) => <p key={p}>{p}</p>)}</blockquote>
+    <figcaption>
+      <span className="ko">{r.i}<span className="zvjezdice" role="img" aria-label="Ocjena 5 od 5">{[0, 1, 2, 3, 4].map((z) => <svg key={z} aria-hidden="true"><use href="#zv" /></svg>)}</span></span>
+      <svg className="g-znak" role="img" aria-label="Google"><use href="#g-znak" /></svg>
+    </figcaption>
+  </figure>
+)
+// Prva je najduža i stoji sama u koloni; ostale se dijele u dvije kolone.
 export const Recenzije = () => (
   <section className="recenzije" aria-labelledby="recenzije-n">
+    <Simboli />
     <div className="glava"><h2 id="recenzije-n">Šta kažu na Googleu</h2><a href={GOOGLE} target="_blank" rel="noopener">Pročitajte sve recenzije na Googleu</a></div>
-    <div><Recenzija r={GLAVNA_RECENZIJA} cls="glavna" /><Recenzija r={RECENZIJE[2]} /></div>
-    <div>{[0, 1, 3].map((i) => <Recenzija key={i} r={RECENZIJE[i]} />)}</div>
+    <div className="rec">
+      <Recenzija r={RECENZIJE[0]} cls="glavna" />
+      <div className="rec-kol">{RECENZIJE.slice(1).filter((_, j) => j % 2 === 0).map((r) => <Recenzija key={r.i} r={r} />)}</div>
+      <div className="rec-kol">{RECENZIJE.slice(1).filter((_, j) => j % 2 === 1).map((r) => <Recenzija key={r.i} r={r} />)}</div>
+    </div>
   </section>
 )
 

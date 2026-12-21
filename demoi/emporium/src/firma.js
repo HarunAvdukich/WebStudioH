@@ -4,7 +4,8 @@ export const TEL_T = '066 900 222'
 export const MAIL = 'info@emporium-nekretnine.com'
 // Njihov Google profil, link sa njihove stranice Kontakt.
 export const GOOGLE = 'https://maps.app.goo.gl/RD3qXxySfkN1qh8x8'
-export const wa = (t) => `https://wa.me/38766900222?text=${encodeURIComponent(t)}`
+// Bez broja ide na agenciju; uz agenticu na njen broj (tel u AGENTICE).
+export const wa = (t, tel = TEL) => `https://wa.me/${tel.replace(/\D/g, '')}?text=${encodeURIComponent(t)}`
 
 // Zvanje sa njihovih stranica oglasa.
 export const ZVANJE = 'Savjetnik za nekretnine u prometu'
@@ -14,16 +15,16 @@ export const AGENTICE = [
   { k: 'Ivana', koga: 'Ivanu', ime: 'Ivana Petrović', slika: 'ivanapetrovic', tel: '+38766900485', telT: '066 900 485', mail: 'ivana.petrovic@emporium-nekretnine.com' },
 ]
 
-// Recenzije su sa Googlea i navode se doslovno.
-export const GLAVNA_RECENZIJA = {
-  t: 'Posebno bih istakla njihovu dostupnost, strpljenje i spremnost da u svakom trenutku pruže jasne i tačne informacije. Cijeli proces je bio transparentan, bez neprijatnih iznenađenja, što mi je ulilo veliko povjerenje.',
-  i: 'Draginja Radulovic',
-}
+// Recenzije sa Googlea (njihov Trustindex na početnoj, 21. 12. 2026), doslovno i cijele, sve sa 5 zvjezdica.
+// Samo one na latinici (odluka vlasnika); ukupna ocjena i broj recenzija se ne pišu jer nisu provjereni.
 export const RECENZIJE = [
-  { t: 'Презадовољан, увијек доступни, културни, писмени, љубазни. Све похвале за овакву агенцију.', i: 'Borisz', l: 'sr-Cyrl' },
-  { t: 'Jako ljubazno osoblje,pomazu i izlaze u susret za sve sto je potrebno.', i: 'Dejan Misic' },
-  { t: 'Нећете погријешити ако их изаберете!', i: 'Владана Черњајев', l: 'sr-Cyrl' },
-  { t: 'Veoma iskusan i angazovan tim', i: 'Marija Antic' },
+  { i: 'Draginja Radulovic', t: 'Sa ovom agencijom za nekretnine sarađujem već duži period i moje iskustvo je izuzetno pozitivno. Od samog početka odnos je bio korektan, profesionalan i pun razumijevanja za moje želje.\n\nPosebno bih istakla njihovu dostupnost, strpljenje i spremnost da u svakom trenutku pruže jasne i tačne informacije. Cijeli proces je bio transparentan, bez neprijatnih iznenađenja, što mi je ulilo veliko povjerenje.\n\nOsjeća se da posao rade s puno posvećenosti, odgovornosti i poštovanja prema klijentima. Zahvaljujući njihovom znanju i iskustvu, saradnja je protekla glatko i bez stresa.\n\nIskreno ih preporučujem svima koji traže pouzdanu, ozbiljnu i profesionalnu agenciju za nekretnine. Moje mišljenje o njima je izuzetno lijepo i sa sigurnošću bih im se ponovo obratila.' },
+  { i: 'Ljubica Seslic', t: 'Samo riječi hvale za zaposlene i njihovu profesjonalnost. Saradjujemo dugi niz godina, od iznajmljivanja, kupovine-prodaje. Jako profesjonalni. Preporuka 10/10' },
+  { i: 'Dejan Misic', t: 'Sve pohvale za emporium nekretine. Jako ljubazno osoblje,pomazu i izlaze u susret za sve sto je potrebno. Svima bih preporucio saradnju sa njima.' },
+  { i: 'Nebojsa Kokorus', t: 'Odlična agencija! Profesionalni, brzi i posvećeni.Preporuka 10/10!' },
+  { i: 'Zorica Blazic', t: 'Zaista jako profesionalno i odgovorno ,sve pohvale za agenciju i agente 🍀' },
+  { i: 'Marija Antic', t: 'Veoma iskusan i angazovan tim, sve preporuke :)' },
+  { i: 'Maria Bilic', t: 'Very professional and helpful!' },
 ]
 
 export const PITANJA = [

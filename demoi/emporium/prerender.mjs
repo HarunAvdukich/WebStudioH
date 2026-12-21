@@ -15,11 +15,17 @@ const app = join(izlaz, 'app')
 let s = readFileSync(join(izlaz, 'index.html'), 'utf8')
 // Stil početne ide u glavu. Ponuda i stranica nekretnine imaju svoj CSS koji stigne sa njihovim kodom.
 const css = s.match(/<link rel="stylesheet"[^>]*href="\/demo-emporium\/app\/([^"]+\.css)"/)[1]
-const slova = readdirSync(app).filter((f) => f.endsWith('.woff2'))
+// Unaprijed se učitavaju samo slova početne; serifno slovo prijedloga stiže tek sa njim.
+const slova = readdirSync(app).filter((f) => f.endsWith('.woff2') && f.startsWith('sofia'))
 s = s.replace(/\s*<link rel="stylesheet"[^>]*>/, '')
   .replace('<!--glava-->', () => slova.map((f) => `<link rel="preload" as="font" type="font/woff2" crossorigin href="/demo-emporium/app/${f}">`).join('\n') +
     `\n<style>${readFileSync(join(app, css), 'utf8').trim()}</style>\n<script type="application/ld+json">${jsonld()}</script>`)
-const pocetna = s.replace('<!--app-->', () => html())
+const pocetna0 = s.replace('<!--app-->', () => html())
+// Slika prvog ekrana je u HTML-u lijena, a ovdje se najavi samo na početnoj (inline skripta u glavi). Tako
+// duboki link (/nekretnina/<id>) ne vuče sliku sakrivene početne.
+const prva = pocetna0.match(/<img class="[^"]*" src="([^"]+)" srcSet="([^"]+)" sizes="([^"]+)"[^>]*fetchpriority="high"/)
+if (!prva) throw new Error('nema slike prvog ekrana')
+const pocetna = pocetna0.replace('<!--predslika-->', `<link rel="preload" as="image" fetchpriority="high" href="${prva[1]}" imagesrcset="${prva[2]}" imagesizes="${prva[3]}">`)
 writeFileSync(join(izlaz, 'index.html'), pocetna)
 rmSync(privr, { recursive: true, force: true }); rmSync(join(app, css))
 console.log(`[emporium] index.html ${(pocetna.length / 1024).toFixed(0)} KB`)

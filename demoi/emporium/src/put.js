@@ -13,6 +13,11 @@ export function putanja(p) {
 
 export const linkNekretnine = (x) => `${OSNOVA}/nekretnina/${x.id}`
 
+// Prijedlog prvog ekrana za vlasnika: ?prvi=a|b|c na početnoj. Bez parametra je sadašnji izgled.
+// Bira se jednom pri učitavanju i ostaje dok kupac šeta po skici; veze na početnu ga nose dalje.
+export const PRIJEDLOG = typeof location === 'undefined' ? '' : (location.search.match(/[?&]prvi=([abc])\b/) || [])[1] || ''
+export const doma = (hash = '') => `${OSNOVA}/${PRIJEDLOG ? `?prvi=${PRIJEDLOG}` : ''}${hash}`
+
 // nacin: 'prvi' (učitavanje), 'novo' (link), 'zamjena' (filter u istoj stranici) ili 'nazad' (Nazad, Naprijed).
 let nacin = 'prvi'
 export const kako = () => nacin

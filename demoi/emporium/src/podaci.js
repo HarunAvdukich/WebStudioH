@@ -41,4 +41,9 @@ export const naSajtu = (x) => `${WP}/nekretnine/${x.l}/`
 export { broj, km, mn, rijec, kolicina, kupatila, sobe, kratko, mjere, VRSTE } from './rijeci.js'
 export { POCETNI_FILTER, filtriraj, GRANICE, korak, zaokruzi, zaTajNovac, izUrla, uUrl } from './filter.js'
 export const cijena = (x) => (x.c ? km(x.c) + (x.a === 'najam' ? ' mjesečno' : '') : x.p || 'Cijena na upit')
-export const poKvadratu = (x) => (x.c && x.m && x.a === 'prodaja' && x.v !== 'zemljiste' ? `${km(x.c / x.m)}/m²` : '')
+// Zemljište je jeftino po kvadratu, pa ispod 10 KM ide jedna decimala (4,5 KM/m²).
+export const poKvadratu = (x) => {
+  if (!x.c || !x.m || x.a !== 'prodaja') return ''
+  const p = x.c / x.m
+  return p < 10 ? `${p.toFixed(1).replace('.', ',')}\u00a0KM/m²` : `${km(p)}/m²`
+}

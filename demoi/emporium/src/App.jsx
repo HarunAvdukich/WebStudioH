@@ -1,6 +1,6 @@
-import { lazy, Suspense, startTransition, useCallback, useEffect, useLayoutEffect, useMemo, useState, useSyncExternalStore } from 'react'
+import { lazy, Suspense, startTransition, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
 import { ucitajKatalog, filtriraj, POCETNI_FILTER, poc } from './podaci'
-import { OSNOVA, putanja, pratiPut, klikVeze, kako, idi } from './put'
+import { OSNOVA, putanja, pratiPut, klikVeze, kako, idi, PRIJEDLOG } from './put'
 import { PrviEkran, Zaglavlje } from './Prvi'
 import { Budzet, Najnovije } from './Budzet'
 import { Prodajete, Agentice, Recenzije, Pitanja, Podnozje } from './Sekcije'
@@ -8,6 +8,8 @@ import { Prodajete, Agentice, Recenzije, Pitanja, Podnozje } from './Sekcije'
 // Ponuda i stranica nekretnine se učitavaju tek kad zatrebaju, da početna ostane lagana.
 const StranaPonuda = lazy(() => import('./StranaPonuda'))
 const StranaNekretnina = lazy(() => import('./StranaNekretnina'))
+// Tri prijedloga prvog ekrana (?prvi=a|b|c) sa svojim stilom; bez parametra se ne učitavaju.
+const Prijedlog = lazy(() => import('./Prijedlog'))
 const NASLOV = 'Nekretnine Brčko: stanovi, kuće i zemljišta | Emporium'
 const adresa = () => location.pathname + location.search
 const useRaspored = typeof window === 'undefined' ? useEffect : useLayoutEffect
@@ -20,6 +22,10 @@ function Pocetna() {
   const treba = useCallback(() => { ucitajKatalog().then(setK, () => {}) }, [])
   const na = useCallback((p) => { treba(); setF((s) => ({ ...s, ...p })) }, [treba])
   const rez = useMemo(() => (k ? filtriraj(k, f) : null), [k, f])
+  // Budžet se pamti u historiji: Nazad sa nekretnine vrati isti iznos.
+  const prvi = useRef(true)
+  useRaspored(() => { const s = history.state?.budzet; if (s) { treba(); setF(s) } }, [treba])
+  useEffect(() => { if (prvi.current) { prvi.current = false; return } history.replaceState({ ...history.state, budzet: f }, '') }, [f])
   useEffect(() => {
     document.title = NASLOV
     const h = window.requestIdleCallback ? requestIdleCallback(treba, { timeout: 2500 }) : setTimeout(treba, 1200)
@@ -29,7 +35,7 @@ function Pocetna() {
   const izabrano = useCallback((v, c) => { treba(); startTransition(() => setF({ ...POCETNI_FILTER, v, c, r: c ? 'skupo' : 'novo' })) }, [treba])
   return (
     <>
-      <PrviEkran izabrano={izabrano} />
+      {PRIJEDLOG ? <Suspense fallback={<div className="cekaj" />}><Prijedlog izabrano={izabrano} /></Suspense> : <PrviEkran izabrano={izabrano} />}
       <Budzet f={f} na={na} rez={rez} k={k} />
       <Najnovije />
       <Prodajete />
@@ -62,7 +68,10 @@ export function App() {
 
   useEffect(() => {
     history.scrollRestoration = 'manual'
-    document.documentElement.classList.remove('ruta')
+    // Stranica je skrivena (html.ruta) dok se ne nacrta; uz prijedlog i dok ne stigne njegov stil.
+    const gotovo = () => { document.documentElement.classList.remove('ruta'); if (location.hash && kako() === 'prvi') document.getElementById(location.hash.slice(1))?.scrollIntoView() }
+    if (PRIJEDLOG) import('./Prijedlog').then(gotovo, gotovo)
+    else gotovo()
     // Stari linkovi oglasa (#n-<id>) vode na stranicu nekretnine.
     const id = location.hash.match(/^#n-(\d+)$/)?.[1]
     if (id) idi(`${OSNOVA}/nekretnina/${id}`, { zamijeni: true })

@@ -45,7 +45,7 @@ def povrsina(r, v):
     return int(m.group(1)) if m else None
 
 # Njihova stranica oglasa: slike, detalji i karakteristike po grupama. Adresa na njihovim stranicama je
-# uvijek adresa agencije (Ive Andrića 11), pa se ne prenosi. Grad je sa stranice, naselje samo iz naslova.
+# uvijek adresa agencije (Ive Andrića 11), pa se ne prenosi. Isto važi za Grad iz tog bloka (grad agencije), pa ni on ne ide; naselje je samo iz naslova.
 DET = {'ID nekretnine': 'ID nekretnine', 'Cijena': 'Cijena', 'Dimenzije Nekretnine': 'Površina', 'Dimenzije Parcele': 'Parcela',
        'Sobe': 'Sobe', 'Spavaće sobe': 'Spavaće sobe', 'Kupatila': 'Kupatila', 'Sprat': 'Sprat', 'Etaže': 'Etaže', 'Emporium ID': 'Emporium ID'}
 tekst = lambda s: re.sub(r'\s+', ' ', H.unescape(re.sub(r'<[^>]+>', ' ', s))).strip()
@@ -73,8 +73,7 @@ def stranica(id_):
         st = [tekst(x) for x in re.findall(r'(?s)<div class="listing_detail col-md-4 [^"]*">(.*?)</div>', g)]
         if ime and st: grupe.append([tekst(ime.group(1)), [x for x in st if x]])
     az = re.search(r'first_overview_date">([^<]+)<', s)
-    grad = re.search(r'Grad:</strong>(.*?)</div>', s)
-    return dict(slike=slike, detalji=det, grupe=grupe, azurirano=az.group(1).strip() if az else '', grad=tekst(grad.group(1)) if grad else '')
+    return dict(slike=slike, detalji=det, grupe=grupe, azurirano=az.group(1).strip() if az else '')
 
 def naselje(n):
     m = re.search(r'\bu naselju ([A-ZČĆŠŽĐ][a-zčćšžđ]+(?: [A-ZČĆŠŽĐ][a-zčćšžđ]+)?)', n)
@@ -111,7 +110,7 @@ def main():
         if not st:
             nema.append(r['id'])
             det = [['ID nekretnine', str(r['id'])]] + [[k, v] for k, v in (('Površina', o['m'] and f"{o['m']:,}".replace(',', '.') + '\u00a0m²'), ('Spavaće sobe', o['s'] and str(o['s'])), ('Kupatila', o['k'] and str(o['k'])), ('Emporium ID', o['e'])) if v]
-            st = dict(slike=[[o['i']]] if o.get('i') else [], detalji=det, grupe=[['Karakteristike', r['oso']]] if r['oso'] else [], azurirano='', grad='')
+            st = dict(slike=[[o['i']]] if o.get('i') else [], detalji=det, grupe=[['Karakteristike', r['oso']]] if r['oso'] else [], azurirano='')
         ozn = [t for t, da in (('Nova ponuda', 'nova ponuda' in r['status']), ('Top ponuda', o.get('t')), ('Sniženo', o.get('z')), ('Nova gradnja', 'Nova gradnja' in r['kat']), ('U izgradnji', 'U izgradnji' in r['kat'])) if da]
         # Emporium ID iz naslova je onaj koji kupac vidi svuda; u detaljima stranice zna biti bez oznake (2732) ili sa "ID:".
         if o['e']: st['detalji'] = [[a, o['e'] if a == 'Emporium ID' else b] for a, b in st['detalji']]

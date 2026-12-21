@@ -1,14 +1,16 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import './ponuda.css'
-import { VRSTE, OSNOVA, km, broj, rijec, kolicina, sobe, GRANICE, POCETNI_FILTER, filtriraj, izUrla, uUrl, ucitajKatalog, katalogOdmah } from './podaci'
+import { VRSTE, OSNOVA, km, broj, rijec, kolicina, sobe, GRANICE, POCETNI_FILTER, filtriraj, izUrla, uUrl, ucitajKatalog, katalogOdmah, korak, poc } from './podaci'
 import { AGENTICE, wa } from './firma'
 import { idi } from './put'
-import { Brojke } from './Brojke'
+import { Brojke, Korak } from './Brojke'
 import { Kartica } from './Kartica'
 
 const STRANA = 24
 const KVADRATI = [30, 40, 50, 60, 70, 80, 100, 120, 150, 200, 300, 500, 1000, 2000, 5000, 10000]
-const PORETKA = [['novo', 'Najnovije'], ['jeftino', 'Cijena: prvo najniža'], ['skupo', 'Cijena: prvo najviša'], ['veliko', 'Kvadratura: prvo najveća']]
+const PORETKA = [['novo', 'Najnovije'], ['jeftino', 'Najjeftinije prvo'], ['skupo', 'Najskuplje prvo'], ['veliko', 'Najveće prvo']]
+// Spavaće sobe imaju smisla samo za stan i kuću.
+const BEZ_SOBA = new Set(['zemljiste', 'garaza', 'poslovni'])
 const VRSTE_SVE = Object.keys(VRSTE).filter((v) => v !== 'sve')
 const kmA = (a, c) => `${km(c)}${a === 'najam' ? ' mjesečno' : ''}`
 
@@ -25,7 +27,7 @@ function oznake(f) {
   if (f.s) l.push(['s', `${sobe(f.s)} i više`])
   if (f.q) l.push(['q', `„${f.q}“`])
   if (f.e) l.push(['e', `ID ${f.e}`])
-  if (f.g) l.push(['g', `Vodi ${f.g}`])
+  if (f.g) l.push(['g', `vodi ${f.g}`])
   return l
 }
 
@@ -40,7 +42,8 @@ function Izbor({ id, t, v, na, opcije }) {
 // Svi filteri na jednom mjestu. Na računaru stoje lijevo od liste, a na telefonu se otvore preko nje.
 function Filteri({ f, na, k }) {
   const { stope } = GRANICE[f.a]
-  const brojV = useMemo(() => (k ? Object.fromEntries(VRSTE_SVE.map((v) => [v, filtriraj(k, { ...f, v }).length])) : null), [k, f])
+  // Dok katalog ne stigne, brojevi su iz pripremi.py (bez ostalih filtera), pa dugmad ne skaču.
+  const brojV = useMemo(() => (k ? Object.fromEntries(VRSTE_SVE.map((v) => [v, filtriraj(k, { ...f, v }).length])) : Object.fromEntries(VRSTE_SVE.map((v) => [v, poc.broj[`${f.a}-${v}`] || 0]))), [k, f])
   const cijene = (gore) => [[0, gore ? 'Bez granice' : 'Svejedno'], ...stope.map((c) => [c, kmA(f.a, c)])]
   const kv = (gore) => [[0, gore ? 'Bez granice' : 'Svejedno'], ...KVADRATI.map((m) => [m, `${broj(m)} m²`])]
   return (
@@ -49,7 +52,7 @@ function Filteri({ f, na, k }) {
         <legend>Vrsta</legend>
         <div className="cipovi">
           {['sve', ...VRSTE_SVE].map((v) => (v === 'sve' || !brojV || brojV[v] > 0 || f.v === v) && (
-            <button key={v} type="button" aria-pressed={f.v === v} onClick={() => na({ v })}>{VRSTE[v][0]}{brojV && v !== 'sve' ? <span>{brojV[v]}</span> : null}</button>
+            <button key={v} type="button" aria-pressed={f.v === v} onClick={() => na({ v, s: BEZ_SOBA.has(v) ? 0 : f.s })}>{VRSTE[v][0]}{v !== 'sve' ? <span>{brojV[v]}</span> : null}</button>
           ))}
         </div>
       </fieldset>
@@ -63,12 +66,12 @@ function Filteri({ f, na, k }) {
         <Izbor id="f-m" t="od" v={f.m} na={(v) => na({ m: +v, md: f.md && +v >= f.md ? 0 : f.md })} opcije={kv(false)} />
         <Izbor id="f-md" t="do" v={f.md} na={(v) => na({ md: +v, m: +v && f.m >= +v ? 0 : f.m })} opcije={kv(true)} />
       </fieldset>
-      <fieldset>
+      {!BEZ_SOBA.has(f.v) && <fieldset>
         <legend>Spavaće sobe</legend>
         <div className="cipovi">
           {[0, 1, 2, 3, 4].map((s) => <button key={s} type="button" aria-pressed={f.s === s} onClick={() => na({ s })}>{s ? `${s}+` : 'Svejedno'}</button>)}
         </div>
-      </fieldset>
+      </fieldset>}
       <label className="polje" htmlFor="f-q">Naselje, ulica ili riječ
         <input id="f-q" type="search" value={f.q} placeholder="npr. Kolobara, bazen" onChange={(e) => na({ q: e.target.value })} />
       </label>
@@ -86,7 +89,16 @@ export default function StranaPonuda({ search }) {
   const [greska, setGreska] = useState(false)
   const [jos, setJos] = useState(() => history.state?.jos || 1)
   const [panel, setPanel] = useState(false)
+  const [skriven, setSkriven] = useState(false)
   const dugmeF = useRef(null), naslovP = useRef(null)
+  // Telefon: traka sa filterima se skloni dok kupac skroluje nadolje i vrati čim krene nagore.
+  useEffect(() => {
+    const q = matchMedia('(max-width:999.98px)')
+    let y = scrollY
+    const s = () => { const d = scrollY - y; if (Math.abs(d) < 12) return; setSkriven(q.matches && d > 0 && scrollY > 300); y = scrollY }
+    addEventListener('scroll', s, { passive: true })
+    return () => removeEventListener('scroll', s)
+  }, [])
   useEffect(() => { if (!k) ucitajKatalog().then(setK, () => setGreska(true)) }, [k])
   const rez = useMemo(() => (k ? filtriraj(k, f) : null), [k, f])
   const na = (p) => {
@@ -117,7 +129,8 @@ export default function StranaPonuda({ search }) {
   const ponisti = () => na({ ...POCETNI_FILTER, a: f.a })
   const pokazano = rez ? rez.slice(0, jos * STRANA) : []
   const tr = `Dobar dan, tražim ${VRSTE[f.v][4]}${f.a === 'najam' ? ' za najam' : ''}${f.c ? ` do ${km(f.c)}` : ''}${f.m ? `, najmanje ${f.m} m²` : ''}${f.s ? `, ${sobe(f.s)} ili više` : ''}. Javite mi kad se pojavi.`
-  const nFiltera = ozn.filter((o) => o[0] !== 'v').length
+  const nFiltera = ozn.length
+  const dolje = korak(f.a, f.c, -1), gore = korak(f.a, f.c, 1), { max } = GRANICE[f.a]
   // Izabrani filteri kao oznake koje se skidaju klikom. Na računaru stoje u redu sa poretkom, na telefonu ispod trake.
   const aktivni = (cls) => ozn.length > 0 && (
     <ul className={`aktivni ${cls}`} aria-label="Izabrani filteri">
@@ -138,6 +151,14 @@ export default function StranaPonuda({ search }) {
           <span className="sta-je">{rez ? recenica : 'Učitava se ponuda'}</span>
           <span className="skriven">{rez ? `${kolicina(uk, f.v)} ${recenica}` : ''}</span>
         </p>
+        {/* Isti brojčanik kao na početnoj: najviša cijena ide korak dolje ili gore. */}
+        <div className="cijena-p">
+          <p><span>{f.c ? 'Do' : 'Cijena'}</span> <b>{f.c ? kmA(f.a, f.c) : 'bez granice'}</b></p>
+          <div className="koraci">
+            <Korak znak="manje" t="Jeftinije" m={dolje ? km(dolje) : 'manje nema'} disabled={!dolje} onClick={() => na({ c: dolje, od: f.od >= dolje ? 0 : f.od, r: f.r === 'novo' ? 'skupo' : f.r })} />
+            <Korak znak="vise" t="Skuplje" m={gore ? km(gore) : gore === null ? `i preko ${broj(max)}` : 'bez granice'} disabled={gore === undefined} onClick={() => na({ c: gore })} />
+          </div>
+        </div>
       </div>
       <div className="ponuda-tijelo">
         <aside className={`panel${panel ? ' otvoren' : ''}`} aria-label="Filteri" role={panel ? 'dialog' : undefined} aria-modal={panel || undefined}>
@@ -149,7 +170,7 @@ export default function StranaPonuda({ search }) {
           </div>
         </aside>
         <div className="rezultati">
-          <div className="alati">
+          <div className={`alati${skriven && !panel ? ' sklonjena' : ''}`}>
             <button type="button" className="dugme bijelo otvori-f" ref={dugmeF} aria-expanded={panel} onClick={() => setPanel(true)}>
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4" /></svg>Filteri{nFiltera ? <span className="znacka">{nFiltera}</span> : null}
             </button>

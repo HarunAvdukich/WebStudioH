@@ -119,12 +119,37 @@ test('emporium: brojčanik u ponudi i "Šta mogu za taj novac"', () => {
   assert.deepEqual(zaTajNovac(k, filtriraj(k, n), n).map((q) => q.x.v), ['stan', 'poslovni'])
 })
 
-test('emporium: Google profil i ćirilica bez posebnog fonta', () => {
+test('emporium: recenzije sa Googlea, samo latinica, sa zvjezdicama', () => {
   const f = readFileSync('demoi/emporium/src/firma.js', 'utf8')
   assert.match(f, /GOOGLE = 'https:\/\/maps\.app\.goo\.gl\/RD3qXxySfkN1qh8x8'/)
-  assert.match(html, /lang="sr-Cyrl"/)
-  assert.doesNotMatch(html, /cyrillic/)
-  assert.match(html, /\[lang=sr-Cyrl\]\{font-family:system-ui/)
+  // Vlasnik: samo recenzije na latinici; ćirilice i pravila za nju više nema.
+  assert.doesNotMatch(html, /[\u0400-\u04ff]|sr-Cyrl|cyrillic/)
+  for (const ime of ['Draginja Radulovic', 'Ljubica Seslic', 'Dejan Misic', 'Nebojsa Kokorus', 'Zorica Blazic', 'Marija Antic', 'Maria Bilic']) assert.ok(html.includes(ime), ime)
+  assert.ok(html.includes('Sve pohvale za emporium nekretine. Jako ljubazno osoblje,pomazu i izlaze u susret za sve sto je potrebno. Svima bih preporucio saradnju sa njima.'))
+  assert.equal(html.match(/aria-label="Ocjena 5 od 5"/g).length, 7)
+  assert.equal(html.match(/aria-label="Google"/g).length, 7)
+  assert.match(html, /fill:#fbbc04/)
+  // Ukupna ocjena i broj recenzija nisu provjereni, pa se ne pišu.
+  assert.doesNotMatch(html, /\d[,.]\d od 5|\d+ recenzij/)
+})
+
+test('emporium: bez "Veća slova", meni na telefonu je ikonica', () => {
+  const src = ['App.jsx', 'Prvi.jsx', 'Sekcije.jsx', 'stil.css', 'ponuda.css', 'nekretnina.css', 'StranaPonuda.jsx', 'StranaNekretnina.jsx'].map((f) => readFileSync(`demoi/emporium/src/${f}`, 'utf8')).join('\n')
+  assert.doesNotMatch(src + html, /veca|Veća slova|emporium-slova/)
+  assert.match(html, /<summary aria-label="Meni"><svg/)
+  assert.match(html, /\.meni summary\{width:3rem;height:3rem/)
+})
+
+test('emporium: duboki link ne vuče sliku početne, prijedlozi prvog ekrana', () => {
+  // Slika prvog ekrana je lijena; najavljuje je samo skripta u glavi, i to samo na početnoj bez prijedloga.
+  assert.match(html, /<img class="" src="\/demo-emporium\/velike\/\d+\.webp"[^>]*loading="lazy"[^>]*fetchpriority="high"/)
+  assert.match(html, /else document\.write\('<link rel="preload" as="image" fetchpriority="high"/)
+  assert.match(html, /html\.ruta #app\{display:none\}/)
+  // Serifno slovo prijedloga se ne najavljuje na početnoj.
+  assert.doesNotMatch(html, /preload[^>]*instrument/)
+  const p = readFileSync('demoi/emporium/src/Prijedlog.jsx', 'utf8')
+  for (const t of ['Izlog', 'Prospekt', 'Noc']) assert.match(p, new RegExp(`function ${t}`))
+  assert.match(readFileSync('demoi/emporium/src/put.js', 'utf8'), /prvi=\(\[abc\]\)/)
 })
 
 test('emporium: filter po vrsti, cijeni, sobama i riječi bez kvačica', () => {
@@ -152,10 +177,11 @@ test('emporium: svaka nekretnina ima svoju stranicu sa slikama, detaljima i kara
     assert.doesNotMatch(d.opis.join(' '), /[—–]/, `${x.id} duga crta`)
   }
   assert.ok(grupe > 800, `grupa ${grupe}`)
-  // Stranica nekretnine ne pokazuje polje adrese, samo grad i naselje kad postoji.
+  // Ni adresa ni grad: kod njih su to uvijek podaci agencije (Brčko i za stan u Novom Sadu).
   const s = readFileSync('demoi/emporium/src/StranaNekretnina.jsx', 'utf8')
-  assert.doesNotMatch(s, /d\.adresa|Ive Andri/)
-  assert.match(s, /\['Grad', d\.grad\]/)
+  assert.doesNotMatch(s, /d\.adresa|d\.grad|'Grad'|Ive Andri/)
+  for (const x of k) assert.equal(JSON.parse(readFileSync(`${D}/podaci/nekretnine/${x.id}.json`, 'utf8')).grad, undefined, `${x.id} grad`)
+  assert.doesNotMatch(readFileSync(`${D}/podaci/nekretnine/46525.json`, 'utf8'), /Brčko/)
 })
 
 test('emporium: adrese stranica i usmjerivač', () => {
