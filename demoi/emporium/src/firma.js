@@ -5,9 +5,9 @@ export const MAIL = 'info@emporium-nekretnine.com'
 export const wa = (t) => `https://wa.me/38766900222?text=${encodeURIComponent(t)}`
 
 export const AGENTICE = [
-  { k: 'Gorana', ime: 'Gorana Tanasić', slika: 'gorana', tel: '+38766900222', telT: '066 900 222', mail: 'gorana.tanasic@emporium-nekretnine.com' },
-  { k: 'Božana', ime: 'Božana Mirić', slika: 'bozica', tel: '+38766900222', telT: '066 900 222', mail: 'bozica.miric@emporium-nekretnine.com' },
-  { k: 'Ivana', ime: 'Ivana Petrović', slika: 'ivanapetrovic', tel: '+38766900485', telT: '066 900 485', mail: 'ivana.petrovic@emporium-nekretnine.com' },
+  { k: 'Gorana', koga: 'Goranu', ime: 'Gorana Tanasić', slika: 'gorana', tel: '+38766900222', telT: '066 900 222', mail: 'gorana.tanasic@emporium-nekretnine.com' },
+  { k: 'Božana', koga: 'Božanu', ime: 'Božana Mirić', slika: 'bozica', tel: '+38766900222', telT: '066 900 222', mail: 'bozica.miric@emporium-nekretnine.com' },
+  { k: 'Ivana', koga: 'Ivanu', ime: 'Ivana Petrović', slika: 'ivanapetrovic', tel: '+38766900485', telT: '066 900 485', mail: 'ivana.petrovic@emporium-nekretnine.com' },
 ]
 
 // Recenzije su sa Googlea i navode se doslovno.

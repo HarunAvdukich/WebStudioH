@@ -7,8 +7,14 @@ from PIL import Image, ImageOps
 K = sys.argv[1]
 OVDJE = os.path.dirname(os.path.abspath(__file__))
 JAVNO = os.path.abspath(os.path.join(OVDJE, '../../public/demo-emporium'))
-VELIKE = [38474, 46436, 38603]                      # tri izdvojene (prizor kroz prozor)
-ZGRADA = [38474, 46756, 47936, 46489, 48089, 38603, 45882, 47276, 34729, 45645, 33078, 47007, 46436, 48202, 46089]
+# Prvi ekran: kupac dugmadima ide na jeftiniju ili skuplju nekretninu. Izabrano rucno, po slikama.
+STEPENICE = {
+    'kuca': [37197, 47569, 46260, 41330, 43757, 46840, 44066, 41443, 45565, 46756, 46436, 47007, 38603, 36895],
+    'stan': [46458, 34729, 48089, 45379, 48202, 45882, 40749, 47458, 40509, 42024, 38474, 38495],
+    'zemljiste': [43152, 47429, 38640, 41120, 44135, 44113, 38503, 42722, 46154, 45923, 48169, 33257, 47938, 38411],
+}
+AUTO = 47694                                        # njihov auto ispred kuce, za prodavce
+SPRAJT = (72, 48, 20)                               # plocice za grafikon: sirina, visina, kolona
 
 def cist(t):
     t = re.sub(r'(put \w+) [–—] (?=[A-ZČĆŠŽĐ])', r'\1-', t)
@@ -61,22 +67,17 @@ def main():
         json.dump(dict(opis=[t for t in opis if t], oso=r['oso']), open(f"{JAVNO}/podaci/oglasi/{r['id']}.json", 'w', encoding='utf8'), ensure_ascii=False)
     po_id = {o['id']: o for o in izlaz}
     json.dump(izlaz, open(f'{JAVNO}/podaci/katalog.json', 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':'))
-    zg = [po_id[i] for i in ZGRADA]; iz = []
-    for i in VELIKE:
-        r = next(x for x in R if x['id'] == i); iz.append({**po_id[i], 'opis': [cist(t) for t in r['opis'][:2]]})
+    st = {v: sorted((po_id[i] for i in l if i in po_id), key=lambda o: o['c']) for v, l in STEPENICE.items()}
     broj = {}
     for o in izlaz: broj[f"{o['a']}-{o['v']}"] = broj.get(f"{o['a']}-{o['v']}", 0) + 1; broj[o['g']] = broj.get(o['g'], 0) + 1
-    def budzet(v, b):  # isto računa budzet() u src/podaci.js
-        l = [o for o in izlaz if o['v'] == v and o['a'] == 'prodaja' and o['c'] and b * .85 <= o['c'] <= b]
-        ms = sorted(o['m'] for o in l if o['m'])
-        if not ms: return None
-        m = ms[len(ms) // 2]
-        return dict(n=len(l), m=m, x=min((o for o in l if o['m']), key=lambda o: abs(o['m'] - m)))
-    json.dump(dict(ukupno=len(izlaz), budzet={v: budzet(v, 120000) for v in ('stan', 'kuca', 'zemljiste')}, broj=broj, zgrada=zg, izdvojene=iz, najnovije=[o for o in izlaz if o['a'] == 'prodaja'][:11]), open(f'{OVDJE}/src/pocetni.json', 'w', encoding='utf8'), ensure_ascii=False, indent=1)
+    json.dump(dict(ukupno=len(izlaz), broj=broj, stepenice=st, najnovije=[o for o in izlaz if o['a'] == 'prodaja'][:9]), open(f'{OVDJE}/src/pocetni.json', 'w', encoding='utf8'), ensure_ascii=False, indent=1)
     P = [(f"{K}/slike/{o['id']}.jpg", f"{JAVNO}/slike/{o['id']}.webp", 640, 68) for o in izlaz]
-    P += [(f"{K}/slike/{i}.jpg", f"{JAVNO}/velike/{i}.webp", 1200, 74) for i in set(ZGRADA + VELIKE)]
+    P += [(f"{K}/slike/{i}.jpg", f"{JAVNO}/velike/{i}.webp", 1200, 74) for i in {o['id'] for l in st.values() for o in l} | {AUTO}]
     P += [(f'{K}/tim/{t}.jpg', f'{JAVNO}/tim/{t}.webp', 640, 84) for t in ('gorana', 'bozica', 'ivanapetrovic')]
     with ProcessPoolExecutor(4) as ex: gotovo = list(ex.map(slika, P, chunksize=12))
+    w, h, n = SPRAJT; S = Image.new('RGB', (w * n, h * -(-len(izlaz) // n)))
+    for i, o in enumerate(izlaz): S.paste(ImageOps.fit(Image.open(f"{JAVNO}/slike/{o['id']}.webp").convert('RGB'), (w, h)), (i % n * w, i // n * h))
+    S.save(f'{JAVNO}/plocice.webp', quality=66)
     print('oglasa', len(izlaz), broj, 'slika', sum(gotovo), 'od', len(P), 'bez slike', [p[0][-9:] for p, g in zip(P, gotovo) if not g][:8])
 
 if __name__ == '__main__': main()

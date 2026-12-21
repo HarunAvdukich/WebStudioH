@@ -21,7 +21,7 @@ export async function ucitajGaleriju(id, signal) {
   return (await r.json()).map((x) => x.source_url).filter((u) => /\.(jpe?g|png|webp)$/i.test(u))
 }
 
-const VELIKE = new Set([...poc.zgrada, ...poc.izdvojene].map((x) => x.id))
+const VELIKE = new Set(Object.values(poc.stepenice).flat().map((x) => x.id))
 export const slika = (x) => `${OSNOVA}/slike/${x.id}.webp`
 export const velika = (x) => (VELIKE.has(x.id) ? `${OSNOVA}/velike/${x.id}.webp` : x.i ? `${WP}/wp-content/uploads/${x.i}` : slika(x))
 export const srcset = (x) => `${slika(x)} 640w, ${velika(x)} 1200w`
@@ -54,11 +54,5 @@ export const poKvadratu = (x) => (x.c && x.m && x.a === 'prodaja' && x.v !== 'ze
 export const GRANICE = { prodaja: { min: 20000, max: 500000, korak: 5000 }, najam: { min: 100, max: 3000, korak: 50 } }
 export { POCETNI_FILTER, filtriraj } from './filter.js'
 
-// Šta se dobije za budžet: oglasi do 15% ispod te cijene, tipična (srednja) kvadratura i jedan pravi oglas.
-export function budzet(k, v, b) {
-  const l = k.filter((x) => x.v === v && x.a === 'prodaja' && x.c && x.c >= b * 0.85 && x.c <= b)
-  const sm = l.filter((x) => x.m), ms = sm.map((x) => x.m).sort((a, c) => a - c)
-  if (!ms.length) return null
-  const m = ms[ms.length >> 1]
-  return { n: l.length, m, x: sm.reduce((a, c) => (Math.abs(c.m - m) < Math.abs(a.m - m) ? c : a)) }
-}
+// Kratko ime za prvi ekran: bez kvadrature i uzvika, koji već stoje u podacima.
+export const kratko = (x) => x.n.replace(/!/g, '').replace(/,?\s*(ukupne )?(površine|površina)?\s*[\d.]+(,\d+)?\u00a0m²/g, '').split(/, (?:odli|idea|sa urednim|na lijepoj)/)[0].replace(/\s+,/g, ',').replace(/[\s,]+$/, '').trim()
