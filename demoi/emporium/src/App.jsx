@@ -1,71 +1,94 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { flushSync } from 'react-dom'
-import { ucitajKatalog, filtriraj, POCETNI_FILTER } from './podaci'
+import { lazy, Suspense, startTransition, useCallback, useEffect, useLayoutEffect, useMemo, useState, useSyncExternalStore } from 'react'
+import { ucitajKatalog, filtriraj, POCETNI_FILTER, poc } from './podaci'
+import { OSNOVA, putanja, pratiPut, klikVeze, kako, idi } from './put'
 import { PrviEkran, Zaglavlje } from './Prvi'
-import { Ponuda } from './Ponuda'
+import { Budzet, Najnovije } from './Budzet'
 import { Prodajete, Agentice, Recenzije, Pitanja, Podnozje } from './Sekcije'
-import { Oglas } from './Oglas'
 
-const mirno = () => matchMedia('(prefers-reduced-motion: reduce)').matches
-const idIzLinka = () => +(location.hash.match(/^#n-(\d+)$/)?.[1] || 0)
+// Ponuda i stranica nekretnine se učitavaju tek kad zatrebaju, da početna ostane lagana.
+const StranaPonuda = lazy(() => import('./StranaPonuda'))
+const StranaNekretnina = lazy(() => import('./StranaNekretnina'))
+const NASLOV = 'Nekretnine Brčko: stanovi, kuće i zemljišta | Emporium'
+const adresa = () => location.pathname + location.search
+const useRaspored = typeof window === 'undefined' ? useEffect : useLayoutEffect
+// Budžet kreće od iznosa kuće sa prvog ekrana, vidljivo na brojčaniku.
+const POCETAK = { ...POCETNI_FILTER, c: poc.pocetak.c, r: 'skupo' }
 
-export function App() {
+function Pocetna() {
   const [k, setK] = useState(null)
-  const [f, setF] = useState(POCETNI_FILTER)
-  const [oglas, setOglas] = useState(null)
-  const gurnuo = useRef(false)
-
+  const [f, setF] = useState(POCETAK)
   const treba = useCallback(() => { ucitajKatalog().then(setK, () => {}) }, [])
   const na = useCallback((p) => { treba(); setF((s) => ({ ...s, ...p })) }, [treba])
   const rez = useMemo(() => (k ? filtriraj(k, f) : null), [k, f])
-
-  // Katalog dolazi poslije prvog ekrana, a odmah ako je neko došao na link oglasa.
   useEffect(() => {
-    const id = idIzLinka()
-    if (id) { ucitajKatalog().then((l) => { setK(l); setOglas(l.find((x) => x.id === id) || null) }, () => {}); return }
+    document.title = NASLOV
     const h = window.requestIdleCallback ? requestIdleCallback(treba, { timeout: 2500 }) : setTimeout(treba, 1200)
     return () => (window.cancelIdleCallback ? cancelIdleCallback(h) : clearTimeout(h))
   }, [treba])
-  useEffect(() => {
-    const p = () => {
-      const id = idIzLinka()
-      gurnuo.current = false
-      if (!id) setOglas(null)
-      else ucitajKatalog().then((l) => setOglas(l.find((x) => x.id === id) || null), () => {})
-    }
-    addEventListener('popstate', p)
-    return () => removeEventListener('popstate', p)
-  }, [])
-  // Slika na koju je kliknuto naraste u oglas (View Transitions); bez podrške se oglas samo otvori.
-  const otvori = useCallback((x, el) => {
-    history.pushState(null, '', `#n-${x.id}`); gurnuo.current = true
-    if (!el || !document.startViewTransition || mirno()) return setOglas(x)
-    el.style.viewTransitionName = 'foto'
-    const t = document.startViewTransition(() => { el.style.viewTransitionName = ''; flushSync(() => setOglas(x)) })
-    t.finished.catch(() => {})
-  }, [])
-  const zatvori = useCallback(() => {
-    if (gurnuo.current) history.back()
-    else if (idIzLinka()) history.replaceState(null, '', location.pathname + location.search)
-    setOglas(null)
-  }, [])
+  // Prvi ekran i budžet imaju isti izbor, ali tek kad kupac gore nešto izabere.
+  const izabrano = useCallback((v, c) => { treba(); startTransition(() => setF({ ...POCETNI_FILTER, v, c, r: c ? 'skupo' : 'novo' })) }, [treba])
+  return (
+    <>
+      <PrviEkran izabrano={izabrano} />
+      <Budzet f={f} na={na} rez={rez} k={k} />
+      <Najnovije />
+      <Prodajete />
+      <Agentice />
+      <Recenzije />
+      <Pitanja />
+    </>
+  )
+}
 
-  const pokazi = useCallback((p) => { na({ ...POCETNI_FILTER, r: p.c ? 'skupo' : 'novo', ...p }); document.getElementById('ponuda').scrollIntoView({ behavior: 'instant' }) }, [na])
+const Nema = () => {
+  useEffect(() => { document.title = 'Stranica ne postoji | Emporium Nekretnine' }, [])
+  return <section className="nema"><h1>Ova stranica ne postoji</h1><p><a className="dugme ljub" href={`${OSNOVA}/nekretnine`}>Pogledajte ponudu</a></p></section>
+}
+
+// Nazad vraća na isto mjesto. Ponuda se crta tek kad stigne katalog, pa se pokušava dok stranica ne naraste,
+// a prestaje čim kupac sam skroluje.
+function vrati(y) {
+  let gotovo = false
+  const t0 = performance.now(), ro = new ResizeObserver(() => probaj())
+  const kraj = () => { gotovo = true; ro.disconnect(); for (const d of ['wheel', 'touchstart', 'keydown']) removeEventListener(d, kraj) }
+  function probaj() { if (gotovo) return; scrollTo(0, y); if (Math.abs(scrollY - y) < 2 || performance.now() - t0 > 4000) kraj() }
+  for (const d of ['wheel', 'touchstart', 'keydown']) addEventListener(d, kraj, { passive: true })
+  ro.observe(document.body); probaj()
+}
+
+export function App() {
+  const a = useSyncExternalStore(pratiPut, adresa, () => `${OSNOVA}/`)
+  const i = a.indexOf('?'), p = putanja(i < 0 ? a : a.slice(0, i)), search = i < 0 ? '' : a.slice(i)
+
+  useEffect(() => {
+    history.scrollRestoration = 'manual'
+    document.documentElement.classList.remove('ruta')
+    // Stari linkovi oglasa (#n-<id>) vode na stranicu nekretnine.
+    const id = location.hash.match(/^#n-(\d+)$/)?.[1]
+    if (id) idi(`${OSNOVA}/nekretnina/${id}`, { zamijeni: true })
+    document.addEventListener('click', klikVeze)
+    return () => document.removeEventListener('click', klikVeze)
+  }, [])
+  useRaspored(() => {
+    const n = kako()
+    if (n === 'zamjena') return
+    if (n === 'nazad') return vrati(history.state?.y || 0)
+    if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView()
+    else if (n === 'novo') scrollTo(0, 0)
+  }, [a])
 
   return (
     <>
-      <a className="preskoci" href="#ponuda">Preskoči na ponudu</a>
-      <Zaglavlje />
-      <main>
-        <PrviEkran otvori={otvori} pokazi={pokazi} />
-        <Ponuda f={f} na={na} rez={rez} k={k} otvori={otvori} ponisti={() => setF((s) => ({ ...POCETNI_FILTER, a: s.a }))} />
-        <Prodajete />
-        <Agentice samo={(g) => pokazi({ g })} />
-        <Recenzije />
-        <Pitanja />
+      <a className="preskoci" href="#sadrzaj">Preskoči na sadržaj</a>
+      <Zaglavlje strana={p.s} />
+      <main id="sadrzaj">
+        {p.s === 'pocetna' ? <Pocetna /> : (
+          <Suspense fallback={<div className="cekaj" />}>
+            {p.s === 'ponuda' ? <StranaPonuda search={search} /> : p.s === 'nekretnina' ? <StranaNekretnina key={p.id} id={p.id} /> : <Nema />}
+          </Suspense>
+        )}
       </main>
-      <Podnozje />
-      {oglas && <Oglas key={oglas.id} x={oglas} zatvori={zatvori} />}
+      <Podnozje bezTrake={p.s === 'nekretnina'} />
     </>
   )
 }

@@ -60,11 +60,18 @@ for (const [needle, why] of FORBIDDEN) {
   })
 }
 
+// Prepisi sa statusom 200 i zvjezdicom ("/demo-x/*" -> "/demo-x/index.html") služe putanje
+// aplikacija sa svojim ruterom; link pod takvom putanjom je ispravan ako cilj prepisa postoji.
+const PREPISI = [...readFileSync('netlify.toml', 'utf8').matchAll(
+  /from = "(\/[^"*]+)\*"\s+to = "(\/[^"]+)"\s+status = 200/g,
+)].filter(([, , to]) => existsSync(join(DIST, to))).map(([, from]) => from)
+
 test('svi unutrašnji linkovi vode na postojeći fajl', () => {
   const broken = []
   for (const { file, html } of pages) {
     for (const [, href] of html.matchAll(/href="(\/[^"#?]*)/g)) {
       if (href.startsWith('//')) continue
+      if (PREPISI.some((p) => href.startsWith(p))) continue
       const clean = href.replace(/\/$/, '') || '/index'
       const candidates = [join(DIST, clean), join(DIST, `${clean}.html`), join(DIST, clean, 'index.html')]
       if (!candidates.some((c) => existsSync(c) && statSync(c).isFile())) broken.push(`${file}: ${href}`)

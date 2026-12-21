@@ -1,0 +1,218 @@
+import { useEffect, useMemo, useRef, useState } from 'react'
+import './nekretnina.css'
+import { OSNOVA, VRSTE, cijena, poKvadratu, broj, mn, slika, upl, ucitajKatalog, katalogOdmah, ucitajNekretninu, ucitajGaleriju } from './podaci'
+import { AGENTICE, ZVANJE, TEL, TEL_T, wa } from './firma'
+import { Kartica } from './Kartica'
+
+const mirno = () => matchMedia('(prefers-reduced-motion: reduce)').matches
+const VRSTA1 = { stan: 'Stan', kuca: 'Kuća', zemljiste: 'Zemljište', poslovni: 'Poslovni prostor', garaza: 'Garaža' }
+const Ikona = ({ d }) => <svg viewBox="0 0 24 24" aria-hidden="true"><path d={d} /></svg>
+const STRELICA_L = 'M15 4l-8 8 8 8', STRELICA_D = 'M9 4l8 8-8 8'
+
+// Traka slika: prevlači se prstom (scroll-snap), dugmad i strelice na tastaturi pomjeraju istu traku.
+function useTraka(n) {
+  const film = useRef(null), cilj = useRef(null)
+  const [i, setI] = useState(0)
+  const idi = (p, apsolutno) => {
+    if (n < 2) return
+    const od = cilj.current?.n ?? i, z = apsolutno ? p : (od + p + n) % n, e = film.current
+    clearTimeout(cilj.current?.t)
+    cilj.current = { n: z, t: setTimeout(() => { cilj.current = null }, 700) }
+    setI(z)
+    e.scrollTo({ left: z * e.clientWidth, behavior: mirno() || Math.abs(z - od) > 1 || apsolutno ? 'instant' : 'smooth' })
+  }
+  const pomak = (e) => { if (!cilj.current) setI(Math.round(e.currentTarget.scrollLeft / e.currentTarget.clientWidth)) }
+  const strelica = (e) => { const p = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (p) { e.preventDefault(); idi(p) } }
+  return { film, i, idi, pomak, strelica }
+}
+
+// Sve slike preko cijelog ekrana: prevlačenje, strelice, Escape zatvara.
+function Galerija({ slike, od, naslov, zatvori }) {
+  const d = useRef(null)
+  const t = useTraka(slike.length)
+  useEffect(() => {
+    d.current.showModal()
+    t.film.current.scrollTo({ left: od * t.film.current.clientWidth, behavior: 'instant' })
+    t.idi(od, true)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+  return (
+    <dialog ref={d} className="galerija" aria-label={`Slike: ${naslov}`} onClose={zatvori} onKeyDown={t.strelica}>
+      <div className="g-vrh"><span aria-live="polite">{t.i + 1} od {slike.length}</span><button type="button" onClick={() => d.current.close()}><Ikona d="M5 5l14 14M19 5L5 19" />Zatvori</button></div>
+      <div className="g-film" ref={t.film} onScroll={t.pomak} tabIndex={0}>
+        {slike.map((s, j) => <img key={s[0]} src={upl(s[0])} alt={`${naslov}, slika ${j + 1}`} loading={Math.abs(j - od) > 1 ? 'lazy' : undefined} decoding="async" />)}
+      </div>
+      {slike.length > 1 && <>
+        <button type="button" className="g-str lijevo" aria-label="Prethodna slika" onClick={() => t.idi(-1)}><Ikona d={STRELICA_L} /></button>
+        <button type="button" className="g-str desno" aria-label="Sljedeća slika" onClick={() => t.idi(1)}><Ikona d={STRELICA_D} /></button>
+        <div className="g-sitne">{slike.map((s, j) => <button key={s[0]} type="button" aria-label={`Slika ${j + 1}`} aria-current={j === t.i || undefined} onClick={() => t.idi(j, true)}><img src={upl(s[1] || s[0])} alt="" loading="lazy" width="143" height="83" /></button>)}</div>
+      </>}
+    </dialog>
+  )
+}
+
+// Ključne brojke velikim slovima: kvadratura, spavaće sobe, kupatila, sprat ili parcela.
+function kljucne(x, det) {
+  const l = []
+  if (x.m) l.push([broj(x.m), 'm²'])
+  if (x.s) l.push([x.s, mn(x.s, 'spavaća soba', 'spavaće sobe', 'spavaćih soba')])
+  if (x.k) l.push([x.k, mn(x.k, 'kupatilo', 'kupatila', 'kupatila')])
+  const sp = det.Sprat, par = det.Parcela
+  if (sp) l.push(/^\d+$/.test(sp) ? [`${sp}.`, 'sprat'] : [sp, 'sprat'])
+  else if (par && x.v !== 'zemljiste') l.push([par.replace(/\u00a0m²$/, ''), 'm² parcela'])
+  return l.slice(0, 4)
+}
+
+function Podijeli({ x }) {
+  const [kop, setKop] = useState(false)
+  const url = typeof location === 'undefined' ? '' : location.origin + location.pathname
+  const t = `${x.n}${x.e ? ` (ID ${x.e})` : ''}, ${cijena(x)}`
+  const kopiraj = () => navigator.clipboard?.writeText(url).then(() => { setKop(true); setTimeout(() => setKop(false), 2000) }, () => {})
+  return (
+    <div className="podijeli">
+      <h2 className="skriven">Podijelite</h2>
+      <a href={`https://wa.me/?text=${encodeURIComponent(`${t} ${url}`)}`} target="_blank" rel="noopener">WhatsApp</a>
+      <a href={`viber://forward?text=${encodeURIComponent(`${t} ${url}`)}`}>Viber</a>
+      <a href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`} target="_blank" rel="noopener">Facebook</a>
+      <button type="button" onClick={kopiraj} aria-live="polite">{kop ? 'Link je kopiran' : 'Kopiraj link'}</button>
+    </div>
+  )
+}
+
+export default function StranaNekretnina({ id }) {
+  const [k, setK] = useState(katalogOdmah)
+  const [d, setD] = useState(null)
+  const [uzivo, setUzivo] = useState(null)
+  const [gal, setGal] = useState(null)
+  const [stampa, setStampa] = useState(false)
+  const x = k?.find((y) => y.id === id)
+  useEffect(() => { if (!k) ucitajKatalog().then(setK, () => setK([])) }, [k])
+  useEffect(() => { ucitajNekretninu(id).then(setD, () => setD({ opis: [], slike: [], detalji: [], grupe: [], oznake: [] })) }, [id])
+  // Bez slika u podacima galerija se čita uživo iz njihovog WordPressa.
+  useEffect(() => {
+    if (!d || d.slike.length > 1) return
+    const a = new AbortController()
+    ucitajGaleriju(id, a.signal).then((l) => setUzivo(l.map((u) => [u.split('/wp-content/uploads/')[1]]).filter((s) => s[0])), () => {})
+    return () => a.abort()
+  }, [d, id])
+  useEffect(() => { if (x) document.title = `${x.n}${x.e ? `, ID ${x.e}` : ''} | Emporium Nekretnine`; else if (k) document.title = 'Nekretnina nije u ponudi | Emporium Nekretnine' }, [x, k])
+  const slike = useMemo(() => {
+    const l = uzivo?.length ? uzivo : d?.slike || []
+    return l.length ? l : x?.i ? [[x.i]] : []
+  }, [d, uzivo, x])
+  const t = useTraka(slike.length)
+  const slicni = useMemo(() => {
+    if (!x || !k) return []
+    const l = k.filter((y) => y.id !== x.id && y.a === x.a && y.v === x.v)
+    return (x.c ? l.filter((y) => y.c).sort((a, b) => Math.abs(a.c - x.c) - Math.abs(b.c - x.c)) : l).slice(0, 4)
+  }, [k, x])
+  // Štampa: prvo se učitaju četiri slike za papir, pa se otvori prozor za štampanje.
+  useEffect(() => {
+    if (!stampa) return
+    const sl = [...document.querySelectorAll('.za-papir img')]
+    Promise.race([Promise.all(sl.map((i) => i.decode().catch(() => {}))), new Promise((r) => setTimeout(r, 3000))]).then(() => { print(); setStampa(false) })
+  }, [stampa])
+  useEffect(() => { const b = () => setStampa(true); addEventListener('beforeprint', b); return () => removeEventListener('beforeprint', b) }, [])
+
+  if (k && !x) return (
+    <section className="nema"><h1>Ova nekretnina više nije u ponudi</h1><p>Možda je prodana ili izdana. Pogledajte šta još imamo.</p><p><a className="dugme ljub" href={`${OSNOVA}/nekretnine`}>Pogledajte ponudu</a></p></section>
+  )
+  if (!x) return <div className="cekaj" />
+
+  const det = Object.fromEntries((d?.detalji || []).map(([a, b]) => [a, b]))
+  const ag = AGENTICE.find((y) => y.k === x.g)
+  const kome = ag?.koga || 'nas', tel = ag?.tel || TEL, telT = ag?.telT || TEL_T
+  const pitanje = wa(`Dobar dan, zanima me ${VRSTA1[x.v].toLowerCase()} „${x.n}“${x.e ? ` (Emporium ID ${x.e})` : ''}, ${cijena(x)}. Je li još u ponudi i kada se može pogledati?`)
+  const od = typeof history !== 'undefined' && history.state?.od
+  const nazad = (e) => { if (od?.startsWith(`${OSNOVA}/nekretnine`)) { e.preventDefault(); history.back() } }
+  const detalji = [...(d?.detalji || []).filter(([a]) => a !== 'Cijena'), ...(d?.grad ? [['Grad', d.grad]] : []), ...(d?.naselje ? [['Naselje', d.naselje]] : [])]
+  const kl = kljucne(x, det)
+  return (
+    <article className="nekretnina" aria-labelledby="nek-n">
+      <nav className="put" aria-label="Putanja">
+        <a href={od?.startsWith(`${OSNOVA}/nekretnine`) ? od : `${OSNOVA}/nekretnine?${x.a === 'najam' ? 'a=najam&' : ''}v=${x.v}`} onClick={nazad}><Ikona d={STRELICA_L} />Nazad na ponudu</a>
+        <span>{x.e ? <><span className="dug">Emporium </span>ID {x.e}</> : `ID ${x.id}`}</span>
+      </nav>
+
+      <div className={`slike-n broj-${Math.min(slike.length, 3)}`}>
+        <div className="film-n" ref={t.film} onScroll={t.pomak} onKeyDown={t.strelica} role="group" aria-label="Slike" tabIndex={slike.length > 1 ? 0 : undefined}>
+          {(slike.length ? slike : [[null]]).map((s, j) => (
+            <button key={s[0] || j} type="button" className={j ? '' : 'prva'} onClick={() => s[0] && setGal(j)} aria-label={`Otvori sliku ${j + 1} preko cijelog ekrana`}>
+              {s[0] ? <img src={upl(s[0])} alt={j ? '' : x.n} loading={j > 2 ? 'lazy' : undefined} fetchpriority={j ? undefined : 'high'} decoding="async" style={j ? undefined : { backgroundImage: `url(${slika(x)})` }} /> : <img src={slika(x)} alt={x.n} />}
+            </button>
+          ))}
+        </div>
+        {slike.length > 1 && <>
+          <span className="brojac" aria-live="polite">{t.i + 1} / {slike.length}</span>
+          <button type="button" className="g-str lijevo" aria-label="Prethodna slika" onClick={() => t.idi(-1)}><Ikona d={STRELICA_L} /></button>
+          <button type="button" className="g-str desno" aria-label="Sljedeća slika" onClick={() => t.idi(1)}><Ikona d={STRELICA_D} /></button>
+        </>}
+        {slike.length > 0 && <button type="button" className="dugme bijelo sve-slike" onClick={() => setGal(t.i)}><Ikona d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z" />Sve slike ({slike.length})</button>}
+      </div>
+
+        <div className="nek-glavno">
+          {d?.oznake?.length > 0 && <ul className="oznake">{d.oznake.map((o) => <li key={o} className={o === 'Sniženo' ? 'sn' : o === 'Nova ponuda' ? 'np' : ''}>{o}</li>)}</ul>}
+          <p className="vrsta-n">{VRSTA1[x.v]}, {x.a === 'najam' ? 'najam' : 'prodaja'}</p>
+          <h1 id="nek-n">{x.n}</h1>
+          <div className="cijena-tel"><p className="cijena-n">{cijena(x)}</p>{poKvadratu(x) && <p className="po-m">{poKvadratu(x)}</p>}</div>
+          {kl.length > 0 && (
+            <section className="kljucno" aria-labelledby="osn-n">
+              <h2 id="osn-n" className="skriven">Osnovne informacije</h2>
+              <ul>{kl.map(([b, t]) => <li key={t}><b className={/^\d/.test(b) ? undefined : 'tekst'}>{b}</b><span>{t}</span></li>)}</ul>
+            </section>
+          )}
+          <p className="azur">{d?.azurirano && <>Ažurirano {d.azurirano.replace(/\./g, '. ')}</>}{d?.azurirano && x.e ? ', ' : ''}{x.e && <>Emporium ID {x.e}</>}</p>
+
+          <section className="opis-n" aria-labelledby="opis-n">
+            <h2 id="opis-n">Opis</h2>
+            {d ? d.opis.map((p, j) => <p key={j} className={j ? '' : 'uvod'}>{p}</p>) : <p className="cekam-t" aria-hidden="true" />}
+          </section>
+
+          {detalji.length > 0 && (
+            <section className="detalji-n" aria-labelledby="det-n">
+              <h2 id="det-n">Detalji</h2>
+              <dl>{detalji.map(([a, b]) => <div key={a}><dt>{a}</dt><dd>{b}</dd></div>)}</dl>
+            </section>
+          )}
+
+          {d?.grupe?.length > 0 && (
+            <section className="karakteristike" aria-labelledby="kar-n">
+              <h2 id="kar-n">Karakteristike</h2>
+              <div>{d.grupe.map(([g, l]) => (
+                <div key={g}><h3>{g}</h3><ul>{l.map((s) => <li key={s}><Ikona d="M5 12.5l4.5 4.5L19 7.5" />{s}</li>)}</ul></div>
+              ))}</div>
+            </section>
+          )}
+        </div>
+
+        <aside className="nek-strana" aria-label="Cijena i kontakt">
+          <div className="kartica-n">
+            <p className="cijena-n">{cijena(x)}</p>
+            {poKvadratu(x) && <p className="po-m">{poKvadratu(x)}</p>}
+            <div className="agentica-n">
+              {ag && <img src={`${OSNOVA}/tim/${ag.slika}.webp`} alt="" width="640" height="491" />}
+              <p><b>{ag?.ime || 'Emporium Nekretnine'}</b><span>{ag ? ZVANJE : 'Pozovite naš ured'}</span></p>
+            </div>
+            <a className="dugme lim zovi-n" href={`tel:${tel}`}>Nazovite {kome} <b>{telT}</b></a>
+            <a className="dugme ljub" href={pitanje} target="_blank" rel="noopener">Pitajte na WhatsApp</a>
+            {ag && <a className="mail-n" href={`mailto:${ag.mail}?subject=${encodeURIComponent(`${x.n}${x.e ? ` (ID ${x.e})` : ''}`)}`}>{ag.mail}</a>}
+          </div>
+          <div className="alati-n">
+            <Podijeli x={x} />
+            <button type="button" className="stampaj" onClick={() => setStampa(true)}><Ikona d="M7 9V3h10v6M7 17H4v-7h16v7h-3M7 14h10v7H7z" />Štampaj</button>
+          </div>
+        </aside>
+
+      {slicni.length > 0 && (
+        <section className="slicni" aria-labelledby="slicni-n">
+          <div className="glava"><h2 id="slicni-n">Slično u ponudi</h2><a className="vise-link" href={`${OSNOVA}/nekretnine?${x.a === 'najam' ? 'a=najam&' : ''}v=${x.v}`}>{VRSTE[x.v][0]}: sva ponuda</a></div>
+          <div className="mreza">{slicni.map((y) => <Kartica key={y.id} x={y} />)}</div>
+        </section>
+      )}
+
+      {stampa && <div className="za-papir" aria-hidden="true">{slike.slice(1, 5).map((s) => <img key={s[0]} src={upl(s[0])} alt="" />)}</div>}
+      {gal !== null && <Galerija slike={slike} od={gal} naslov={x.n} zatvori={() => setGal(null)} />}
+      <div className="traka traka-n"><a className="dugme lim" href={`tel:${tel}`}>Nazovite {kome} <b>{telT}</b></a><a className="dugme bijelo" href={pitanje} target="_blank" rel="noopener">WhatsApp</a></div>
+    </article>
+  )
+}

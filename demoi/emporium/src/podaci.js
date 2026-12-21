@@ -1,19 +1,30 @@
-// Sav pristup podacima je ovdje. Skica čita katalog iz JSON-a koji je napravljen iz njihovog
-// WordPressa (pripremi.py), a galeriju svakog oglasa uživo iz WordPress REST API-ja.
+// Sav pristup podacima je ovdje. Skica čita katalog (lista, lagan) i stranicu svake nekretnine
+// (opis, detalji, karakteristike, sve slike) iz JSON-a koji pravi pripremi.py iz njihovog WordPressa.
+// Ako nekretnina nema svoje slike u JSON-u, galerija se čita uživo iz WordPress REST API-ja.
 // Za pravi sajt se mijenja samo ovaj fajl.
 import poc from './pocetni.json'
+import { km } from './rijeci.js'
+import { OSNOVA } from './put.js'
 
-export const OSNOVA = '/demo-emporium'
+export { OSNOVA }
 const WP = 'https://emporium-nekretnine.com'
 export { poc }
 
-let katalog
+let katalog, gotov = null
 export const ucitajKatalog = () => (katalog ||= fetch(`${OSNOVA}/podaci/katalog.json`).then((r) => {
   if (!r.ok) throw new Error('katalog')
   return r.json()
-}).catch((e) => { katalog = null; throw e }))
+}).then((l) => (gotov = l)).catch((e) => { katalog = null; throw e }))
+// Katalog ako je već stigao, da stranica koja se otvori iz liste odmah ima šta pokazati.
+export const katalogOdmah = () => gotov
 
-export const ucitajOglas = (id) => fetch(`${OSNOVA}/podaci/oglasi/${id}.json`).then((r) => r.json())
+const stranice = new Map()
+export const ucitajNekretninu = (id) => {
+  if (!stranice.has(id)) stranice.set(id, fetch(`${OSNOVA}/podaci/nekretnine/${id}.json`).then((r) => { if (!r.ok) throw new Error('nekretnina'); return r.json() }).catch((e) => { stranice.delete(id); throw e }))
+  return stranice.get(id)
+}
+// Slike sa njihovog sajta: puna veličina i sličica (143 px) kad postoji.
+export const upl = (p) => `${WP}/wp-content/uploads/${p}`
 
 export async function ucitajGaleriju(id, signal) {
   const r = await fetch(`${WP}/wp-json/wp/v2/media?parent=${id}&per_page=40&order=asc&orderby=id&_fields=id,source_url`, { signal })
@@ -27,32 +38,7 @@ export const velika = (x) => (VELIKE.has(x.id) ? `${OSNOVA}/velike/${x.id}.webp`
 export const srcset = (x) => `${slika(x)} 640w, ${velika(x)} 1200w`
 export const naSajtu = (x) => `${WP}/nekretnine/${x.l}/`
 
-// Brojevi i riječi
-export const broj = (n) => String(Math.round(n)).replace(/\B(?=(\d{3})+$)/g, '.')
-export const km = (n) => `${broj(n)}\u00a0KM`
+export { broj, km, mn, rijec, kolicina, kupatila, sobe, kratko, mjere, VRSTE } from './rijeci.js'
+export { POCETNI_FILTER, filtriraj, GRANICE, korak, zaokruzi, zaTajNovac, izUrla, uUrl } from './filter.js'
 export const cijena = (x) => (x.c ? km(x.c) + (x.a === 'najam' ? ' mjesečno' : '') : x.p || 'Cijena na upit')
-export const mn = (n, jedna, dvije, pet) => {
-  const d = n % 10, s = n % 100
-  return d === 1 && s !== 11 ? jedna : d > 1 && d < 5 && (s < 10 || s > 20) ? dvije : pet
-}
-export const VRSTE = [
-  ['sve', 'Sve', 'nekretninu', 'nekretnine', 'nekretnina'],
-  ['stan', 'Stan', 'stan', 'stana', 'stanova'],
-  ['kuca', 'Kuća', 'kuću', 'kuće', 'kuća'],
-  ['zemljiste', 'Zemljište', 'zemljište', 'zemljišta', 'zemljišta'],
-  ['poslovni', 'Poslovni', 'poslovni prostor', 'poslovna prostora', 'poslovnih prostora'],
-  ['garaza', 'Garaža', 'garažu', 'garaže', 'garaža'],
-]
-export const kolicina = (n, v) => { const r = VRSTE.find((x) => x[0] === v); return `${broj(n)} ${mn(n, r[2], r[3], r[4])}` }
-export const mjere = (x) => [
-  x.m && `${broj(x.m)}\u00a0m²`,
-  x.s && `${x.s} ${mn(x.s, 'spavaća', 'spavaće', 'spavaćih')}`,
-].filter(Boolean).join(', ')
 export const poKvadratu = (x) => (x.c && x.m && x.a === 'prodaja' && x.v !== 'zemljiste' ? `${km(x.c / x.m)}/m²` : '')
-
-// Filter. c = najviša cijena, null znači bez granice.
-export const GRANICE = { prodaja: { min: 20000, max: 500000, korak: 5000 }, najam: { min: 100, max: 3000, korak: 50 } }
-export { POCETNI_FILTER, filtriraj } from './filter.js'
-
-// Kratko ime za prvi ekran: bez kvadrature i uzvika, koji već stoje u podacima.
-export const kratko = (x) => x.n.replace(/!/g, '').replace(/,?\s*(ukupne )?(površine|površina)?\s*[\d.]+(,\d+)?\u00a0m²/g, '').split(/, (?:odli|idea|sa urednim|na lijepoj)/)[0].replace(/\s+,/g, ',').replace(/[\s,]+$/, '').trim()
