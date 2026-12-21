@@ -12,7 +12,7 @@ const k = JSON.parse(readFileSync(`${D}/podaci/katalog.json`, 'utf8'))
 test('emporium: noindex, unaprijed iscrtan i u budžetu', () => {
   assert.match(html, /<meta name="robots" content="noindex">/)
   assert.doesNotMatch(html, /rel="canonical"/)
-  assert.match(html, /<h1>Zavirite u nekretnine u Brčkom\.<\/h1>/)
+  assert.match(html, /<h1[^>]*>Šta tražite u Brčkom\?<\/h1>/)
   assert.match(html, /application\/ld\+json/)
   assert.ok(html.length < 65 * 1024, `HTML je ${html.length}`)
   for (const [, f] of html.matchAll(/(?:src|href)="(\/demo-emporium\/[^"#]+)"/g)) assert.ok(existsSync('public' + f), `nema ${f}`)
@@ -29,6 +29,15 @@ test('emporium: svih 349 oglasa, svaki sa slikom i opisom', () => {
     assert.ok(x.id && x.n && x.l, `nepotpun ${x.id}`)
     assert.ok(existsSync(`${D}/slike/${x.id}.webp`) && existsSync(`${D}/podaci/oglasi/${x.id}.json`), `nema fajlova za ${x.id}`)
     assert.doesNotMatch(x.n, /[—–]/, x.n)
+  }
+})
+
+test('emporium: stepenice cijena na prvom ekranu idu od jeftinije ka skupljoj i imaju velike slike', () => {
+  const { stepenice } = JSON.parse(readFileSync('demoi/emporium/src/pocetni.json', 'utf8'))
+  for (const [v, l] of Object.entries(stepenice)) {
+    assert.ok(l.length >= 10, v)
+    assert.deepEqual(l.map((x) => x.c), l.map((x) => x.c).sort((a, b) => a - b), v)
+    for (const x of l) assert.ok(x.v === v && x.a === 'prodaja' && x.c < 1e6 && existsSync(`${D}/velike/${x.id}.webp`), `${v} ${x.id}`)
   }
 })
 

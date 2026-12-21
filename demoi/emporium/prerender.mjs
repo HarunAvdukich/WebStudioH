@@ -13,7 +13,7 @@ await build({ configFile: false, root: ovdje, logLevel: 'warn', plugins: [react(
 const { html, jsonld } = await import(pathToFileURL(join(privr, 'server.mjs')).href)
 const app = join(izlaz, 'app')
 const css = readdirSync(app).find((f) => f.endsWith('.css'))
-const slova = readdirSync(app).filter((f) => f.endsWith('.woff2'))
+const slova = readdirSync(app).filter((f) => f.endsWith('.woff2') && !f.includes('cyrillic'))
 let s = readFileSync(join(izlaz, 'index.html'), 'utf8')
 s = s.replace(/\s*<link rel="stylesheet"[^>]*>/, '')
   .replace('<!--glava-->', () => slova.map((f) => `<link rel="preload" as="font" type="font/woff2" crossorigin href="/demo-emporium/app/${f}">`).join('\n') +
