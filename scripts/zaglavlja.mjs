@@ -105,6 +105,10 @@ export function napravi(dist) {
   for (const put of DODATNE_BLAZE) pravila.push([put, blaziCsp()])
   // TechZone skica smije čitati WooCommerce (Store API) sa bilo kojeg HTTPS WordPressa: stranica /headless.
   pravila.push(['/demo-techzone/*', blaziCsp().replace("connect-src 'self'", "connect-src 'self' https:")])
+  // Emporium skica čita galerije oglasa uživo iz njihovog WordPressa.
+  const emporium = blaziCsp().replace("connect-src 'self'", "connect-src 'self' https://emporium-nekretnine.com")
+  for (const x of pravila) if (x[0].startsWith('/demo-emporium')) x[1] = emporium
+  pravila.push(['/demo-emporium/*', emporium])
   return pravila
 }
 

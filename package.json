@@ -41,7 +41,9 @@
     "demo:autodom": "node -e \"require('fs').rmSync('public/demo-autodom/app',{recursive:true,force:true})\" && vite build --config demoi/autodom/vite.config.js",
     "demo:autodom:dev": "vite --config demoi/autodom/vite.config.js",
     "demo:techzone": "node -e \"require('fs').rmSync('public/demo-techzone/app',{recursive:true,force:true})\" && vite build --config demoi/techzone/vite.config.js",
-    "demo:techzone:dev": "vite --config demoi/techzone/vite.config.js"
+    "demo:techzone:dev": "vite --config demoi/techzone/vite.config.js",
+    "demo:emporium": "node -e \"require('fs').rmSync('public/demo-emporium/app',{recursive:true,force:true})\" && vite build --config demoi/emporium/vite.config.js && node demoi/emporium/prerender.mjs",
+    "demo:emporium:dev": "vite --config demoi/emporium/vite.config.js"
   },
   "dependencies": {
     "@fontsource-variable/urbanist": "^5.3.0",

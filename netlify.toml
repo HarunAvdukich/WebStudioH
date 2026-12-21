@@ -107,6 +107,12 @@
   to = "/demo-techzone/index.html"
   status = 200
 
+# Skica početne za Emporium Nekretnine (Brčko): demoi/emporium.
+[[redirects]]
+  from = "/demo-emporium/*"
+  to = "/demo-emporium/index.html"
+  status = 200
+
 # Skica web shopa za YOSHAN (Cazin, video nadzor i tehnika): demoi/yoshan.
 [[redirects]]
   from = "/demo-yoshan/*"
