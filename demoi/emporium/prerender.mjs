@@ -15,8 +15,7 @@ const app = join(izlaz, 'app')
 let s = readFileSync(join(izlaz, 'index.html'), 'utf8')
 // Stil početne ide u glavu. Ponuda i stranica nekretnine imaju svoj CSS koji stigne sa njihovim kodom.
 const css = s.match(/<link rel="stylesheet"[^>]*href="\/demo-emporium\/app\/([^"]+\.css)"/)[1]
-// Unaprijed se učitavaju samo slova početne; serifno slovo prijedloga stiže tek sa njim.
-const slova = readdirSync(app).filter((f) => f.endsWith('.woff2') && f.startsWith('sofia'))
+const slova = readdirSync(app).filter((f) => f.endsWith('.woff2'))
 s = s.replace(/\s*<link rel="stylesheet"[^>]*>/, '')
   .replace('<!--glava-->', () => slova.map((f) => `<link rel="preload" as="font" type="font/woff2" crossorigin href="/demo-emporium/app/${f}">`).join('\n') +
     `\n<style>${readFileSync(join(app, css), 'utf8').trim()}</style>\n<script type="application/ld+json">${jsonld()}</script>`)

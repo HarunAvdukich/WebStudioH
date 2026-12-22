@@ -21,7 +21,7 @@ export function Prodajete() {
   return (
     <section className="prodajete" id="prodajete" aria-labelledby="prodajete-n">
       <div className="tekst">
-        <h2 id="prodajete-n">Prodajete? Dođemo mi Vama.</h2>
+        <h2 id="prodajete-n">Prodajete? Vodimo Vas do isplate.</h2>
         <p>Napravimo fotografije i video, oglasimo nekretninu, pregovaramo umjesto Vas, skupimo papire, zakažemo notara i organizujemo isplatu.</p>
       </div>
       <img className="auto" src={`${OSNOVA}/velike/47694.webp`} alt="Auto Emporium Nekretnina parkiran ispred kuće" width="1200" height="800" loading="lazy" />
@@ -32,7 +32,7 @@ export function Prodajete() {
             <div key={p}><h3>{i}</h3><p>Vama ostaje</p><p className="ostaje"><Brojke n={(c * (100 - p)) / 100} /> <span>KM</span><span className="skriven">{km((c * (100 - p)) / 100)}</span></p><p>Naša provizija je {p}%, to je {km((c * p) / 100)}.</p></div>
           ))}
         </div>
-        <a className="dugme ljub" href={wa(`Dobar dan, želim prodati nekretninu. Tražim oko ${km(c)}. Kad možete doći pogledati?`)} target="_blank" rel="noopener">Ponudite svoju nekretninu</a>
+        <a className="dugme bijelo" href={wa(`Dobar dan, želim prodati nekretninu. Tražim oko ${km(c)}. Kad možete doći pogledati?`)} target="_blank" rel="noopener">Ponudite svoju nekretninu</a>
       </div>
     </section>
   )
@@ -45,10 +45,12 @@ export const Agentice = () => (
     <div className="tim">
       {AGENTICE.map((a) => (
         <div key={a.k} className="agentica">
-          <img src={`${OSNOVA}/tim/${a.slika}.webp`} alt={a.ime} width="640" height="491" loading="lazy" />
+          <div className="portret"><img src={`${OSNOVA}/tim/${a.slika}.webp`} alt={a.ime} width="640" height="491" loading="lazy" /></div>
           <div className="o">
-            <h3>{a.ime}</h3>
-            <a className="dugme lim" href={`tel:${a.tel}`}>Nazovite {a.koga} <b>{a.telT}</b></a>
+            <div>
+              <h3>{a.ime}</h3>
+              <a className="dugme obris" href={`tel:${a.tel}`}>Nazovite {a.koga} <b>{a.telT}</b></a>
+            </div>
             <p>Vodi <a href={`${OSNOVA}/nekretnine?g=${a.k}`}>{poc.broj[`prodaja-${a.k}`]} u prodaji</a> i <a href={`${OSNOVA}/nekretnine?a=najam&g=${a.k}`}>{poc.broj[`najam-${a.k}`]} u najmu</a></p>
             <a className="mail" href={`mailto:${a.mail}`}>Pošaljite email</a>
           </div>
@@ -60,13 +62,13 @@ export const Agentice = () => (
 
 const ZVIJEZDA = 'M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z'
 // Znak Googlea i zvjezdica su jednom u stranici (symbol), a recenzije ih samo ponove (use).
-const Simboli = () => (
+export const Simboli = () => (
   <svg width="0" height="0" style={{ position: 'absolute' }} aria-hidden="true">
     <symbol id="zv" viewBox="0 0 24 24"><path d={ZVIJEZDA} /></symbol>
     <symbol id="g-znak" viewBox="0 0 48 48"><path fill="#4285F4" d="M45.1 24.5c0-1.6-.1-3.1-.4-4.5H24v8.5h11.8c-.5 2.7-2.1 5-4.4 6.6v5.5h7.1c4.2-3.8 6.6-9.5 6.6-16.1z" /><path fill="#34A853" d="M24 46c5.9 0 10.9-2 14.5-5.3l-7.1-5.5c-2 1.3-4.5 2.1-7.4 2.1-5.7 0-10.6-3.9-12.3-9.1H4.4v5.7C8 41.1 15.4 46 24 46z" /><path fill="#FBBC05" d="M11.7 28.2c-.4-1.3-.7-2.7-.7-4.2s.3-2.9.7-4.2v-5.7H4.4C2.9 17.1 2 20.4 2 24s.9 6.9 2.4 9.9l7.3-5.7z" /><path fill="#EA4335" d="M24 10.7c3.2 0 6.1 1.1 8.4 3.3l6.3-6.3C34.9 4.1 29.9 2 24 2 15.4 2 8 6.9 4.4 14.1l7.3 5.7c1.7-5.2 6.6-9.1 12.3-9.1z" /></symbol>
   </svg>
 )
-const Recenzija = ({ r, cls }) => (
+export const Recenzija = ({ r, cls }) => (
   <figure className={cls}>
     <blockquote>{r.t.split('\n\n').map((p) => <p key={p}>{p}</p>)}</blockquote>
     <figcaption>
@@ -107,13 +109,13 @@ export function Podnozje({ bezTrake }) {
         <div className="poziv"><h2>Nazovite nas</h2><a className="broj-tel" href={`tel:${TEL}`}>{TEL_T}</a><p>{s ? `${s.t}. ` : ''}Ponedjeljak do petak od 9 do 17 h, subota od 9 do 14 h.</p></div>
         <div className="adresa">
           <img src={`${OSNOVA}/logo-svijetao.svg`} alt="Emporium Nekretnine" width="400" height="207" loading="lazy" />
-          <p>Ive Andrića 11, Brčko<br /><a href={GOOGLE} target="_blank" rel="noopener">Pokaži na karti</a></p>
+          <p>Ive Andrića 11, Brčko<br /><a href={GOOGLE} target="_blank" rel="noopener">Pokaži na karti</a><br /><a href={`${OSNOVA}/o-nama`}>O nama</a></p>
           <p><a href={w} target="_blank" rel="noopener">Pišite na WhatsApp</a><br /><a href={`mailto:${MAIL}`}>{MAIL}</a></p>
           <p className="mreze">{MREZE.map(([t, h]) => <a key={t} href={h} target="_blank" rel="noopener">{t}</a>)}</p>
         </div>
         <p className="hunar">Skica sajta. Izradio <a href="https://hunar.ba" target="_blank" rel="noopener">hunar</a></p>
       </footer>
-      {!bezTrake && <div className="traka"><a className="dugme lim" href={`tel:${TEL}`}>Nazovite</a><a className="dugme bijelo" href={w} target="_blank" rel="noopener">WhatsApp</a></div>}
+      {!bezTrake && <div className="traka"><a className="dugme bijelo" href={`tel:${TEL}`}>Nazovite</a><a className="dugme obris" href={w} target="_blank" rel="noopener">WhatsApp</a></div>}
     </>
   )
 }

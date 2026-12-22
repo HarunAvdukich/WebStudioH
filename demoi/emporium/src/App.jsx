@@ -1,43 +1,56 @@
-import { lazy, Suspense, startTransition, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
-import { ucitajKatalog, filtriraj, POCETNI_FILTER, poc } from './podaci'
-import { OSNOVA, putanja, pratiPut, klikVeze, kako, idi, PRIJEDLOG } from './put'
-import { PrviEkran, Zaglavlje } from './Prvi'
-import { Budzet, Najnovije } from './Budzet'
+import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
+import { ucitajKatalog, filtriraj, izaberi, uPonudi, POCETNI_FILTER, poc } from './podaci'
+import { OSNOVA, putanja, pratiPut, klikVeze, kako, idi } from './put'
+import { Izlog, Zaglavlje } from './Prvi'
+import { Izdvojeno } from './Izdvojeno'
+import { Budzet } from './Budzet'
 import { Prodajete, Agentice, Recenzije, Pitanja, Podnozje } from './Sekcije'
 
-// Ponuda i stranica nekretnine se učitavaju tek kad zatrebaju, da početna ostane lagana.
+// Ponuda, stranica nekretnine i O nama se učitavaju tek kad zatrebaju, da početna ostane lagana.
 const StranaPonuda = lazy(() => import('./StranaPonuda'))
 const StranaNekretnina = lazy(() => import('./StranaNekretnina'))
-// Tri prijedloga prvog ekrana (?prvi=a|b|c) sa svojim stilom; bez parametra se ne učitavaju.
-const Prijedlog = lazy(() => import('./Prijedlog'))
+const StranaONama = lazy(() => import('./StranaONama'))
 const NASLOV = 'Nekretnine Brčko: stanovi, kuće i zemljišta | Emporium'
 const adresa = () => location.pathname + location.search
 const useRaspored = typeof window === 'undefined' ? useEffect : useLayoutEffect
-// Budžet kreće od iznosa kuće sa prvog ekrana, vidljivo na brojčaniku.
-const POCETAK = { ...POCETNI_FILTER, c: poc.pocetak.c, r: 'skupo' }
+// Budžet uvijek pokazuje neki iznos, pa dok kupac ne izabere svoj, stoji ovaj.
+const POLAZNO = { prodaja: poc.pocetak.c, najam: 500 }
+const uBudzet = (f, p) => { const n = { ...f, ...p }; return { ...n, r: n.c ? 'skupo' : 'novo' } }
 
+// Pretraga na prvom ekranu (t) i "Koliko možete platiti?" (f) dijele kupovinu ili najam, vrstu i najvišu cijenu:
+// šta kupac izabere na jednom mjestu, stoji i na drugom. Polazni iznos budžeta nije njegov izbor, pa se ne prenosi.
 function Pocetna() {
   const [k, setK] = useState(null)
-  const [f, setF] = useState(POCETAK)
+  const [t, setT] = useState(POCETNI_FILTER)
+  const [f, setF] = useState(() => uBudzet(POCETNI_FILTER, { c: POLAZNO.prodaja }))
   const treba = useCallback(() => { ucitajKatalog().then(setK, () => {}) }, [])
-  const na = useCallback((p) => { treba(); setF((s) => ({ ...s, ...p })) }, [treba])
+  const naPretragu = (p) => {
+    treba()
+    const n = izaberi(k, t, p, uPonudi)
+    setT(n)
+    if (p.a || p.v || 'c' in p || n.c !== t.c) setF(uBudzet(f, { a: n.a, v: n.v, ...(p.a && p.a !== t.a ? { c: POLAZNO[n.a] } : 'c' in p || n.c !== t.c ? { c: n.c } : {}) }))
+  }
+  const naBudzet = (p) => {
+    treba()
+    const nov = p.a && p.a !== f.a ? { ...p, c: POLAZNO[p.a], v: uPonudi(p.a, f.v) ? f.v : 'sve' } : p
+    setF(uBudzet(f, nov))
+    setT(izaberi(k, t, p, uPonudi))
+  }
   const rez = useMemo(() => (k ? filtriraj(k, f) : null), [k, f])
-  // Budžet se pamti u historiji: Nazad sa nekretnine vrati isti iznos.
+  // Izbor se pamti u historiji: Nazad sa ponude ili nekretnine vrati isto.
   const prvi = useRef(true)
-  useRaspored(() => { const s = history.state?.budzet; if (s) { treba(); setF(s) } }, [treba])
-  useEffect(() => { if (prvi.current) { prvi.current = false; return } history.replaceState({ ...history.state, budzet: f }, '') }, [f])
+  useRaspored(() => { const s = history.state?.izbor; if (s) { treba(); setT(s.t); setF(s.f) } }, [treba])
+  useEffect(() => { if (prvi.current) { prvi.current = false; return } history.replaceState({ ...history.state, izbor: { t, f } }, '') }, [t, f])
   useEffect(() => {
     document.title = NASLOV
     const h = window.requestIdleCallback ? requestIdleCallback(treba, { timeout: 2500 }) : setTimeout(treba, 1200)
     return () => (window.cancelIdleCallback ? cancelIdleCallback(h) : clearTimeout(h))
   }, [treba])
-  // Prvi ekran i budžet imaju isti izbor, ali tek kad kupac gore nešto izabere.
-  const izabrano = useCallback((v, c) => { treba(); startTransition(() => setF({ ...POCETNI_FILTER, v, c, r: c ? 'skupo' : 'novo' })) }, [treba])
   return (
     <>
-      {PRIJEDLOG ? <Suspense fallback={<div className="cekaj" />}><Prijedlog izabrano={izabrano} /></Suspense> : <PrviEkran izabrano={izabrano} />}
-      <Budzet f={f} na={na} rez={rez} k={k} />
-      <Najnovije />
+      <Izlog k={k} treba={treba} t={t} na={naPretragu} />
+      <Izdvojeno />
+      <Budzet f={f} na={naBudzet} rez={rez} k={k} />
       <Prodajete />
       <Agentice />
       <Recenzije />
@@ -48,7 +61,7 @@ function Pocetna() {
 
 const Nema = () => {
   useEffect(() => { document.title = 'Stranica ne postoji | Emporium Nekretnine' }, [])
-  return <section className="nema"><h1>Ova stranica ne postoji</h1><p><a className="dugme ljub" href={`${OSNOVA}/nekretnine`}>Pogledajte ponudu</a></p></section>
+  return <section className="nema"><h1>Ova stranica ne postoji</h1><p><a className="dugme pun" href={`${OSNOVA}/nekretnine`}>Pogledajte ponudu</a></p></section>
 }
 
 // Nazad vraća na isto mjesto. Ponuda se crta tek kad stigne katalog, pa se pokušava dok stranica ne naraste,
@@ -68,10 +81,8 @@ export function App() {
 
   useEffect(() => {
     history.scrollRestoration = 'manual'
-    // Stranica je skrivena (html.ruta) dok se ne nacrta; uz prijedlog i dok ne stigne njegov stil.
-    const gotovo = () => { document.documentElement.classList.remove('ruta'); if (location.hash && kako() === 'prvi') document.getElementById(location.hash.slice(1))?.scrollIntoView() }
-    if (PRIJEDLOG) import('./Prijedlog').then(gotovo, gotovo)
-    else gotovo()
+    document.documentElement.classList.remove('ruta')   // duboki link je skriven dok se ne nacrta
+    if (location.hash && kako() === 'prvi') document.getElementById(location.hash.slice(1))?.scrollIntoView()
     // Stari linkovi oglasa (#n-<id>) vode na stranicu nekretnine.
     const id = location.hash.match(/^#n-(\d+)$/)?.[1]
     if (id) idi(`${OSNOVA}/nekretnina/${id}`, { zamijeni: true })
@@ -93,7 +104,7 @@ export function App() {
       <main id="sadrzaj">
         {p.s === 'pocetna' ? <Pocetna /> : (
           <Suspense fallback={<div className="cekaj" />}>
-            {p.s === 'ponuda' ? <StranaPonuda search={search} /> : p.s === 'nekretnina' ? <StranaNekretnina key={p.id} id={p.id} /> : <Nema />}
+            {p.s === 'ponuda' ? <StranaPonuda search={search} /> : p.s === 'nekretnina' ? <StranaNekretnina key={p.id} id={p.id} /> : p.s === 'o-nama' ? <StranaONama /> : <Nema />}
           </Suspense>
         )}
       </main>

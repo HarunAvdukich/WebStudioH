@@ -9,16 +9,16 @@ from PIL import Image, ImageOps
 K = sys.argv[1]
 OVDJE = os.path.dirname(os.path.abspath(__file__))
 JAVNO = os.path.abspath(os.path.join(OVDJE, '../../public/demo-emporium'))
-# Prvi ekran: kupac dugmadima ide na jeftiniju ili skuplju nekretninu. Izabrano rucno, po slikama.
-# Kuce i stanovi pocinju i zavrsavaju stvarno najjeftinijom i najskupljom sa cijenom. Zemljista pocinju
-# najjeftinijim, a staju na 380.000: iznad su parcele za investitore do 4.093.370 (ta je u Crnoj Gori).
-# Zato na kraju niza nigdje ne pise "najskuplje", nego dugme vodi na cijelu ponudu te vrste.
-STEPENICE = {
-    'kuca': [37197, 47569, 46260, 41330, 43757, 46840, 44066, 41443, 45565, 46756, 46436, 47007, 38603, 33644, 39460, 32074],
-    'stan': [46458, 34729, 48089, 45379, 48202, 45882, 40749, 47458, 40509, 42024, 38474, 38495],
-    'zemljiste': [38374, 43152, 47429, 38640, 41120, 44135, 44113, 38503, 42722, 46154, 45923, 48169, 33257, 47938, 38411, 45361],
-}
-PRVA = 46436                                        # kuca na prvom ekranu kad se stranica otvori
+# Izlog na prvom ekranu: pet fotografija iz ponude koje se same smjenjuju. Izabrano rucno, po slikama. Vodeni
+# zig je u sredini svake slike i ostaje; broj je visina kadra na racunaru (object-position, 0 vrh, 100 dno), da
+# zig stoji iznad naslova. Prva se vidi odmah. Vizualizacije (npr. 45441) se ne biraju, samo prave fotografije.
+IZLOG = [(46436, 78), (39015, 78), (47993, 78), (38474, 78)]
+# Izdvojena ponuda na pocetnoj: sest iz njihovih oglasa sa oznakom "Top ponuda", razne vrste i cijene, izabrano po
+# fotografijama. Prva je velika. Bez te oznake oglas ne moze ovdje (provjerava se nize i u testu).
+IZDVOJENO = [46756, 41550, 46896, 33078, 46489, 45645]
+KADAR = {33078: 25, 41550: 70, 46756: 60}           # visina kadra kad se fotografija sijece (object-position y)
+REZ = {48183: 14}                                   # tamna ivica na vrhu njihove fotografije, u pikselima
+POCETAK = 350000                                    # "Koliko mozete platiti?" krece od ovog iznosa
 AUTO = 47694                                        # njihov auto ispred kuce, za prodavce
 SPRAJT = (72, 48, 20)                               # plocice za grafikon: sirina, visina, kolona
 
@@ -40,6 +40,8 @@ def povrsina(r, v):
     if v == 'zemljiste':
         m = re.search(r'(\d{1,3}(?:[.\s]\d{3})+|\d+)(?:,\d+)?\s*m\s?[2²]', t)
         return int(re.sub(r'[.\s]', '', m.group(1))) if m else None
+    # 24.574 je imanje od 24.574 m² (povrsina parcele u naslovu), a ne kuca od 25 m².
+    if r['m2'] and f"{r['m2']:.3f} m" in r['naslov'].replace('\u00a0', ' '): return None
     if r['m2'] and r['m2'] >= 8: return round(r['m2'])
     m = re.search(r'(\d{2,4})(?:,\d+)?\s*m\s?[2²]', r['naslov'])
     return int(m.group(1)) if m else None
@@ -84,6 +86,8 @@ def slika(z):
     if not os.path.exists(ul): return 0
     if os.path.exists(iz): return 1
     im = ImageOps.exif_transpose(Image.open(ul)).convert('RGB')
+    r = REZ.get(int(m.group(1))) if (m := re.search(r'slike/(\d+)\.jpg$', ul)) else 0
+    if r: im = im.crop((0, r, im.width, im.height))
     im = ImageOps.fit(im, (w, round(w * 2 / 3)), Image.LANCZOS) if 'tim' not in ul else ImageOps.contain(im, (w, w))
     im.save(iz, 'WEBP', quality=q, method=5); return 1
 
@@ -100,6 +104,9 @@ def main():
                  e=r['eid'], d=r['datum'], l=r['link'].split('/nekretnine/')[1].strip('/'))
         if po: o['p'] = r['cijenaT'].replace(' /m2', '/m²').replace('/m2', '/m²')
         if 'top ponuda' in r['status']: o['t'] = 1
+        # "Stan na dan": cijena je po danu, a ne mjesecna.
+        if 'Stan na dan' in r['kat']: o['dan'] = 1
+        if r['id'] in KADAR: o['y'] = KADAR[r['id']]
         if 'sniženo' in r['status']: o['z'] = 1
         if set(r['kat']) & {'Nova gradnja', 'U izgradnji'}: o['nova'] = 1
         if r['brSlika'].isdigit(): o['f'] = int(r['brSlika'])
@@ -119,30 +126,31 @@ def main():
         json.dump(d, open(f"{JAVNO}/podaci/nekretnine/{r['id']}.json", 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':'))
     po_id = {o['id']: o for o in izlaz}
     json.dump(izlaz, open(f'{JAVNO}/podaci/katalog.json', 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':'))
-    st = {v: sorted((po_id[i] for i in l if i in po_id), key=lambda o: o['c']) for v, l in STEPENICE.items()}
-    # Koliko ih ima iste vrste do te cijene, zaokruzene navise na 5.000: broj na dugmetu "Sve kuce do".
-    for v, l in st.items():
-        for o in l: do = -(-o['c'] // 5000) * 5000; o['u'] = sum(1 for x in izlaz if x['a'] == 'prodaja' and x['v'] == v and x['c'] and x['c'] <= do)
-        # Stare slike (800 px) imaju veci vodeni zig: na telefonu se kadriraju nize, da ga dugme ne pokrije.
-        for o in l:
-            if Image.open(f"{K}/slike/{o['id']}.jpg").width < 1000: o['w'] = 1
+    izlog = [dict(po_id[i], y=y) for i, y in IZLOG if i in po_id]
     broj = {}
     for o in izlaz:
         for q in (f"{o['a']}-{o['v']}", f"{o['a']}-{o['g']}"): broj[q] = broj.get(q, 0) + 1
-    # Budzet na pocetnoj krece od iznosa sa prvog ekrana, pa i prije kataloga pokaze tacne brojke
+    # Budzet na pocetnoj i prije kataloga pokaze tacne brojke
     # (isto racuna zaTajNovac u src/filter.js).
-    c0 = -(-po_id[PRVA]['c'] // 5000) * 5000; do = [x for x in izlaz if x['a'] == 'prodaja' and x['c'] and x['c'] <= c0]
-    troje = [max((x for x in do if x['v'] == v), key=lambda x: x['c']) for v in ('kuca', 'stan', 'zemljiste')]
+    c0 = POCETAK; do = [x for x in izlaz if x['a'] == 'prodaja' and x['c'] and x['c'] <= c0]
+    def naj(v):
+        l = [x for x in do if x['v'] == v and x['id'] != AUTO]
+        return max([x for x in l if x.get('t') and x['c'] >= c0 * .85] or l, key=lambda x: x['c'])
+    troje = [naj(v) for v in ('kuca', 'stan', 'zemljiste')]
+    izdvojeno = [po_id[i] for i in IZDVOJENO]
+    assert all(x.get('t') and x['a'] == 'prodaja' and x not in izlog for x in izdvojeno), 'izdvojeno mora imati oznaku Top ponuda'
+    najnovije = [o for o in izlaz if o['a'] == 'prodaja'][:6]
     pocetak = dict(c=c0, uk=len(do), troje=troje)
-    json.dump(dict(ukupno=len(izlaz), broj=broj, prva=PRVA, pocetak=pocetak, stepenice=st, najnovije=[o for o in izlaz if o['a'] == 'prodaja'][:8]), open(f'{OVDJE}/src/pocetni.json', 'w', encoding='utf8'), ensure_ascii=False, indent=1)
+    json.dump(dict(ukupno=len(izlaz), broj=broj, pocetak=pocetak, izlog=izlog, izdvojeno=izdvojeno, najnovije=najnovije), open(f'{OVDJE}/src/pocetni.json', 'w', encoding='utf8'), ensure_ascii=False, indent=1)
+    VELIKE = lambda *l: {o['id'] for x in l for o in x} | {AUTO}
     P = [(f"{K}/slike/{o['id']}.jpg", f"{JAVNO}/slike/{o['id']}.webp", 640, 68) for o in izlaz]
-    P += [(f"{K}/slike/{i}.jpg", f"{JAVNO}/velike/{i}.webp", 1200, 74) for i in {o['id'] for l in st.values() for o in l} | {AUTO}]
+    P += [(f"{K}/slike/{i}.jpg", f"{JAVNO}/velike/{i}.webp", 1200, 74) for i in VELIKE(izlog, troje, izdvojeno[:1], najnovije[:1])]
     P += [(f'{K}/tim/{t}.jpg', f'{JAVNO}/tim/{t}.webp', 640, 84) for t in ('gorana', 'bozica', 'ivanapetrovic')]
     with ProcessPoolExecutor(4) as ex: gotovo = list(ex.map(slika, P, chunksize=12))
     w, h, n = SPRAJT; S = Image.new('RGB', (w * n, h * -(-len(izlaz) // n)))
     for i, o in enumerate(izlaz): S.paste(ImageOps.fit(Image.open(f"{JAVNO}/slike/{o['id']}.webp").convert('RGB'), (w, h)), (i % n * w, i // n * h))
     S.save(f'{JAVNO}/plocice.webp', quality=66)
     print('bez stranice oglasa', len(nema), nema[:10])
-    print('oglasa', len(izlaz), broj, 'slika', sum(gotovo), 'od', len(P), 'bez slike', [p[0][-9:] for p, g in zip(P, gotovo) if not g][:8])
+    print('oglasa', len(izlaz), broj, 'slika', sum(gotovo), 'od', len(P), 'bez slike', [p[0][-9:] for p, g in zip(P, gotovo) if not g][:3])
 
 if __name__ == '__main__': main()
