@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { poc, OSNOVA, cijena, velika, srcset, kratko } from './podaci'
+import { poc, OSNOVA, cijena, velika, srcsetIzlog, kratko } from './podaci'
 import { TEL, TEL_T } from './firma'
 import { linkNekretnine, doma } from './put'
 import { Str } from './Brojke'
@@ -34,7 +34,7 @@ export function Zaglavlje({ strana }) {
   )
 }
 
-const TRAJE = 7000
+const TRAJE = 4500
 const IZLOG = poc.izlog
 
 // Koja je slika na redu. Prva je u HTML-u; sljedeća se učita tek kad je stranica gotova, uvijek jedna unaprijed.
@@ -85,7 +85,7 @@ export function Izlog({ k, treba, t, na }) {
   return (
     <section className={`izlog${vise ? ' otvoren' : ''}`} id="izlog" aria-labelledby="izlog-n" ref={okvir}>
       <div className="izlog-foto">
-        {IZLOG.slice(0, ima).map((q, j) => <img key={q.id} ref={(e) => { slike.current[j] = e }} className={j === i ? 'sad' : j === bila ? 'bila' : ''} src={velika(q)} srcSet={srcset(q)} sizes="(max-width:999.98px) max(100vw,75vh), 100vw" style={{ '--y': `${q.y}%` }} alt={j === i ? q.n : ''} width="1200" height="800" loading={j ? undefined : 'lazy'} fetchpriority={j ? 'low' : 'high'} />)}
+        {IZLOG.slice(0, ima).map((q, j) => <img key={q.id} ref={(e) => { slike.current[j] = e }} className={j === i ? 'sad' : j === bila ? 'bila' : ''} src={velika(q)} srcSet={srcsetIzlog(q)} sizes="(max-width:699.98px) 400px, (max-width:999.98px) max(100vw,75vh), 100vw" style={{ '--y': `${q.y}%` }} alt={j === i ? q.n : ''} width="1200" height="800" loading={j ? undefined : 'lazy'} fetchpriority={j ? 'low' : 'high'} />)}
       </div>
       <div className="izlog-t">
         <div className="izlog-n">

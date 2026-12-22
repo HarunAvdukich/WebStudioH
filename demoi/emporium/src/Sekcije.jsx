@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
-import { poc, km, OSNOVA } from './podaci'
+import { poc, km, uUrl, OSNOVA } from './podaci'
+import { doma } from './put'
 import { AGENTICE, RECENZIJE, PITANJA, MAIL, TEL, TEL_T, GOOGLE, wa, radi } from './firma'
 import { Brojke } from './Brojke'
 
@@ -99,6 +100,17 @@ export const Pitanja = () => (
 
 const MREZE = [['Facebook', 'https://www.facebook.com/emporium.brcko'], ['Instagram', 'https://www.instagram.com/emporiumnekretnine'], ['TikTok', 'https://www.tiktok.com/@emporiumnekretnine'], ['LinkedIn', 'https://www.linkedin.com/company/emporium-nekretnine']]
 // Dugmad na dnu telefona. Stranica nekretnine ima svoja: poziv agentici koja je vodi.
+// Karta je Googleova i učita se tek kad joj se kupac približi. Tačka je iz njihove stranice Kontakt.
+const KARTA = `https://www.google.com/maps?q=${encodeURIComponent('Emporium Nekretnine, Ive Andrića 11, Brčko')}&ll=44.875184,18.810468&z=17&hl=bs&output=embed`
+const PUT = 'https://www.google.com/maps/dir/?api=1&destination=44.875184,18.810468'
+const lista = (f, t, n) => [`${OSNOVA}/nekretnine${uUrl(f)}`, t, n]
+const B = poc.broj
+const STUPCI = [
+  ['Kupovina', [lista({ v: 'stan' }, 'Stanovi', B['prodaja-stan']), lista({ v: 'kuca' }, 'Kuće', B['prodaja-kuca']), lista({ v: 'zemljiste' }, 'Zemljišta', B['prodaja-zemljiste']), lista({ v: 'poslovni' }, 'Poslovni prostori', B['prodaja-poslovni']), lista({ v: 'garaza' }, 'Garaže', B['prodaja-garaza'])]],
+  ['Najam', [lista({ a: 'najam', v: 'stan' }, 'Stanovi', B['najam-stan']), lista({ a: 'najam', v: 'poslovni' }, 'Poslovni prostori', B['najam-poslovni'])]],
+  ['Agencija', [[`${OSNOVA}/o-nama`, 'O nama'], [doma('#prodajete'), 'Prodajete?'], [doma('#agentice'), 'Agentice'], [doma('#pitanja'), 'Pitanja']]],
+]
+
 export function Podnozje({ bezTrake }) {
   const [s, setS] = useState(null)
   useEffect(() => { const t = () => setS(radi()); t(); const i = setInterval(t, 60000); return () => clearInterval(i) }, [])
@@ -106,14 +118,22 @@ export function Podnozje({ bezTrake }) {
   return (
     <>
       <footer id="kontakt">
-        <div className="poziv"><h2>Nazovite nas</h2><a className="broj-tel" href={`tel:${TEL}`}>{TEL_T}</a><p>{s ? `${s.t}. ` : ''}Ponedjeljak do petak od 9 do 17 h, subota od 9 do 14 h.</p></div>
-        <div className="adresa">
-          <img src={`${OSNOVA}/logo-svijetao.svg`} alt="Emporium Nekretnine" width="400" height="207" loading="lazy" />
-          <p>Ive Andrića 11, Brčko<br /><a href={GOOGLE} target="_blank" rel="noopener">Pokaži na karti</a><br /><a href={`${OSNOVA}/o-nama`}>O nama</a></p>
-          <p><a href={w} target="_blank" rel="noopener">Pišite na WhatsApp</a><br /><a href={`mailto:${MAIL}`}>{MAIL}</a></p>
-          <p className="mreze">{MREZE.map(([t, h]) => <a key={t} href={h} target="_blank" rel="noopener">{t}</a>)}</p>
+        <div className="f-kontakt">
+          <h2>Nazovite ili dođite</h2>
+          <a className="broj-tel" href={`tel:${TEL}`}>{TEL_T}</a>
+          <p className="f-dugmad"><a className="dugme bijelo" href={w} target="_blank" rel="noopener">Pišite na WhatsApp</a><a className="dugme obris" href={`mailto:${MAIL}`}>Pošaljite email</a></p>
+          <dl>
+            <div><dt>Kancelarija</dt><dd>Ive Andrića 11, Brčko<br /><a href={PUT} target="_blank" rel="noopener">Kako do nas</a></dd></div>
+            <div><dt>Radno vrijeme</dt><dd>Ponedjeljak do petak 9 do 17 h<br />Subota 9 do 14 h{s && <span className={`f-sad${s.otvoreno ? ' da' : ''}`}>{s.t}</span>}</dd></div>
+          </dl>
         </div>
-        <p className="hunar">Skica sajta. Izradio <a href="https://hunar.ba" target="_blank" rel="noopener">hunar</a></p>
+        <iframe className="f-karta" src={KARTA} title="Karta: Emporium Nekretnine, Ive Andrića 11, Brčko" loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen />
+        <div className="f-dno">
+          <a className="f-logo" href={doma()} aria-label="Emporium Nekretnine, početna"><img src={`${OSNOVA}/logo-svijetao.svg`} alt="" width="400" height="207" loading="lazy" /></a>
+          {STUPCI.map(([n, l]) => <nav key={n} aria-label={n}><h3>{n}</h3><ul>{l.map(([h, t, b]) => <li key={h}><a href={h}>{t}{b && <span>{b}</span>}</a></li>)}</ul></nav>)}
+          <nav aria-label="Društvene mreže"><h3>Pratite nas</h3><ul>{MREZE.map(([t, h]) => <li key={t}><a href={h} target="_blank" rel="noopener">{t}</a></li>)}</ul></nav>
+        </div>
+        <p className="hunar"><a href={`mailto:${MAIL}`}>{MAIL}</a><span>Skica sajta. Izradio <a href="https://hunar.ba" target="_blank" rel="noopener">hunar</a></span></p>
       </footer>
       {!bezTrake && <div className="traka"><a className="dugme bijelo" href={`tel:${TEL}`}>Nazovite</a><a className="dugme obris" href={w} target="_blank" rel="noopener">WhatsApp</a></div>}
     </>
