@@ -55,19 +55,11 @@ export default function StranaONama() {
 
       <Agentice />
 
-      <section className="o-dole" aria-label="Kancelarija i recenzije">
-        <div className="kanc">
-          <h2>Kancelarija</h2>
-          <p className="adr">Ive Andrića 11, Brčko</p>
-          <dl>{RADNO.map(([a, b]) => <div key={a}><dt>{a}</dt><dd>{b}</dd></div>)}</dl>
-          <a className="dugme obris" href={GOOGLE} target="_blank" rel="noopener">Pokaži na karti</a>
-        </div>
-        <div className="kazu">
-          <Simboli />
-          <h2>Šta kažu na Googleu</h2>
-          {RECENZIJE.slice(1, 3).map((r) => <Recenzija key={r.i} r={r} />)}
-          <a href={GOOGLE} target="_blank" rel="noopener">Pročitajte sve recenzije na Googleu</a>
-        </div>
+      <section className="kazu" aria-labelledby="kazu-n">
+        <Simboli />
+        <h2 id="kazu-n">Šta kažu na Googleu</h2>
+        <div className="kazu-dvije">{RECENZIJE.slice(1, 3).map((r) => <Recenzija key={r.i} r={r} />)}</div>
+        <a href={GOOGLE} target="_blank" rel="noopener">Pročitajte sve recenzije na Googleu</a>
       </section>
     </div>
   )

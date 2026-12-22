@@ -37,6 +37,8 @@ const VELIKE = new Set([...poc.izlog, ...poc.pocetak.troje, poc.izdvojeno[0], po
 export const slika = (x) => `${OSNOVA}/slike/${x.id}.webp`
 export const velika = (x) => (VELIKE.has(x.id) ? `${OSNOVA}/velike/${x.id}.webp` : x.i ? `${WP}/wp-content/uploads/${x.i}` : slika(x))
 export const srcset = (x) => `${slika(x)} 640w, ${velika(x)} 1200w`
+// Izlog ide preko cijelog ekrana, pa ima i uvećanu, izoštrenu verziju.
+export const srcsetIzlog = (x) => `${srcset(x)}, ${OSNOVA}/velike/${x.id}-1920.webp 1920w`
 export const naSajtu = (x) => `${WP}/nekretnine/${x.l}/`
 
 export { broj, km, mn, rijec, kolicina, kupatila, sobe, kratko, mjere, VRSTE } from './rijeci.js'

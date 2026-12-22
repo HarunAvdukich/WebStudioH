@@ -5,14 +5,15 @@
 # skinutih u detalji/<id>.html (i ranije u sajt/oglasi/). Ako stranice nema, ostaje ono što daje katalog.
 import html as H, json, os, re, sys, statistics
 from concurrent.futures import ProcessPoolExecutor
-from PIL import Image, ImageOps
+from PIL import Image, ImageFilter, ImageOps
 K = sys.argv[1]
 OVDJE = os.path.dirname(os.path.abspath(__file__))
 JAVNO = os.path.abspath(os.path.join(OVDJE, '../../public/demo-emporium'))
 # Izlog na prvom ekranu: pet fotografija iz ponude koje se same smjenjuju. Izabrano rucno, po slikama. Vodeni
 # zig je u sredini svake slike i ostaje; broj je visina kadra na racunaru (object-position, 0 vrh, 100 dno), da
-# zig stoji iznad naslova. Prva se vidi odmah. Vizualizacije (npr. 45441) se ne biraju, samo prave fotografije.
-IZLOG = [(46436, 78), (39015, 78), (47993, 78), (38474, 78)]
+# zig stoji iznad naslova. Prva se vidi odmah. Prva je uvijek prava fotografija; 45114 je
+# prikaz zgrade iz njihovog oglasa i natpis kaze da je u izgradnji.
+IZLOG = [(46436, 78), (45114, 80), (47993, 78), (39015, 78)]
 # Izdvojena ponuda na pocetnoj: sest iz njihovih oglasa sa oznakom "Top ponuda", razne vrste i cijene, izabrano po
 # fotografijama. Prva je velika. Bez te oznake oglas ne moze ovdje (provjerava se nize i u testu).
 IZDVOJENO = [46756, 41550, 46896, 33078, 46489, 45645]
@@ -89,6 +90,8 @@ def slika(z):
     r = REZ.get(int(m.group(1))) if (m := re.search(r'slike/(\d+)\.jpg$', ul)) else 0
     if r: im = im.crop((0, r, im.width, im.height))
     im = ImageOps.fit(im, (w, round(w * 2 / 3)), Image.LANCZOS) if 'tim' not in ul else ImageOps.contain(im, (w, w))
+    # Njihove fotografije su 1200x800; za velike ekrane se uvecaju ovdje, ostrije nego sto to radi preglednik.
+    if w > 1200: im = im.filter(ImageFilter.UnsharpMask(1.6, 70, 2))
     im.save(iz, 'WEBP', quality=q, method=5); return 1
 
 def main():
@@ -145,6 +148,7 @@ def main():
     VELIKE = lambda *l: {o['id'] for x in l for o in x} | {AUTO}
     P = [(f"{K}/slike/{o['id']}.jpg", f"{JAVNO}/slike/{o['id']}.webp", 640, 68) for o in izlaz]
     P += [(f"{K}/slike/{i}.jpg", f"{JAVNO}/velike/{i}.webp", 1200, 74) for i in VELIKE(izlog, troje, izdvojeno[:1], najnovije[:1])]
+    P += [(f"{K}/slike/{o['id']}.jpg", f"{JAVNO}/velike/{o['id']}-1920.webp", 1920, 78) for o in izlog]
     P += [(f'{K}/tim/{t}.jpg', f'{JAVNO}/tim/{t}.webp', 640, 84) for t in ('gorana', 'bozica', 'ivanapetrovic')]
     with ProcessPoolExecutor(4) as ex: gotovo = list(ex.map(slika, P, chunksize=12))
     w, h, n = SPRAJT; S = Image.new('RGB', (w * n, h * -(-len(izlaz) // n)))
