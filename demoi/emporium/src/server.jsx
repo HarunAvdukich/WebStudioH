@@ -19,5 +19,5 @@ export const jsonld = () => JSON.stringify([
     sameAs: ['https://www.facebook.com/emporium.brcko', 'https://www.instagram.com/emporiumnekretnine', 'https://www.tiktok.com/@emporiumnekretnine', 'https://www.linkedin.com/company/emporium-nekretnine'],
   },
   { '@context': 'https://schema.org', '@type': 'ItemList', name: 'Najnovije nekretnine u Brčkom', itemListElement: poc.najnovije.slice(0, 3).map((x, i) => ({ '@type': 'ListItem', position: i + 1, name: x.n, url: naSajtu(x) })) },
-  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: PITANJA.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: PITANJA.map(([q, a, b]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: `${a} ${b}` } })) },
 ]).replace(/</g, '\\u003c')

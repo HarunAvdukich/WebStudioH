@@ -94,7 +94,7 @@ export function izaberi(k, t, p, ima = () => true) {
 // "Šta mogu za taj novac?" Od svake vrste jedna: ako u posljednjih 15% ispod iznosa ima oglasa sa oznakom
 // "Top ponuda", najskuplji od njih, inače onaj koji je najbliži iznosu. Kuća uz njihov auto je već u "Prodajete?".
 // Ako takve nema, najjeftinija te vrste, označena sa od: 1. Isto računa i pripremi.py.
-const U_PRODAJETE = 47694
+const U_PRODAJETE = 46031
 export function zaTajNovac(k, rez, f) {
   if (f.v !== 'sve' || !f.c) return []
   const uze = f.m || f.s || f.q || f.g, naj = (l) => l.reduce((n, y) => (!n || y.c > n.c ? y : n), null)

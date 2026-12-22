@@ -32,8 +32,8 @@ export async function ucitajGaleriju(id, signal) {
   return (await r.json()).map((x) => x.source_url).filter((u) => /\.(jpe?g|png|webp)$/i.test(u))
 }
 
-// Izlog, početni izbor u budžetu i velika kartica u Izdvojeno i Najnovije imaju svoje slike od 1200 px; za ostale se velika slika čita sa njihovog sajta.
-const VELIKE = new Set([...poc.izlog, ...poc.pocetak.troje, poc.izdvojeno[0], poc.najnovije[0]].map((x) => x.id))
+// Izlog i velika kartica u Izdvojeno i Najnovije imaju svoje slike od 1200 px; za ostale se velika slika čita sa njihovog sajta.
+const VELIKE = new Set([...poc.izlog, poc.izdvojeno[0], poc.najnovije[0]].map((x) => x.id))
 export const slika = (x) => `${OSNOVA}/slike/${x.id}.webp`
 export const velika = (x) => (VELIKE.has(x.id) ? `${OSNOVA}/velike/${x.id}.webp` : x.i ? `${WP}/wp-content/uploads/${x.i}` : slika(x))
 export const srcset = (x) => `${slika(x)} 640w, ${velika(x)} 1200w`

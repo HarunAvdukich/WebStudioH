@@ -16,11 +16,14 @@ JAVNO = os.path.abspath(os.path.join(OVDJE, '../../public/demo-emporium'))
 IZLOG = [(46436, 78), (45114, 80), (47993, 78), (39015, 78)]
 # Izdvojena ponuda na pocetnoj: sest iz njihovih oglasa sa oznakom "Top ponuda", razne vrste i cijene, izabrano po
 # fotografijama. Prva je velika. Bez te oznake oglas ne moze ovdje (provjerava se nize i u testu).
-IZDVOJENO = [46756, 41550, 46896, 33078, 46489, 45645]
-KADAR = {33078: 25, 41550: 70, 46756: 60}           # visina kadra kad se fotografija sijece (object-position y)
+IZDVOJENO = [46756, 47713, 45225, 46489, 45645, 47007]
+# Po tri nekretnine uz svaku agenticu, iz onih koje ona vodi, izabrano po fotografijama.
+VODI = {'Gorana': [46467, 42594, 42024], 'Božana': [47884, 47970, 46566], 'Ivana': [47458, 47794, 45441]}
+KADAR = {46756: 60}           # visina kadra kad se fotografija sijece (object-position y)
 REZ = {48183: 14}                                   # tamna ivica na vrhu njihove fotografije, u pikselima
-POCETAK = 350000                                    # "Koliko mozete platiti?" krece od ovog iznosa
-AUTO = 47694                                        # njihov auto ispred kuce, za prodavce
+POCETAK = 450000                                    # "Koliko mozete platiti?" krece od ovog iznosa
+AUTO = 47694                                        # njihov auto ispred kuce, za stranicu O nama
+PRODAVCI = 46031                                    # kuca i njihov auto, za prodavce (isto u src/filter.js)
 SPRAJT = (72, 48, 20)                               # plocice za grafikon: sirina, visina, kolona
 
 def cist(t):
@@ -137,17 +140,19 @@ def main():
     # (isto racuna zaTajNovac u src/filter.js).
     c0 = POCETAK; do = [x for x in izlaz if x['a'] == 'prodaja' and x['c'] and x['c'] <= c0]
     def naj(v):
-        l = [x for x in do if x['v'] == v and x['id'] != AUTO]
+        l = [x for x in do if x['v'] == v and x['id'] != PRODAVCI]
         return max([x for x in l if x.get('t') and x['c'] >= c0 * .85] or l, key=lambda x: x['c'])
     troje = [naj(v) for v in ('kuca', 'stan', 'zemljiste')]
     izdvojeno = [po_id[i] for i in IZDVOJENO]
     assert all(x.get('t') and x['a'] == 'prodaja' and x not in izlog for x in izdvojeno), 'izdvojeno mora imati oznaku Top ponuda'
     najnovije = [o for o in izlaz if o['a'] == 'prodaja'][:6]
+    vodi = {g: [dict(id=i, n=po_id[i]['n'], c=po_id[i]['c']) for i in l] for g, l in VODI.items()}
+    assert all(po_id[i]['g'] == g and po_id[i]['a'] == 'prodaja' and po_id[i]['c'] for g, l in VODI.items() for i in l), 'nekretnina uz agenticu mora biti njena'
     pocetak = dict(c=c0, uk=len(do), troje=troje)
-    json.dump(dict(ukupno=len(izlaz), broj=broj, pocetak=pocetak, izlog=izlog, izdvojeno=izdvojeno, najnovije=najnovije), open(f'{OVDJE}/src/pocetni.json', 'w', encoding='utf8'), ensure_ascii=False, indent=1)
-    VELIKE = lambda *l: {o['id'] for x in l for o in x} | {AUTO}
+    json.dump(dict(ukupno=len(izlaz), broj=broj, pocetak=pocetak, izlog=izlog, izdvojeno=izdvojeno, najnovije=najnovije, vodi=vodi), open(f'{OVDJE}/src/pocetni.json', 'w', encoding='utf8'), ensure_ascii=False, indent=1)
+    VELIKE = lambda *l: {o['id'] for x in l for o in x} | {AUTO, PRODAVCI}
     P = [(f"{K}/slike/{o['id']}.jpg", f"{JAVNO}/slike/{o['id']}.webp", 640, 68) for o in izlaz]
-    P += [(f"{K}/slike/{i}.jpg", f"{JAVNO}/velike/{i}.webp", 1200, 74) for i in VELIKE(izlog, troje, izdvojeno[:1], najnovije[:1])]
+    P += [(f"{K}/slike/{i}.jpg", f"{JAVNO}/velike/{i}.webp", 1200, 74) for i in VELIKE(izlog, izdvojeno[:1], najnovije[:1])]
     P += [(f"{K}/slike/{o['id']}.jpg", f"{JAVNO}/velike/{o['id']}-1920.webp", 1920, 78) for o in izlog]
     P += [(f'{K}/tim/{t}.jpg', f'{JAVNO}/tim/{t}.webp', 640, 84) for t in ('gorana', 'bozica', 'ivanapetrovic')]
     with ProcessPoolExecutor(4) as ex: gotovo = list(ex.map(slika, P, chunksize=12))

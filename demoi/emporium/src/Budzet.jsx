@@ -13,7 +13,7 @@ function Grafikon({ k, f, ids, naC }) {
   const [uzak, setUzak] = useState(false)
   const [nad, setNad] = useState(null)
   useEffect(() => { const q = matchMedia('(max-width:699.98px)'), t = () => setUzak(q.matches); t(); q.addEventListener('change', t); return () => q.removeEventListener('change', t) }, [])
-  const { max, korak: kr } = GRANICE[f.a], n = uzak ? 10 : 20, os = max * 1.1, KOL = f.a === 'najam' ? 2 : 3
+  const { max, korak: kr } = GRANICE[f.a], n = uzak ? 10 : f.a === 'najam' ? 20 : 25, os = max * 1.1, KOL = uzak ? (f.a === 'najam' ? 2 : 3) : 2
   const [plo, redova, naUpit, naDan] = useMemo(() => {
     if (!k) return [[], 0, 0, 0]
     const b = [...Array(n)].map(() => []), preko = [], l = [], nk = n * 1.1 * KOL, kp = (n / 10) * KOL
@@ -75,9 +75,9 @@ export function Budzet({ f, na, rez, k }) {
         <div className="dvoje" role="group" aria-label="Kupovina ili najam">
           {[['prodaja', 'Kupovina'], ['najam', 'Najam']].map(([a, t]) => <button key={a} type="button" aria-pressed={f.a === a} onClick={() => a !== f.a && na({ a })}>{t}</button>)}
         </div>
-      </div>
       <div className="vrste" role="group" aria-label="Vrsta nekretnine">
         {Object.keys(VRSTE).map((v) => uPonudi(f.a, v) > 0 && <button key={v} type="button" aria-pressed={f.v === v} onClick={() => na({ v })}>{VRSTE[v][0]} <span>{uPonudi(f.a, v)}</span></button>)}
+      </div>
       </div>
       <div className="iznos">
         <p className="do"><span className="do-t">{f.c ? 'Do' : 'I preko'}</span><span className="skriven"> {km(f.c || max)}</span><span className="velika"><Brojke n={f.c || max} /><span className="km" aria-hidden="true">KM</span></span></p>
@@ -90,8 +90,8 @@ export function Budzet({ f, na, rez, k }) {
       <Grafikon k={k} f={f} ids={ids} naC={naC} />
       <p className="skriven" aria-live="polite">{kolicina(uk, f.v)}{uslov}</p>
       {uk > 0 && <h3 className="nadjeno">{troje.length ? `Šta možete ${f.a === 'najam' ? 'unajmiti' : 'kupiti'} za ${zaN}` : `${kolicina(uk, f.v)}${uslov}`}</h3>}
-      {troje.length > 0 && <div className={`troje n${troje.length}`}>{troje.map(({ x, od }, i) => <Kartica key={x.v} x={x} velika={!i} naslov={od ? <>{NASLOV[x.v][1]} od&nbsp;{km(x.c)}</> : <>{NASLOV[x.v][0]} za&nbsp;{km(x.c)}</>} />)}</div>}
-      {prve.length > 0 && <div className={`troje n${prve.length}`}>{prve.map((x, i) => <Kartica key={x.id} x={x} velika={!i} />)}</div>}
+      {troje.length > 0 && <div className={`troje n${troje.length}`}>{troje.map(({ x, od }) => <Kartica key={x.v} x={x} naslov={od ? <>{NASLOV[x.v][1]} od&nbsp;{km(x.c)}</> : <>{NASLOV[x.v][0]} za&nbsp;{km(x.c)}</>} />)}</div>}
+      {prve.length > 0 && <div className={`troje n${prve.length}`}>{prve.map((x) => <Kartica key={x.id} x={x} />)}</div>}
       {uk === 0 && (
         <div className="prazno"><p>Trenutno nema takve nekretnine. Pišite nam šta tražite.</p><a className="dugme pun" href={wa(tr)} target="_blank" rel="noopener">Pišite na WhatsApp</a></div>
       )}
