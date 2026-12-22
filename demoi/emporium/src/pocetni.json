@@ -17,58 +17,57 @@
   "prodaja-garaza": 3
  },
  "pocetak": {
-  "c": 350000,
-  "uk": 258,
+  "c": 450000,
+  "uk": 277,
   "troje": [
    {
-    "id": 38603,
-    "n": "Namještena kuća novije gradnje sa velikim dvorištem",
+    "id": 39460,
+    "n": "Kompletno namještena kuća spratnosti Pr+1S",
     "v": "kuca",
     "a": "prodaja",
-    "c": 349000,
-    "m": 107,
-    "s": 4,
+    "c": 450000,
+    "m": 99,
+    "s": 3,
     "k": 2,
-    "g": "Ivana",
-    "e": "2232/EN",
-    "d": "2024-08-02",
-    "l": "namjestena-kuca-povrsine-107m2-u-osnovi-id2232-en",
-    "t": 1,
-    "f": 9,
-    "i": "2024/08/ID-2232-EN-0-emporium-nekretnine-brcko.jpg"
+    "g": "Božana",
+    "e": "2383/BN",
+    "d": "2024-10-29",
+    "l": "kompletno-namjestena-kuca-na-prodaju-id2383-bn",
+    "f": 13,
+    "i": "2024/10/ID-2383-BN-0-emporium-nekretnine-brcko-prodaja-kuca.jpg"
    },
    {
-    "id": 38483,
-    "n": "Ekskluzivan stan, 86 m²",
+    "id": 38474,
+    "n": "Ekskluzivan namješten stan u centru grada, 123 m²",
     "v": "stan",
     "a": "prodaja",
-    "c": 301000,
-    "m": 86,
-    "s": 1,
-    "k": 2,
+    "c": 430500,
+    "m": 123,
+    "s": 2,
+    "k": 3,
     "g": "Gorana",
-    "e": "2334a/EN",
+    "e": "2334/EN",
     "d": "2024-07-24",
-    "l": "ekskluzivan-stan-u-centru-grada-86m2-id2334a-en",
+    "l": "ekskluzivan-namjesten-stan-u-centru-grada-123m2-id2334-en",
     "t": 1,
-    "f": 8,
-    "i": "2024/07/ID-2334a-en-0-emporium-nekretnine-brcko.jpg"
+    "f": 11,
+    "i": "2024/07/ID-2334-en-0-emporium-nekretnine-brcko.jpg"
    },
    {
-    "id": 44989,
-    "n": "Etno selo u izgradnji",
+    "id": 45361,
+    "n": "Zemljište površine 24.810 m²",
     "v": "zemljiste",
     "a": "prodaja",
-    "c": 350000,
-    "m": 10000,
+    "c": 380000,
+    "m": 24810,
     "s": null,
     "k": null,
-    "g": "Božana",
-    "e": "2677/BN",
-    "d": "2026-03-18",
-    "l": "etno-selo-u-izgradnji-id2677-bn",
-    "f": 11,
-    "i": "2026/03/ID-2677-BN-0-emporium-nekretnine-brcko-prodaja-zemljista-etno-selo.jpg"
+    "g": "",
+    "e": "2704/EN",
+    "d": "2026-05-08",
+    "l": "zemljiste-povrsine-24-810m2-id2704-en",
+    "f": 6,
+    "i": "2026/05/ID-2704-EN-0-emporium-nekretnine-brcko-prodaja-zemljista.jpg"
    }
   ]
  },
@@ -167,57 +166,40 @@
    "i": "2026/09/IMG_9905.jpeg"
   },
   {
-   "id": 41550,
-   "n": "Seosko imanje površine 24.574 m² sa kućicom u etno stilu",
-   "v": "kuca",
-   "a": "prodaja",
-   "c": 195000,
-   "m": null,
-   "s": 2,
-   "k": 1,
-   "g": "Božana",
-   "e": "2482/BN",
-   "d": "2025-04-25",
-   "l": "seosko-imanje-etno-stil-priroda-i-mir-id2482-bn",
-   "t": 1,
-   "y": 70,
-   "f": 12,
-   "i": "2025/04/IMG_4916-1.jpg"
-  },
-  {
-   "id": 46896,
-   "n": "Kompletno renoviran i namješten trosoban stan 82 m² u centru",
+   "id": 47713,
+   "n": "Stanovi u novogradnji, dostupne različite kvadrature",
    "v": "stan",
    "a": "prodaja",
-   "c": 237000,
-   "m": 82,
-   "s": 2,
-   "k": 2,
-   "g": "Ivana",
-   "e": "2804/IP",
-   "d": "2026-09-15",
-   "l": "kompletno-renoviran-i-namjesten-dvoiposoban-stan-82m%c2%b2-u-centru-id2804-ip",
-   "t": 1,
-   "f": 16,
-   "i": "2026/09/image00029-1.jpeg"
-  },
-  {
-   "id": 33078,
-   "n": "Namještena prizemna kuća na parceli od 13.798 m²",
-   "v": "kuca",
-   "a": "prodaja",
-   "c": 156000,
-   "m": 48,
+   "c": 77760,
+   "m": 30,
    "s": 1,
    "k": 1,
    "g": "Gorana",
-   "e": "1919/EN",
-   "d": "2024-05-27",
-   "l": "namjestena-prizemna-kuca-id1919-en",
+   "e": "2836/EN",
+   "d": "2026-11-05",
+   "l": "stanovi-u-novogradnji-dostupne-razlicite-kvadrature-id2836-en",
    "t": 1,
-   "y": 25,
-   "f": 8,
-   "i": "2024/05/IMG_0118-1.jpg"
+   "nova": 1,
+   "f": 1,
+   "i": "2026/11/a2fd9160-469b-411a-bf01-5e5cd721581c-1.jpg"
+  },
+  {
+   "id": 45225,
+   "n": "Jednoiposoban stan, centar grada",
+   "v": "stan",
+   "a": "prodaja",
+   "c": 159000,
+   "m": 57,
+   "s": 1,
+   "k": 1,
+   "g": "Gorana",
+   "e": "2694/EN",
+   "d": "2026-04-20",
+   "l": "jednoiposoban-stan-centar-grada-id2694-en",
+   "t": 1,
+   "nova": 1,
+   "f": 6,
+   "i": "2026/04/ID-2694-EN-0-emporium-nekretnine-brcko-prodaja-stanova-centar.jpg"
   },
   {
    "id": 46489,
@@ -253,6 +235,23 @@
    "t": 1,
    "f": 7,
    "i": "2026/06/e0f73233-4b2b-4010-8709-6f0244736d6c.jpg"
+  },
+  {
+   "id": 47007,
+   "n": "Vikendica sa bazenom, ljetnikovcem i prostranim dvorištem",
+   "v": "kuca",
+   "a": "prodaja",
+   "c": 300000,
+   "m": 87,
+   "s": 5,
+   "k": 1,
+   "g": "Božana",
+   "e": "2802/BN",
+   "d": "2026-09-17",
+   "l": "vikendica-sa-bazenom-ljetnikovcem-i-prostranim-dvoristem-id2802-bn",
+   "t": 1,
+   "f": 21,
+   "i": "2026/09/IMG_0954-1.jpg"
   }
  ],
  "najnovije": [
@@ -354,5 +353,58 @@
    "f": 6,
    "i": "2026/12/f790fcf3-dd8c-4f3d-bf9c-64614ccbcfc1.jpg"
   }
- ]
+ ],
+ "vodi": {
+  "Gorana": [
+   {
+    "id": 46467,
+    "n": "NOVA PONUDA! Stanovi u izgradnji",
+    "c": 113785
+   },
+   {
+    "id": 42594,
+    "n": "Kompletno renoviran i namješten jednoiposoban stan, 36 m²",
+    "c": 110000
+   },
+   {
+    "id": 42024,
+    "n": "Trosoban stan u novoj gradnji, 129 m², strogi centar grada",
+    "c": 387000
+   }
+  ],
+  "Božana": [
+   {
+    "id": 47884,
+    "n": "Renovirana garsonjera površine 33 m² sa dodatnim podrumskim prostorom i parkingom",
+    "c": 80000
+   },
+   {
+    "id": 47970,
+    "n": "Petosoban stan površine 143 m² u kući sa garažom i dvorištem",
+    "c": 388000
+   },
+   {
+    "id": 46566,
+    "n": "Useljiva kuća Pr+Pot u Obudovcu na parceli od 1.110 m²",
+    "c": 55000
+   }
+  ],
+  "Ivana": [
+   {
+    "id": 47458,
+    "n": "Namješten dvoiposoban stan 67 m² sa garažnim parking mjestom",
+    "c": 230000
+   },
+   {
+    "id": 47794,
+    "n": "Luksuzan penthaus površine 89 m² sa garažom",
+    "c": 360000
+   },
+   {
+    "id": 45441,
+    "n": "Jednosoban stan u izgradnji",
+    "c": 108800
+   }
+  ]
+ }
 }

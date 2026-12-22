@@ -16,7 +16,8 @@ export const AGENTICE = [
 ]
 
 // Recenzije sa Googlea (njihov Trustindex na početnoj, 21. 12. 2026), doslovno i cijele, sve sa 5 zvjezdica.
-// Samo one na latinici (odluka vlasnika); ukupna ocjena i broj recenzija se ne pišu jer nisu provjereni.
+// Samo one na latinici (odluka vlasnika); ukupna ocjena je sa njihovog Google profila (22. 12. 2026).
+export const OCJENA = { o: 4.7, n: 103 }
 export const RECENZIJE = [
   { i: 'Draginja Radulovic', t: 'Sa ovom agencijom za nekretnine sarađujem već duži period i moje iskustvo je izuzetno pozitivno. Od samog početka odnos je bio korektan, profesionalan i pun razumijevanja za moje želje.\n\nPosebno bih istakla njihovu dostupnost, strpljenje i spremnost da u svakom trenutku pruže jasne i tačne informacije. Cijeli proces je bio transparentan, bez neprijatnih iznenađenja, što mi je ulilo veliko povjerenje.\n\nOsjeća se da posao rade s puno posvećenosti, odgovornosti i poštovanja prema klijentima. Zahvaljujući njihovom znanju i iskustvu, saradnja je protekla glatko i bez stresa.\n\nIskreno ih preporučujem svima koji traže pouzdanu, ozbiljnu i profesionalnu agenciju za nekretnine. Moje mišljenje o njima je izuzetno lijepo i sa sigurnošću bih im se ponovo obratila.' },
   { i: 'Ljubica Seslic', t: 'Samo riječi hvale za zaposlene i njihovu profesjonalnost. Saradjujemo dugi niz godina, od iznajmljivanja, kupovine-prodaje. Jako profesjonalni. Preporuka 10/10' },
@@ -24,16 +25,16 @@ export const RECENZIJE = [
   { i: 'Nebojsa Kokorus', t: 'Odlična agencija! Profesionalni, brzi i posvećeni.Preporuka 10/10!' },
   { i: 'Zorica Blazic', t: 'Zaista jako profesionalno i odgovorno ,sve pohvale za agenciju i agente 🍀' },
   { i: 'Marija Antic', t: 'Veoma iskusan i angazovan tim, sve preporuke :)' },
-  { i: 'Maria Bilic', t: 'Very professional and helpful!' },
 ]
 
+// Pitanje, kratak odgovor koji se vidi krupno i ostatak. Sve je sa njihovog sajta.
 export const PITANJA = [
-  ['Koliko košta usluga za kupce?', 'Ništa. Za kupce je posredovanje besplatno. Organizujemo obilazak i pomažemo oko dokumentacije i kupoprodajnog ugovora.'],
-  ['Kolika je provizija za prodavce?', '3% od postignute cijene, ili 2% uz ekskluzivno zastupanje. Plaća se pri potpisivanju prvog pisanog akta ili ugovora.'],
-  ['Mogu li zakazati poseban termin za obilazak?', 'Da, prilagodimo se Vašem rasporedu. Ako trebate promijeniti termin, samo nam javite na vrijeme.'],
-  ['Jesu li papiri uredni?', 'Da. Nekretnine za koje posredujemo imaju urednu vlasničku dokumentaciju, i dobijete je prije bilo kakvog koraka prema kupovini.'],
-  ['Je li cijena fiksna?', 'U većini slučajeva nije, može se razgovarati. Javite nam koliko nudite.'],
-  ['Moja nekretnina je već kod druge agencije. Možete li je oglasiti i Vi?', 'Možemo. Naš ugovor o posredovanju ne traži ekskluzivnost, samo cijena ne smije biti niža od one koju ste postavili kod nas.'],
+  ['Koliko košta usluga za kupce?', 'Ništa.', 'Za kupce je posredovanje besplatno. Organizujemo obilazak i pomažemo oko dokumentacije i kupoprodajnog ugovora.'],
+  ['Kolika je provizija za prodavce?', '3% ili 2%.', 'Od postignute cijene 3%, a uz ekskluzivno zastupanje 2%. Plaća se pri potpisivanju prvog pisanog akta ili ugovora.'],
+  ['Je li cijena nekretnine fiksna?', 'Uglavnom nije.', 'U većini slučajeva se o cijeni može razgovarati. Javite nam koliko nudite.'],
+  ['Mogu li zakazati poseban termin za obilazak?', 'Možete.', 'Prilagodimo se Vašem rasporedu. Ako trebate promijeniti termin, samo nam javite na vrijeme.'],
+  ['Jesu li papiri uredni?', 'Jesu.', 'Nekretnine za koje posredujemo imaju urednu vlasničku dokumentaciju, i dobijete je prije bilo kakvog koraka prema kupovini.'],
+  ['Već prodajem preko drugih. Možete li i Vi?', 'Možemo.', 'Naš ugovor o posredovanju ne traži ekskluzivnost, samo cijena ne smije biti niža od one koju ste postavili kod nas.'],
 ]
 
 // Radno vrijeme: pon do pet 09 do 17, sub 09 do 14. Vraća stanje u ovom trenutku u Brčkom.
