@@ -18,11 +18,13 @@ export const ucitajKatalog = () => (katalog ||= fetch(`${OSNOVA}/podaci/katalog.
 // Katalog ako je već stigao, da stranica koja se otvori iz liste odmah ima šta pokazati.
 export const katalogOdmah = () => gotov
 
-const stranice = new Map()
+const stranice = new Map(), gotove = new Map()
 export const ucitajNekretninu = (id) => {
-  if (!stranice.has(id)) stranice.set(id, fetch(`${OSNOVA}/podaci/nekretnine/${id}.json`).then((r) => { if (!r.ok) throw new Error('nekretnina'); return r.json() }).catch((e) => { stranice.delete(id); throw e }))
+  if (!stranice.has(id)) stranice.set(id, fetch(`${OSNOVA}/podaci/nekretnine/${id}.json`).then((r) => { if (!r.ok) throw new Error('nekretnina'); return r.json() }).then((d) => { gotove.set(id, d); return d }).catch((e) => { stranice.delete(id); throw e }))
   return stranice.get(id)
 }
+// Ako su već stigli (miš je bio na kartici), stranica se nacrta cijela iz prve.
+export const nekretninaOdmah = (id) => gotove.get(id) || null
 // Slike sa njihovog sajta: puna veličina i sličica (143 px) kad postoji.
 export const upl = (p) => `${WP}/wp-content/uploads/${p}`
 

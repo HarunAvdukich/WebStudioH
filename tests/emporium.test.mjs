@@ -5,7 +5,7 @@ import assert from 'node:assert/strict'
 import { readFileSync, existsSync, readdirSync } from 'node:fs'
 import { filtriraj, POCETNI_FILTER, korak, zaTajNovac, izUrla, uUrl, moguce, zaPonudu, izaberi, cistId, zaZid, GRANICE, BEZ_SOBA } from '../demoi/emporium/src/filter.js'
 import { putanja, linkNekretnine } from '../demoi/emporium/src/put.js'
-import { radi, PITANJA } from '../demoi/emporium/src/firma.js'
+import { radi, termini, PITANJA } from '../demoi/emporium/src/firma.js'
 import { kolicina, kratko, sobe } from '../demoi/emporium/src/rijeci.js'
 
 const D = 'public/demo-emporium'
@@ -41,9 +41,9 @@ test('emporium: svih 349 oglasa, svaki sa slikom i opisom', () => {
 })
 
 test('emporium: na zidu su pravi oglasi, isti koje pretraga nalazi', () => {
-  // Dok ništa nije izabrano: "Top ponuda", prvo oni sa najboljom fotografijom. Prvi je u HTML-u i učitava se odmah.
+  // Dok ništa nije izabrano: samo izdvojeni, sa najboljom fotografijom (nikad šuma ili prazan plac). Prvi je u HTML-u i učitava se odmah.
   const prve = poc.izdvojeno.map((x) => x.id), zid = zaZid(k, POCETNI_FILTER, prve)
-  assert.deepEqual(zid.slice(0, prve.length).map((x) => x.id), prve)
+  assert.deepEqual(zid.map((x) => x.id), prve)
   assert.ok(zid.every((x) => x.t && x.a === 'prodaja') && new Set(zid).size === zid.length)
   assert.ok(html.includes(`href="/demo-emporium/nekretnina/${prve[0]}" aria-label=`))
   assert.equal(html.split(`<link rel="preload" as="image" href="/demo-emporium/velike/${prve[0]}.webp">`).length, 2)
@@ -180,7 +180,7 @@ test('emporium: stranica O nama ima provjerene činjenice', () => {
   assert.deepEqual(putanja('/demo-emporium/o-nama'), { s: 'o-nama' })
   assert.deepEqual(putanja('/demo-emporium/o-nama/'), { s: 'o-nama' })
   const s = izvor('src/StranaONama.jsx')
-  for (const t of ['2016. godine', 'više od 17 godina', 'poc.ukupno', 'ekskluzivno zastupanje', 'usluga besplatna', '<Agentice />', '<Simboli />', 'GOOGLE', 'document.title']) assert.ok(s.includes(t), t)
+  for (const t of ['2016. godine', 'više od 17 godina', 'poc.ukupno', 'ekskluzivno zastupanje', 'usluga besplatna', '<Agentice />', '<Recenzije />', 'document.title']) assert.ok(s.includes(t), t)
   for (const t of ['Kupovina', 'Prodaja', 'Najam', 'Papiri i pravna pomoć', 'Stambeni kredit', 'Procjena i savjet', 'Adaptacija']) assert.ok(s.includes(`['${t}'`), t)
   // Kancelarija i radno vrijeme su u zajedničkom podnožju, odmah ispod.
   for (const t of ['Ive Andrića 11', '9 do 17 h', '9 do 14 h']) assert.ok(html.slice(html.indexOf('<footer')).includes(t), t)
@@ -430,4 +430,54 @@ test('emporium: radno vrijeme u Brčkom', () => {
   assert.deepEqual(radi(new Date('2026-12-21T10:00:00Z')), { otvoreno: true, t: 'Otvoreno do 17\u00a0h' })
   assert.equal(radi(new Date('2026-12-21T19:00:00Z')).t, 'Otvaramo sutra u 9\u00a0h')
   assert.equal(radi(new Date('2026-12-26T15:00:00Z')).t, 'Otvaramo u ponedjeljak u 9\u00a0h')
+})
+
+test('emporium: sačuvane nekretnine ostaju kod kupca', () => {
+  assert.deepEqual(putanja('/demo-emporium/sacuvane'), { s: 'sacuvane' })
+  // Srce je na svakoj kartici i u zaglavlju, sa imenom za čitač ekrana; bez JavaScripta ne radi, pa se ne vidi.
+  assert.match(html, /<button class="srce" type="button" aria-pressed="false" aria-label="Sačuvajte: /)
+  assert.match(html, /class="sac" href="\/demo-emporium\/sacuvane" aria-label="Sačuvane nekretnine"/)
+  assert.match(izvor('index.html'), /<noscript>[^]*\.srce,\.sac\{display:none!important\}/)
+  // Spisak je samo u pregledniku: ništa se ne šalje dok kupac sam ne pošalje poruku.
+  const s = izvor('src/sacuvane.js')
+  assert.match(s, /localStorage/)
+  assert.doesNotMatch(s, /fetch|sendBeacon|XMLHttp/)
+})
+
+test('emporium: prijedlog termina samo u dane kad agencija radi', () => {
+  // Četvrtak 24. 12. 2026: petak, subota (do 14 h), pa preko nedjelje i nove godine.
+  const t = termini(new Date('2026-12-24T09:00:00Z'))
+  assert.deepEqual(t.map((x) => `${x.kratko} ${x.datum}`), ['pet 25. 12.', 'sub 26. 12.', 'pon 28. 12.', 'uto 29. 12.', 'sri 30. 12.', 'čet 31. 12.'])
+  assert.deepEqual(t.map((x) => x.popodne), [true, false, true, true, true, true])
+  assert.equal(t[1].dan, 'u subotu')
+  // Pred ponoć po našem vremenu "sutra" je već sljedeći dan.
+  assert.equal(termini(new Date('2026-12-31T23:30:00Z'))[0].datum, '2. 1.')
+  assert.match(izvor('src/StranaNekretnina.jsx'), /href="#obilazak"/)
+})
+
+test('emporium: ime na kartici ne ponavlja kvadraturu i ne viče', () => {
+  for (const x of k) {
+    const i = kratko(x)
+    assert.ok(i.length >= 4 && !/^[,:\s]|[,:\s]$|!|  |,,/.test(i), `${x.id}: "${i}"`)
+    assert.doesNotMatch(i, /^(NOVA PONUDA|ZA INVESTITORE)/, i)
+  }
+  assert.equal(kratko({ n: 'NOVA PONUDA! Stanovi u izgradnji' }), 'Stanovi u izgradnji')
+})
+
+test('emporium: stranica nekretnine se crta cijela iz prve', () => {
+  const s = izvor('src/StranaNekretnina.jsx'), css = izvor('src/nekretnina.css')
+  // Čeka se i lista i oglas (zajedno se traže), a visina fotografije ne zavisi od toga kad stigne.
+  assert.match(s, /if \(!x \|\| !d\) return/)
+  assert.match(izvor('index.html'), /rel=preload as=fetch/)
+  assert.match(css, /height:min\(66\.7vw,62svh\)/)
+  // Ono što krupno piše iznad opisa ne ponavlja se u podacima.
+  assert.match(s, /uKl\.includes\(a\)/)
+})
+
+test('emporium: na papiru nema dugmadi ni praznih traka oko fotografije', () => {
+  const papir = izvor('src/nekretnina.css').split('@media print{')[1]
+  const skriveno = papir.match(/([^{}]*)\{display:none!important\}/)[1]
+  for (const k of ['.traka-n', '.srce', '.obilazak', '.podijeli', '.slicni', '.put']) assert.ok(skriveno.split(',').some((d) => d.trim() === k), k)
+  assert.match(papir, /\.slike-n\{height:auto;min-height:0/)
+  assert.match(papir, /\.film-n\{display:block;height:auto/)
 })

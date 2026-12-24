@@ -6,7 +6,7 @@
 .put{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-bottom:.4rem;font-weight:600}
 .put a{display:inline-flex;align-items:center;gap:.4rem;min-height:3rem;text-decoration:none;white-space:nowrap}.put a svg{width:1.3rem;height:1.3rem}
 @media (hover:hover){.put a:hover{text-decoration:underline}}
-.put>span{color:var(--siva);font-size:1.1rem;font-weight:500;white-space:nowrap}
+.nekretnina .put .srce{min-height:3rem}.put i{font-style:normal}@media (max-width:374.98px){.put i{display:none}}
 
 /* Na računaru tri slike odjednom: prva velika, druge dvije jedna ispod druge. Klik otvara sve preko ekrana. */
 .slike-n{position:relative;height:min(36rem,calc(100vh - 18.5rem));min-height:20rem;overflow:hidden;border-radius:.5rem}
@@ -29,17 +29,16 @@
 .cijena-n{font-weight:700;font-stretch:112%;font-size:2.5rem;line-height:1.05;letter-spacing:-.015em;color:var(--ljub)}.cijena-n small{font-weight:500;font-stretch:100%;font-size:1.125rem;letter-spacing:0;color:var(--siva)}.po-m{color:var(--siva)}
 .kljucno ul{list-style:none;margin:1.8rem 0 0;padding:1.3rem 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem 1.4rem;border-block:1px solid var(--linija)}
 .kljucno b{display:block;font-weight:680;font-stretch:110%;font-size:2.125rem;line-height:1.1;white-space:nowrap}.kljucno .tekst{font-size:1.5rem;line-height:1.55;white-space:normal;overflow-wrap:anywhere}.kljucno span{display:block;color:var(--siva);line-height:1.25;margin-top:.1rem}
-.azur{margin-top:.8rem;font-size:1.05rem;color:var(--siva);min-height:1.45em}
 .nekretnina h2{font-size:1.75rem;margin-bottom:.9rem}
 .opis-n,.detalji-n,.karakteristike{margin-top:3rem}
 .opis-n p{max-width:66ch;margin-top:.85rem;font-size:1.125rem;line-height:1.65;text-wrap:pretty}.opis-n .uvod{font-size:1.3rem;line-height:1.5;margin-top:0;max-width:60ch}
-.cekam-t{height:9rem;background:var(--lila)}
-.detalji-n dl{margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 2rem}
-.detalji-n dl div{padding:.75rem 0;border-bottom:1px solid var(--linija)}
+/* Ostali podaci stanu u jedan red, koliko god ih ima. */
+.detalji-n dl{margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5rem,1fr));gap:1rem 1.6rem}
 .detalji-n dt{font-size:1.05rem;color:var(--siva)}.detalji-n dd{margin:0;font-weight:600;font-size:1.2rem}
-.karakteristike>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.8rem 2.6rem}
-.karakteristike h3{font-size:1.25rem;margin-bottom:.5rem}
-.karakteristike ul{list-style:none;margin:0;padding:0;display:grid;gap:.35rem}
+/* Grupa lijevo, šta ima desno: redovi teku preko cijele širine, pa nema praznih uglova. */
+.kar-red{display:grid;grid-template-columns:11rem minmax(0,1fr);gap:.5rem 1.6rem;padding:1.1rem 0;border-top:1px solid var(--linija)}.kar-red:last-child{padding-bottom:0}
+.karakteristike h3{font-size:1.125rem;line-height:1.35}
+.karakteristike ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(10.5rem,1fr));gap:.45rem 1.2rem}
 .karakteristike li{display:flex;gap:.55rem;align-items:center}.karakteristike li svg{width:1.35rem;height:1.35rem;color:var(--ljub)}
 
 /* Kolona ide do kraja opisa, a kartica se lijepi u njoj: tako ne prelazi preko sličnih nekretnina. */
@@ -57,11 +56,17 @@
 .agentica-n img{width:5.4rem;height:5.4rem;flex:none;object-fit:cover;object-position:50% 12%;border-radius:50%;background:var(--lila);mix-blend-mode:multiply}
 .agentica-n b{display:block;font-weight:640;font-stretch:108%;font-size:1.25rem;line-height:1.2}.agentica-n span{display:block;font-size:1.05rem;line-height:1.3;color:var(--siva)}
 .zovi-n,.traka-n .lim{flex-wrap:wrap;gap:0 .5rem}.zovi-n b,.traka-n b{white-space:nowrap}
-.mail-n{justify-self:center;min-height:2.8rem;display:inline-flex;align-items:center;font-size:1.05rem;overflow-wrap:anywhere;text-align:center}
-.alati-n{display:flex;flex-wrap:wrap;gap:0 1.2rem;align-items:center;justify-content:space-between;padding:0 .3rem}
-.podijeli{display:flex;flex-wrap:wrap;gap:0 1rem}.nekretnina .podijeli h2{flex:0 0 100%;display:block;min-height:0;margin:.5rem 0 0;font-weight:500;font-stretch:100%;font-size:1.05rem;line-height:1.3;letter-spacing:0;color:var(--siva)}.po-tel{display:none}
-.podijeli>*,.stampaj{min-height:3rem;min-width:2.75rem;justify-content:center;display:inline-flex;align-items:center;gap:.4rem;font-weight:500;font-size:1.05rem;text-decoration:underline;text-underline-offset:.2em}
-.stampaj svg{width:1.3rem;height:1.3rem}
+.pisi-n{display:flex;justify-content:center;gap:0 2rem;margin-bottom:-.6rem}
+/* Obilazak: dani kad agencija radi, pa dio dana. Izbor napiše poruku. */
+.nekretnina .obilazak{margin-top:3.2rem;padding:1.75rem;border-radius:.5rem;background:var(--lila);scroll-margin-top:1rem}
+.dani{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:.5rem}
+.dani button{display:grid;justify-items:center;gap:.1rem;padding:.7rem .3rem .75rem;border-radius:var(--kut);background:#fff;line-height:1.2;transition:background-color .2s,color .2s,transform .16s var(--out)}
+.dani button:active{transform:scale(.97)}.dani span{font-size:1.05rem;color:var(--siva);transition:color .2s}.dani b{font-weight:660;font-stretch:108%;font-size:1.3rem;white-space:nowrap}
+.dani button[aria-pressed=true]{background:var(--ljub);color:#fff}.dani button[aria-pressed=true] span{color:#fff}
+@media (hover:hover){.dani button:not([aria-pressed=true]):hover{background:#e9e1f2}}
+.pola{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.75rem;margin-top:.75rem}.pola .cip{min-height:3.5rem}.pola .cip:disabled{opacity:.45;cursor:default}
+.obilazak>p{margin-top:1rem;color:var(--siva)}
+.nekretnina .podijeli{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1.4rem;margin-top:1.75rem}.nekretnina .podijeli h2{margin:0;font-size:1.25rem}.podijeli .cip{display:inline-flex;align-items:center;text-decoration:none}.po-tel{display:none}
 .slicni{margin-top:4.6rem;padding:0}.slicni .glava{margin-bottom:1.4rem}@media (min-width:1000px){.slicni .mreza{grid-template-columns:repeat(4,minmax(0,1fr));gap:1.125rem}.slicni .cij{font-size:1.4rem}}
 .traka-n,.za-papir{display:none}.vise-link{min-height:3rem;display:inline-flex;align-items:center;font-weight:600;color:var(--ljub)}
 .sve-slike{background:#fff;color:var(--noc);box-shadow:0 .25rem 1rem -.25rem #2b144280}
@@ -83,14 +88,15 @@
 .g-sitne img{width:7rem;height:auto;aspect-ratio:143/83;object-fit:cover}
 @media (hover:hover){.g-sitne button:hover{opacity:.85}}
 
-@media (max-width:1180px){.nekretnina{grid-template-columns:minmax(0,1fr) 22rem;column-gap:2rem}.detalji-n dl{grid-template-columns:1fr 1fr}.kljucno b{font-size:1.875rem}}
+@media (max-width:1180px){.nekretnina{grid-template-columns:minmax(0,1fr) 22rem;column-gap:2rem}.kljucno b{font-size:1.875rem}}
 @media (max-width:999.98px){
-  .nekretnina{padding-top:.2rem;display:flex;flex-direction:column}.nek-glavno{padding-top:1.3rem}
-  .put{order:1}.slike-n{order:2}.nek-naslov{order:3;padding:1.1rem 0 0}.nek-glavno{order:4}.nek-strana{order:5}.slicni{order:6}
+  .nekretnina{padding-top:.2rem;display:flex;flex-direction:column;align-items:stretch}.nek-glavno{padding-top:1.3rem}
+  .put{order:1}.kartica-n .obris{display:none}.slike-n{order:2}.nek-naslov{order:3;padding:1.1rem 0 0}.nek-glavno{order:4}.nek-strana{order:5}.slicni{order:6}
   /* Telefon: slike se prevlače prstom, a na dnu stoji poziv agentici koja vodi nekretninu. */
   .slike-n{height:auto;min-height:0;border-radius:0;margin-inline:calc(-1*var(--rub));background:var(--noc)}
-  .film-n{display:flex;height:auto;gap:0;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none}.film-n::-webkit-scrollbar{display:none}
-  .film-n button,.film-n button:nth-child(n+4){display:block;flex:0 0 100%;aspect-ratio:3/2;max-height:62svh;scroll-snap-align:center;scroll-snap-stop:always}
+  /* Visina ne čeka fotografiju, pa ispod nje ništa ne skoči. */
+  .film-n{display:flex;height:min(66.7vw,62svh);gap:0;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none}.film-n::-webkit-scrollbar{display:none}
+  .film-n button,.film-n button:nth-child(n+4){display:block;flex:0 0 100%;height:100%;scroll-snap-align:center;scroll-snap-stop:always}
   /* Strelice i na telefonu: prevlačenje ne zna svako. */
   .slike-n .g-str{display:grid;place-items:center;position:absolute;top:50%;width:3rem;height:3rem;margin-top:-1.5rem;border-radius:50%;background:#ffffffe6;color:var(--noc)}
   .slike-n .g-str.lijevo{left:.6rem}.slike-n .g-str.desno{right:.6rem}.slike-n .g-str svg{width:1.4rem;height:1.4rem}
@@ -102,18 +108,17 @@
   .kartica-n .cijena-n,.kartica-n .po-m{display:none}
   .kljucno ul{grid-template-columns:1fr 1fr;margin-top:1.3rem}
   .opis-n,.detalji-n,.karakteristike{margin-top:2.4rem}.opis-n .uvod{font-size:1.2rem}
-  .karakteristike>div{grid-template-columns:1fr 1fr;gap:1.4rem 1.6rem}
   .nek-strana{margin-top:2.6rem}.uz-stranu{position:static}
   .slicni{margin-top:3.4rem}.slicni .mreza{position:relative;display:flex;gap:14px;margin-inline:calc(-1*var(--rub));padding:0 var(--rub);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:var(--rub);scrollbar-width:none}.slicni .kartica{flex:0 0 min(82vw,22rem);scroll-snap-align:start}.slicni .film{overflow:hidden}
   .traka-n{order:9;display:grid;grid-template-columns:1.7fr 1fr;gap:.5rem;margin:1.6rem calc(-1*var(--rub)) -4.5rem;padding:.6rem .75rem calc(.6rem + env(safe-area-inset-bottom));position:sticky;bottom:0;z-index:4;background:var(--noc);color:#fff}.traka-n .dugme{min-height:3.25rem;font-size:1.125rem;padding:.2rem .6rem;line-height:1.1}
   .g-vrh{padding-block:.4rem}.galerija .g-str{width:3rem;height:3rem;margin-top:-1.5rem;background:#ffffffe6}.g-str.lijevo{left:.5rem}.g-str.desno{right:.5rem}.g-sitne img{width:5rem}
 }
 @media (max-width:699.98px){
-  .detalji-n dl,.karakteristike>div{grid-template-columns:1fr}
-  .detalji-n dl{grid-template-columns:1fr 1fr;gap:0 1.2rem}
+  .detalji-n dl{grid-template-columns:1fr 1fr;gap:.9rem 1.2rem}
+  .kar-red{grid-template-columns:minmax(0,1fr);padding:.9rem 0}.karakteristike ul{grid-template-columns:1fr 1fr;gap:.4rem .8rem}.karakteristike li{align-items:flex-start;line-height:1.35}
+  .nekretnina .obilazak{margin:2.4rem calc(-1*var(--rub)) 0;padding:1.5rem var(--rub);border-radius:0}.dani{grid-template-columns:repeat(3,minmax(0,1fr))}.pola .red{flex:1 0 100%;display:grid;grid-template-columns:1fr 1fr}.pola .cip{padding:0 .5rem}.pola .dugme{width:100%}
   .nek-naslov{gap:.5rem}.nek-naslov>.oznake{gap:.3rem .7rem}.oznake li{font-size:1rem}
   .nekretnina h1{font-size:1.5rem}.cijena-tel .cijena-n{font-size:1.875rem}.kljucno b{font-size:1.75rem}.kljucno .tekst{font-size:1.25rem}.nekretnina h2{font-size:1.5rem}
-  .put>span{font-size:1rem}.put .dug{display:none}
 }
 @media (prefers-reduced-motion:reduce){.film-n img,.g-str,.g-sitne button{transition:none}.galerija[open]{animation:none}}
 
@@ -121,11 +126,11 @@
 @media print{
   @page{margin:1.4cm}
   html{font-size:9.5px}body{padding:0}
-  .zaglavlje nav,.meni,.zaglavlje .dugme,.susjedi,.traka,.preskoci,footer,.put,.sve-slike,.brojac,.g-str,.alati-n,.slicni,.galerija,.mail-n{display:none!important}
+  .zaglavlje nav,.meni,.zaglavlje .dugme,.susjedi,.traka,.traka-n,.po-tel,.preskoci,footer,.put,.sve-slike,.brojac,.g-str,.srce,.obilazak,.podijeli,.slicni,.galerija,.pisi-n{display:none!important}
   .zaglavlje{position:static;height:auto;padding:0 0 .4cm;background:none;box-shadow:none}.logo img{filter:brightness(0)}
   .nekretnina{padding:0}
-  .slike-n{height:auto;margin:0;border-radius:0;background:none;break-inside:avoid}
-  .film-n{display:block;overflow:visible}.film-n button{display:none!important}.film-n .prva{display:block!important;width:100%;aspect-ratio:auto}
+  .slike-n{height:auto;min-height:0;margin:0;border-radius:0;background:none;break-inside:avoid}.nek-naslov{display:block}.nek-naslov>*+*{margin-top:.15cm}
+  .film-n{display:block;height:auto;overflow:visible}.film-n button{display:none!important}.film-n .prva{display:block!important;width:100%;height:auto;aspect-ratio:auto}
   .film-n img{height:8.5cm;object-fit:cover;transform:none!important}
   .za-papir{display:grid!important;grid-template-columns:repeat(4,1fr);gap:.2cm;margin-top:.2cm}.za-papir img{width:100%;aspect-ratio:3/2;object-fit:cover}
   /* Prva strana: naslov, cijena i kontakt, pa slike. Na dnu adresa sajta i broj agencije. */
@@ -134,7 +139,7 @@
   .papir-dno{display:block;order:7;margin-top:.5cm;padding-top:.2cm;border-top:1px solid #999;font-size:1.2rem}
   .kartica-n{background:none;border:1px solid #999;padding:.4cm}.kartica-n .dugme{min-height:0;padding:0;background:none;color:var(--noc);justify-content:flex-start;font-size:1.5rem}.kartica-n .obris{display:none}
   .cijena-tel{display:none!important}.kartica-n .cijena-n,.kartica-n .po-m{display:block!important}
-  .opis-n p{font-size:1.25rem;max-width:none}.detalji-n,.karakteristike,.kljucno{break-inside:avoid}
-  .kljucno ul{grid-template-columns:repeat(4,1fr)}.detalji-n dl{grid-template-columns:repeat(3,1fr)}.karakteristike>div{grid-template-columns:repeat(3,1fr)}
+  .opis-n p{font-size:1.25rem;max-width:none;text-wrap:wrap}.detalji-n,.karakteristike,.kljucno{break-inside:avoid}
+  .kljucno ul{grid-template-columns:repeat(4,1fr)}.detalji-n dl{grid-template-columns:repeat(4,1fr)}.karakteristike ul{grid-template-columns:repeat(4,1fr)}
   a{text-decoration:none}
 }

@@ -1,9 +1,16 @@
 import { useEffect, useRef, useState } from 'react'
-import { cijena, broj, slika, upl, ucitajNekretninu, OSNOVA } from './podaci'
+import { cijena, broj, kratko, slika, upl, ucitajNekretninu, OSNOVA } from './podaci'
 import { AGENTICE } from './firma'
 import { linkNekretnine } from './put'
 import { Str, Znak } from './Brojke'
 import { mirno, spremi } from './pokret'
+import { useSacuvane, sacuvaj } from './sacuvane'
+
+// Srce: sačuva oglas za kasnije. Na kartici je samo znak, na stranici nekretnine piše i riječ.
+export function Srce({ x, rijec }) {
+  const da = useSacuvane().includes(x.id)
+  return <button className={rijec ? 'srce rijec' : 'srce'} type="button" aria-pressed={da} aria-label={rijec ? undefined : `Sačuvajte: ${kratko(x)}`} onClick={() => sacuvaj(x.id)}><Znak z="srce" />{rijec && (da ? 'Sačuvano' : 'Sačuvajte')}</button>
+}
 
 // Fotografije oglasa se listaju na samoj kartici: mišem strelicama, a na dodir prstom (prst). Prva je uz sajt, a ostale
 // stignu tek kad kupac priđe kartici, i to jedna po jedna. Klik na fotografiju otvara nekretninu.
@@ -40,6 +47,7 @@ function Film({ x, zurno, velika, prst, href }) {
         {l.map((s, j) => <span key={s}>{j <= vidjeno && <img src={upl(s)} alt="" draggable="false" />}</span>)}
       </a>
       <span className="ozn">{x.ek && <em className="eks-z">Ekskluzivno</em>}{x.t && <em className="top">Top ponuda</em>}{x.z && <em className="sni">Sniženo</em>}</span>
+      <Srce x={x} />
       {n > 1 && <>
         <span className="brs"><Znak z="foto" /><span className="skriven">Fotografija: </span>{i ? `${i + 1} od ${n}` : n}</span>
         <button className="lis l" type="button" tabIndex={-1} aria-label="Prethodna fotografija" onClick={() => listaj(-1)}><Str d="l" /></button>
@@ -66,7 +74,7 @@ export function Kartica({ x, zurno = false, velika = false, mala = false, prst =
       <Film x={x} zurno={zurno} velika={velika} prst={prst} href={href} />
       <a className="tij" href={href}>
         <b className="cij">{cijena(x)}</b>
-        <span className="ime">{x.n}</span>
+        <span className="ime">{kratko(x)}</span>
         <Mjere x={x} />
         {!mala && <span className="age">{ag && <><img src={`${OSNOVA}/tim/${ag.slika}-mala.webp`} alt="" width="80" height="80" loading="lazy" />{ag.ime}</>}{x.e && <i>ID {x.e}</i>}</span>}
       </a>
@@ -78,6 +86,6 @@ export function Kartica({ x, zurno = false, velika = false, mala = false, prst =
 export const Uska = ({ x, naslov }) => (
   <a className="uska" href={linkNekretnine(x)} data-foto="">
     <span className="film"><img src={slika(x)} style={x.y ? { objectPosition: `50% ${x.y}%` } : undefined} alt="" width="640" height="427" loading="lazy" /></span>
-    <span className="usk"><b>{naslov || cijena(x)}</b><span className="ime">{x.n}</span><Mjere x={x} /></span>
+    <span className="usk"><b>{naslov || cijena(x)}</b><span className="ime">{kratko(x)}</span><Mjere x={x} /></span>
   </a>
 )

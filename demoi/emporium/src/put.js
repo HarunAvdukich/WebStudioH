@@ -1,13 +1,14 @@
-// Mali usmjerivač bez biblioteke: četiri stranice, History API i dugme Nazad u pregledniku.
+// Mali usmjerivač bez biblioteke: pet stranica, History API i dugme Nazad u pregledniku.
 // Bez uvoza, da ga provjeri i tests/emporium.test.mjs.
 export const OSNOVA = '/demo-emporium'
 
-// /demo-emporium/ (i index.html), /demo-emporium/nekretnine?..., /demo-emporium/o-nama, /demo-emporium/nekretnina/<id>
+// /demo-emporium/ (i index.html), /demo-emporium/nekretnine?..., /demo-emporium/o-nama, /demo-emporium/sacuvane, /demo-emporium/nekretnina/<id>
 export function putanja(p) {
   const t = p.replace(/\/+$/, '').slice(OSNOVA.length)
   if (!p.startsWith(OSNOVA) || t === '' || t === '/index.html') return { s: 'pocetna' }
   if (t === '/nekretnine') return { s: 'ponuda' }
   if (t === '/o-nama') return { s: 'o-nama' }
+  if (t === '/sacuvane') return { s: 'sacuvane' }
   const m = t.match(/^\/nekretnina\/(\d+)$/)
   return m ? { s: 'nekretnina', id: +m[1] } : { s: 'nema' }
 }

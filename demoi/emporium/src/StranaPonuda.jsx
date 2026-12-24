@@ -39,7 +39,7 @@ function Izbor({ id, t, v, na, opcije }) {
 }
 
 // Svi filteri na jednom mjestu. Na računaru stoje lijevo od liste, a na telefonu se otvore preko nje.
-function Filteri({ f, na, k }) {
+function Filteri({ f, na, k, naC, iznosi }) {
   const { stope } = GRANICE[f.a]
   // Dok katalog ne stigne, brojevi su iz pripremi.py (bez ostalih filtera), pa dugmad ne skaču.
   const brojV = useMemo(() => (k ? Object.fromEntries(VRSTE_SVE.map((v) => [v, filtriraj(k, { ...f, v }).length])) : Object.fromEntries(VRSTE_SVE.map((v) => [v, poc.broj[`${f.a}-${v}`] || 0]))), [k, f])
@@ -58,8 +58,11 @@ function Filteri({ f, na, k }) {
           ))}
         </div>
       </fieldset>
-      {/* Najviša cijena je samo gore, iznad liste. */}
-      <Izbor id="f-od" t={`Cijena od${f.a === 'najam' ? ', mjesečno' : ''}`} v={f.od} na={(v) => na({ od: +v, c: f.c && +v >= f.c ? null : f.c })} opcije={cijene} />
+      {/* Najviša cijena je iznad liste. Na telefonu filteri prekriju listu, pa je tamo i ovdje. */}
+      <div className="cijene-f">
+        <Izbor id="f-od" t={`Cijena od${f.a === 'najam' ? ', mjesečno' : ''}`} v={f.od} na={(v) => na({ od: +v, c: f.c && +v >= f.c ? null : f.c })} opcije={cijene} />
+        <Izbor id="f-do-t" t="Cijena do" v={f.c || 0} na={(v) => naC(+v || null)} opcije={[[0, 'Bez granice'], ...iznosi.map((c) => [c, km(c)])]} />
+      </div>
       <fieldset className="dvoje-p">
         <legend>Kvadratura</legend>
         <Izbor id="f-m" t="od" v={f.m} na={(v) => na({ m: +v, md: f.md && +v >= f.md ? 0 : f.md })} opcije={kv(false)} />
@@ -170,7 +173,7 @@ export default function StranaPonuda({ search }) {
       <div className="ponuda-tijelo">
         <aside className={`panel${panel ? ' otvoren' : ''}`} aria-label="Filteri" role={panel ? 'dialog' : undefined} aria-modal={panel || undefined}>
           <div className="panel-vrh"><h2 tabIndex={-1} ref={naslovP}>Filteri</h2><button type="button" className="zatvori" onClick={() => setPanel(false)}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" /></svg>Zatvori</button></div>
-          <Filteri f={f} na={na} k={k} />
+          <Filteri f={f} na={na} k={k} naC={naC} iznosi={iznosi} />
           <div className="panel-dno">
             {ozn.length > 0 && <button type="button" className="ponisti" onClick={ponisti}>Poništi sve</button>}
             <button type="button" className="dugme pun pokazi" onClick={() => setPanel(false)}>{rez ? (uk ? `Pokaži ${broj(uk)} ${uk % 10 === 1 && uk % 100 !== 11 ? VRSTE[f.v][4] : rijec(uk, f.v)}` : 'Nema takve nekretnine') : 'Pokaži'}</button>

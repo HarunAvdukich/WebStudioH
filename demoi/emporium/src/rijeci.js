@@ -21,7 +21,7 @@ export const sobe = (n) => `${n}\u00a0${mn(n, 'spavaća\u00a0soba', 'spavaće\u0
 
 // Ime za prvi ekran: bez uzvika, oznaka spratnosti (Pr+1S) i kvadrature koja već piše ispod.
 export function kratko(x) {
-  let t = x.n.replace(/!/g, '').replace(/^Š naselje, R/, 'Š naselje, r')
+  let t = x.n.replace(/^(NOVA PONUDA|ZA INVESTITORE)[!:,]?\s*/, '').replace(/!(?=\s+\S)/g, ',').replace(/!/g, '').replace(/^Š naselje, R/, 'Š naselje, r')
     .replace(/\s*(spratnosti\s+)?\b(Sut|Pod|Po|Pr|P)(\+[\dA-Za-z]+)+/g, '')
   if (x.m) t = t.replace(new RegExp(`,?\\s+((ukupne|površine|površina|od|cca)\\s+)*${`(${x.m}|${broj(x.m)})`.replace(/\./g, '\\.')}(,\\d+)?\\u00a0m²(?! i )`), (c, _, __, ___, ____, i, cijelo) => (/\spo$/.test(cijelo.slice(0, i)) ? c : ''))
   return t.split(/, (?=odli|idea|sa urednim|parcela )/)[0].replace(/\s+,/g, ',').replace(/\s+/g, (r) => (r.includes('\u00a0') ? '\u00a0' : ' ')).replace(/[\s,]+$/, '').trim()
