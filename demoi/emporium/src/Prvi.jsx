@@ -1,102 +1,143 @@
-import { useEffect, useRef, useState } from 'react'
-import { poc, OSNOVA, cijena, velika, srcsetIzlog, kratko } from './podaci'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { poc, OSNOVA, VRSTE, cijena, broj, slika, uPonudi, uUrl, POCETNI_FILTER, zaZid } from './podaci'
 import { TEL, TEL_T } from './firma'
 import { linkNekretnine, doma } from './put'
-import { Str } from './Brojke'
+import { Str, Znak } from './Brojke'
 import { Pretraga } from './Pretraga'
+import { mirno, njihaj } from './ulaz'
 
-// Ponuda i O nama su posebne stranice; ostalo su dijelovi početne, a Kontakt je podnožje na svakoj stranici.
-const LINKOVI = [[`${OSNOVA}/nekretnine`, 'Ponuda', 'ponuda'], [`${OSNOVA}/o-nama`, 'O nama', 'o-nama'], [doma('#prodajete'), 'Prodajete?'], [doma('#agentice'), 'Agentice'], [doma('#pitanja'), 'Pitanja'], ['#kontakt', 'Kontakt']]
+export const BLOG = 'https://emporium-nekretnine.com/blog/'
+const IMA_EKS = poc.ekskluzivno.length > 0
+export const spisak = (a) => ['sve', ...Object.keys(VRSTE).filter((v) => v !== 'sve')].filter((v) => uPonudi(a, v))
+  .map((v) => [`${OSNOVA}/nekretnine${uUrl({ ...POCETNI_FILTER, a, v })}`, v === 'sve' ? `Sve za ${a === 'prodaja' ? 'prodaju' : 'izdavanje'}` : v === 'poslovni' ? 'Poslovni prostori' : VRSTE[v][0], uPonudi(a, v)])
+const PADOVI = [['Prodaja', spisak('prodaja')], ['Izdavanje', spisak('najam')]]
+const LINKOVI = [IMA_EKS && [doma('#ekskluzivno'), 'Ekskluzivno'], [`${OSNOVA}/o-nama`, 'O nama', 'o-nama'], [BLOG, 'Blog'], ['#kontakt', 'Kontakt']].filter(Boolean)
+export const van = (h) => (h.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {})
+const Veza = ([h, t, s], strana) => <a key={h} href={h} {...van(h)} aria-current={s && s === strana ? 'page' : undefined}>{t}</a>
 
-// Na početnoj zaglavlje leži na fotografiji, a kad je kupac prođe, dobije bijelu podlogu (bez animacije).
-// Na telefonu i tabletu meni je ikonica sa tri crte.
+// Meni kao na njihovom sajtu: Prodaja i Izdavanje otvaraju vrste sa brojem oglasa. Sve su <details>, pa rade i bez JavaScripta.
+// Na početnoj zaglavlje leži na slici sobe, a kad se krene niz stranicu dobije tamnu podlogu. Na ostalim stranicama je tamno odmah.
 export function Zaglavlje({ strana }) {
-  const m = useRef(null)
-  const [preko, setPreko] = useState(true)
+  const z = useRef(null)
+  const [vrh, setVrh] = useState(true)
+  const [meni, setMeni] = useState(false)
+  const pocetna = strana === 'pocetna'
   useEffect(() => {
-    const e = strana === 'pocetna' && document.getElementById('izlog')
-    if (!e) return
-    const io = new IntersectionObserver(([z]) => setPreko(z.isIntersecting), { rootMargin: '-76px 0px 0px' })
-    io.observe(e)
-    return () => io.disconnect()
-  }, [strana])
-  const linkovi = LINKOVI.map(([h, t, s]) => <a key={h} href={h} aria-current={s && s === strana ? 'page' : undefined} onClick={() => { if (m.current) m.current.open = false }}>{t}</a>)
+    const t = () => setVrh(scrollY < 60)
+    t(); addEventListener('scroll', t, { passive: true })
+    return () => removeEventListener('scroll', t)
+  }, [])
+  // Klik na stavku, klik sa strane i Escape zatvaraju otvoreno.
+  useEffect(() => {
+    const zatvori = (osim) => z.current.querySelectorAll('details[open]').forEach((d) => { if (d !== osim) d.open = false })
+    const klik = (e) => zatvori(e.target.closest('a') ? null : e.target.closest('.zaglavlje details'))
+    const esc = (e) => { if (e.key !== 'Escape') return; const d = z.current.querySelector('details[open]'); if (d) { d.open = false; d.firstElementChild.focus() } }
+    document.addEventListener('click', klik); document.addEventListener('keydown', esc)
+    return () => { document.removeEventListener('click', klik); document.removeEventListener('keydown', esc) }
+  }, [])
   return (
-    <header className={`zaglavlje${strana === 'pocetna' && preko ? ' preko' : ''}`}>
-      <a className="logo" href={doma()} aria-label="Emporium Nekretnine, početna"><img className="l-taman" src={`${OSNOVA}/logo-taman.svg`} alt="" width="400" height="207" /><img className="l-svijetao" src={`${OSNOVA}/logo-svijetao.svg`} alt="" width="400" height="207" /></a>
-      <nav aria-label="Glavni meni">{linkovi}</nav>
-      <a className="zovi" href={`tel:${TEL}`}>{TEL_T}</a>
-      <details className="meni" ref={m}>
-        <summary aria-label="Meni"><svg viewBox="0 0 24 24" aria-hidden="true"><path className="crte" d="M4 7h16M4 12h16M4 17h16" /><path className="iks" d="M5.5 5.5l13 13M18.5 5.5l-13 13" /></svg></summary>
-        <nav aria-label="Meni">{linkovi}</nav>
+    <header ref={z} className={`zaglavlje${pocetna ? ' na-slici' : ''}${pocetna && vrh && !meni ? '' : ' puno'}`}>
+      <a className="logo" href={doma()} aria-label="Emporium Nekretnine, početna"><img src={`${OSNOVA}/logo-svijetao.svg`} alt="" width="400" height="207" /></a>
+      <nav aria-label="Glavni meni">
+        {PADOVI.map(([n, l]) => <details key={n} className="pad" name="meni"><summary>{n}<Str d="dolje" /></summary><div className="lista">{l.map(([h, t, b]) => <a key={h} href={h}>{t}<span>{b}</span></a>)}</div></details>)}
+        {LINKOVI.map((l) => Veza(l, strana))}
+      </nav>
+      <a className="dugme lim" href={`tel:${TEL}`} aria-label={`Nazovite ${TEL_T}`}><Znak z="tel" /><span>{TEL_T}</span></a>
+      <details className="meni" onToggle={(e) => setMeni(e.currentTarget.open)}>
+        <summary>Meni<svg viewBox="0 0 24 24" aria-hidden="true"><path className="crte" d="M4 7h16M4 12h16M4 17h16" /><path className="iks" d="M6 6l12 12M18 6L6 18" /></svg></summary>
+        <nav aria-label="Meni">
+          {PADOVI.map(([n, [[h, , b]]]) => <a key={n} href={h}>{n}<span>{b}</span></a>)}
+          {LINKOVI.slice(0, IMA_EKS ? 1 : 0).map((l) => Veza(l, strana))}
+          <a href={doma('#prodajete')}>Prodajete?</a>
+          {LINKOVI.slice(IMA_EKS ? 1 : 0).map((l) => Veza(l, strana))}
+        </nav>
       </details>
     </header>
   )
 }
 
-const TRAJE = 4500
-const IZLOG = poc.izlog
+const TRAJE = 4200, OKVIRI = [0, 1, 2, 3, 4], RED = [0, 3, 2, 1, 4]
+const useRaspored = typeof window === 'undefined' ? useEffect : useLayoutEffect
 
-// Koja je slika na redu. Prva je u HTML-u; sljedeća se učita tek kad je stranica gotova, uvijek jedna unaprijed.
-// Smjena stoji na pauzi, dok je kartica skrivena, dok izlog nije na ekranu i dok kupac čita natpis ili koristi pretragu (stoj).
-// Uz smanjene pokrete ili štednju podataka ostaje prva slika.
-function useIzlog(stoj) {
-  const [s, setS] = useState({ i: 0, bila: -1, ima: 1 })
-  const [moze, setMoze] = useState(false)
-  const [pauza, setPauza] = useState(false)
-  const [vidi, setVidi] = useState(true)
-  const okvir = useRef(null), slike = useRef([])
+// Pet okvira na zidu. Pokazuju ono što pretraga trenutno nalazi: promjena izbora zamijeni sve, a inače se svake 4 sekunde
+// zamijeni jedan. Stoji na pauzi, dok je kartica ili zid van pogleda i dok kupac gleda okvir ili koristi pretragu (stoj).
+function useZid(k, t, stoj) {
+  const [zid, setZid] = useState(() => poc.zid.map((x) => ({ s: x, n: x })))
+  const lista = useMemo(() => (k ? zaZid(k, t) : poc.zid), [k, t])
+  const sljedeci = useRef(5), mjesto = useRef(0), prvi = useRef(true), elementi = useRef([]), prije = useRef(zid)
   useEffect(() => {
-    const q = matchMedia('(prefers-reduced-motion: reduce)')
-    const t = () => setMoze(document.readyState === 'complete' && !q.matches && !navigator.connection?.saveData)
-    const poslije = () => setTimeout(t, 400)
-    if (document.readyState === 'complete') poslije(); else addEventListener('load', poslije, { once: true })
-    q.addEventListener('change', t)
-    return () => { removeEventListener('load', poslije); q.removeEventListener('change', t) }
-  }, [])
+    if (prvi.current) { prvi.current = false; return }
+    sljedeci.current = 5
+    setZid((z) => OKVIRI.map((i) => ({ s: z[i].n || z[i].s, n: lista[i] || null })))
+  }, [lista])
   useEffect(() => {
-    let naEkranu = true
-    const t = () => setVidi(naEkranu && !document.hidden)
-    const io = new IntersectionObserver(([z]) => { naEkranu = z.isIntersecting; t() }, { threshold: 0.25 })
-    io.observe(okvir.current); document.addEventListener('visibilitychange', t)
-    return () => { io.disconnect(); document.removeEventListener('visibilitychange', t) }
-  }, [])
-  useEffect(() => {
-    if (!moze) return
-    setS((a) => (a.ima > a.i + 1 ? a : { ...a, ima: Math.min(IZLOG.length, a.i + 2) }))
-    if (pauza || !vidi || stoj) return
-    let gotovo = false
+    if (!k || stoj || lista.length < 6 || mirno()) return
+    let ziv = true
     const h = setTimeout(async () => {
-      const n = (s.i + 1) % IZLOG.length
-      try { await slike.current[n].decode() } catch { return }
-      if (!gotovo) setS((a) => ({ ...a, i: n, bila: a.i }))
+      const na = new Set(zid.map((o) => o.n?.id))
+      let x, q = 0
+      do x = lista[sljedeci.current++ % lista.length]; while (na.has(x.id) && ++q < lista.length)
+      const im = new Image()
+      im.src = slika(x)
+      try { await im.decode() } catch { return ziv && setZid((z) => [...z]) }
+      const m = RED[mjesto.current++ % 5]
+      if (ziv) setZid((z) => z.map((o, i) => (i === m ? { s: o.n, n: x } : o)))
     }, TRAJE)
-    return () => { gotovo = true; clearTimeout(h) }
-  }, [moze, pauza, vidi, stoj, s.i])
-  return { ...s, moze, pauza, setPauza, okvir, slike }
+    return () => { ziv = false; clearTimeout(h) }
+  }, [zid, k, stoj, lista])
+  useRaspored(() => {
+    zid.forEach((o, i) => { if (o.n && prije.current[i].n?.id !== o.n.id) njihaj(elementi.current[i], i * 70) })
+    prije.current = zid
+  }, [zid])
+  return [zid, elementi]
 }
 
-export function Izlog({ k, treba, t, na }) {
-  const [radi, setRadi] = useState(false)      // kupac koristi pretragu
-  const [vise, setVise] = useState(false)
-  const [cita, setCita] = useState(false)      // miš ili fokus je na natpisu, pa slika ne smije pobjeći
-  const { i, bila, ima, moze, pauza, setPauza, okvir, slike } = useIzlog(radi || vise || cita)
-  const x = IZLOG[i]
+function useVidi(e) {
+  const [vidi, setVidi] = useState(true)
+  useEffect(() => {
+    let na = true
+    const t = () => setVidi(na && !document.hidden), io = new IntersectionObserver(([z]) => { na = z.isIntersecting; t() }, { threshold: 0.2 })
+    io.observe(e.current); document.addEventListener('visibilitychange', t)
+    return () => { io.disconnect(); document.removeEventListener('visibilitychange', t) }
+  }, [e])
+  return vidi
+}
+
+export function Prvi({ k, treba, t, na }) {
+  const okvir = useRef(null)
+  const [pauza, setPauza] = useState(false)
+  const [mis, setMis] = useState(false)       // miš je na slikama
+  const [fokus, setFokus] = useState(false)   // kupac koristi pretragu ili ide tastaturom
+  const [svjetlo, setSvjetlo] = useState(true)
+  const [mrak, setMrak] = useState(false)     // slika ugašene sobe je stigla (traži se tek na prvi klik na lampu)
+  const vidi = useVidi(okvir)
+  const [zid, elementi] = useZid(k, t, pauza || mis || fokus || !vidi)
   return (
-    <section className={`izlog${vise ? ' otvoren' : ''}`} id="izlog" aria-labelledby="izlog-n" ref={okvir}>
-      <div className="izlog-foto">
-        {IZLOG.slice(0, ima).map((q, j) => <img key={q.id} ref={(e) => { slike.current[j] = e }} className={j === i ? 'sad' : j === bila ? 'bila' : ''} src={velika(q)} srcSet={srcsetIzlog(q)} sizes="(max-width:699.98px) 400px, (max-width:999.98px) max(100vw,75vh), 100vw" style={{ '--y': `${q.y}%` }} alt={j === i ? q.n : ''} width="1200" height="800" loading={j ? undefined : 'lazy'} fetchpriority={j ? 'low' : 'high'} />)}
+    <section className="prvi" id="pocetak" aria-labelledby="prvi-n" ref={okvir} onFocus={() => setFokus(true)} onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setFokus(false) }}>
+      <div className="soba" aria-hidden="true">
+        <picture><source media="(max-width:760.98px)" srcSet={`${OSNOVA}/soba/soba-m.webp`} /><img className="svijetla" src={`${OSNOVA}/soba/soba-1400.webp`} srcSet={`${OSNOVA}/soba/soba-1400.webp 1400w, ${OSNOVA}/soba/soba.webp 2000w`} sizes="100vw" alt="" loading="lazy" fetchpriority="high" /></picture>
+        {(mrak || !svjetlo) && <picture><source media="(max-width:760.98px)" srcSet={`${OSNOVA}/soba/mrak-m.webp`} /><img className={`mrak${mrak && !svjetlo ? ' da' : ''}`} src={`${OSNOVA}/soba/mrak.webp`} alt="" onLoad={() => setMrak(true)} /></picture>}
       </div>
-      <div className="izlog-t">
-        <div className="izlog-n">
-          <h1 id="izlog-n">Šta tražite u Brčkom?</h1>
-          <p>Emporium je brčanska agencija za nekretnine od 2016: prodaja, najam i papiri na jednom mjestu.</p>
-        </div>
-        <p className="natpis">
-          <a href={linkNekretnine(x)} onPointerEnter={(e) => e.pointerType === 'mouse' && setCita(true)} onPointerLeave={() => setCita(false)} onFocus={() => setCita(true)} onBlur={() => setCita(false)}><span>{kratko(x)}</span> <b>{cijena(x)}</b><Str d="s" /></a>
-          {moze && <button type="button" aria-label={pauza ? 'Nastavi smjenu slika' : 'Zaustavi smjenu slika'} onClick={() => setPauza(!pauza)}><svg viewBox="0 0 24 24" aria-hidden="true"><path d={pauza ? 'M8 5l11 7-11 7z' : 'M8 5v14M16 5v14'} /></svg></button>}
-        </p>
-        <Pretraga k={k} treba={treba} t={t} na={na} vise={vise} setVise={setVise} setRadi={setRadi} />
+      <button className="lampe" type="button" aria-label={svjetlo ? 'Ugasite svjetlo' : 'Upalite svjetlo'} onClick={() => setSvjetlo(!svjetlo)} />
+      <div className="zid" onPointerEnter={(e) => e.pointerType === 'mouse' && setMis(true)} onPointerLeave={() => setMis(false)}>
+        {zid.map((o, i) => {
+          const x = o.n || o.s
+          return (
+            <a key={i} ref={(e) => { elementi.current[i] = e }} className={`okv o${i}${o.n ? '' : ' nema'}`} href={linkNekretnine(x)} aria-label={`${x.n}, ${cijena(x)}`} tabIndex={o.n ? undefined : -1}>
+              <span className="plt">
+                {o.s && o.s.id !== x.id && <img src={slika(o.s)} alt="" width="640" height="427" />}
+                <img key={x.id} data-nova="1" src={slika(x)} alt="" width="640" height="427" loading="lazy" />
+              </span>
+              <b>{x.c ? <>{broj(x.c)}<i> KM</i></> : 'Na upit'}</b>
+            </a>
+          )
+        })}
+      </div>
+      <button className="pauza" type="button" aria-label={pauza ? 'Pustite slike' : 'Zaustavite slike'} onClick={() => setPauza(!pauza)}><svg viewBox="0 0 24 24" aria-hidden="true"><path d={pauza ? 'M7 4l13 8-13 8z' : 'M6 4h4v16H6zM14 4h4v16h-4z'} /></svg></button>
+      <div className="prvi-u">
+        <h1 id="prvi-n">Kupujete ili prodajete nekretnine?</h1>
+        <p>Pretražite nekretnine u Brčko distriktu i regiji i pronađite idealnu nekretninu za sebe.</p>
+        <Pretraga k={k} treba={treba} t={t} na={na} />
       </div>
     </section>
   )

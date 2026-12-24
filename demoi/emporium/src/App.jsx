@@ -1,10 +1,13 @@
 import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
 import { ucitajKatalog, filtriraj, izaberi, uPonudi, POCETNI_FILTER, poc } from './podaci'
 import { OSNOVA, putanja, pratiPut, klikVeze, kako, idi } from './put'
-import { Izlog, Zaglavlje } from './Prvi'
-import { Izdvojeno } from './Izdvojeno'
+import { Prvi, Zaglavlje } from './Prvi'
+import { Posljednje } from './Posljednje'
+import { Ekskluzivno } from './Ekskluzivno'
+import { Znakovi } from './Brojke'
 import { Budzet } from './Budzet'
 import { Prodajete, Agentice, Recenzije, Pitanja, Podnozje } from './Sekcije'
+import { ozivljavanje } from './ulaz'
 
 // Ponuda, stranica nekretnine i O nama se učitavaju tek kad zatrebaju, da početna ostane lagana.
 const StranaPonuda = lazy(() => import('./StranaPonuda'))
@@ -48,8 +51,9 @@ function Pocetna() {
   }, [treba])
   return (
     <>
-      <Izlog k={k} treba={treba} t={t} na={naPretragu} />
-      <Izdvojeno />
+      <Prvi k={k} treba={treba} t={t} na={naPretragu} />
+      <Posljednje k={k} treba={treba} />
+      <Ekskluzivno />
       <Budzet f={f} na={naBudzet} rez={rez} k={k} />
       <Prodajete />
       <Agentice />
@@ -80,6 +84,7 @@ export function App() {
   const i = a.indexOf('?'), p = putanja(i < 0 ? a : a.slice(0, i)), search = i < 0 ? '' : a.slice(i)
 
   useEffect(() => {
+    ozivljavanje(false)
     history.scrollRestoration = 'manual'
     document.documentElement.classList.remove('ruta')   // duboki link je skriven dok se ne nacrta
     if (location.hash && kako() === 'prvi') document.getElementById(location.hash.slice(1))?.scrollIntoView()
@@ -99,6 +104,7 @@ export function App() {
 
   return (
     <>
+      <Znakovi />
       <a className="preskoci" href="#sadrzaj">Preskoči na sadržaj</a>
       <Zaglavlje strana={p.s} />
       <main id="sadrzaj">

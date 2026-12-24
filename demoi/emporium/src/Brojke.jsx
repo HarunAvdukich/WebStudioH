@@ -1,26 +1,31 @@
-// Cijena na brojčaniku: svaka cifra se okrene na novu. Čitač ekrana dobija običan broj.
-const CIFRE = ['\u00a0', 0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
-// Širina svake cifre u serifnom pismu (em): bez toga bi "147" imalo rupu iza jedinice.
-const SIRINA = [.46, .25, .4, .37, .39, .38, .4, .36, .43, .4]
-export function Brojke({ n, mjesta = 6, cls = '' }) {
+// Cijena na brojčaniku: svaka cifra se okrene na novu. Čitač ekrana dobija običan broj pored ovoga.
+// Traka cifara je jedan komad teksta (prazno, pa 0 do 9 jedno ispod drugog), da HTML ostane mali.
+const TRAKA = '\u00a0\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9'
+export function Brojke({ n, mjesta = 6 }) {
   const c = String(Math.round(n)).padStart(mjesta, ' ')
   return (
-    <span className={`brojke ${cls}`} aria-hidden="true">
+    <span className="brojke" aria-hidden="true">
       {[...c].map((z, i) => {
-        const prazna = z === ' ', tacka = i > 0 && (c.length - i) % 3 === 0
+        const p = z === ' '
         return [
-          tacka && <span key={`t${i}`} className={`tacka${c[i - 1] === ' ' ? ' prazna' : ''}`}>.</span>,
-          <span key={i} className={`cif${prazna ? ' prazna' : ''}`} style={prazna ? undefined : { '--w': SIRINA[z] }}><i style={{ '--d': prazna ? 0 : +z + 1, '--i': i }}>{CIFRE.map((q) => <b key={q}>{q}</b>)}</i></span>,
+          i > 0 && (c.length - i) % 3 === 0 && <span key={`t${i}`} className={c[i - 1] === ' ' ? 'tacka nema' : 'tacka'}>.</span>,
+          <span key={i} className={p ? 'cif nema' : 'cif'}><i style={{ '--d': p ? 0 : +z + 1 }}>{TRAKA}</i></span>,
         ]
       })}
     </span>
   )
 }
 
-export const STR = { l: 'M15 5l-7 7 7 7', d: 'M9 5l7 7-7 7', s: 'M4 12h15M13 6l6 6-6 6' }
+const STR = { l: 'M15 5l-7 7 7 7', d: 'M9 5l7 7-7 7', s: 'M4 12h15M13 6l6 6-6 6', dolje: 'M5 9l7 7 7-7' }
 export const Str = ({ d }) => <svg viewBox="0 0 24 24" aria-hidden="true"><path d={STR[d]} /></svg>
 
-// Jeftinije (p = -1) i Skuplje (p = 1): tanka dugmad sa iznosom sljedećeg koraka, ista u budžetu i u ponudi.
-export const Korak = ({ p, m, ...o }) => (
-  <button type="button" className={`korak${p > 0 ? ' desno' : ''}`} {...o}><Str d={p < 0 ? 'l' : 'd'} /><span><b>{p < 0 ? 'Jeftinije' : 'Skuplje'}</b><small>{m}</small></span></button>
-)
+// Znakovi koji se ponavljaju na svakoj kartici su jednom u stranici (symbol), a kartice ih samo pozovu.
+const ZNAK = {
+  krevet: 'M3 19v-7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v7M3 16h18M6 10V7a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v3',
+  kada: 'M3 12h18v2a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5zM6 12V6a2 2 0 0 1 4 0M7 19l-1 2M17 19l1 2',
+  kv: 'M4 4h16v16H4zM8 4v3M12 4v4M16 4v3M4 8h3M4 12h4M4 16h3',
+  foto: 'M4 8h3l2-3h6l2 3h3v11H4zM12 9.6a3.4 3.4 0 1 1 0 6.8 3.4 3.4 0 0 1 0-6.8z',
+  tel: 'M6 3h3l2 5-2.4 1.6a11 11 0 0 0 5.8 5.8L16 13l5 2v3a3 3 0 0 1-3 3A15 15 0 0 1 3 6a3 3 0 0 1 3-3z',
+}
+export const Znakovi = () => <svg width="0" height="0" style={{ position: 'absolute' }} aria-hidden="true">{Object.entries(ZNAK).map(([k, d]) => <symbol key={k} id={`z-${k}`} viewBox="0 0 24 24"><path d={d} /></symbol>)}</svg>
+export const Znak = ({ z }) => <svg aria-hidden="true"><use href={`#z-${z}`} /></svg>

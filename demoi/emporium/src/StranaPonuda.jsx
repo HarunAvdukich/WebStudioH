@@ -25,6 +25,7 @@ function oznake(f) {
   if (f.q) l.push(['q', `„${f.q}“`])
   if (f.e) l.push(['e', `ID ${f.e}`])
   if (f.g) l.push(['g', `vodi ${f.g}`])
+  if (f.ek) l.push(['ek', 'ekskluzivno'])
   return l
 }
 
@@ -41,10 +42,13 @@ function Filteri({ f, na, k }) {
   const { stope } = GRANICE[f.a]
   // Dok katalog ne stigne, brojevi su iz pripremi.py (bez ostalih filtera), pa dugmad ne skaču.
   const brojV = useMemo(() => (k ? Object.fromEntries(VRSTE_SVE.map((v) => [v, filtriraj(k, { ...f, v }).length])) : Object.fromEntries(VRSTE_SVE.map((v) => [v, poc.broj[`${f.a}-${v}`] || 0]))), [k, f])
+  // Prekidač stoji samo kad agencija u toj ponudi ima bar jednu označenu.
+  const ek = useMemo(() => (k ? filtriraj(k, { ...POCETNI_FILTER, a: f.a, ek: 1 }).length : 0), [k, f.a])
   const cijene = [[0, 'Svejedno'], ...stope.map((c) => [c, km(c)])]
   const kv = (gore) => [[0, gore ? 'Bez granice' : 'Svejedno'], ...KVADRATI.map((m) => [m, `${broj(m)} m²`])]
   return (
     <div className="filteri-p">
+      {(ek > 0 || f.ek > 0) && <label className="samo-ek"><input type="checkbox" checked={!!f.ek} onChange={(e) => na({ ek: e.target.checked ? 1 : 0 })} />Samo ekskluzivne<span>{ek}</span></label>}
       <fieldset>
         <legend>Vrsta</legend>
         <div className="cipovi">
@@ -144,7 +148,7 @@ export default function StranaPonuda({ search }) {
   return (
     <div className="strana-ponuda">
       <div className="ponuda-glava">
-        <div className="dvoje" role="group" aria-label="Kupovina ili najam">
+        <div className={`jez${f.a === 'najam' ? ' drugi' : ''}`} role="group" aria-label="Kupovina ili najam"><i aria-hidden="true" />
           {[['prodaja', 'Kupovina'], ['najam', 'Najam']].map(([a, t]) => <button key={a} type="button" aria-pressed={f.a === a} onClick={() => a !== f.a && na({ a })}>{t}</button>)}
         </div>
         <div className="broj-rez" aria-live="polite">
@@ -179,7 +183,7 @@ export default function StranaPonuda({ search }) {
           {aktivni('na-telefonu')}
           {greska && <p className="prazno">Ponuda se nije učitala. Provjerite internet i osvježite stranicu.</p>}
           {!rez && !greska && <div className="mreza cekam" aria-hidden="true">{[...Array(6)].map((_, i) => <span key={i} className="kartica"><span className="slika" /></span>)}</div>}
-          {rez && uk > 0 && <div className="mreza">{pokazano.map((x, i) => <Kartica key={x.id} x={x} zurno={i < 3} />)}</div>}
+          {rez && uk > 0 && <div className="mreza">{pokazano.map((x, i) => <Kartica key={x.id} x={x} k={i} zurno={i < 3} />)}</div>}
           {rez && uk === 0 && (
             <div className="prazno"><p>Trenutno nema takve nekretnine. Pišite nam šta tražite.</p>
               <div><a className="dugme pun" href={wa(tr)} target="_blank" rel="noopener">Pišite na WhatsApp</a>{ozn.length > 0 && <button type="button" className="ponisti" onClick={ponisti}>Poništi filtere</button>}</div></div>
