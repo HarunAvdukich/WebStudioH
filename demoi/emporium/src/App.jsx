@@ -17,6 +17,7 @@ const ucitajStranu = () => import('./StranaNekretnina').then((m) => { Nekretnina
 const LijenaNekretnina = lazy(ucitajStranu)
 naPripremu((id) => Promise.all([ucitajStranu(), ucitajKatalog(), ucitajNekretninu(id)]))
 const StranaONama = lazy(() => import('./StranaONama'))
+const StranaSacuvane = lazy(() => import('./StranaSacuvane'))
 const NASLOV = 'Nekretnine Brčko: stanovi, kuće i zemljišta | Emporium'
 const adresa = () => location.pathname + location.search
 const useRaspored = typeof window === 'undefined' ? useEffect : useLayoutEffect
@@ -69,7 +70,7 @@ function Pocetna() {
 
 const Nema = () => {
   useEffect(() => { document.title = 'Stranica ne postoji | Emporium Nekretnine' }, [])
-  return <section className="nema"><h1>Ova stranica ne postoji</h1><p><a className="dugme pun" href={`${OSNOVA}/nekretnine`}>Pogledajte ponudu</a></p></section>
+  return <section className="nema"><h1>Ova stranica ne postoji</h1><p>Možda je nekretnina prodana ili je adresa pogrešno prepisana.</p><p className="red"><a className="dugme pun" href={`${OSNOVA}/nekretnine`}>Pogledajte ponudu</a><a className="dugme obris" href={`${OSNOVA}/`}>Početna</a></p></section>
 }
 
 // Nazad vraća na isto mjesto. Ponuda se crta tek kad stigne katalog, pa se pokušava dok stranica ne naraste,
@@ -115,7 +116,7 @@ export function App() {
       <main id="sadrzaj">
         {p.s === 'pocetna' ? <Pocetna /> : (
           <Suspense fallback={<div className="cekaj" />}>
-            {p.s === 'ponuda' ? <StranaPonuda search={search} /> : p.s === 'nekretnina' ? <Strana key={p.id} id={p.id} /> : p.s === 'o-nama' ? <StranaONama /> : <Nema />}
+            {p.s === 'ponuda' ? <StranaPonuda search={search} /> : p.s === 'nekretnina' ? <Strana key={p.id} id={p.id} /> : p.s === 'o-nama' ? <StranaONama /> : p.s === 'sacuvane' ? <StranaSacuvane /> : <Nema />}
           </Suspense>
         )}
       </main>

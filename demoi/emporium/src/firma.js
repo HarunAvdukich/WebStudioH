@@ -38,6 +38,15 @@ export const PITANJA = [
 
 // Radno vrijeme: pon do pet 09 do 17, sub 09 do 14. Vraća stanje u ovom trenutku u Brčkom.
 const RADNO = { 1: [9, 17], 2: [9, 17], 3: [9, 17], 4: [9, 17], 5: [9, 17], 6: [9, 14] }
+// Dani kad agencija radi, od sutra: za prijedlog termina obilaska. Subotom rade do 14 h, pa poslijepodneva nema.
+export function termini(sad = new Date(), koliko = 6) {
+  const [g, m, d] = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Sarajevo', year: 'numeric', month: '2-digit', day: '2-digit' }).format(sad).split('-').map(Number), l = []
+  for (let i = 1; l.length < koliko; i++) {
+    const t = new Date(Date.UTC(g, m - 1, d + i)), n = t.getUTCDay()
+    if (RADNO[n]) l.push({ kratko: DANI[n].slice(2, 5), dan: DANI[n], datum: `${t.getUTCDate()}. ${t.getUTCMonth() + 1}.`, popodne: RADNO[n][1] > 14 })
+  }
+  return l
+}
 const DANI = ['u nedjelju', 'u ponedjeljak', 'u utorak', 'u srijedu', 'u četvrtak', 'u petak', 'u subotu']
 export function radi(sad = new Date()) {
   const d = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Sarajevo', weekday: 'short', hour: '2-digit', minute: '2-digit', hour12: false }).formatToParts(sad).map((x) => [x.type, x.value]))

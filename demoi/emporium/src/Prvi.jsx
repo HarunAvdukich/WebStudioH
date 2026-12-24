@@ -5,6 +5,7 @@ import { linkNekretnine, doma } from './put'
 import { Str, Znak } from './Brojke'
 import { Pretraga } from './Pretraga'
 import { mirno } from './pokret'
+import { useSacuvane } from './sacuvane'
 
 export const BLOG = 'https://emporium-nekretnine.com/blog/'
 const IMA_EKS = poc.ekskluzivno.length > 0
@@ -21,7 +22,7 @@ export function Zaglavlje({ strana }) {
   const z = useRef(null)
   const [vrh, setVrh] = useState(true)
   const [meni, setMeni] = useState(false)
-  const pocetna = strana === 'pocetna'
+  const pocetna = strana === 'pocetna', sac = useSacuvane().length
   useEffect(() => {
     const t = () => setVrh(scrollY < 60)
     t(); addEventListener('scroll', t, { passive: true })
@@ -42,6 +43,7 @@ export function Zaglavlje({ strana }) {
         {PADOVI.map(([n, l]) => <details key={n} className="pad" name="meni"><summary>{n}<Str d="dolje" /></summary><div className="lista">{l.map(([h, t, b]) => <a key={h} href={h}>{t}<span>{b}</span></a>)}</div></details>)}
         {LINKOVI.map((l) => Veza(l, strana))}
       </nav>
+      <a className={sac ? 'sac ima' : 'sac'} href={`${OSNOVA}/sacuvane`} aria-label={`Sačuvane nekretnine${sac ? `: ${sac}` : ''}`} aria-current={strana === 'sacuvane' ? 'page' : undefined}><Znak z="srce" />{sac > 0 && <b key={sac}>{sac}</b>}</a>
       <a className="dugme lim" href={`tel:${TEL}`} aria-label={`Nazovite ${TEL_T}`}><Znak z="tel" /><span>{TEL_T}</span></a>
       <details className="meni" onToggle={(e) => setMeni(e.currentTarget.open)}>
         <summary>Meni<svg viewBox="0 0 24 24" aria-hidden="true"><path className="crte" d="M4 7h16M4 12h16M4 17h16" /><path className="iks" d="M6 6l12 12M18 6L6 18" /></svg></summary>
@@ -49,6 +51,7 @@ export function Zaglavlje({ strana }) {
           {PADOVI.map(([n, [[h, , b]]]) => <a key={n} href={h}>{n}<span>{b}</span></a>)}
           {LINKOVI.slice(0, IMA_EKS ? 1 : 0).map((l) => Veza(l, strana))}
           <a href={doma('#prodajete')}>Prodajete?</a>
+          <a href={`${OSNOVA}/sacuvane`}>Sačuvane{sac > 0 && <span>{sac}</span>}</a>
           {LINKOVI.slice(IMA_EKS ? 1 : 0).map((l) => Veza(l, strana))}
         </nav>
       </details>

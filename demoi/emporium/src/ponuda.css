@@ -19,6 +19,7 @@
 .filteri-p{display:grid;gap:1.5rem}
 .filteri-p fieldset{border:0;margin:0;padding:0;min-width:0}
 .filteri-p legend,.polje{font-weight:600;padding:0}.filteri-p legend{margin-bottom:.5rem}
+.cijene-f>:last-child{display:none}
 .dvoje-p{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}.dvoje-p .polje{font-weight:450;font-size:1.05rem}
 .polje{display:block}
 .polje select,.polje input{display:block;width:100%;height:3.4rem;margin-top:.3rem;padding:0 .8rem;border:1px solid var(--rubovi);border-radius:var(--kut);background-color:#fff;font-weight:450;font-size:1.12rem}
@@ -26,7 +27,7 @@
 .polje select:focus-visible,.polje input:focus-visible{border-color:var(--ljub);outline-offset:0}
 .cipovi{display:flex;flex-wrap:wrap;gap:.4rem}
 .cipovi button{min-height:3rem;padding:0 .85rem;border-radius:var(--kut);border:1px solid var(--linija);font-weight:500;font-size:1.08rem;display:inline-flex;gap:.45rem;align-items:center;transition:background-color .2s,color .2s,transform .16s var(--out)}
-.cipovi button span{font-weight:450;font-size:.92em;min-width:1.7em}.cipovi button:active{transform:scale(.97)}
+.cipovi button span{font-weight:450;font-size:.92em}.cipovi button:active{transform:scale(.97)}
 .cipovi button[aria-pressed=true]{background:var(--ljub);border-color:var(--ljub);color:#fff}
 @media (hover:hover){.cipovi button:not([aria-pressed=true]):hover{background:var(--lila);border-color:var(--rubovi)}}
 .panel-dno{margin-top:1.4rem}.panel-dno .pokazi{display:none}
@@ -38,6 +39,8 @@
 .aktivni{list-style:none;margin:0 0 1.4rem;padding:0;display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
 .aktivni button:not(.ponisti){display:inline-flex;align-items:center;gap:.35rem;min-height:3.2rem;padding:0 .55rem 0 .9rem;border-radius:var(--kut);border:1px solid var(--rubovi);font-weight:500;font-size:1.05rem;transition:transform .16s var(--out)}
 .aktivni button:active{transform:scale(.97)}.aktivni svg{width:1.15rem;height:1.15rem}.aktivni .ponisti{margin-left:.4rem}
+/* Sačuvane: isti raspored kao ponuda, bez filtera. */
+.sacuvane .broj-rez p{margin-top:.4rem;color:var(--siva)}.sacuvane .ponuda-glava{grid-template-columns:minmax(0,1fr) auto}.sac-d{display:flex;flex-wrap:wrap;gap:.75rem}.sacuvane .mreza{margin-top:1.8rem}.sacuvane .prazno{margin-top:1.8rem}.sacuvane .prazno svg{width:3rem;height:3rem;margin:0 auto 1rem;color:var(--ljub)}.sacuvane .prazno p{max-width:28em;margin-inline:auto}
 .rezultati .mreza{gap:2rem 1.25rem}.rezultati .cij{font-size:1.45rem}
 /* Samo ekskluzivne: prekidač na vrhu filtera. */
 .samo-ek{display:flex;align-items:center;gap:.75rem;min-height:3.5rem;padding:.5rem .9rem;border-radius:var(--kut);background:var(--lila);font-weight:600;line-height:1.25;cursor:pointer;transition:background-color .2s}.samo-ek:has(:checked){background:var(--noc);color:#fff}.samo-ek input{flex:none;width:1.375rem;height:1.375rem;margin:0;accent-color:var(--ljub)}.samo-ek:has(:checked) input{accent-color:var(--lim)}.samo-ek span{margin-left:auto;opacity:.8;font-weight:450}.samo-ek:has(:focus-visible){outline:3px solid var(--ljub);outline-offset:3px}.samo-ek input:focus-visible{outline:0}
@@ -61,12 +64,14 @@
   .alati.sklonjena{transform:translateY(calc(-100% - 4.75rem))}
   .otvori-f{display:inline-flex}.na-telefonu{display:flex!important}.na-racunaru{display:none!important}.alati .polje{margin:0}
   .polje select,.polje input{font-size:1.2rem}
+  .cijene-f{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;align-items:end}.cijene-f>:last-child{display:block}
 }
 @media (max-width:699.98px){
   .rezultati .mreza{grid-template-columns:100%;gap:1.75rem}.rezultati .cij{font-size:1.5625rem}.rezultati .ime{min-height:0}.ponuda-glava .jez{justify-self:stretch}.alati{top:66px}
   .strana-ponuda{padding-top:.6rem}.ponuda-glava{grid-template-columns:minmax(0,1fr)}.ponuda-glava h1{font-size:1.75rem}
   .cijena-p{grid-template-columns:3.2rem minmax(0,1fr) 3.2rem;margin-top:.5rem}.cijena-p select{height:4rem;padding-top:1.35rem;font-size:1.375rem}.cijena-p label span{top:.4rem}
   .na-telefonu.samo{display:none!important}
+  .sacuvane .ponuda-glava{grid-template-columns:minmax(0,1fr)}.sac-d{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-top:.5rem}.sac-d .dugme{padding-inline:.5rem}
   .alati .polje-t{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.alati .polje select{max-width:none!important}
   .alati .polje{font-size:1.05rem}.alati .polje select{max-width:13.5rem}
 }

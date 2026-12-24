@@ -1,8 +1,8 @@
 import { Fragment, useEffect, useMemo, useRef, useState } from 'react'
 import './nekretnina.css'
-import { OSNOVA, VRSTE, cijena, rok, poKvadratu, broj, km, mn, slika, upl, ucitajKatalog, katalogOdmah, ucitajNekretninu, ucitajGaleriju } from './podaci'
-import { AGENTICE, ZVANJE, TEL, TEL_T, wa } from './firma'
-import { Kartica } from './Kartica'
+import { OSNOVA, VRSTE, cijena, rok, poKvadratu, broj, km, kratko, mn, slika, upl, ucitajKatalog, katalogOdmah, ucitajNekretninu, nekretninaOdmah, ucitajGaleriju } from './podaci'
+import { AGENTICE, ZVANJE, MAIL, TEL, TEL_T, wa, termini } from './firma'
+import { Kartica, Srce } from './Kartica'
 import { mirno } from './pokret'
 
 const VRSTA1 = { stan: 'Stan', kuca: 'Kuća', zemljiste: 'Zemljište', poslovni: 'Poslovni prostor', garaza: 'Garaža' }
@@ -71,31 +71,59 @@ function kljucne(x, det) {
   return l.slice(0, 4)
 }
 
-function Podijeli({ x }) {
+function Podijeli({ x, stampaj }) {
   const [kop, setKop] = useState(false)
   const url = typeof location === 'undefined' ? '' : location.origin + location.pathname
   const t = `${x.n}${x.e ? ` (ID ${x.e})` : ''}${x.c || x.p ? `, ${cijena(x)}` : ''}`
   const kopiraj = () => navigator.clipboard?.writeText(url).then(() => { setKop(true); setTimeout(() => setKop(false), 2000) }, () => {})
   return (
-    <div className="podijeli">
-      <h2>Pošaljite nekome:</h2>
-      <a href={`https://wa.me/?text=${encodeURIComponent(`${t} ${url}`)}`} target="_blank" rel="noopener">WhatsApp</a>
-      <a href={`viber://forward?text=${encodeURIComponent(`${t} ${url}`)}`}>Viber</a>
-      <a href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`} target="_blank" rel="noopener">Facebook</a>
-      <button type="button" onClick={kopiraj} aria-live="polite">{kop ? 'Link je kopiran' : 'Kopiraj link'}</button>
-    </div>
+    <section className="podijeli" aria-labelledby="pod-n">
+      <h2 id="pod-n">Pošaljite nekome</h2>
+      <div className="red">
+        <a className="cip" href={`https://wa.me/?text=${encodeURIComponent(`${t} ${url}`)}`} target="_blank" rel="noopener">WhatsApp</a>
+        <a className="cip" href={`viber://forward?text=${encodeURIComponent(`${t} ${url}`)}`}>Viber</a>
+        <a className="cip" href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`} target="_blank" rel="noopener">Facebook</a>
+        <button className="cip" type="button" onClick={kopiraj} aria-live="polite">{kop ? 'Link je kopiran' : 'Kopirajte link'}</button>
+        <button className="cip" type="button" onClick={stampaj}>Odštampajte</button>
+      </div>
+    </section>
+  )
+}
+
+// Prijedlog termina: dan kad agencija radi i dio dana, pa se poruka agentici napiše sama. Termin potvrđuje ona.
+function Obilazak({ x, ag, tel }) {
+  const dani = useMemo(() => termini(), [])
+  const [i, setI] = useState(0)
+  const [pop, setPop] = useState(false)
+  const d = dani[i], popodne = pop && d.popodne, kad = `${d.dan}, ${d.datum} ${popodne ? 'poslije' : 'prije'} podne`
+  const t = `Dobar dan${ag ? ` ${ag.k}` : ''}, želim pogledati nekretninu „${kratko(x)}“${x.e ? ` (ID ${x.e})` : ''}${x.c || x.p ? `, ${cijena(x)}` : ''}. Odgovara mi ${kad}. Može li tad?`
+  return (
+    <section className="obilazak" id="obilazak" aria-labelledby="obi-n">
+      <h2 id="obi-n">Kad možete doći pogledati?</h2>
+      <div className="dani" role="group" aria-label="Dan">
+        {dani.map((y, j) => <button key={y.datum} type="button" aria-pressed={j === i} aria-label={`${y.dan.slice(2)}, ${y.datum}`} onClick={() => setI(j)}><span>{y.kratko}</span><b>{y.datum}</b></button>)}
+      </div>
+      <div className="pola">
+        <div className="red" role="group" aria-label="Dio dana">
+          <button className="cip" type="button" aria-pressed={!popodne} onClick={() => setPop(false)}>Prije podne</button>
+          <button className="cip" type="button" aria-pressed={popodne} disabled={!d.popodne} onClick={() => setPop(true)}>Poslije podne</button>
+        </div>
+        <a className="dugme lim" href={wa(t, tel)} target="_blank" rel="noopener">Predložite termin</a>
+      </div>
+      <p>Poruka je već napisana i otvara se u WhatsAppu. {ag ? `${ag.k} Vam potvrdi` : 'Mi Vam potvrdimo'} tačno vrijeme.</p>
+    </section>
   )
 }
 
 export default function StranaNekretnina({ id }) {
   const [k, setK] = useState(katalogOdmah)
-  const [d, setD] = useState(null)
+  const [d, setD] = useState(() => nekretninaOdmah(id))
   const [uzivo, setUzivo] = useState(null)
   const [gal, setGal] = useState(null)
   const [stampa, setStampa] = useState(false)
   const x = k?.find((y) => y.id === id)
   useEffect(() => { if (!k) ucitajKatalog().then(setK, () => setK([])) }, [k])
-  useEffect(() => { ucitajNekretninu(id).then(setD, () => setD({ opis: [], slike: [], detalji: [], grupe: [], oznake: [] })) }, [id])
+  useEffect(() => { if (!d) ucitajNekretninu(id).then(setD, () => setD({ opis: [], slike: [], detalji: [], grupe: [], oznake: [] })) }, [id])
   // Bez slika u podacima galerija se čita uživo iz njihovog WordPressa.
   useEffect(() => {
     if (!d || d.slike.length > 1) return
@@ -131,31 +159,34 @@ export default function StranaNekretnina({ id }) {
   if (k && !x) return (
     <section className="nema"><h1>Ova nekretnina više nije u ponudi</h1><p>Možda je prodana ili izdana. Pogledajte šta još imamo.</p><p><a className="dugme pun" href={`${OSNOVA}/nekretnine`}>Pogledajte ponudu</a></p></section>
   )
-  if (!x) return <div className="cekaj" />
+  // Crta se tek kad su tu i lista i stranica oglasa (zajedno se traže), da se ništa ne pomjeri dok kupac gleda.
+  if (!x || !d) return <div className="cekaj" />
 
-  const det = Object.fromEntries((d?.detalji || []).map(([a, b]) => [a, b]))
+  const det = Object.fromEntries(d.detalji)
   const ag = AGENTICE.find((y) => y.k === x.g)
   const kome = ag?.koga || 'nas', tel = ag?.tel || TEL, telT = ag?.telT || TEL_T
   // WhatsApp ide na broj agentice koja vodi nekretninu, kao i poziv.
   const pitanje = wa(`Dobar dan, zanima me ${VRSTA1[x.v].toLowerCase()} „${x.n}“${x.e ? ` (Emporium ID ${x.e})` : ''}${x.c || x.p ? `, ${cijena(x)}` : ''}. Je li još u ponudi i kada se može pogledati?`, tel)
   const od = typeof history !== 'undefined' && history.state?.od
   const nazad = (e) => { if (od?.startsWith(`${OSNOVA}/nekretnine`)) { e.preventDefault(); history.back() } }
-  // Grad i adresa kod njih su uvijek agencijini, pa ih nema; naselje samo kad stoji u naslovu.
-  const detalji = [...(d?.detalji || []).filter(([a]) => a !== 'Cijena'), ...(d?.naselje ? [['Naselje', d.naselje]] : [])]
   const kl = kljucne(x, det)
-  const ukratko = [`${VRSTA1[x.v]}, ${x.a === 'najam' ? 'najam' : 'prodaja'}`, ...kl.slice(0, 2).map(([b, t]) => `${b} ${t}`)].join(' · ')
+  // Ostali podaci: samo ono što već ne piše krupno iznad opisa. Grad i adresa kod njih su uvijek agencijini, pa ih nema;
+  // naselje stoji samo kad je u naslovu.
+  const uKl = ['Cijena', 'ID nekretnine', 'Emporium ID', x.m && 'Površina', x.s && 'Spavaće sobe', x.k && 'Kupatila', det.Sprat ? 'Sprat' : x.v !== 'zemljiste' && 'Parcela']
+  const detalji = [...d.detalji.filter(([a]) => !uKl.includes(a)).map(([a, b]) => [a === 'Sobe' ? 'Ukupno soba' : a, b]), d.naselje && ['Naselje', d.naselje], x.e && ['Emporium ID', x.e], d.azurirano && ['Ažurirano', d.azurirano.replace(/\./g, '. ').trim()]].filter(Boolean)
+  const ukratko = `${VRSTA1[x.v]}, ${x.a === 'najam' ? 'najam' : 'prodaja'}${x.e ? ` · ID ${x.e}` : ''}`
   const vr = VRSTE[x.v][1]
   return (
     <article className="nekretnina" aria-labelledby="nek-n">
       <nav className="put" aria-label="Putanja">
-        <a href={od?.startsWith(`${OSNOVA}/nekretnine`) ? od : `${OSNOVA}/nekretnine?${x.a === 'najam' ? 'a=najam&' : ''}v=${x.v}`} onClick={nazad}><Ikona d={STRELICA_L} />Nazad na ponudu</a>
-        <span>{x.e ? <><span className="dug">Emporium </span>ID {x.e}</> : `ID ${x.id}`}</span>
+        <a href={od?.startsWith(`${OSNOVA}/nekretnine`) ? od : `${OSNOVA}/nekretnine?${x.a === 'najam' ? 'a=najam&' : ''}v=${x.v}`} onClick={nazad}><Ikona d={STRELICA_L} /><span>Nazad<i> na ponudu</i></span></a>
+        <Srce x={x} rijec />
       </nav>
 
       {/* Na telefonu cijena stoji odmah ispod slike, a oznake u istom redu. */}
       <header className="nek-naslov">
         <div className="cijena-tel"><Cijena x={x} /></div>
-        {d?.oznake?.length > 0 && <ul className="oznake">{d.oznake.map((o) => <li key={o} className={{ Ekskluzivno: 'ek', 'Top ponuda': 'tp', 'Sniženo': 'sn', 'Nova ponuda': 'np' }[o] || ''}>{o}</li>)}</ul>}
+        {d.oznake?.length > 0 && <ul className="oznake">{d.oznake.map((o) => <li key={o} className={{ Ekskluzivno: 'ek', 'Top ponuda': 'tp', 'Sniženo': 'sn', 'Nova ponuda': 'np' }[o] || ''}>{o}</li>)}</ul>}
         <h1 id="nek-n">{x.n.split('²').map((t, i) => (i ? <Fragment key={i}><sup>2</sup>{t}</Fragment> : t))}</h1>
         <p className="vrsta-n"><span>{ukratko}</span>{poKvadratu(x) && <span className="po-tel">{poKvadratu(x)}</span>}</p>
       </header>
@@ -164,7 +195,7 @@ export default function StranaNekretnina({ id }) {
         <div className="film-n" ref={t.film} onScroll={t.pomak} onKeyDown={t.strelica} role="group" aria-label="Slike" tabIndex={slike.length > 1 ? 0 : undefined}>
           {(slike.length ? slike : [[null]]).map((s, j) => (
             <button key={s[0] || j} type="button" className={j ? '' : 'prva'} onClick={() => s[0] && setGal(j)} aria-label={`Otvori sliku ${j + 1} preko cijelog ekrana`}>
-              {s[0] ? <img src={upl(s[0])} alt={j ? '' : x.n} loading={j > 2 ? 'lazy' : undefined} fetchpriority={j ? undefined : 'high'} decoding="async" style={j ? undefined : { backgroundImage: `url(${slika(x)})` }} /> : <img src={slika(x)} alt={x.n} />}
+              {s[0] ? <img src={upl(s[0])} alt={j ? '' : x.n} loading={j ? 'lazy' : undefined} fetchpriority={j ? undefined : 'high'} decoding="async" style={j ? undefined : { backgroundImage: `url(${slika(x)})` }} /> : <img src={slika(x)} alt={x.n} />}
             </button>
           ))}
         </div>
@@ -183,12 +214,11 @@ export default function StranaNekretnina({ id }) {
               <ul>{kl.map(([b, t]) => <li key={t}><b className={/^\d/.test(b) ? undefined : 'tekst'}>{b}</b><span>{t}</span></li>)}</ul>
             </section>
           )}
-          <p className="azur">{d?.azurirano && <>Ažurirano {d.azurirano.replace(/\./g, '. ')}</>}{d?.azurirano && x.e ? ', ' : ''}{x.e && <>Emporium ID {x.e}</>}</p>
 
-          <section className="opis-n" aria-labelledby="opis-n">
+          {d.opis.length > 0 && <section className="opis-n" aria-labelledby="opis-n">
             <h2 id="opis-n">Opis</h2>
-            {d ? d.opis.map((p, j) => <p key={j} className={j ? '' : 'uvod'}>{p}</p>) : <p className="cekam-t" aria-hidden="true" />}
-          </section>
+            {d.opis.map((p, j) => <p key={j} className={j ? '' : 'uvod'}>{p}</p>)}
+          </section>}
 
           {detalji.length > 0 && (
             <section className="detalji-n" aria-labelledby="det-n">
@@ -197,14 +227,17 @@ export default function StranaNekretnina({ id }) {
             </section>
           )}
 
-          {d?.grupe?.length > 0 && (
+          {d.grupe?.length > 0 && (
             <section className="karakteristike" aria-labelledby="kar-n">
               <h2 id="kar-n">Karakteristike</h2>
               <div>{d.grupe.map(([g, l]) => (
-                <div key={g}><h3>{g}</h3><ul>{l.map((s) => <li key={s}><Ikona d="M5 12.5l4.5 4.5L19 7.5" />{s}</li>)}</ul></div>
+                <div className="kar-red" key={g}><h3>{g}</h3><ul>{l.map((s) => <li key={s}><Ikona d="M5 12.5l4.5 4.5L19 7.5" />{s}</li>)}</ul></div>
               ))}</div>
             </section>
           )}
+
+          <Obilazak x={x} ag={ag} tel={tel} />
+          <Podijeli x={x} stampaj={() => setStampa(true)} />
         </div>
 
         <aside className="nek-strana" aria-label="Cijena i kontakt"><div className="uz-stranu">
@@ -216,8 +249,8 @@ export default function StranaNekretnina({ id }) {
               <p><b>{ag?.ime || 'Emporium Nekretnine'}</b><span>{ag ? ZVANJE : 'Pozovite našu kancelariju'}</span></p>
             </div>
             <a className="dugme pun zovi-n" href={`tel:${tel}`}>Nazovite {kome} <b>{telT}</b></a>
-            <a className="dugme obris" href={pitanje} target="_blank" rel="noopener">Pitajte {ag ? kome : 'nas'} na WhatsApp</a>
-            {ag && <a className="mail-n" href={`mailto:${ag.mail}?subject=${encodeURIComponent(`${x.n}${x.e ? ` (ID ${x.e})` : ''}`)}`}>{ag.mail}</a>}
+            <a className="dugme obris" href="#obilazak">Zakažite obilazak</a>
+            <p className="pisi-n"><a className="veza" href={pitanje} target="_blank" rel="noopener">WhatsApp</a><a className="veza" href={`mailto:${ag?.mail || MAIL}?subject=${encodeURIComponent(`${x.n}${x.e ? ` (ID ${x.e})` : ''}`)}`}>Email</a></p>
           </div>
           {susjedi.some(Boolean) && (
             <nav className="susjedi" aria-label="Jeftinije i skuplje u ponudi">
@@ -226,10 +259,6 @@ export default function StranaNekretnina({ id }) {
               ) : <span key={t} className={`susjed s${q} kraj`}><span><b>{t}</b><small>{q ? 'skuplje nema' : 'jeftinije nema'}</small></span></span>)}
             </nav>
           )}
-          <div className="alati-n">
-            <Podijeli x={x} />
-            <button type="button" className="stampaj" onClick={() => setStampa(true)}><Ikona d="M7 9V3h10v6M7 17H4v-7h16v7h-3M7 14h10v7H7z" />Štampaj</button>
-          </div>
         </div></aside>
 
       {slicni.length > 0 && (
