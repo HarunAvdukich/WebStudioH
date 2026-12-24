@@ -30,7 +30,6 @@ export const RECENZIJE = [
 // Pitanje, kratak odgovor koji se vidi krupno i ostatak. Sve je sa njihovog sajta.
 export const PITANJA = [
   ['Koliko košta usluga za kupce?', 'Ništa.', 'Za kupce je posredovanje besplatno. Organizujemo obilazak i pomažemo oko dokumentacije i kupoprodajnog ugovora.'],
-  ['Kolika je provizija za prodavce?', '3% ili 2%.', 'Od postignute cijene 3%, a uz ekskluzivno zastupanje 2%. Plaća se pri potpisivanju prvog pisanog akta ili ugovora.'],
   ['Je li cijena nekretnine fiksna?', 'Uglavnom nije.', 'U većini slučajeva se o cijeni može razgovarati. Javite nam koliko nudite.'],
   ['Mogu li zakazati poseban termin za obilazak?', 'Možete.', 'Prilagodimo se Vašem rasporedu. Ako trebate promijeniti termin, samo nam javite na vrijeme.'],
   ['Jesu li papiri uredni?', 'Jesu.', 'Nekretnine za koje posredujemo imaju urednu vlasničku dokumentaciju, i dobijete je prije bilo kakvog koraka prema kupovini.'],

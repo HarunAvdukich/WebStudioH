@@ -49,7 +49,7 @@ export default function StranaONama() {
         <div>
           <h3>Kad prodajete</h3>
           <ol>{PRODAJA.map((t) => <li key={t}>{t}</li>)}</ol>
-          <p className="kosta"><b>Provizija je 3% od postignute cijene, a 2% uz ekskluzivno zastupanje.</b> Plaća se pri potpisivanju prvog pisanog akta ili ugovora. <a href={doma('#prodajete')}>Izračunajte koliko Vam ostaje</a></p>
+          <p className="kosta"><b>Možete nam povjeriti i ekskluzivno zastupanje.</b> Takve nekretnine nudimo samo mi i na sajtu stoje posebno izdvojene. <a href={doma('#prodajete')}>Ponudite nekretninu</a></p>
         </div>
       </section>
 

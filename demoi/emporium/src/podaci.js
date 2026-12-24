@@ -32,17 +32,13 @@ export async function ucitajGaleriju(id, signal) {
   return (await r.json()).map((x) => x.source_url).filter((u) => /\.(jpe?g|png|webp)$/i.test(u))
 }
 
-// Izlog i velika kartica u Izdvojeno i Najnovije imaju svoje slike od 1200 px; za ostale se velika slika čita sa njihovog sajta.
-const VELIKE = new Set([...poc.izlog, poc.izdvojeno[0], poc.najnovije[0]].map((x) => x.id))
 export const slika = (x) => `${OSNOVA}/slike/${x.id}.webp`
-export const velika = (x) => (VELIKE.has(x.id) ? `${OSNOVA}/velike/${x.id}.webp` : x.i ? `${WP}/wp-content/uploads/${x.i}` : slika(x))
-export const srcset = (x) => `${slika(x)} 640w, ${velika(x)} 1200w`
-// Izlog ide preko cijelog ekrana, pa ima i uvećanu, izoštrenu verziju.
-export const srcsetIzlog = (x) => `${srcset(x)}, ${OSNOVA}/velike/${x.id}-1920.webp 1920w`
+// Fotografija ekskluzivne: smanjena uz sajt ("37027-0") ili, za tek označenu, ravno iz njihovog WordPressa.
+export const fotoEks = (f) => (f.includes('/') ? upl(f) : `${OSNOVA}/ekskluzivno/${f}.webp`)
 export const naSajtu = (x) => `${WP}/nekretnine/${x.l}/`
 
 export { broj, km, mn, rijec, kolicina, kupatila, sobe, kratko, mjere, VRSTE } from './rijeci.js'
-export { POCETNI_FILTER, BEZ_SOBA, KVADRATI, filtriraj, moguce, zaPonudu, izaberi, cistId, GRANICE, korak, zaTajNovac, izUrla, uUrl } from './filter.js'
+export { POCETNI_FILTER, BEZ_SOBA, KVADRATI, filtriraj, moguce, zaPonudu, izaberi, zaZid, cistId, GRANICE, korak, zaTajNovac, izUrla, uUrl } from './filter.js'
 // Najam je mjesečno, a apartman iz kategorije "Stan na dan" po danu.
 export const rok = (x) => (!x.c || x.a !== 'najam' ? '' : x.dan ? 'po danu' : 'mjesečno')
 export const cijena = (x) => (x.c ? [km(x.c), rok(x)].filter(Boolean).join(' ') : x.p || 'Cijena na upit')

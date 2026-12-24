@@ -155,7 +155,7 @@ export default function StranaNekretnina({ id }) {
       {/* Na telefonu cijena stoji odmah ispod slike, a oznake u istom redu. */}
       <header className="nek-naslov">
         <div className="cijena-tel"><Cijena x={x} /></div>
-        {d?.oznake?.length > 0 && <ul className="oznake">{d.oznake.map((o) => <li key={o} className={o === 'Sniženo' ? 'sn' : o === 'Nova ponuda' ? 'np' : ''}>{o}</li>)}</ul>}
+        {d?.oznake?.length > 0 && <ul className="oznake">{d.oznake.map((o) => <li key={o} className={{ Ekskluzivno: 'ek', 'Top ponuda': 'tp', 'Sniženo': 'sn', 'Nova ponuda': 'np' }[o] || ''}>{o}</li>)}</ul>}
         <h1 id="nek-n">{x.n.split('²').map((t, i) => (i ? <Fragment key={i}><sup>2</sup>{t}</Fragment> : t))}</h1>
         <p className="vrsta-n"><span>{ukratko}</span>{poKvadratu(x) && <span className="po-tel">{poKvadratu(x)}</span>}</p>
       </header>
@@ -173,7 +173,7 @@ export default function StranaNekretnina({ id }) {
           <button type="button" className="g-str lijevo" aria-label="Prethodna slika" onClick={() => t.idi(-1)}><Ikona d={STRELICA_L} /></button>
           <button type="button" className="g-str desno" aria-label="Sljedeća slika" onClick={() => t.idi(1)}><Ikona d={STRELICA_D} /></button>
         </>}
-        {slike.length > 0 && <button type="button" className="dugme bijelo sve-slike" onClick={() => setGal(t.i)}><Ikona d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z" />Sve slike ({slike.length})</button>}
+        {slike.length > 0 && <button type="button" className="dugme sve-slike" onClick={() => setGal(t.i)}><Ikona d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z" />Sve slike ({slike.length})</button>}
       </div>
 
         <div className="nek-glavno">
@@ -242,7 +242,7 @@ export default function StranaNekretnina({ id }) {
       {stampa && <div className="za-papir" aria-hidden="true">{slike.slice(1, 5).map((s) => <img key={s[0]} src={upl(s[0])} alt="" />)}</div>}
       <p className="papir-dno">emporium-nekretnine.com · {TEL_T}{x.e ? ` · Emporium ID ${x.e}` : ''}</p>
       {gal !== null && <Galerija slike={slike} od={gal} naslov={x.n} zatvori={() => setGal(null)} />}
-      <div className="traka traka-n"><a className="dugme bijelo" href={`tel:${tel}`}>Nazovite {kome} <b>{telT}</b></a><a className="dugme obris" href={pitanje} target="_blank" rel="noopener">WhatsApp</a></div>
+      <div className="traka-n"><a className="dugme lim" href={`tel:${tel}`}>Nazovite {kome} <b>{telT}</b></a><a className="dugme natam" href={pitanje} target="_blank" rel="noopener">WhatsApp</a></div>
     </article>
   )
 }

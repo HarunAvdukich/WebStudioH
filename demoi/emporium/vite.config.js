@@ -16,7 +16,7 @@ const podaci = {
   name: 'emporium-podaci',
   configureServer(server) {
     server.middlewares.use((req, res, next) => {
-      const m = req.url.match(/^\/demo-emporium\/((podaci|slike|velike|tim|logo-|ikona)[^?]+)/)
+      const m = req.url.match(/^\/demo-emporium\/((podaci|slike|velike|tim|soba|ekskluzivno|logo-|ikona|karta|plocice)[^?]+)/)
       if (!m) return next()
       const f = join(izlaz, decodeURIComponent(m[1]))
       if (!existsSync(f) || !statSync(f).isFile()) return next()

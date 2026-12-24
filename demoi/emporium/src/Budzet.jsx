@@ -2,8 +2,9 @@ import { useEffect, useMemo, useState } from 'react'
 import { poc, VRSTE, uPonudi, moguce, OSNOVA, cijena, slika, broj, km, rijec, kolicina, GRANICE, korak, zaTajNovac, uUrl } from './podaci'
 import { wa } from './firma'
 import { idi, linkNekretnine } from './put'
-import { Brojke, Korak, Str } from './Brojke'
+import { Brojke } from './Brojke'
 import { Kartica } from './Kartica'
+import { ulaz } from './ulaz'
 
 const NASLOV = { kuca: ['Kuća', 'Kuće su'], stan: ['Stan', 'Stanovi su'], zemljiste: ['Zemljište', 'Zemljišta su'], poslovni: ['Poslovni prostor', 'Poslovni prostori su'] }
 
@@ -12,7 +13,7 @@ const NASLOV = { kuca: ['Kuća', 'Kuće su'], stan: ['Stan', 'Stanovi su'], zeml
 function Grafikon({ k, f, ids, naC }) {
   const [uzak, setUzak] = useState(false)
   const [nad, setNad] = useState(null)
-  useEffect(() => { const q = matchMedia('(max-width:699.98px)'), t = () => setUzak(q.matches); t(); q.addEventListener('change', t); return () => q.removeEventListener('change', t) }, [])
+  useEffect(() => { const q = matchMedia('(max-width:760.98px)'), t = () => setUzak(q.matches); t(); q.addEventListener('change', t); return () => q.removeEventListener('change', t) }, [])
   const { max, korak: kr } = GRANICE[f.a], n = uzak ? 10 : f.a === 'najam' ? 20 : 25, os = max * 1.1, KOL = uzak ? (f.a === 'najam' ? 2 : 3) : 2
   const [plo, redova, naUpit, naDan] = useMemo(() => {
     if (!k) return [[], 0, 0, 0]
@@ -36,12 +37,11 @@ function Grafikon({ k, f, ids, naC }) {
     postavi((Math.floor(((e.clientX - o.left) / o.width) * n * 1.1) + 1) * (max / n))
   }
   return (
-    <div className="grafikon" style={k ? { '--r': redova, '--n': n * 1.1 * KOL } : undefined}>
-      <div className="plocice" aria-hidden="true" onClick={klik} onPointerOver={(e) => e.pointerType === 'mouse' && setNad(nadji(e) || null)} onPointerLeave={() => setNad(null)}>{plocice}</div>
-      {f.c && <span className="granica" aria-hidden="true" style={{ transform: `translateX(${gr * 100}%)` }} />}
-      {nad && !uzak && <span className="nad" aria-hidden="true" style={{ left: `${nad.l * 100}%`, '--y': nad.r, '--l': nad.l }}><img src={slika(nad.x)} alt="" width="640" height="427" /><b>{cijena(nad.x)}</b></span>}
+    <div className="grafikon" style={k ? { '--r': redova, '--nk': n * 1.1 * KOL } : undefined}>
+      <div className="plocice" aria-hidden="true" ref={ulaz} data-ulaz="graf" onClick={klik} onPointerOver={(e) => e.pointerType === 'mouse' && setNad(nadji(e) || null)} onPointerLeave={() => setNad(null)}>{plocice}</div>
+      {nad && !uzak && <span className="nad" aria-hidden="true" style={{ left: `${nad.l * 100}%`, '--y': nad.r, transform: `translateX(${-nad.l * 100}%)` }}><img src={slika(nad.x)} alt="" width="640" height="427" /><b>{cijena(nad.x)}</b></span>}
       <label className="skriven" htmlFor="cijena-do">Najviša cijena</label>
-      <input id="cijena-do" type="range" min="0" max={os} step={kr} value={f.c || os} style={{ '--p': gr }} aria-valuetext={f.c ? `do ${km(f.c)}` : 'bez granice'} onChange={(e) => postavi(+e.target.value)} />
+      <input id="cijena-do" className="kliz" type="range" min="0" max={os} step={kr} value={f.c || os} style={{ '--p': gr }} aria-valuetext={f.c ? `do ${km(f.c)}` : 'bez granice'} onChange={(e) => postavi(+e.target.value)} />
       <p className="osa" aria-hidden="true"><span>0 KM</span>{[1, 2, 3, 4].map((q) => <span key={q} className="sir" style={{ left: `${(q * 20) / 1.1}%` }}>{broj((max / 5) * q)}</span>)}<span className="uz" style={{ left: `${50 / 1.1}%` }}>{broj(max / 2)}</span><span className="preko">preko {broj(max)}</span></p>
       {naUpit + naDan > 0 && <p className="na-upit">Još {[naUpit && `${kolicina(naUpit, 'sve')} sa cijenom na upit`, naDan && `${kolicina(naDan, 'stan')} na dan`].filter(Boolean).join(' i ')}.</p>}
     </div>
@@ -69,33 +69,31 @@ export function Budzet({ f, na, rez, k }) {
   const sve = uk === 1 ? `Pogledajte ${VRSTE[f.v][4]}${uslov}` : `Pogledajte ${kolicina(uk, f.v)}${uslov}`
   const tr = `Dobar dan, tražim ${VRSTE[f.v][4]}${f.a === 'najam' ? ' za najam' : ''}${f.c ? ` do ${km(f.c)}` : ''}. Javite mi kad se pojavi.`
   return (
-    <section className="ponuda" id="ponuda" aria-labelledby="ponuda-n">
-      <div className="glava">
-        <h2 id="ponuda-n">Koliko možete platiti?</h2>
-        <div className="dvoje" role="group" aria-label="Kupovina ili najam">
+    <section className="lila" id="budzet" aria-labelledby="budzet-n">
+      <h2 className="nas" id="budzet-n">Koliko možete platiti?</h2><div className="crta" />
+      <div className="izb">
+        <div className={`jez${f.a === 'najam' ? ' drugi' : ''}`} role="group" aria-label="Kupovina ili najam"><i aria-hidden="true" />
           {[['prodaja', 'Kupovina'], ['najam', 'Najam']].map(([a, t]) => <button key={a} type="button" aria-pressed={f.a === a} onClick={() => a !== f.a && na({ a })}>{t}</button>)}
         </div>
-      <div className="vrste" role="group" aria-label="Vrsta nekretnine">
-        {Object.keys(VRSTE).map((v) => uPonudi(f.a, v) > 0 && <button key={v} type="button" aria-pressed={f.v === v} onClick={() => na({ v })}>{VRSTE[v][0]} <span>{uPonudi(f.a, v)}</span></button>)}
+        {Object.keys(VRSTE).map((v) => uPonudi(f.a, v) > 0 && <button key={v} className="cip" type="button" aria-pressed={f.v === v} onClick={() => na({ v })}>{VRSTE[v][0]} <span>{uPonudi(f.a, v)}</span></button>)}
       </div>
-      </div>
-      <div className="iznos">
-        <p className="do"><span className="do-t">{f.c ? 'Do' : 'I preko'}</span><span className="skriven"> {km(f.c || max)}</span><span className="velika"><Brojke n={f.c || max} /><span className="km" aria-hidden="true">KM</span></span></p>
+      <div className="izn">
+        <p><small>{f.c ? 'Do' : 'I preko'}</small><Brojke n={f.c || max} /><span className="skriven">{km(f.c || max)}</span><small aria-hidden="true">KM</small></p>
         <div className="koraci">
-          <Korak p={-1} m={dolje ? km(dolje) : 'manje nema'} disabled={!dolje} onClick={() => naC(dolje)} />
-          <Korak p={1} m={gore ? km(gore) : gore === null ? `i preko ${broj(max)}` : 'bez granice'} disabled={gore === undefined} onClick={() => naC(gore)} />
+          <button type="button" disabled={!dolje} onClick={() => naC(dolje)}>Jeftinije<span>{dolje ? km(dolje) : 'manje nema'}</span></button>
+          <button type="button" disabled={gore === undefined} onClick={() => naC(gore)}>Skuplje<span>{gore ? km(gore) : gore === null ? `i preko ${broj(max)}` : 'bez granice'}</span></button>
         </div>
-        <p className="ima" aria-hidden="true"><span className="velika"><Brojke n={uk} mjesta={3} /></span><span className="rijec">{rijec(uk, f.v)}</span></p>
+        <p className="uk" aria-hidden="true"><Brojke n={uk} mjesta={3} /><small>{rijec(uk, f.v)}</small></p>
       </div>
       <Grafikon k={k} f={f} ids={ids} naC={naC} />
       <p className="skriven" aria-live="polite">{kolicina(uk, f.v)}{uslov}</p>
       {uk > 0 && <h3 className="nadjeno">{troje.length ? `Šta možete ${f.a === 'najam' ? 'unajmiti' : 'kupiti'} za ${zaN}` : `${kolicina(uk, f.v)}${uslov}`}</h3>}
-      {troje.length > 0 && <div className={`troje n${troje.length}`}>{troje.map(({ x, od }) => <Kartica key={x.v} x={x} naslov={od ? <>{NASLOV[x.v][1]} od&nbsp;{km(x.c)}</> : <>{NASLOV[x.v][0]} za&nbsp;{km(x.c)}</>} />)}</div>}
-      {prve.length > 0 && <div className={`troje n${prve.length}`}>{prve.map((x) => <Kartica key={x.id} x={x} />)}</div>}
+      {troje.length > 0 && <div className="mreza troje">{troje.map(({ x, od }, i) => <Kartica key={x.v} k={i} x={x} naslov={od ? <>{NASLOV[x.v][1]} od&nbsp;{km(x.c)}</> : <>{NASLOV[x.v][0]} za&nbsp;{km(x.c)}</>} />)}</div>}
+      {prve.length > 0 && <div className="mreza troje">{prve.map((x, i) => <Kartica key={x.id} k={i} x={x} />)}</div>}
       {uk === 0 && (
         <div className="prazno"><p>Trenutno nema takve nekretnine. Pišite nam šta tražite.</p><a className="dugme pun" href={wa(tr)} target="_blank" rel="noopener">Pišite na WhatsApp</a></div>
       )}
-      {uk > 0 && <a className="dugme pun u-ponudu" href={link}>{sve}<Str d="s" /></a>}
+      {uk > 0 && <div className="sred"><a className="dugme pun" href={link}>{sve}</a></div>}
     </section>
   )
 }

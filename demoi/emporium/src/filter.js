@@ -1,6 +1,7 @@
 // Filter ponude, bez uvoza, da ga provjeri i tests/emporium.test.mjs.
 // c = najviša cijena (null znači bez granice), od = najniža. m i md: kvadratura od i do. e: Emporium ID.
-export const POCETNI_FILTER = { v: 'sve', a: 'prodaja', c: null, od: 0, m: 0, md: 0, s: 0, q: '', e: '', g: '', r: 'novo' }
+// ek: samo nekretnine sa oznakom "Ekskluzivno" (ugovor o ekskluzivnom zastupanju), koju agencija stavi u WordPressu.
+export const POCETNI_FILTER = { v: 'sve', a: 'prodaja', c: null, od: 0, m: 0, md: 0, s: 0, q: '', e: '', g: '', ek: 0, r: 'novo' }
 const bez = (t) => t.toLowerCase().replace(/đ/g, 'dj').normalize('NFD').replace(/[\u0300-\u036f]/g, '')
 // Emporium ID kako ga ljudi prepišu: "ID 2867/IP", "Emporium ID: 2867", "2867/ip" i "2867" su isti broj.
 export const cistId = (t) => bez(t || '').replace(/\s+/g, '').replace(/^(emporium)?(id)?[:.#-]*/, '')
@@ -11,7 +12,7 @@ export function filtriraj(k, f) {
   // Cijeli broj je tačno taj oglas (467 nije i 4671); dok se kuca, vrijedi i početak broja.
   const ceo = e && k.some((x) => cistId(x.e).split('/')[0] === e)
   const l = k.filter((x) => x.a === f.a && (f.v === 'sve' || x.v === f.v) && (!f.c || (x.c && !x.dan && x.c <= f.c)) && (!f.od || (x.c && !x.dan && x.c >= f.od)) &&
-    (!f.m || x.m >= f.m) && (!f.md || (x.m && x.m <= f.md)) && (!f.s || x.s >= f.s) && (!f.g || x.g === f.g) &&
+    (!f.m || x.m >= f.m) && (!f.md || (x.m && x.m <= f.md)) && (!f.s || x.s >= f.s) && (!f.g || x.g === f.g) && (!f.ek || x.ek) &&
     (!e || (ceo ? cistId(x.e).split('/')[0] === e : cistId(x.e).startsWith(e)) || String(x.id) === e) &&
     (!rijeci.length || rijeci.every((r) => bez(`${x.n} ${x.e}`).includes(r))))
   // Stan na dan nije najjeftiniji mjesečni najam, pa ide iza njih.
@@ -20,9 +21,15 @@ export function filtriraj(k, f) {
   return po ? l.sort(po) : l
 }
 
+// Slike na zidu prvog ekrana: ono što pretraga trenutno nalazi. Dok ništa nije izabrano, "Top ponuda".
+export function zaZid(k, t) {
+  const f = zaPonudu(k, t), l = filtriraj(k, f)
+  return f.v === 'sve' && !f.c && !f.od && !f.m && !f.s && !f.e ? l.filter((x) => x.t) : l
+}
+
 // Filter u adresi stranice, da se link može poslati: ?v=stan&do=150000&s=2. Podrazumijevano se ne piše.
-const URL_IME = { v: 'v', a: 'a', c: 'do', od: 'od', m: 'm', md: 'mdo', s: 's', q: 'q', e: 'id', g: 'g', r: 'r' }
-const BROJ = new Set(['c', 'od', 'm', 'md', 's'])
+const URL_IME = { v: 'v', a: 'a', c: 'do', od: 'od', m: 'm', md: 'mdo', s: 's', q: 'q', e: 'id', g: 'g', ek: 'ek', r: 'r' }
+const BROJ = new Set(['c', 'od', 'm', 'md', 's', 'ek'])
 export function izUrla(search) {
   const p = new URLSearchParams(search), f = { ...POCETNI_FILTER }
   for (const [k, u] of Object.entries(URL_IME)) {
