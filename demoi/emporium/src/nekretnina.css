@@ -126,11 +126,11 @@
 @media print{
   @page{margin:1.4cm}
   html{font-size:9.5px}body{padding:0}
-  .zaglavlje nav,.meni,.zaglavlje .dugme,.susjedi,.traka,.preskoci,footer,.put,.sve-slike,.brojac,.g-str,.srce,.obilazak,.podijeli,.slicni,.galerija,.pisi-n{display:none!important}
+  .zaglavlje nav,.meni,.zaglavlje .dugme,.susjedi,.traka,.traka-n,.po-tel,.preskoci,footer,.put,.sve-slike,.brojac,.g-str,.srce,.obilazak,.podijeli,.slicni,.galerija,.pisi-n{display:none!important}
   .zaglavlje{position:static;height:auto;padding:0 0 .4cm;background:none;box-shadow:none}.logo img{filter:brightness(0)}
   .nekretnina{padding:0}
-  .slike-n{height:auto;margin:0;border-radius:0;background:none;break-inside:avoid}
-  .film-n{display:block;overflow:visible}.film-n button{display:none!important}.film-n .prva{display:block!important;width:100%;aspect-ratio:auto}
+  .slike-n{height:auto;min-height:0;margin:0;border-radius:0;background:none;break-inside:avoid}.nek-naslov{display:block}.nek-naslov>*+*{margin-top:.15cm}
+  .film-n{display:block;height:auto;overflow:visible}.film-n button{display:none!important}.film-n .prva{display:block!important;width:100%;height:auto;aspect-ratio:auto}
   .film-n img{height:8.5cm;object-fit:cover;transform:none!important}
   .za-papir{display:grid!important;grid-template-columns:repeat(4,1fr);gap:.2cm;margin-top:.2cm}.za-papir img{width:100%;aspect-ratio:3/2;object-fit:cover}
   /* Prva strana: naslov, cijena i kontakt, pa slike. Na dnu adresa sajta i broj agencije. */
@@ -139,7 +139,7 @@
   .papir-dno{display:block;order:7;margin-top:.5cm;padding-top:.2cm;border-top:1px solid #999;font-size:1.2rem}
   .kartica-n{background:none;border:1px solid #999;padding:.4cm}.kartica-n .dugme{min-height:0;padding:0;background:none;color:var(--noc);justify-content:flex-start;font-size:1.5rem}.kartica-n .obris{display:none}
   .cijena-tel{display:none!important}.kartica-n .cijena-n,.kartica-n .po-m{display:block!important}
-  .opis-n p{font-size:1.25rem;max-width:none}.detalji-n,.karakteristike,.kljucno{break-inside:avoid}
+  .opis-n p{font-size:1.25rem;max-width:none;text-wrap:wrap}.detalji-n,.karakteristike,.kljucno{break-inside:avoid}
   .kljucno ul{grid-template-columns:repeat(4,1fr)}.detalji-n dl{grid-template-columns:repeat(4,1fr)}.karakteristike ul{grid-template-columns:repeat(4,1fr)}
   a{text-decoration:none}
 }

@@ -473,3 +473,11 @@ test('emporium: stranica nekretnine se crta cijela iz prve', () => {
   // Ono što krupno piše iznad opisa ne ponavlja se u podacima.
   assert.match(s, /uKl\.includes\(a\)/)
 })
+
+test('emporium: na papiru nema dugmadi ni praznih traka oko fotografije', () => {
+  const papir = izvor('src/nekretnina.css').split('@media print{')[1]
+  const skriveno = papir.match(/([^{}]*)\{display:none!important\}/)[1]
+  for (const k of ['.traka-n', '.srce', '.obilazak', '.podijeli', '.slicni', '.put']) assert.ok(skriveno.split(',').some((d) => d.trim() === k), k)
+  assert.match(papir, /\.slike-n\{height:auto;min-height:0/)
+  assert.match(papir, /\.film-n\{display:block;height:auto/)
+})
