@@ -21,10 +21,13 @@ export function filtriraj(k, f) {
   return po ? l.sort(po) : l
 }
 
-// Slike na zidu prvog ekrana: ono što pretraga trenutno nalazi. Dok ništa nije izabrano, "Top ponuda".
-export function zaZid(k, t) {
+// Fotografija na prvom ekranu: ono što pretraga trenutno nalazi. Dok ništa nije izabrano, "Top ponuda",
+// i to prvo one koje su izdvojene na početnoj (prve).
+export function zaZid(k, t, prve = []) {
   const f = zaPonudu(k, t), l = filtriraj(k, f)
-  return f.v === 'sve' && !f.c && !f.od && !f.m && !f.s && !f.e ? l.filter((x) => x.t) : l
+  if (f.v !== 'sve' || f.c || f.od || f.m || f.s || f.e) return l
+  const top = l.filter((x) => x.t), red = (x) => { const i = prve.indexOf(x.id); return i < 0 ? prve.length : i }
+  return top.sort((a, b) => red(a) - red(b))
 }
 
 // Filter u adresi stranice, da se link može poslati: ?v=stan&do=150000&s=2. Podrazumijevano se ne piše.

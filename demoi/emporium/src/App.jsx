@@ -1,5 +1,5 @@
 import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
-import { ucitajKatalog, filtriraj, izaberi, uPonudi, POCETNI_FILTER, poc } from './podaci'
+import { ucitajKatalog, ucitajNekretninu, filtriraj, izaberi, uPonudi, POCETNI_FILTER, poc } from './podaci'
 import { OSNOVA, putanja, pratiPut, klikVeze, kako, idi } from './put'
 import { Prvi, Zaglavlje } from './Prvi'
 import { Posljednje } from './Posljednje'
@@ -7,11 +7,15 @@ import { Ekskluzivno } from './Ekskluzivno'
 import { Znakovi } from './Brojke'
 import { Budzet } from './Budzet'
 import { Prodajete, Agentice, Recenzije, Pitanja, Podnozje } from './Sekcije'
-import { ozivljavanje } from './ulaz'
+import { naPripremu, otvori } from './pokret'
 
 // Ponuda, stranica nekretnine i O nama se učitavaju tek kad zatrebaju, da početna ostane lagana.
 const StranaPonuda = lazy(() => import('./StranaPonuda'))
-const StranaNekretnina = lazy(() => import('./StranaNekretnina'))
+// Kad je kod stranice nekretnine već tu, crta se odmah, da fotografija sa kartice ima u šta narasti.
+let Nekretnina = null
+const ucitajStranu = () => import('./StranaNekretnina').then((m) => { Nekretnina = m.default; return m })
+const LijenaNekretnina = lazy(ucitajStranu)
+naPripremu((id) => Promise.all([ucitajStranu(), ucitajKatalog(), ucitajNekretninu(id)]))
 const StranaONama = lazy(() => import('./StranaONama'))
 const NASLOV = 'Nekretnine Brčko: stanovi, kuće i zemljišta | Emporium'
 const adresa = () => location.pathname + location.search
@@ -81,18 +85,19 @@ function vrati(y) {
 
 export function App() {
   const a = useSyncExternalStore(pratiPut, adresa, () => `${OSNOVA}/`)
+  const Strana = Nekretnina || LijenaNekretnina
   const i = a.indexOf('?'), p = putanja(i < 0 ? a : a.slice(0, i)), search = i < 0 ? '' : a.slice(i)
 
   useEffect(() => {
-    ozivljavanje(false)
     history.scrollRestoration = 'manual'
     document.documentElement.classList.remove('ruta')   // duboki link je skriven dok se ne nacrta
     if (location.hash && kako() === 'prvi') document.getElementById(location.hash.slice(1))?.scrollIntoView()
     // Stari linkovi oglasa (#n-<id>) vode na stranicu nekretnine.
     const id = location.hash.match(/^#n-(\d+)$/)?.[1]
     if (id) idi(`${OSNOVA}/nekretnina/${id}`, { zamijeni: true })
-    document.addEventListener('click', klikVeze)
-    return () => document.removeEventListener('click', klikVeze)
+    const klik = klikVeze(otvori)
+    document.addEventListener('click', klik)
+    return () => document.removeEventListener('click', klik)
   }, [])
   useRaspored(() => {
     const n = kako()
@@ -110,7 +115,7 @@ export function App() {
       <main id="sadrzaj">
         {p.s === 'pocetna' ? <Pocetna /> : (
           <Suspense fallback={<div className="cekaj" />}>
-            {p.s === 'ponuda' ? <StranaPonuda search={search} /> : p.s === 'nekretnina' ? <StranaNekretnina key={p.id} id={p.id} /> : p.s === 'o-nama' ? <StranaONama /> : <Nema />}
+            {p.s === 'ponuda' ? <StranaPonuda search={search} /> : p.s === 'nekretnina' ? <Strana key={p.id} id={p.id} /> : p.s === 'o-nama' ? <StranaONama /> : <Nema />}
           </Suspense>
         )}
       </main>

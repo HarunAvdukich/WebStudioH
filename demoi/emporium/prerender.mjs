@@ -23,8 +23,9 @@ const pocetna0 = s.replace('<!--app-->', () => html())
 // Slika prvog ekrana je u HTML-u lijena, a ovdje se najavi samo na početnoj (inline skripta u glavi). Tako
 // duboki link (/nekretnina/<id>) ne vuče sliku sakrivene početne.
 const prva = pocetna0.match(/<source media="([^"]+)" srcSet="([^"]+)"\/><img class="[^"]*" src="([^"]+)" srcSet="([^"]+)" sizes="([^"]+)"[^>]*fetchpriority="high"/)
-if (!prva) throw new Error('nema slike prvog ekrana')
-const pocetna = pocetna0.replace('<!--predslika-->', `<link rel="preload" as="image" fetchpriority="high" media="${prva[1]}" href="${prva[2]}"><link rel="preload" as="image" fetchpriority="high" media="(min-width:761px)" href="${prva[3]}" imagesrcset="${prva[4]}" imagesizes="${prva[5]}">`)
+const okvir = pocetna0.match(/<img class="prva-f" src="([^"]+)"/)   // velika fotografija na zidu
+if (!prva || !okvir) throw new Error('nema slike prvog ekrana')
+const pocetna = pocetna0.replace('<!--predslika-->', `<link rel="preload" as="image" fetchpriority="high" media="${prva[1]}" href="${prva[2]}"><link rel="preload" as="image" fetchpriority="high" media="(min-width:761px)" href="${prva[3]}" imagesrcset="${prva[4]}" imagesizes="${prva[5]}"><link rel="preload" as="image" href="${okvir[1]}">`)
 writeFileSync(join(izlaz, 'index.html'), pocetna)
 rmSync(privr, { recursive: true, force: true }); rmSync(join(app, css))
 console.log(`[emporium] index.html ${(pocetna.length / 1024).toFixed(0)} KB`)

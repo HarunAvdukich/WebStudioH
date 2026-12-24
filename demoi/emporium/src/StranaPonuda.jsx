@@ -1,10 +1,11 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import './ponuda.css'
 import { VRSTE, OSNOVA, km, broj, rijec, kolicina, sobe, GRANICE, POCETNI_FILTER, BEZ_SOBA, KVADRATI, filtriraj, moguce, zaPonudu, cistId, izUrla, uUrl, ucitajKatalog, katalogOdmah, korak, poc } from './podaci'
 import { AGENTICE, wa } from './firma'
 import { idi } from './put'
 import { Str } from './Brojke'
 import { Kartica } from './Kartica'
+import { presloz, snimi } from './pokret'
 
 const STRANA = 24
 const PORETKA = [['novo', 'Najnovije'], ['jeftino', 'Najjeftinije prvo'], ['skupo', 'Najskuplje prvo'], ['veliko', 'Najveće prvo']]
@@ -89,7 +90,7 @@ export default function StranaPonuda({ search }) {
   const [jos, setJos] = useState(() => history.state?.jos || 1)
   const [panel, setPanel] = useState(false)
   const [skriven, setSkriven] = useState(false)
-  const dugmeF = useRef(null), naslovP = useRef(null)
+  const dugmeF = useRef(null), naslovP = useRef(null), mreza = useRef(null), bilo = useRef(null)
   // Telefon: traka sa filterima se skloni dok kupac skroluje nadolje i vrati čim krene nagore.
   useEffect(() => {
     const q = matchMedia('(max-width:999.98px)')
@@ -107,11 +108,14 @@ export default function StranaPonuda({ search }) {
     else if (!('r' in p)) n.e = ''
     if (p.a && p.a !== f.a) Object.assign(n, { c: null, od: 0, v: k && filtriraj(k, { ...POCETNI_FILTER, a: p.a, v: f.v }).length ? f.v : 'sve' })
     setJos(1)
+    bilo.current = snimi(mreza.current)
     idi(`${OSNOVA}/nekretnine${uUrl(n)}`, { zamijeni: true, stanje: { jos: 1 } })
     // Ako je kupac duboko u listi, nova lista kreće od vrha, ali stranica ne skače kad filter mijenja na telefonu.
     const r = document.querySelector('.rezultati')
     if (!panel && r && r.getBoundingClientRect().top < 0) r.scrollIntoView({ block: 'start' })
   }
+  // Oglasi koji ostaju mirno pređu na novo mjesto, a novi se pojave.
+  useLayoutEffect(() => { presloz(mreza.current, bilo.current); bilo.current = null }, [rez])
   const vise = () => { setJos(jos + 1); history.replaceState({ ...history.state, jos: jos + 1 }, '') }
   const ozn = oznake(f), uk = rez?.length ?? 0
   const uslovi = ozn.filter((o) => o[0] !== 'v').map((o) => o[1])
@@ -182,8 +186,8 @@ export default function StranaPonuda({ search }) {
           </div>
           {aktivni('na-telefonu')}
           {greska && <p className="prazno">Ponuda se nije učitala. Provjerite internet i osvježite stranicu.</p>}
-          {!rez && !greska && <div className="mreza cekam" aria-hidden="true">{[...Array(6)].map((_, i) => <span key={i} className="kartica"><span className="slika" /></span>)}</div>}
-          {rez && uk > 0 && <div className="mreza">{pokazano.map((x, i) => <Kartica key={x.id} x={x} k={i} zurno={i < 3} />)}</div>}
+          {!rez && !greska && <div className="mreza cekam" aria-hidden="true">{[...Array(6)].map((_, i) => <span key={i}><span className="slika" /></span>)}</div>}
+          {rez && uk > 0 && <div className="mreza" ref={mreza}>{pokazano.map((x, i) => <Kartica key={x.id} x={x} zurno={i < 3} prst />)}</div>}
           {rez && uk === 0 && (
             <div className="prazno"><p>Trenutno nema takve nekretnine. Pišite nam šta tražite.</p>
               <div><a className="dugme pun" href={wa(tr)} target="_blank" rel="noopener">Pišite na WhatsApp</a>{ozn.length > 0 && <button type="button" className="ponisti" onClick={ponisti}>Poništi filtere</button>}</div></div>

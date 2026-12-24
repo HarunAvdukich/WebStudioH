@@ -41,22 +41,41 @@ test('emporium: svih 349 oglasa, svaki sa slikom i opisom', () => {
 })
 
 test('emporium: na zidu su pravi oglasi, isti koje pretraga nalazi', () => {
-  // Dok ništa nije izabrano: pet najnovijih sa oznakom "Top ponuda". Isto računaju pripremi.py i zaZid.
-  assert.deepEqual(poc.zid.map((x) => x.id), zaZid(k, POCETNI_FILTER).slice(0, 5).map((x) => x.id))
-  assert.equal(poc.zid.length, 5)
-  for (const x of poc.zid) assert.ok(x.t && x.a === 'prodaja' && html.includes(`href="/demo-emporium/nekretnina/${x.id}" aria-label=`), `${x.id}`)
-  // Čim kupac nešto izabere, zid pokazuje tačno to.
+  // Dok ništa nije izabrano: "Top ponuda", prvo oni sa najboljom fotografijom. Prvi je u HTML-u i učitava se odmah.
+  const prve = poc.izdvojeno.map((x) => x.id), zid = zaZid(k, POCETNI_FILTER, prve)
+  assert.deepEqual(zid.slice(0, prve.length).map((x) => x.id), prve)
+  assert.ok(zid.every((x) => x.t && x.a === 'prodaja') && new Set(zid).size === zid.length)
+  assert.ok(html.includes(`href="/demo-emporium/nekretnina/${prve[0]}" aria-label=`))
+  assert.equal(html.split(`<link rel="preload" as="image" href="/demo-emporium/velike/${prve[0]}.webp">`).length, 2)
+  // Čim kupac nešto izabere, na zidu je tačno to.
   for (const t of [{ v: 'kuca' }, { a: 'najam' }, { c: 100000 }, { e: '2867' }]) {
-    const f = { ...POCETNI_FILTER, ...t }, z = zaZid(k, f), l = filtriraj(k, zaPonudu(k, f))
+    const f = { ...POCETNI_FILTER, ...t }, z = zaZid(k, f, prve), l = filtriraj(k, zaPonudu(k, f))
     assert.ok(z.length > 0, JSON.stringify(t))
     assert.deepEqual(z, t.a ? l.filter((x) => x.t) : l)
   }
   // Slike se mogu zaustaviti, a uz smanjene pokrete se ne mijenjaju same.
   assert.match(html, /aria-label="Zaustavite slike"/)
-  assert.match(izvor('src/Prvi.jsx'), /lista\.length < 6 \|\| mirno\(\)/)
+  assert.match(izvor('src/Prvi.jsx'), /lista\.length < 2 \|\| mirno\(\)/)
   // Nema velikih slika koje niko ne koristi.
-  assert.deepEqual(readdirSync(`${D}/velike`).sort(), ['46031.webp', '47694.webp'])
+  assert.deepEqual(readdirSync(`${D}/velike`).sort(), ['46031.webp', '46756.webp', '47694.webp'])
   for (const f of ['soba', 'soba-1400', 'soba-m', 'mrak', 'mrak-m']) assert.ok(existsSync(`${D}/soba/${f}.webp`), f)
+})
+
+test('emporium: ništa ne izlazi na skrol, a pokreti se gase na zahtjev', () => {
+  // Odluka vlasnika 24. 12. 2026: oglasi stoje na mjestu čim se do njih dođe.
+  const css = izvor('src/stil.css')
+  assert.ok(!existsSync('demoi/emporium/src/ulaz.js'))
+  assert.doesNotMatch(css, /animation-timeline|view-timeline/)
+  assert.match(css, /prefers-reduced-motion:reduce\)\{\*,\*::before,\*::after\{animation:none!important/)
+  assert.match(izvor('src/pokret.js'), /prefers-reduced-motion: reduce/)
+})
+
+test('emporium: fotografije se listaju na kartici, a rjeđi filteri su iza jednog dugmeta', () => {
+  const s = html.slice(html.indexOf('id="ponuda"'), html.indexOf('id="ekskluzivno"'))
+  assert.equal(s.split('aria-label="Sljedeća fotografija"').length - 1, 5)
+  assert.match(html, /<button[^>]*aria-expanded="false"[^>]*aria-controls="jos-f"|<button[^>]*aria-controls="jos-f"[^>]*aria-expanded="false"/)
+  // Bez JavaScripta dugme ne radi, pa se polja vide odmah.
+  assert.match(izvor('index.html'), /<noscript>[^]*\.jos-f\{display:grid!important\}/)
 })
 
 test('emporium: ekskluzivne bira agencija oznakom na oglasu, za bilo koji broj', () => {
@@ -154,7 +173,7 @@ test('emporium: Top ponuda je samo ono što je agencija označila kao "Top ponud
   }
   assert.ok(new Set(poc.izdvojeno.map((x) => x.v)).size >= 3)
   assert.deepEqual(poc.najnovije.map((x) => x.id), k.filter((x) => x.a === 'prodaja').slice(0, 6).map((x) => x.id))
-  for (const x of poc.najnovije) assert.ok(html.includes(`href="/demo-emporium/nekretnina/${x.id}"`), `${x.id} nije na početnoj`)
+  for (const x of poc.najnovije.slice(0, 5)) assert.ok(html.includes(`href="/demo-emporium/nekretnina/${x.id}"`), `${x.id} nije na početnoj`)
 })
 
 test('emporium: stranica O nama ima provjerene činjenice', () => {
@@ -167,7 +186,7 @@ test('emporium: stranica O nama ima provjerene činjenice', () => {
   for (const t of ['Ive Andrića 11', '9 do 17 h', '9 do 14 h']) assert.ok(html.slice(html.indexOf('<footer')).includes(t), t)
   // Njihove fraze se ne prepisuju, a zgrada iz oglasa ne glumi kancelariju.
   assert.doesNotMatch(s, /sinonim|nije briga|41811|[—–]/)
-  assert.deepEqual([...s.matchAll(/velike\/(\d+)/g)].map((m) => m[1]), ['47694'])
+  assert.deepEqual([...s.matchAll(/velike\/(\d+)/g)].map((m) => m[1]), ['46031'])
   // Učitava se tek kad zatreba.
   assert.match(izvor('src/App.jsx'), /lazy\(\(\) => import\('\.\/StranaONama'\)\)/)
 })
