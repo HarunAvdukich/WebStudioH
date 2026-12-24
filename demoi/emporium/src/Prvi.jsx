@@ -1,10 +1,10 @@
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
-import { poc, OSNOVA, VRSTE, cijena, broj, slika, uPonudi, uUrl, POCETNI_FILTER, zaZid } from './podaci'
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { poc, OSNOVA, VRSTE, cijena, kratko, slika, upl, uPonudi, uUrl, POCETNI_FILTER, zaZid } from './podaci'
 import { TEL, TEL_T } from './firma'
 import { linkNekretnine, doma } from './put'
 import { Str, Znak } from './Brojke'
 import { Pretraga } from './Pretraga'
-import { mirno, njihaj } from './ulaz'
+import { mirno } from './pokret'
 
 export const BLOG = 'https://emporium-nekretnine.com/blog/'
 const IMA_EKS = poc.ekskluzivno.length > 0
@@ -56,40 +56,36 @@ export function Zaglavlje({ strana }) {
   )
 }
 
-const TRAJE = 4200, OKVIRI = [0, 1, 2, 3, 4], RED = [0, 3, 2, 1, 4]
-const useRaspored = typeof window === 'undefined' ? useEffect : useLayoutEffect
+const TRAJE = 6500
+// Uz sajt je velika samo fotografija koju kupac vidi prvu; ostale su originali iz njihovog WordPressa.
+const PRVA = poc.izdvojeno[0], RED = poc.izdvojeno.map((x) => x.id)
+const foto = (x) => (x.id === PRVA.id ? `${OSNOVA}/velike/${x.id}.webp` : x.i ? upl(x.i) : slika(x))
+const stigla = (src) => { const im = new Image(); im.src = src; return im.decode() }
 
-// Pet okvira na zidu. Pokazuju ono što pretraga trenutno nalazi: promjena izbora zamijeni sve, a inače se svake 4 sekunde
-// zamijeni jedan. Stoji na pauzi, dok je kartica ili zid van pogleda i dok kupac gleda okvir ili koristi pretragu (stoj).
-function useZid(k, t, stoj) {
-  const [zid, setZid] = useState(() => poc.zid.map((x) => ({ s: x, n: x })))
-  const lista = useMemo(() => (k ? zaZid(k, t) : poc.zid), [k, t])
-  const sljedeci = useRef(5), mjesto = useRef(0), prvi = useRef(true), elementi = useRef([]), prije = useRef(zid)
+// Jedna velika fotografija iz ponude. Pokazuje ono što pretraga trenutno nalazi, i sama pređe na sljedeću.
+// Stoji na pauzi, dok je kartica ili prvi ekran van pogleda i dok kupac gleda sliku ili koristi pretragu (stoj).
+function useSlika(k, t, stoj) {
+  const lista = useMemo(() => (k ? zaZid(k, t, RED) : poc.izdvojeno), [k, t])
+  const [s, setS] = useState({ x: PRVA, src: foto(PRVA), bila: null })
+  const red = useRef(0), zadnji = useRef(0)
+  const pokazi = async (x) => {
+    const b = ++zadnji.current
+    if (!x) return
+    // Prvo manja slika sa sajta, da klik odmah nešto uradi i da se nikad ne vidi prazno; oštrija je zamijeni kad stigne.
+    await stigla(slika(x)).catch(() => {})
+    if (b !== zadnji.current) return
+    setS((q) => (q.x.id === x.id ? q : { x, src: slika(x), bila: q.src }))
+    await stigla(foto(x)).then(() => setS((q) => (q.x.id === x.id ? { ...q, src: foto(x) } : q)), () => {})
+  }
+  const korak = (p) => { red.current = (red.current + p + lista.length) % lista.length; pokazi(lista[red.current]) }
+  const prvi = useRef(true)
+  useEffect(() => { if (prvi.current) { prvi.current = false; return } if (lista[0]?.id === PRVA.id && s.x.id === PRVA.id) return; red.current = 0; pokazi(lista[0]) }, [lista])
   useEffect(() => {
-    if (prvi.current) { prvi.current = false; return }
-    sljedeci.current = 5
-    setZid((z) => OKVIRI.map((i) => ({ s: z[i].n || z[i].s, n: lista[i] || null })))
-  }, [lista])
-  useEffect(() => {
-    if (!k || stoj || lista.length < 6 || mirno()) return
-    let ziv = true
-    const h = setTimeout(async () => {
-      const na = new Set(zid.map((o) => o.n?.id))
-      let x, q = 0
-      do x = lista[sljedeci.current++ % lista.length]; while (na.has(x.id) && ++q < lista.length)
-      const im = new Image()
-      im.src = slika(x)
-      try { await im.decode() } catch { return ziv && setZid((z) => [...z]) }
-      const m = RED[mjesto.current++ % 5]
-      if (ziv) setZid((z) => z.map((o, i) => (i === m ? { s: o.n, n: x } : o)))
-    }, TRAJE)
-    return () => { ziv = false; clearTimeout(h) }
-  }, [zid, k, stoj, lista])
-  useRaspored(() => {
-    zid.forEach((o, i) => { if (o.n && prije.current[i].n?.id !== o.n.id) njihaj(elementi.current[i], i * 70) })
-    prije.current = zid
-  }, [zid])
-  return [zid, elementi]
+    if (!k || stoj || lista.length < 2 || mirno()) return
+    const h = setTimeout(() => korak(1), TRAJE)
+    return () => clearTimeout(h)
+  }, [s.x, k, stoj, lista])
+  return [s, korak, lista.length]
 }
 
 function useVidi(e) {
@@ -106,12 +102,12 @@ function useVidi(e) {
 export function Prvi({ k, treba, t, na }) {
   const okvir = useRef(null)
   const [pauza, setPauza] = useState(false)
-  const [mis, setMis] = useState(false)       // miš je na slikama
+  const [mis, setMis] = useState(false)       // miš je na slici
   const [fokus, setFokus] = useState(false)   // kupac koristi pretragu ili ide tastaturom
   const [svjetlo, setSvjetlo] = useState(true)
   const [mrak, setMrak] = useState(false)     // slika ugašene sobe je stigla (traži se tek na prvi klik na lampu)
   const vidi = useVidi(okvir)
-  const [zid, elementi] = useZid(k, t, pauza || mis || fokus || !vidi)
+  const [{ x, src, bila }, korak, uk] = useSlika(k, t, pauza || mis || fokus || !vidi)
   return (
     <section className="prvi" id="pocetak" aria-labelledby="prvi-n" ref={okvir} onFocus={() => setFokus(true)} onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setFokus(false) }}>
       <div className="soba" aria-hidden="true">
@@ -119,26 +115,25 @@ export function Prvi({ k, treba, t, na }) {
         {(mrak || !svjetlo) && <picture><source media="(max-width:760.98px)" srcSet={`${OSNOVA}/soba/mrak-m.webp`} /><img className={`mrak${mrak && !svjetlo ? ' da' : ''}`} src={`${OSNOVA}/soba/mrak.webp`} alt="" onLoad={() => setMrak(true)} /></picture>}
       </div>
       <button className="lampe" type="button" aria-label={svjetlo ? 'Ugasite svjetlo' : 'Upalite svjetlo'} onClick={() => setSvjetlo(!svjetlo)} />
-      <div className="zid" onPointerEnter={(e) => e.pointerType === 'mouse' && setMis(true)} onPointerLeave={() => setMis(false)}>
-        {zid.map((o, i) => {
-          const x = o.n || o.s
-          return (
-            <a key={i} ref={(e) => { elementi.current[i] = e }} className={`okv o${i}${o.n ? '' : ' nema'}`} href={linkNekretnine(x)} aria-label={`${x.n}, ${cijena(x)}`} tabIndex={o.n ? undefined : -1}>
-              <span className="plt">
-                {o.s && o.s.id !== x.id && <img src={slika(o.s)} alt="" width="640" height="427" />}
-                <img key={x.id} data-nova="1" src={slika(x)} alt="" width="640" height="427" loading="lazy" />
-              </span>
-              <b>{x.c ? <>{broj(x.c)}<i> KM</i></> : 'Na upit'}</b>
-            </a>
-          )
-        })}
-      </div>
-      <button className="pauza" type="button" aria-label={pauza ? 'Pustite slike' : 'Zaustavite slike'} onClick={() => setPauza(!pauza)}><svg viewBox="0 0 24 24" aria-hidden="true"><path d={pauza ? 'M7 4l13 8-13 8z' : 'M6 4h4v16H6zM14 4h4v16h-4z'} /></svg></button>
-      <div className="prvi-u">
+      <div className="prvi-t">
         <h1 id="prvi-n">Kupujete ili prodajete nekretnine?</h1>
         <p>Pretražite nekretnine u Brčko distriktu i regiji i pronađite idealnu nekretninu za sebe.</p>
-        <Pretraga k={k} treba={treba} t={t} na={na} />
       </div>
+      <div className="ram" data-foto="" onPointerEnter={(e) => e.pointerType === 'mouse' && setMis(true)} onPointerLeave={() => setMis(false)}>
+        <a className="film" href={linkNekretnine(x)} aria-label={`${x.n}, ${cijena(x)}`}>
+          {bila && <img src={bila} alt="" />}
+          <img key={x.id} className={bila ? 'nova' : 'prva-f'} src={src} alt="" width="1200" height="800" loading="lazy" />
+        </a>
+        <div className="nat">
+          <a href={linkNekretnine(x)} tabIndex={-1} aria-hidden="true"><b>{cijena(x)}</b><span>{kratko(x)}</span></a>
+          {uk > 1 && <div className="kor3">
+            <button type="button" aria-label="Prethodna nekretnina" onClick={() => korak(-1)}><Str d="l" /></button>
+            <button className="pauza" type="button" aria-label={pauza ? 'Pustite slike' : 'Zaustavite slike'} onClick={() => setPauza(!pauza)}><svg viewBox="0 0 24 24" aria-hidden="true"><path d={pauza ? 'M7 4l13 8-13 8z' : 'M6 4h4v16H6zM14 4h4v16h-4z'} /></svg></button>
+            <button type="button" aria-label="Sljedeća nekretnina" onClick={() => korak(1)}><Str d="d" /></button>
+          </div>}
+        </div>
+      </div>
+      <Pretraga k={k} treba={treba} t={t} na={na} />
     </section>
   )
 }

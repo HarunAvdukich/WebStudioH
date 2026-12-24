@@ -1,9 +1,9 @@
-/* O nama: strana za čitanje. Naslov lijevo, tekst desno, tanke linije; u ljubičastom polju samo tok kupovine i prodaje. */
+/* O nama: strana za čitanje. Na vrhu tamno polje sa fotografijom do ruba, ispod naslov lijevo i tekst desno, tanke linije. */
 .strana-o section{padding-block:5rem}
-.o-prvi{display:grid;grid-template-columns:1fr 1.08fr;gap:2.4rem 4rem;align-items:center}
-.strana-o .o-prvi{padding-block:2.6rem 0}
-.o-prvi h1{font-size:3.4rem;line-height:1.06}.o-prvi p{margin-top:1.3rem;max-width:34em}.o-prvi .uvod{margin-top:1.6rem;font-size:1.3rem;line-height:1.5}
-.o-prvi img{width:100%;height:min(31rem,calc(100vh - 11rem));min-height:20rem;object-fit:cover;object-position:60% 60%;clip-path:polygon(0 12%,100% 0,100% 100%,0 100%)}
+.o-prvi{display:grid;grid-template-columns:1fr 1.2fr;gap:2.4rem 4rem;align-items:center;background:var(--noc);color:#fff}
+.strana-o .o-prvi{padding-block:0;padding-right:0}.strana-o .ag{padding-top:0}
+.o-prvi h1{font-size:4rem;line-height:1.02;letter-spacing:-.022em}.o-prvi p{margin-top:1.3rem;max-width:34em}.o-prvi .uvod{margin-top:1.6rem;font-size:1.3rem;line-height:1.5}
+.o-prvi img{width:100%;height:min(34rem,calc(100vh - 7.5rem));min-height:20rem;object-fit:cover;object-position:38% 42%}.o-prvi p:last-child{color:#d9cbe8}
 .o-usluge,.o-koraci{display:grid;grid-template-columns:1fr 2.4fr;gap:2rem 4rem}
 .o-usluge dl>div{display:grid;grid-template-columns:15rem 1fr;gap:.2rem 2rem;padding:1.2rem 0;border-top:1px solid var(--linija);align-items:baseline}.o-usluge dl>div:last-child{border-bottom:1px solid var(--linija)}
 .o-usluge dt{font-weight:640;font-stretch:108%;font-size:1.25rem;line-height:1.3}.o-usluge dd{max-width:44em}
@@ -11,17 +11,16 @@
 .o-koraci h3{font-size:1.5rem}.o-koraci>div{display:flex;flex-direction:column}
 .o-koraci ol{list-style:none;counter-reset:k;margin:1rem 0 1.4rem;padding:0}.o-koraci li{counter-increment:k;display:grid;grid-template-columns:2rem 1fr;padding:.8rem 0;border-top:1px solid #cbbfd8;line-height:1.4}.o-koraci li::before{content:counter(k);font-weight:700;font-stretch:112%;font-size:1.25rem;line-height:1.2;color:var(--ljub)}
 .kosta{padding-top:1.2rem;border-top:2px solid var(--ljub)}.kosta b{font-weight:600}
-.strana-o .kazu{padding-top:0}.kazu h2{font-size:2.25rem}.kazu-dvije{display:grid;grid-template-columns:1fr 1fr;gap:0 5rem;margin:1.3rem 0 .6rem}
+.strana-o .kazu{padding-top:0}.kazu .g-znak{padding:0}.kazu blockquote{line-height:1.55}.kazu .zvj svg{width:1.125rem;height:1.125rem}.kazu summary{min-height:2.75rem;display:inline-flex;align-items:center;font-weight:600;color:var(--ljub);text-decoration:underline;text-underline-offset:.22em}.kazu h2{font-size:2.25rem}.kazu-dvije{display:grid;grid-template-columns:1fr 1fr;gap:0 5rem;margin:1.3rem 0 .6rem}
 .kazu figure{border-top:1px solid var(--linija);padding:1.1rem 0 1.4rem;display:flex;flex-direction:column;gap:.6rem}
 .kazu figcaption{display:flex;align-items:center;justify-content:space-between;order:-1;font-weight:600}.kazu .ko{display:flex;flex-wrap:wrap;align-items:center;gap:.2rem .9rem}
 .kazu>a{display:inline-flex;align-items:center;min-height:3rem;font-weight:600}
-@media (max-width:1180px){.o-koraci{grid-template-columns:1fr 1fr}.o-koraci h2{grid-column:1/-1}.o-usluge{grid-template-columns:1fr}.o-prvi h1{font-size:2.9rem}}
+@media (max-width:1180px){.o-koraci{grid-template-columns:1fr 1fr}.o-koraci h2{grid-column:1/-1}.o-usluge{grid-template-columns:1fr}.o-prvi h1{font-size:3.1rem}}
 @media (max-width:999.98px){
-  .strana-o section{padding-block:3.4rem}.strana-o .o-prvi{padding-block:1.6rem 0}
+  .strana-o section{padding-block:3.4rem}.strana-o .o-prvi{padding:2.4rem 0 0}.o-prvi>div{padding-inline:var(--rub)}
   .o-prvi,.kazu-dvije{grid-template-columns:minmax(0,1fr)}.o-prvi h1{font-size:2.5rem}
   .o-prvi img{height:auto;min-height:0;aspect-ratio:3/2}}
 @media (max-width:699.98px){
   .o-prvi h1{font-size:2rem}.o-prvi .uvod{font-size:1.2rem;margin-top:1rem}.o-prvi p{margin-top:.9rem}
-  .o-prvi img{width:calc(100% + 2*var(--rub));margin-inline:calc(-1*var(--rub))}
-  .o-usluge dl>div{grid-template-columns:1fr;padding:1rem 0}.o-usluge dt{font-size:1.2rem}
+    .o-usluge dl>div{grid-template-columns:1fr;padding:1rem 0}.o-usluge dt{font-size:1.2rem}
   .o-koraci{grid-template-columns:minmax(0,1fr);gap:2.4rem}.o-usluge{gap:1.2rem}}

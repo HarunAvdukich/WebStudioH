@@ -157,8 +157,6 @@ def main():
         json.dump(d, open(f"{JAVNO}/podaci/nekretnine/{r['id']}.json", 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':'))
     po_id = {o['id']: o for o in izlaz}
     json.dump(izlaz, open(f'{JAVNO}/podaci/katalog.json', 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':'))
-    # Zid na prvom ekranu: pet najnovijih sa oznakom "Top ponuda" (isto racuna zaZid u src/filter.js).
-    zid = [o for o in izlaz if o['a'] == 'prodaja' and o.get('t')][:5]
     # Ekskluzivne na pocetnoj: sve sto je oznaceno, najvise osam, najskuplje prve; fotografije su prve cetiri iz oglasa.
     ekskluzivno = [ekskluzivna(o, next(r for r in R if r['id'] == o['id'])['kat']) for o in sorted((o for o in izlaz if o.get('ek')), key=lambda o: -(o['c'] or 0))[:8]]
     broj = {}
@@ -177,9 +175,9 @@ def main():
     vodi = {g: [dict(id=i, n=po_id[i]['n'], c=po_id[i]['c']) for i in l] for g, l in VODI.items()}
     assert all(po_id[i]['g'] == g and po_id[i]['a'] == 'prodaja' and po_id[i]['c'] for g, l in VODI.items() for i in l), 'nekretnina uz agenticu mora biti njena'
     pocetak = dict(c=c0, uk=len(do), troje=troje)
-    json.dump(dict(ukupno=len(izlaz), broj=broj, pocetak=pocetak, zid=zid, ekskluzivno=ekskluzivno, izdvojeno=izdvojeno, najnovije=najnovije, vodi=vodi), open(f'{OVDJE}/src/pocetni.json', 'w', encoding='utf8'), ensure_ascii=False, indent=1)
+    json.dump(dict(ukupno=len(izlaz), broj=broj, pocetak=pocetak, ekskluzivno=ekskluzivno, izdvojeno=izdvojeno, najnovije=najnovije, vodi=vodi), open(f'{OVDJE}/src/pocetni.json', 'w', encoding='utf8'), ensure_ascii=False, indent=1)
     P = [(f"{K}/slike/{o['id']}.jpg", f"{JAVNO}/slike/{o['id']}.webp", 640, 68) for o in izlaz]
-    P += [(f"{K}/slike/{i}.jpg", f"{JAVNO}/velike/{i}.webp", 1200, 74) for i in (AUTO, PRODAVCI)]
+    P += [(f"{K}/slike/{i}.jpg", f"{JAVNO}/velike/{i}.webp", 1200, 74) for i in (AUTO, PRODAVCI, IZDVOJENO[0])]   # auto, O nama i prva fotografija prvog ekrana
     P += [(f'{K}/tim/{t}.jpg', f'{JAVNO}/tim/{t}.webp', 640, 84) for t in ('gorana', 'bozica', 'ivanapetrovic')]
     with ProcessPoolExecutor(4) as ex: gotovo = list(ex.map(slika, P, chunksize=12))
     for t in LICE: lice(t)

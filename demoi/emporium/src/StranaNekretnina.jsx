@@ -3,8 +3,8 @@ import './nekretnina.css'
 import { OSNOVA, VRSTE, cijena, rok, poKvadratu, broj, km, mn, slika, upl, ucitajKatalog, katalogOdmah, ucitajNekretninu, ucitajGaleriju } from './podaci'
 import { AGENTICE, ZVANJE, TEL, TEL_T, wa } from './firma'
 import { Kartica } from './Kartica'
+import { mirno } from './pokret'
 
-const mirno = () => matchMedia('(prefers-reduced-motion: reduce)').matches
 const VRSTA1 = { stan: 'Stan', kuca: 'Kuća', zemljiste: 'Zemljište', poslovni: 'Poslovni prostor', garaza: 'Garaža' }
 // "1.300 KM mjesečno": iznos je velik, a rok sitan pored njega.
 const Cijena = ({ x }) => <p className="cijena-n">{rok(x) ? <>{km(x.c)} <small>{rok(x)}</small></> : cijena(x)}</p>
@@ -235,7 +235,7 @@ export default function StranaNekretnina({ id }) {
       {slicni.length > 0 && (
         <section className="slicni" aria-labelledby="slicni-n">
           <div className="glava"><h2 id="slicni-n">Slično u ponudi</h2><a className="vise-link" href={`${OSNOVA}/nekretnine?${x.a === 'najam' ? 'a=najam&' : ''}v=${x.v}`}>{VRSTE[x.v][0]}: sva ponuda</a></div>
-          <div className="mreza">{slicni.map((y) => <Kartica key={y.id} x={y} />)}</div>
+          <div className="mreza">{slicni.map((y) => <Kartica key={y.id} x={y} mala />)}</div>
         </section>
       )}
 

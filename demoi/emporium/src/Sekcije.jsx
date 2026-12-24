@@ -2,8 +2,8 @@ import { useEffect, useState } from 'react'
 import { poc, km, slika, OSNOVA } from './podaci'
 import { BLOG, spisak, van } from './Prvi'
 import { doma, linkNekretnine } from './put'
-import { AGENTICE, ZVANJE, RECENZIJE, PITANJA, OCJENA, MAIL, TEL, TEL_T, GOOGLE, wa, radi } from './firma'
-import { ulaz } from './ulaz'
+import { Znak } from './Brojke'
+import { AGENTICE, RECENZIJE, PITANJA, OCJENA, MAIL, TEL, TEL_T, GOOGLE, wa, radi } from './firma'
 import NATPISI from './karta.json'
 
 const KORACI = [['Fotografije i video', 'Napravimo ih za Vaš oglas.'], ['Oglas i pregovori', 'Oglasimo i pregovaramo umjesto Vas.'], ['Papiri i notar', 'Skupimo papire i zakažemo notara.'], ['Isplata', 'Organizujemo isplatu.']]
@@ -12,35 +12,37 @@ export function Prodajete() {
   const [sta, setSta] = useState('stan')
   return (
     <section className="pro" id="prodajete" aria-labelledby="prodajete-n">
-      <div className="pro-u">
-        <div className="pro-t">
-          <h2 id="prodajete-n">Prodajete?<br />Vodimo Vas do isplate.</h2>
-          <ol className="kor4">{KORACI.map(([a, b]) => <li key={a}><b>{a}</b><span>{b}</span></li>)}</ol>
-          <p className="pit" id="sta-n">Šta prodajete?</p>
+      <div className="pro-t">
+        <h2 id="prodajete-n">Prodajete? Vodimo Vas do isplate.</h2>
+        <ol className="kor4">{KORACI.map(([a, b]) => <li key={a}><b>{a}</b><span>{b}</span></li>)}</ol>
+      </div>
+      <div className="pro-s">
+        <img src={`${OSNOVA}/velike/47694.webp`} alt="Auto Emporium Nekretnina ispred kuće" width="1200" height="800" loading="lazy" />
+        <div className="pon">
+          <p id="sta-n">Šta prodajete?</p>
           <div className="red" role="group" aria-labelledby="sta-n">{PRODAJEM.map(([n, q]) => <button key={q} className="cip" type="button" aria-pressed={sta === q} onClick={() => setSta(q)}>{n}</button>)}</div>
           <a className="dugme tam" href={wa(`Dobar dan, želim prodati ${sta}. Kad možete doći pogledati?`)} target="_blank" rel="noopener">Ponudite {sta}</a>
         </div>
-        <div className="aut"><img src={`${OSNOVA}/velike/46031.webp`} alt="Kuća iz ponude i auto Emporium Nekretnina u dvorištu" width="1200" height="800" loading="lazy" ref={ulaz} data-ulaz="krovd" /></div>
       </div>
     </section>
   )
 }
 
+// Sve tri zajedno, na jednoj podlozi, a ispod svake njen broj telefona. Zvanje je isto, pa stoji jednom.
 // Broj uz agenticu je isti broj koji klik otvori: posebno prodaja, posebno najam.
 export const Agentice = () => (
-  <section className="bijela" id="agenti" aria-labelledby="agenti-n">
-    <h2 className="nas" id="agenti-n">Naši agenti</h2><div className="crta" />
+  <section className="ag" id="agenti" aria-labelledby="agenti-n">
+    <div className="nas"><h2 id="agenti-n">Naši agenti</h2><p>Svaku nekretninu vodi jedna od njih. Nazovite je direktno.</p></div>
     <div className="tim">
-      {AGENTICE.map((a, i) => (
-        <article key={a.k} className="agt" ref={ulaz} data-ulaz="agent" data-k={i}>
-          <div className="por"><img src={`${OSNOVA}/tim/${a.slika}.webp`} alt={a.ime} width="640" height="491" loading="lazy" /></div>
+      {AGENTICE.map((a) => (
+        <article key={a.k}>
+          <img className="por" src={`${OSNOVA}/tim/${a.slika}.webp`} alt={a.ime} width="640" height="491" loading="lazy" />
           <div className="tj">
             <h3>{a.ime}</h3>
-            <p>{ZVANJE}</p>
-            <p className="vod"><a className="veza" href={`${OSNOVA}/nekretnine?g=${a.k}`}>{poc.broj[`prodaja-${a.k}`]} u prodaji</a><a className="veza" href={`${OSNOVA}/nekretnine?a=najam&g=${a.k}`}>{poc.broj[`najam-${a.k}`]} u najmu</a></p>
-            <a className="dugme pun" href={`tel:${a.tel}`}>Nazovite {a.koga} <span>{a.telT}</span></a>
-            <div className="pis"><a className="dugme obris" href={wa(`Dobar dan ${a.k}, imam pitanje u vezi nekretnine.`, a.tel)} target="_blank" rel="noopener">WhatsApp</a><a className="dugme obris" href={`mailto:${a.mail}`}>Email</a></div>
-            <ul className="tri" aria-label={`Iz ponude koju vodi ${a.ime}`}>{poc.vodi[a.k].map((x) => <li key={x.id}><a href={linkNekretnine(x)} aria-label={`${x.n}, ${km(x.c)}`}><img src={slika(x)} alt="" width="640" height="427" loading="lazy" />{km(x.c)}</a></li>)}</ul>
+            <a className="broj-a" href={`tel:${a.tel}`} aria-label={`Nazovite ${a.koga}, ${a.telT}`}><Znak z="tel" />{a.telT}</a>
+            <p><a className="veza" href={wa(`Dobar dan ${a.k}, imam pitanje u vezi nekretnine.`, a.tel)} target="_blank" rel="noopener">WhatsApp</a><a className="veza" href={`mailto:${a.mail}`}>Email</a></p>
+            <ul className="tri" aria-label={`Iz ponude koju vodi ${a.ime}`}>{poc.vodi[a.k].map((x) => <li key={x.id}><a href={linkNekretnine(x)} data-foto="" aria-label={`${x.n}, ${km(x.c)}`}><span className="film"><img src={slika(x)} alt="" width="640" height="427" loading="lazy" /></span>{km(x.c)}</a></li>)}</ul>
+            <p><a className="veza" href={`${OSNOVA}/nekretnine?g=${a.k}`}>{poc.broj[`prodaja-${a.k}`]} u prodaji</a><a className="veza" href={`${OSNOVA}/nekretnine?a=najam&g=${a.k}`}>{poc.broj[`najam-${a.k}`]} u najmu</a></p>
           </div>
         </article>
       ))}
@@ -72,29 +74,28 @@ export const Recenzija = ({ r }) => {
     </figure>
   )
 }
+// Jedna recenzija krupno, ostale sitnije ispod nje. Na telefonu se listaju prstom.
 export const Recenzije = () => (
-  <section className="lila" aria-labelledby="recenzije-n">
+  <section className="rec" aria-labelledby="recenzije-n">
     <Simboli />
-    <div className="rec">
-      <div className="ocj">
-        <h2 id="recenzije-n">Recenzije na Googleu</h2>
-        <p className="br">{String(OCJENA.o).replace('.', ',')}</p>
-        <Zvijezde o={OCJENA.o} />
-        <p>Prosjek iz {OCJENA.n} recenzije</p>
-        <a className="veza" href={GOOGLE} target="_blank" rel="noopener">Pročitajte sve na Googleu</a>
-      </div>
-      <div className="cit">{RECENZIJE.map((r) => <Recenzija key={r.i} r={r} />)}</div>
+    <div className="ocj">
+      <h2 id="recenzije-n">Recenzije na Googleu</h2>
+      <p className="br">{String(OCJENA.o).replace('.', ',')}</p>
+      <div><Zvijezde o={OCJENA.o} /><p>Prosjek iz {OCJENA.n} recenzije</p></div>
+      <a className="veza" href={GOOGLE} target="_blank" rel="noopener">Pročitajte sve na Googleu</a>
     </div>
+    <div className="cit">{[1, 0, 2, 3, 4, 5].map((i) => <Recenzija key={i} r={RECENZIJE[i]} />)}</div>
   </section>
 )
 
-// Odgovor je krupan i vidi se odmah, bez otvaranja.
+// Kratak odgovor je najkrupniji, pa se pročita u prolazu; ništa se ne otvara.
 export const Pitanja = () => (
   <section className="bijela" id="pitanja" aria-labelledby="pitanja-n">
-    <div className="pit2">
-      <div><h2 id="pitanja-n">Šta nas ljudi najčešće pitaju</h2><p>Imate drugo pitanje?</p><a className="dugme obris" href={wa('Dobar dan, imam pitanje.')} target="_blank" rel="noopener">Pišite na WhatsApp</a></div>
-      <dl>{PITANJA.map(([p, o, d]) => <div key={p}><dt>{p}</dt><dd><b>{o}</b> {d}</dd></div>)}</dl>
-    </div>
+    <h2 id="pitanja-n">Šta nas ljudi najčešće pitaju</h2>
+    <dl className="pit2">
+      {PITANJA.map(([p, o, d]) => <div key={p}><dt>{p}</dt><dd><b>{o}</b> {d}</dd></div>)}
+      <div className="drugo"><dt>Imate drugo pitanje?</dt><dd><a className="dugme obris" href={wa('Dobar dan, imam pitanje.')} target="_blank" rel="noopener">Pišite na WhatsApp</a></dd></div>
+    </dl>
   </section>
 )
 

@@ -31,7 +31,7 @@ export default function StranaONama() {
           <p className="uvod">Emporium Nekretnine rade od početka 2016. godine. Danas u ponudi imamo {kolicina(poc.ukupno, 'sve')}, a naši agenti iza sebe imaju više od 17 godina iskustva.</p>
           <p>Vodimo Vas kroz kupovinu, prodaju ili najam, od prvog obilaska do papira.</p>
         </div>
-        <img src={`${OSNOVA}/velike/47694.webp`} alt="Auto Emporium Nekretnina parkiran ispred kuće" width="1200" height="800" fetchpriority="high" />
+        <img src={`${OSNOVA}/velike/46031.webp`} alt="Kuća iz ponude i auto Emporium Nekretnina u dvorištu" width="1200" height="800" fetchpriority="high" />
       </section>
 
       <section className="o-usluge" aria-labelledby="o-u">

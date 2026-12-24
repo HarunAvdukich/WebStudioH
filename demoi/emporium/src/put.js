@@ -40,7 +40,8 @@ export function idi(href, { zamijeni = false, stanje = {} } = {}) {
 }
 
 // Klik na unutrašnji link ide kroz usmjerivač; s Ctrl, Cmd ili Shift otvara novu karticu kao i inače.
-export function klikVeze(e) {
+// Šta se desi sa slikom dok se stranica otvara, zna pokret.js (otvori).
+export const klikVeze = (otvori) => (e) => {
   const a = e.target.closest?.('a[href]')
   if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || a.target) return
   const u = new URL(a.href, location.href)
@@ -48,5 +49,5 @@ export function klikVeze(e) {
   e.preventDefault()
   const ista = u.pathname.replace(/index\.html$/, '') === location.pathname.replace(/index\.html$/, '') && u.search === location.search
   if (ista && u.hash) { history.replaceState(history.state, '', u.hash); document.getElementById(u.hash.slice(1))?.scrollIntoView(); return }
-  idi(u.pathname + u.search + u.hash)
+  otvori(u.pathname + u.search + u.hash, a)
 }
