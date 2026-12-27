@@ -128,7 +128,7 @@
 /* rad koji još nije objavljen stane u jedan red */
 .vg-uskoro { width: min(1200px, 100% - 2 * var(--rub)); margin: 0 auto !important; padding: 32px 0 clamp(56px, 6vw, 88px); border-top: 1px solid var(--linija); font-size: 18px; line-height: 1.6; color: var(--tekst2); }
 .vg-uskoro strong { color: var(--krec); }
-.vg-uskoro a { color: var(--krec); text-underline-offset: 4px; }
+.vg-uskoro a { color: var(--krec); text-decoration: underline; text-underline-offset: 4px; }
 
 /* ---------- kartica koja se raširi u studiju (31) ---------- */
 .rasiri { position: fixed; inset: 0; z-index: 2147481000; background: #131312; pointer-events: none; }
