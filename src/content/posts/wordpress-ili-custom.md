@@ -2,7 +2,7 @@
 title: "WordPress ili izrada po mjeri: šta odabrati?"
 seoTitle: "WordPress ili custom web stranica: šta odabrati"
 date: "2026-05-30"
-updated: "2026-12-20"
+updated: "2026-12-27"
 excerpt: "WordPress ili custom web stranica: WordPress je pravi izbor za većinu firmi i shopova, izrada po mjeri kad treba posebna logika ili najveća brzina."
 ---
 
@@ -61,6 +61,24 @@ Tako je napravljen mrt.ba. Na mjerenju 27. 9. 2026. server je odgovarao za 52 ms
 | Ažuriranja i sigurnost | redovna ažuriranja su obavezna | manje toga što treba ažurirati |
 | Posebne funkcije | dodaci ili dopisani kod | sve je moguće |
 
+## Šta je bolje za SEO
+
+Google ne daje prednost ni jednom ni drugom. Gleda brzinu, jasan tekst, naslove i da li se stranica čita na telefonu. WordPress to može uz dobru temu i malo dodataka, a stranica po mjeri može unaprijed imati gotov HTML. U oba slučaja sadržaj odlučuje više od tehnologije.
+
+## Šta traži manje održavanja
+
+WordPress, tema i dodaci se redovno ažuriraju, i neko to mora raditi. Stranica po mjeri bez baze podataka nema administraciju koju treba krpiti, ali za izmjenu teksta često treba izvođač. Zato je pitanje šta Vam je draže: sami mijenjati i redovno ažurirati, ili rijetko mijenjati i skoro ništa ne ažurirati. Šta održavanje uključuje opisali smo u vodiču [održavanje web stranice](/savjeti/odrzavanje-web-stranice).
+
+## Brzi test: pet pitanja
+
+1. Prodajete li artikle online? Ako da, WordPress sa WooCommerceom.
+2. Mijenjate li sadržaj svake sedmice? Ako da, WordPress.
+3. Treba li Vam veza sa OLX-om ili dobavljačima? Oba puta su moguća, ali je na WooCommerceu dio posla već gotov.
+4. Treba li stranica nešto što gotova tema ne može, na primjer poređenje modela ili poseban kalkulator? Ako da, izrada po mjeri.
+5. Mijenja li se stranica nekoliko puta godišnje i mora biti što brža? Ako da, izrada po mjeri.
+
+Ako su odgovori podijeljeni, najčešće je pravo rješenje WordPress sa temom po mjeri.
+
 ## Na šta paziti kod WordPressa
 
 - **Previše dodataka.** Svaki dodatak usporava stranicu i može napraviti sigurnosni problem. Manje je bolje.
@@ -81,6 +99,14 @@ Ne krećemo od tehnologije, nego od toga šta stranica treba da radi. Za trgovin
 ### Šta je jeftinije?
 
 Za trgovinu skoro uvijek WordPress, jer korpa i naplata već postoje. Za malu prezentacijsku stranicu razlika je manja. Više o cijenama: [koliko košta web stranica](/savjeti/koliko-kosta-web-stranica).
+
+### Može li WordPress imati potpuno svoj dizajn?
+
+Može. Tema se napiše samo za Vašu firmu, pa stranica ne liči na gotov šablon, a administracija ostaje ista. Tako je urađen mrt.ba.
+
+### Šta je brže za napraviti?
+
+Običnu prezentacijsku stranicu možemo napraviti brzo na oba načina. Za web shop je brži WordPress, jer WooCommerce već ima korpu, narudžbe i zalihe.
 
 ### Može li se kasnije preći sa jednog na drugo?
 

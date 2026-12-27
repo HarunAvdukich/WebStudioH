@@ -25,6 +25,52 @@ Osnovna cijena je trenutno snižena (redovna je 1.499 KM); aktuelni iznos uvijek
 - **Veze sa drugim mjestima.** OLX, Ananas i B2B portal su dodatni obim. Pogledajte [kako se trgovina povezuje sa OLX-om](/savjeti/povezivanje-web-shopa-sa-olx-om).
 - **Plaćanje karticom.** Traži ugovor sa bankom ili procesorom plaćanja i odgovarajuću integraciju. Pouzeće i uplata na račun ne traže ništa dodatno.
 
+<figure class="tel-par">
+<img src="/radovi/mrt-artikal.webp" width="780" height="1688" alt="Kosilica Stiga Combi 53 SQ na mrt.ba po cijeni od 799 KM, snimak ekrana telefona" loading="lazy" decoding="async">
+<img src="/radovi/mrt-olx.webp" width="780" height="1688" alt="Ista kosilica kao OLX oglas, 799 KM, snimak ekrana telefona" loading="lazy" decoding="async">
+<figcaption>Isti artikal u trgovini mrt.ba i kao OLX oglas. Snimljeno 29. 9. 2026.</figcaption>
+</figure>
+
+## Koliko web shop košta u prvoj godini
+
+Početna cijena je samo dio računa. Ovo je računica sa našim početnim cijenama i održavanjem od 99 KM mjesečno, u kojem su hosting i domena (stanje 27. 12. 2026):
+
+| Stavka | Web shop | Web shop Plus |
+|---|---|---|
+| Izrada, jednom | od 899 KM | od 1.799 KM |
+| Održavanje, 12 mjeseci | 1.188 KM | 891 KM (prva 3 mjeseca su uključena) |
+| Ukupno prva godina sa održavanjem | od 2.087 KM | od 2.690 KM |
+| Svaka sljedeća godina sa održavanjem | 1.188 KM | 1.188 KM |
+
+Održavanje nije obavezno. Bez njega sami plaćate domenu i hosting i brinete o ažuriranjima. Provizija banke za kartice i cijena kurira nisu u tabeli, jer ih dogovarate direktno sa njima.
+
+## Zašto se cijene u BiH toliko razlikuju
+
+Početne cijene web shopa koje bh. studiji javno objavljuju kreću se od oko 700 do 3.000 KM (pregledali smo njihove stranice 27. 12. 2026). Neke su bez PDV-a, a neke uključuju stvari koje se drugdje plaćaju posebno. Zato isti iznos ne znači isti posao.
+
+Najčešće razlike su:
+
+- ko unosi artikle i koliko ih je uključeno,
+- da li su domena i hosting u cijeni i koliko dugo,
+- da li dobijate dizajn za svoju firmu ili gotovu temu sa Vašim logom,
+- šta se plaća poslije predaje, i koliko.
+
+## Sami, freelancer ili studio
+
+| Način | Kad ima smisla | Na šta paziti |
+|---|---|---|
+| Sami, na gotovoj platformi | Imate vremena, malo artikala i želite probati prodaju | Mjesečna pretplata, i shop koji ne možete lako preseliti |
+| Freelancer | Jasan, manji posao i osoba koju poznajete | Ko održava shop kad je zauzeta ili prestane raditi |
+| Studio | Trebaju Vam veze sa OLX-om, dobavljačima ili stalno održavanje | Tražite da vidite shopove koji rade, ne samo slike |
+
+## Kako smanjiti cijenu bez lošijeg shopa
+
+1. Krenite sa artiklima koji se najbolje prodaju, a ostale dodajte poslije.
+2. Pripremite tabelu sa nazivom, cijenom, opisom i zalihom. Uredna tabela štedi najviše sati.
+3. Fotografišite artikle na istoj pozadini i u istom omjeru.
+4. Kartično plaćanje dodajte kad vidite da ga kupci traže.
+5. OLX vezu i uvoz naručite onda kad ručni unos postane problem.
+
 ## Šta se plaća odvojeno
 
 Izradu u ponudi odvajamo od domene, hostinga i održavanja, da vidite šta plaćate jednom, a šta svake godine. Osnovni paket ih ne uključuje, a Plus uključuje domenu i hosting za prvu godinu i 3 mjeseca održavanja. Šta tačno ulazi u Vašu ponudu piše u samoj ponudi. Opšti pregled troškova je u članku [Koliko zaista košta web stranica](/savjeti/koliko-kosta-web-stranica).
@@ -38,6 +84,10 @@ Izradu u ponudi odvajamo od domene, hostinga i održavanja, da vidite šta plać
 ### Koliko košta web shop za OLX trgovinu?
 
 Ako već prodajete na OLX-u, osnovni web shop počinje od 899 KM. Ako želite da se cijene i zalihe sa OLX-a i sa sajta ažuriraju same, treba Plus paket (od 1.799 KM) ili ponuda po dogovoru, jer veza zavisi od Vašeg OLX naloga.
+
+### Koja je najniža cijena web shopa u BiH?
+
+Kod nas je to 899 KM, a javno objavljene početne cijene drugih studija kreću se od oko 700 do 3.000 KM (27. 12. 2026). Prije poređenja provjerite da li je PDV uključen i šta tačno dobijate.
 
 ### Koliko traje izrada web shopa?
 

@@ -10,6 +10,12 @@ Ako prodajete i na web trgovini i na OLX-u, vjerovatno znate kako to ide: promij
 
 Rješenje je veza u kojoj je web trgovina izvor istine, a OLX je prati. Ovako smo to napravili za [mrt.ba](/radovi/mrt), trgovinu alata koja je 29. 9. 2026. imala 4.453 OLX oglasa koji se ažuriraju sami.
 
+<figure class="tel-par">
+<img src="/radovi/mrt-artikal.webp" width="780" height="1688" alt="Kosilica Stiga Combi 53 SQ na mrt.ba po cijeni od 799 KM, snimak ekrana telefona" loading="lazy" decoding="async">
+<img src="/radovi/mrt-olx.webp" width="780" height="1688" alt="Ista kosilica kao OLX oglas, 799 KM, snimak ekrana telefona" loading="lazy" decoding="async">
+<figcaption>Isti artikal u trgovini mrt.ba i kao OLX oglas. Snimljeno 29. 9. 2026.</figcaption>
+</figure>
+
 Kako izgleda stvarna promjena cijene možete pogledati u [snimku povezivanja web shopa sa OLX-om](/olx), gdje je i opis usluge za Vašu trgovinu.
 
 ## Šta veza radi
