@@ -12,7 +12,8 @@ import { pripremi, procitaj, trazi, sastavi, sazmi, uPonudu, oOglasu, sredi, STR
 import { cinjenice, oAgenciji } from '../../demoi/emporium/asistent/cinjenice.mjs'
 
 export const MODEL = 'gemini-3.5-flash-lite'
-export const PO_POSJETIOCU = 15, UKUPNO = 200, NAJDUZE = 300
+// Po posjetiocu 40, jer cijela agencija izlazi na internet sa iste adrese. Ukupno 200, jer jedno pitanje su dva poziva, a besplatno je 500 na dan.
+export const PO_POSJETIOCU = 40, UKUPNO = 200, NAJDUZE = 300
 // EEA (sa vanevropskim dijelovima), Švicarska i Britanija.
 const SAMO_PLACENO = new Set('AT BE BG HR CY CZ DK EE FI AX FR GF GP MQ RE YT MF DE GR HU IE IT LV LT LU MT NL PL PT RO SK SI ES SE IS LI NO CH GB GI'.split(' '))
 export const smijeModel = (drzava) => !!drzava && !SAMO_PLACENO.has(drzava)
