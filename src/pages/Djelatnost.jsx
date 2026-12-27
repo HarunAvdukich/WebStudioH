@@ -13,6 +13,12 @@ import { cijeneOd } from '../stranice/gradovi.js'
 import { putDjelatnosti, opisDjelatnosti, naslovDjelatnosti } from '../stranice/djelatnosti.js'
 import '../components/stranica/stranica.css'
 
+// Rad koji je najbliži djelatnosti stoji prvi; bez svog primjera prvi je SmartTime.
+const radoviZa = (rad) => {
+  const prvi = rad?.put === '/olx' ? 'mrt' : rad?.put.split('/radovi/')[1] || 'smarttime'
+  return [prvi, ...['mrt', 'smarttime', 'caneras'].filter((s) => s !== prvi)].slice(0, 3)
+}
+
 // Web stranica za jednu djelatnost (/web-stranice-za/<slug>): skica u bojama te djelatnosti,
 // put kupca kroz nju, šta stranica ima, stvarni radovi i pitanja. Tekst je različit za svaku djelatnost.
 export default function Djelatnost({ d }) {
@@ -69,7 +75,7 @@ export default function Djelatnost({ d }) {
           </div>
         </div>
       </section>
-      <Dokaz redoslijed={d.rad?.put === '/radovi/mrt' || d.rad?.put === '/olx' ? undefined : ['smarttime', 'mrt', 'caneras']} uvod={d.rad && <>{d.rad.tekst} <Link to={d.rad.put}>{d.rad.ime}</Link>.</>} />
+      <Dokaz redoslijed={radoviZa(d.rad)} uvod={d.rad && <>{d.rad.tekst} <Link to={d.rad.put}>{d.rad.ime}</Link>.</>} />
       <section className="st-dio dj-pitanja">
         <div className="st-sirina dj-pitanja__in">
           <div>

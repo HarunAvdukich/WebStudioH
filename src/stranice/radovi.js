@@ -16,7 +16,7 @@ export const put = '/radovi'
 
 export const seo = {
   naslov: 'Radovi · mrt.ba, SmartTime i caneras.ba · Hunar',
-  opis: 'Radovi koje možete provjeriti: mrt.ba sa OLX vezom, SmartTime sa zakazivanjem termina i caneras.ba, stranica brenda električnih bicikala.',
+  opis: 'Radovi koje možete provjeriti: mrt.ba sa OLX vezom, SmartTime sa zakazivanjem, caneras.ba i Pizzeria Toto u Beču, sa jelovnikom na telefonu.',
 }
 
 export const vrh = {
@@ -149,6 +149,40 @@ export const radovi = [
     snimciNaslov: 'Modeli i poređenje, oboje na telefonu.',
     snimciOpis: 'Modeli sa filterima i tabela poređenja na caneras.ba. Snimljeno na telefonu 20. 11. 2026.',
     poziv: { naslov: 'Zastupate brend?', opis: 'Napravimo stranicu na kojoj kupac uporedi modele i zna gdje da kupi.' },
+  },
+  {
+    slug: 'pizzeria-toto',
+    ime: 'Pizzeria Toto',
+    koga: 'Pizzeriju Toto', // za dugme "Otvorite ..."
+    oznaka: 'Restoran u Beču',
+    opis: 'Postojeću stranicu restorana smo preuredili: jelovnik koji se čita na telefonu, dostava preko tri servisa i rezervacija jednim pozivom.',
+    url: 'https://pizzeria-toto-wien.com',
+    seo: {
+      naslov: 'Pizzeria Toto: stranica restorana sa jelovnikom · Hunar',
+      opis: 'Kako smo preuredili stranicu restorana Pizzeria Toto u Beču: jelovnik od 90 stavki sa cijenama i alergenima, dostava i rezervacija telefonom.',
+    },
+    naslov: 'Pizzeria Toto: jelovnik sa papira, sada na telefonu.',
+    uvod: 'Pizzeria Toto je restoran u Beču. Stranicu su već imali, a mi smo je u decembru 2026. preuredili oko onoga što gost traži: jelovnika, radnog vremena i broja telefona.',
+    napravili: [
+      'Jelovnik prepisan sa štampanog, sa cijenama, opisom i alergenima',
+      'Novu početnu sa fotografijama njihovih pizza',
+      'Naručivanje objašnjeno u tri koraka, sa linkovima na Wolt, foodora i Lieferando',
+      'Rezervaciju jednim dodirom: dugme odmah zove restoran',
+      'Isti sadržaj na njemačkom i engleskom',
+      'Naslove, opise i podatke o restoranu za Google',
+    ],
+    brojke: [
+      { do: 90, opis: 'stavki u jelovniku', datum: 'provjereno 27. 12. 2026' },
+      { do: 3, opis: 'servisa za dostavu', datum: 'provjereno 27. 12. 2026' },
+    ],
+    slika: { src: '/project-pizzeria-toto.webp', width: 1200, height: 769, alt: 'Početna stranica restorana Pizzeria Toto na računaru: dugmad za rezervaciju i jelovnik, radno vrijeme i adresa' },
+    snimci: [
+      { src: '/radovi/pizzeria-toto-jelovnik.webp', width: 780, height: 1688, alt: 'Jelovnik Pizzerije Toto na telefonu: pizze sa slikom, cijenom, sastojcima i alergenima', opis: 'Jelovnik' },
+      { src: '/radovi/pizzeria-toto-pizze.webp', width: 780, height: 1688, alt: 'Početna Pizzerije Toto na telefonu: pizza Margherita sa slikom i cijenom, ispod dugme za poziv', opis: 'Pizze na početnoj' },
+    ],
+    snimciNaslov: 'Jelovnik i pizze, oboje na telefonu.',
+    snimciOpis: 'Jelovnik i početna na pizzeria-toto-wien.com. Snimljeno u veličini telefona 27. 12. 2026.',
+    poziv: { naslov: 'Imate restoran ili kafić?', opis: 'Pošaljite sliku menija, a mi pokažemo kako bi izgledao na telefonu.' },
   },
   {
     slug: 'urez',

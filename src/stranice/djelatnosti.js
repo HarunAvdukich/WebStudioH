@@ -1,7 +1,7 @@
 // Stranice "Web stranica za <djelatnost>" (/web-stranice-za/<slug>), 11. 12. 2026.
 // Svaka djelatnost ima svoj tekst, svoje pitanje i svoju skicu (boje i usluge iz skicaVrste.js),
 // da stranice ne budu kopije sa drugim imenom. Stvaran rad navodimo samo gdje postoji
-// (SmartTime za zakazivanje, mrt.ba za web shop): polje `rad`. Ostale djelatnosti ga nemaju i na njima
+// (SmartTime za zakazivanje, mrt.ba za web shop, Pizzeria Toto za restorane): polje `rad`. Ostale djelatnosti ga nemaju i na njima
 // stoji samo put kupca kroz skicu (putKupca.js), označen kao izmišljen primjer.
 
 import { cijeneOd } from './gradovi.js'
@@ -47,6 +47,7 @@ export const djelatnosti = [
     uvod: 'Stranica sa menijem, radnim vremenom i rezervacijom stola, da gost odluči još prije nego što dođe.',
     kupci: 'Gost najčešće traži „restoran blizu mene“ sa telefona, i to usput. Zanima ga meni, otvoreno li je sada i može li rezervisati. PDF meni koji se teško otvara na telefonu i fotografija bez radnog vremena šalju ga dalje, na prvi restoran koji je jasniji.',
     ima: ['Meni koji se čita na telefonu, a ne PDF slika', 'Meni dana koji mijenjate za minut', 'Rezervacija stola ili upit za veće grupe i proslave', 'Radno vrijeme, mapa i dugme za poziv', 'Fotografije jela i prostora, brze za učitavanje'],
+    rad: { tekst: 'Za restoran u Beču smo jelovnik od 90 stavki prebacili sa papira na stranicu, sa cijenama, alergenima i dostavom preko tri servisa.', put: '/radovi/pizzeria-toto', ime: 'Pogledajte Pizzeriju Toto' },
     pitanja: [
       { q: 'Mogu li sam mijenjati meni dana?', a: 'Možete, kroz jednostavno uređivanje bez programiranja. Promjena traje koliko i objava na društvenoj mreži.' },
       { q: 'Treba li mi stranica ako imam Facebook stranicu?', a: 'Facebook je dobar za obavijesti, ali se loše pretražuje i ne daje meni, rezervaciju i mapu na jednom mjestu. Stranica popunjava tu prazninu.' },

@@ -67,7 +67,7 @@ export default function Studija({ t }) {
             {r.url && (
               <p className="sd-vrh__linkovi">
                 <a className="ok-dugme ok-dugme--malo" href={r.url} target="_blank" rel="noopener">
-                  {popuni(s.otvori, { ime: r.ime })} ↗
+                  {popuni(s.otvori, { ime: r.koga || r.ime })} ↗
                 </a>
                 <StatusUzivo url={r.url} />
               </p>

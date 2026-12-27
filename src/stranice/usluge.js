@@ -1,6 +1,6 @@
 // Tekst stranice Usluge (/usluge). Engleska verzija je usluge.en.js, istog oblika.
 // Izvor je platno "Tekst sajta" (T-usluge), prebačeno u "mi". Osam usluga je odluka vlasnika
-// od 2. 10. 2026: usluge bez urađenog primjera (mobilne aplikacije, redizajn) se nude, ali
+// od 2. 10. 2026: usluge bez urađenog primjera (mobilne aplikacije) se nude, ali
 // se ne predstavljaju kao urađen posao. Svaka brojka ima datum.
 
 import { odrzavanjeCijena } from '../odrzavanje.js'

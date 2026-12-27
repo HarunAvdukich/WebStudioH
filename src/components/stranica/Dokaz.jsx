@@ -16,10 +16,12 @@ export default function Dokaz({ redoslijed = ['mrt', 'smarttime', 'caneras'], uv
               <img src={`/radovi/${r.slug}-mala.webp`} width="720" height="461" alt={r.slika.alt} loading="lazy" decoding="async" />
               <h3><Link to={`/radovi/${r.slug}`}>{r.ime}</Link></h3>
               <p>{r.opis}</p>
-              <blockquote>
-                <p>{r.citat.tekst}</p>
-                <cite>{r.citat.ko}</cite>
-              </blockquote>
+              {r.citat && (
+                <blockquote>
+                  <p>{r.citat.tekst}</p>
+                  <cite>{r.citat.ko}</cite>
+                </blockquote>
+              )}
               <a className="dz-van" href={r.url} target="_blank" rel="noopener">Otvorite {r.url.replace('https://', '')}</a>
             </li>
           ))}

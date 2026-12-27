@@ -10,6 +10,8 @@ export const PAROVI = {
   '/radovi': '/en/work',
   '/radovi/mrt': '/en/work/mrt',
   '/radovi/smarttime': '/en/work/smarttime',
+  '/radovi/caneras': '/en/work/caneras',
+  '/radovi/pizzeria-toto': '/en/work/pizzeria-toto',
   '/radovi/urez': '/en/work/urez',
   '/o-nama': '/en/about',
   '/politika-privatnosti': '/en/privacy',
