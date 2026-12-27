@@ -5,7 +5,7 @@
   --bg:#131312; --bg2:#0e0e0d; --pov:#1b1b19; --linija:rgba(244,241,234,.12); --linija2:rgba(244,241,234,.2);
   --tekst:#F4F1EA; --tiho:#b5b0a4; --tise:#979185; --svijetli:#d8c39a; --mjed:#7d6230;
   --dugme:#efe9dc; --tamno:#161513; --krema:#f3efe4; --tamno-tiho:#5f5a4f;
-  background:var(--bg); color:var(--tekst); font-family:'Urbanist Variable',Urbanist,system-ui,sans-serif;
+  background:var(--bg); color:var(--tekst); font-family:'Urbanist Variable', 'Urbanist zamjena', system-ui,sans-serif;
   font-size:18px; line-height:1.65; -webkit-font-smoothing:antialiased; overflow:clip;
 }
 body:has(.h){background:#131312}

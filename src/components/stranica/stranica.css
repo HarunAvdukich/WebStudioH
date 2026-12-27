@@ -20,7 +20,7 @@
 
   background: var(--zelena);
   color: var(--krec);
-  font-family: 'Urbanist Variable', 'Urbanist', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-family: 'Urbanist Variable', 'Urbanist zamjena', system-ui, -apple-system, 'Segoe UI', sans-serif;
   -webkit-font-smoothing: antialiased;
   overflow-x: clip;
 }
