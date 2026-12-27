@@ -212,7 +212,7 @@ export const kosilica = {
   kraj: {
     naslov: 'Sklopljeno. I prodaje.',
     opis: 'mrt.ba radi od 6. 9. 2026. Šta kažu oni:',
-    citat: '„Oglasi se sami ažuriraju, a sadržaj mijenjamo i sami iz administracije.“',
+    citat: '„Artikal unesemo jednom u administraciji, a stranica i oglasi na OLX-u se ažuriraju sami.“',
     citatOd: 'mrt.ba, trgovina alata i opreme',
   },
   // Poslije sklapanja kosilica pređe u pravu stranicu tog artikla na mrt.ba.

@@ -2,6 +2,7 @@
 // ads: Discounted (-40%) after Black Friday (from 5 Dec 2026, no end date); everything else is quoted.
 
 import { oglasiMrt } from '../brojke.js'
+import { mjeracPocetne } from '../mjerenja.js'
 
 export const jezik = 'en'
 
@@ -9,7 +10,7 @@ const olx = oglasiMrt('en')
 export const put = '/en/pricing'
 
 export const seo = {
-  naslov: 'Pricing · quoted for your project · Hunar',
+  naslov: 'Website from 399 KM, online store from 899 KM · Hunar',
   opis: 'A website from 399 KM, an online store from 899 KM, online booking from 499 KM. Ready in 2 days, with a free sketch first.',
 }
 
@@ -104,7 +105,7 @@ export const odrzavanje = {
   opis: 'One monthly price, with no haggling over small jobs. Take it when you need it, or not at all.',
   cijena: '99 KM a month',
   stavke: ['hosting and domain', 'updates and backups', 'speed monitoring, email and order monitoring', 'small content changes', 'help when something gets stuck'],
-  mjerac: { vrijednost: 100, opis: 'Lighthouse, desktop, hunar.ba home page', datum: 'measured 29 Sep 2026', izmjeri: 'https://hunar.ba/' },
+  mjerac: mjeracPocetne('en'),
 }
 
 export const troskovi = {

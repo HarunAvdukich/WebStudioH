@@ -12,7 +12,7 @@
     "preview": "vite preview",
     "test": "node --test tests/*.test.mjs",
     "indexnow": "node scripts/indexnow.mjs",
-    "prebuild": "node scripts/brojke.mjs",
+    "prebuild": "node scripts/brojke.mjs && node scripts/skica-vrste.mjs",
     "brojke": "node scripts/brojke.mjs --osvjezi",
     "demo:dellshop": "node -e \"require('fs').rmSync('public/demo-dellshop/app',{recursive:true,force:true})\" && vite build --config demoi/dellshop/vite.config.js",
     "demo:dellshop:dev": "vite --config demoi/dellshop/vite.config.js",

@@ -6,7 +6,10 @@ import './skice.css'
 import { SkicaStub, SkicaUsluga, SkicaKorak, SkicaBransa, Gradovi } from './Skice.jsx'
 import SkicaUzivo from './SkicaUzivo.jsx'
 import Registar from './Registar.jsx'
-import { oglasiMrt } from '../../brojke.js'
+import { oglasiMrt, satoviSmarttime, datum } from '../../brojke.js'
+import { POCETNA } from '../../mjerenja.js'
+import { recenzije } from '../../recenzije.js'
+import { cijeneOd } from '../../stranice/gradovi.js'
 import { WA, WA_PREGLED, WA_POSAO, VIBER, meni, stubovi, usluge, koraci, djelatnosti, gradovi, pitanja } from '../../naslovna.js'
 
 const TEL = 'tel:+387603000751'
@@ -133,6 +136,7 @@ function SnimakTelefona({ ime, alt }) {
 }
 
 const olx = oglasiMrt()
+const satovi = satoviSmarttime()
 
 export default function Naslovna() {
   return (
@@ -145,17 +149,16 @@ export default function Naslovna() {
             <div>
               <span className="znacka mono"><i className="tacka" />Web studio za firme iz <b>cijele BiH</b></span>
               <h1 className="naslov"><span className="red"><span>Vidite svoju stranicu</span></span> <span className="red tise"><span>prije nego <em>išta platite</em>.</span></span></h1>
-              <p className="uvod"><b>Izrada web stranica i web shopova za firme iz cijele BiH.</b> Upišite naziv firme i odmah vidite kako bi izgledala Vaša stranica. Pravu skicu pošaljemo besplatno, a cijenu dogovaramo tek kad Vam se svidi.</p>
+              <p className="uvod"><b>Izrada web stranica i web shopova za firme iz cijele BiH.</b> Upišite naziv firme i odmah vidite kako bi izgledala Vaša stranica. Pravu skicu pošaljemo besplatno, a odlučite tek kad je vidite.</p>
               <div className="akcije">
                 <a className="dugme zlatno" href="/skica">Besplatna skica Vaše stranice</a>
                 <a className="dugme drugo" href={WA} {...van}><Ik d={WA_IK} />Pišite na WhatsApp</a>
               </div>
               <ul className="kuke">
                 <li><i />Skica besplatno<span>bez obaveze</span></li>
-                <li><i />Pisana ponuda<span>tri paketa</span></li>
+                <li><i />{cijeneOd.stranica[0].toUpperCase() + cijeneOd.stranica.slice(1)}<span>web stranica</span></li>
                 <li><i />Sve je Vaše<span>stranica i domena</span></li>
               </ul>
-              <p className="biljeska mono">Cijena po dogovoru, tek kad vidite skicu</p>
             </div>
 
             <div className="scena-skz"><SkicaUzivo /></div>
@@ -191,7 +194,7 @@ export default function Naslovna() {
             <a className="dugme zlatno" href="/skica">Napravite mi skicu<Ik d={STRELICA} /></a>
           </div>
           <div className="pretr">
-            <div className="pretr-traka"><i /><i /><i /><span className="mono">hunar.ba/demoskica/vasa-firma</span></div>
+            <div className="pretr-traka"><i /><i /><i /><span className="mono">vasa-firma.ba</span></div>
             <img src="/skica-primjer.webp" width="1200" height="800" loading="lazy" decoding="async" alt="Primjer skice: početna stranica firme sa imenom, gradom i radnim vremenom" />
           </div>
         </article>
@@ -216,8 +219,8 @@ export default function Naslovna() {
           </div>
           <div className="ponuda">
             <span className="ik3"><Ik d="M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h6" /></span>
-            <h3>Pisana ponuda, tri paketa</h3>
-            <p>Cijena, rok i spisak onoga što dobijate, crno na bijelo. Birate paket koji Vam odgovara.</p>
+            <h3>Cijena napisana prije početka</h3>
+            <p>Iznos, rok i spisak onoga što dobijate stoje u ponudi. Birate osnovni paket ili jači, Plus.</p>
           </div>
         </div>
 
@@ -283,7 +286,7 @@ export default function Naslovna() {
               <h3>mrt.ba</h3>
               <p>Web shop za alate i opremu. Gotovo cijeli katalog povezan je sa OLX-om, a veleprodajni kupci imaju svoj portal.</p>
               <ul>
-                <li><b>{olx.o.broj}</b>{olx.aktivni} na OLX-u ({olx.o.datum})</li>
+                <li><b>{olx.o.broj}</b>{olx.aktivni} na OLX-u <span className="dat">({olx.o.datum})</span></li>
                 <li><b>B2B</b>portal b2b.mrt.ba sa cijenama za partnere</li>
                 <li><b>Kobi</b>AI asistent odgovara kupcima i noću</li>
               </ul>
@@ -297,7 +300,7 @@ export default function Naslovna() {
               <h3>smarttime.ba</h3>
               <p>Web shop satova sa zakazivanjem termina. Kupac sam bira dan i sat, a radnja dobije sve na jednom mjestu.</p>
               <ul>
-                <li><b>513</b>ručnih satova u katalogu (2. 11. 2026.)</li>
+                <li><b>{satovi.s.broj}</b>{satovi.satovi} u katalogu <span className="dat">({satovi.s.datum})</span></li>
                 <li><b>Termin</b>kupac sam zakaže servis ili graviranje</li>
                 <li><b>Google</b>recenzije kupaca stoje na početnoj</li>
               </ul>
@@ -311,7 +314,7 @@ export default function Naslovna() {
               <h3>caneras.ba</h3>
               <p>Stranica brenda za električne bicikle, skutere i tricikle. Kupac filtrira modele i uporedi ih u tabeli, a kupuje preko mrt.ba.</p>
               <ul>
-                <li><b>4</b>modela u katalogu (20. 11. 2026.)</li>
+                <li><b>4</b>modela u katalogu <span className="dat">(20. 11. 2026)</span></li>
                 <li><b>Tabela</b>modeli jedan pored drugog, bez listanja</li>
                 <li><b>Po mjeri</b>pisano od nule, bez šablona i baze</li>
               </ul>
@@ -328,21 +331,13 @@ export default function Naslovna() {
 
       <Sek oznaka="Šta kažu klijenti" naslov="Šta kažu" tise="firme sa kojima radimo." opis="Ovo su firme čije ste radove vidjeli. I danas rade sa nama, a recenzije su potpisane njihovim nazivom.">
         <div className="recenzije">
-          <figure className="recenzija otkrij">
-            <Ik className="navod" sw={1.6} d="M10 7H6a2 2 0 0 0-2 2v3h5v5H4M20 7h-4a2 2 0 0 0-2 2v3h5v5h-5" />
-            <blockquote><p>„Prije smo svaku promjenu cijene i stanja prepisivali ručno na OLX. Sada artikal unesemo jednom u administraciji, a stranica i preko 4.000 oglasa na OLX-u se ažuriraju sami. Prezadovoljni smo i sa Hunarom radimo i dalje.“</p></blockquote>
-            <footer><div><b>mrt.ba</b><span>Motorremont, alati i oprema</span></div><a href="https://mrt.ba" {...van}>Otvorite mrt.ba</a></footer>
-          </figure>
-          <figure className="recenzija otkrij">
-            <Ik className="navod" sw={1.6} d="M10 7H6a2 2 0 0 0-2 2v3h5v5H4M20 7h-4a2 2 0 0 0-2 2v3h5v5h-5" />
-            <blockquote><p>„Htjeli smo da kupac sa telefona za par minuta nađe sat i naruči ga. Sada bira između preko 500 modela, a termin za graviranje ili servis rezerviše sam, bez poziva. Prezadovoljni smo i svakome bismo ih preporučili.“</p></blockquote>
-            <footer><div><b>SmartTime</b><span>Satovi, servis i graviranje</span></div><a href="https://smarttime.ba" {...van}>Otvorite smarttime.ba</a></footer>
-          </figure>
-          <figure className="recenzija otkrij">
-            <Ik className="navod" sw={1.6} d="M10 7H6a2 2 0 0 0-2 2v3h5v5H4M20 7h-4a2 2 0 0 0-2 2v3h5v5h-5" />
-            <blockquote><p>„Trebala nam je stranica na kojoj kupac uporedi naše modele i odmah vidi koji mu odgovara. Sada filtrira bicikle, skutere i tricikle i gleda ih jedan pored drugog u tabeli. Stranica izgleda tačno kako smo zamislili brend.“</p></blockquote>
-            <footer><div><b>Caneras</b><span>Električni bicikli i skuteri</span></div><a href="https://caneras.ba" {...van}>Otvorite caneras.ba</a></footer>
-          </figure>
+          {Object.values(recenzije).map((r) => (
+            <figure className="recenzija otkrij" key={r.ime}>
+              <Ik className="navod" sw={1.6} d="M10 7H6a2 2 0 0 0-2 2v3h5v5H4M20 7h-4a2 2 0 0 0-2 2v3h5v5h-5" />
+              <blockquote><p>„{r.bs}“</p></blockquote>
+              <footer><div><b>{r.ime}</b><span>{r.cime}</span></div><a href={r.put} {...van}>Otvorite {r.put.replace('https://', '')}</a></footer>
+            </figure>
+          ))}
         </div>
         <ul className="povjerenje">
           {POVJERENJE.map(([h, p]) => (
@@ -354,12 +349,12 @@ export default function Naslovna() {
         </ul>
       </Sek>
 
-      <Sek oznaka="Provjerite sami" naslov="Izmjerite" tise="ovu stranicu sami." opis="Mjerili smo je javnim alatima 19. 11. 2026. Svaki link ispod pokrene isto mjerenje uživo, pa možete uporediti.">
+      <Sek oznaka="Provjerite sami" naslov="Izmjerite" tise="ovu stranicu sami." opis={`Mjerili smo je javnim alatima ${datum(POCETNA.datum)}. Svaki link ispod pokrene isto mjerenje uživo, pa možete uporediti.`}>
         <div className="provjere">
           {[
-            ['Brzina · Lighthouse', '99', 'Na računaru, tri mjerenja zaredom, svako 99. Glavni sadržaj se pojavi za manje od sekunde.'],
-            ['Pristupačnost · Lighthouse', '100', 'Čitljivo uz čitač ekrana, tastaturu i uvećanje. Na računaru, 19. 11. 2026.'],
-            ['SEO i dobre prakse', '100', 'Obje ocjene su 100, na računaru. Google stranicu lako pročita.'],
+            ['Brzina · Lighthouse', POCETNA.brzina, 'Na računaru, tri mjerenja zaredom, svako isto. Glavni sadržaj se pojavi za manje od sekunde.'],
+            ['Pristupačnost · Lighthouse', POCETNA.pristupacnost, 'Čitljivo uz čitač ekrana, tastaturu i uvećanje.'],
+            ['SEO i dobre prakse', POCETNA.seo, 'Obje ocjene su 100, na računaru. Google stranicu lako pročita.'],
           ].map(([o, b, t]) => (
             <div className="provjera" key={o}>
               <span className="mono">{o}</span>

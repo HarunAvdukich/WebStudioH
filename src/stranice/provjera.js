@@ -54,7 +54,7 @@ export const kako = {
 export const poslije = {
   nad: 'Poslije provjere',
   naslov: 'Ako ima šta popraviti, pokažemo Vam kako bi izgledala nova.',
-  opis: 'Većina firmi koje provjere stranicu dobije isti odgovor: stranica radi, ali ne vodi do poziva. Skicu nove stranice napravimo besplatno, prije nego išta platite, pa sami odlučite.',
+  opis: 'Stranica može imati dobru ocjenu, a da kupac ipak ne nađe broj telefona. Skicu nove stranice napravimo besplatno, prije nego išta platite, pa sami odlučite.',
   skica: 'Tražite besplatnu skicu',
   cijene: 'Pogledajte cijene',
 }

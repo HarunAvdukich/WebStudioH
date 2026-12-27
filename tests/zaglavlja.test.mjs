@@ -7,7 +7,7 @@ import { readFileSync, existsSync } from 'node:fs'
 import { relative } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { createHash } from 'node:crypto'
-import { htmlFajlovi, putanje, BLAZE, BEZ_CSP } from '../scripts/zaglavlja.mjs'
+import { htmlFajlovi, putanje, BLAZE, BEZ_CSP, U_OKVIRU } from '../scripts/zaglavlja.mjs'
 
 const koren = fileURLToPath(new URL('..', import.meta.url))
 const dist = fileURLToPath(new URL('../dist', import.meta.url))
@@ -61,7 +61,8 @@ test('svaka stranica ima tačno jedan CSP, React stranice bez unsafe-inline i sa
       const csp = (mapa.get(put) || []).filter(([ime]) => ime === 'content-security-policy')
       assert.equal(csp.length, 1, `${put}: očekivan jedan CSP, ima ${csp.length}`)
       const v = csp[0][1]
-      assert.match(v, /frame-ancestors 'none'/, put)
+      // Šablon skice stoji u okviru na /skica; sa 'none' posjetilac vidi prazan okvir.
+      assert.match(v, U_OKVIRU.includes(put) ? /frame-ancestors 'self'/ : /frame-ancestors 'none'/, put)
       assert.match(v, /object-src 'none'/, put)
       // Umami skripta šalje na gateway.umami.is (na React stranicama se učita iz statistika.js).
       assert.match(v, /connect-src [^;]*https:\/\/gateway\.umami\.is/, `${put}: Umami slanje`)

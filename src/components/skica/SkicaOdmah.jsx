@@ -10,7 +10,7 @@ export default function SkicaOdmah({ t, sablon, onSkica }) {
   const pokazi = (e) => {
     e.preventDefault()
     const podaci = Object.fromEntries(new FormData(e.currentTarget).entries())
-    const q = new URLSearchParams({ ime: podaci.ime.trim(), grad: podaci.grad.trim(), vrsta: podaci.vrsta })
+    const q = new URLSearchParams({ ime: podaci.ime.trim(), grad: podaci.grad.trim(), vrsta: podaci.vrsta, sablon: '1' })
     if (!podaci.grad.trim()) q.delete('grad')
     setUrl(`${sablon}?${q}`)
     onSkica?.(podaci)
@@ -20,6 +20,7 @@ export default function SkicaOdmah({ t, sablon, onSkica }) {
   return (
     <div className="sk-odmah">
       <form className="sk-unos" action={sablon} method="get" target="_blank" onSubmit={pokazi}>
+        <input type="hidden" name="sablon" value="1" />
         <label className="ob__p">
           <input name="ime" required placeholder=" " autoComplete="organization" maxLength={60} />
           <span>{t.polja.ime}</span>

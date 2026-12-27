@@ -75,7 +75,7 @@ export const djelatnosti = [
     ],
   },
   {
-    slug: 'autoskole', vrsta: 'usluge', ime: 'autoškole', nominativ: 'Autoškole', primjer: 'Autoškola Sigurna vožnja',
+    slug: 'autoskole', vrsta: 'autoskola', ime: 'autoškole', nominativ: 'Autoškole', primjer: 'Autoškola Sigurna vožnja',
     uvod: 'Stranica sa kategorijama, cijenom kursa i rasporedom upisa, na kojoj se kandidat može javiti odmah, bez dolaska u kancelariju.',
     kupci: 'Kandidat za vozača bira autoškolu po tri stvari: cijeni, rasporedu i povjerenju. Poredi dvije ili tri škole u gradu, najčešće sa telefona, i javlja se onoj koja odmah kaže koliko košta kurs i kada počinje nova grupa. Škola koja to krije, a ima samo broj telefona, ostaje bez upita.',
     ima: ['Kategorije (B, A, C...) sa cijenom i trajanjem kursa', 'Datumi početka novih grupa i broj slobodnih mjesta', 'Upis ili upit sa telefona, bez dolaska u kancelariju', 'Instruktori, vozni park i stopa prolaznosti, ako je želite objaviti', 'Mapa, radno vrijeme i dugme za WhatsApp'],
@@ -86,7 +86,7 @@ export const djelatnosti = [
     ],
   },
   {
-    slug: 'veterinare', vrsta: 'stomatolog', ime: 'veterinare i pet shopove', nominativ: 'Veterinari i pet shopovi', primjer: 'Veterinarska ambulanta Šapa',
+    slug: 'veterinare', vrsta: 'veterinar', ime: 'veterinare i pet shopove', nominativ: 'Veterinari i pet shopovi', primjer: 'Veterinarska ambulanta Šapa',
     uvod: 'Stranica sa uslugama, radnim vremenom i hitnim brojem, na kojoj vlasnik ljubimca zakaže pregled ili pronađe hranu koju traži.',
     kupci: 'Vlasnik ljubimca traži veterinara kad mu je životinja bolesna ili kad treba vakcinu, pa mu je najvažnije da odmah vidi radno vrijeme, hitni broj i da li prima nove pacijente. Pet shop gleda drugo: ima li hrane koju njegov ljubimac jede. Stranica odgovori na oba pitanja prije nego što neko stigne zvati.',
     ima: ['Usluge ambulante (pregled, vakcinacija, hirurgija) i okvirne cijene', 'Zakazivanje pregleda i posebno istaknut hitni broj', 'Katalog hrane i opreme, ako imate pet shop', 'Savjeti za vlasnike (vakcinacije, paraziti), koji dovode ljude sa Googlea', 'Radno vrijeme, lokacija i dežurstva na vidnom mjestu'],
@@ -97,7 +97,7 @@ export const djelatnosti = [
     ],
   },
   {
-    slug: 'autoservise', vrsta: 'usluge', ime: 'autoservise i vulkanizere', nominativ: 'Autoservisi i vulkanizeri', primjer: 'Autoservis Marić',
+    slug: 'autoservise', vrsta: 'autoservis', ime: 'autoservise i vulkanizere', nominativ: 'Autoservisi i vulkanizeri', primjer: 'Autoservis Marić',
     uvod: 'Stranica na kojoj vlasnik vozila vidi šta radite, otprilike koliko košta i kako da zakaže servis ili promjenu guma, bez čekanja na telefonu.',
     kupci: 'Vozač traži „servis blizu mene“ obično kad je nešto puklo ili kad je sezona guma, pa mu treba odgovor odmah: radite li njegovu marku, kad ima termin i gdje ste. Servis koji nema stranicu ili ima samo broj telefona gubi te vozače jer ih prije nazove neko ko je jasniji. Termin za promjenu guma zna biti pun za par dana, pa zakazivanje na stranici rasterećuje telefon baš kad je najgušće.',
     ima: ['Spisak usluga (veliki i mali servis, dijagnostika, gume, klima) sa okvirom cijene', 'Zakazivanje termina za servis i promjenu guma, uz podsjetnik vozaču', 'Marke i vrste vozila koje radite, da pozivi budu pravi', 'Slike radionice i urađenih poslova', 'Mapa, radno vrijeme i dugme za poziv na svakom ekranu'],
@@ -108,7 +108,7 @@ export const djelatnosti = [
     ],
   },
   {
-    slug: 'autodijelove', vrsta: 'radnja', ime: 'trgovine autodijelovima', nominativ: 'Trgovine autodijelovima', primjer: 'Autodijelovi Kovač',
+    slug: 'autodijelove', vrsta: 'autodijelovi', ime: 'trgovine autodijelovima', nominativ: 'Trgovine autodijelovima', primjer: 'Autodijelovi Kovač',
     uvod: 'Web shop u kojem kupac nađe dio po marki, modelu i šifri, naruči ga i vidi da li je na stanju, uz vezu sa OLX-om ako već tamo prodajete.',
     kupci: 'Kupac autodijela ne traži „trgovinu“, nego tačan dio za svoje vozilo, često po šifri ili broju šasije. Ako stranica nema pretragu po marki, modelu i broju, a cijena i stanje ne stoje uz dio, nastavlja do sljedeće. Trgovcima koji prodaju na OLX-u najveća muka je isti dio unijeti na više mjesta i paziti da se ne proda dvaput.',
     ima: ['Pretraga po marki, modelu, godištu i kataloškom broju', 'Stranica dijela sa slikom, cijenom, stanjem i za koja vozila odgovara', 'Upit po broju šasije za dijelove koji nisu na stanju', 'OLX veza: cijena i stanje se prate iz shopa', 'Korpa sa pouzećem i uplatom na račun, prilagođena telefonu'],
@@ -119,7 +119,7 @@ export const djelatnosti = [
     ],
   },
   {
-    slug: 'klima-servise', vrsta: 'usluge', ime: 'klima servise i grijanje', nominativ: 'Klima servisi i grijanje', primjer: 'Klima servis Terzić',
+    slug: 'klima-servise', vrsta: 'klima', ime: 'klima servise i grijanje', nominativ: 'Klima servisi i grijanje', primjer: 'Klima servis Terzić',
     uvod: 'Stranica koja pokazuje šta ugrađujete i servisirate, kako se dogovara posjeta i kome da se javi kupac kad mu hitno zatreba majstor.',
     kupci: 'Većina upita za klimu stigne u dva talasa: pred ljeto, kad svi žele ugradnju, i usred sezone, kad nešto ne hladi. Kupac traži majstora koji će doći, pa mu odgovara stranica koja kaže koje marke radite, šta ulazi u servis, koliko otprilike košta i koliko brzo se javljate. Ako to ne vidi, zove prvi broj koji nađe.',
     ima: ['Spisak usluga: ugradnja, servis, čišćenje, popravka, grijanje', 'Okvirna cijena ugradnje i servisa, bez iznenađenja', 'Forma za upit sa mjestom, vrstom uređaja i slikom natpisne pločice', 'Područje na kojem radite i brz telefonski kontakt', 'Slike ugrađenih uređaja i recenzije kupaca'],
@@ -130,7 +130,7 @@ export const djelatnosti = [
     ],
   },
   {
-    slug: 'odjecu-i-obucu', vrsta: 'radnja', ime: 'trgovine odjećom i obućom', nominativ: 'Trgovine odjećom i obućom', primjer: 'Butik Lana',
+    slug: 'odjecu-i-obucu', vrsta: 'odjeca', ime: 'trgovine odjećom i obućom', nominativ: 'Trgovine odjećom i obućom', primjer: 'Butik Lana',
     uvod: 'Web shop u kojem kupac vidi veličine na stanju, izabere boju, stavi u korpu i naruči s telefona, bez dopisivanja o svakom komadu.',
     kupci: 'Kupac odjeće i obuće odlučuje očima i veličinom. Ako ne vidi dobre slike i da li ima njegov broj, ne kupuje, a ako mora pitati u poruci, često odustane. Trgovinama koje danas prodaju preko Instagrama i Vibera najviše vremena odlazi na odgovaranje na isto pitanje o veličini i cijeni.',
     ima: ['Katalog sa filterima po veličini, boji, marki i cijeni', 'Stranica artikla sa više slika i stanjem po veličini', 'Korpa i narudžba sa pouzećem, prilagođena telefonu', 'Obavijest o narudžbi na Vaš telefon', 'Stranice za dostavu, zamjenu i povrat sa Vašim uslovima'],
@@ -141,7 +141,7 @@ export const djelatnosti = [
     ],
   },
   {
-    slug: 'pekare', vrsta: 'restoran', ime: 'pekare i poslastičarnice', nominativ: 'Pekare i poslastičarnice', primjer: 'Poslastičarnica Dunja',
+    slug: 'pekare', vrsta: 'pekara', ime: 'pekare i poslastičarnice', nominativ: 'Pekare i poslastičarnice', primjer: 'Poslastičarnica Dunja',
     uvod: 'Stranica sa ponudom, cijenama i narudžbom torti i peciva za unaprijed, da kupac ne mora zvati i pitati šta imate i do kad.',
     kupci: 'Kupac slatkiša traži tačno dvije stvari: šta imate i može li naručiti za datum. Torta za rođendan ili pecivo za slavlje naručuje se dan ili dva ranije, najčešće s telefona i često uvečer, kad Vi ne podižete slušalicu. Stranica koja pokaže ponudu sa cijenama i dopusti narudžbu bez poziva spašava te narudžbe.',
     ima: ['Ponuda sa slikama i cijenama po komadu ili kilogramu', 'Forma za narudžbu torte: datum, broj osoba, okus, poruka', 'Radno vrijeme i meni dana, koji mijenjate za minut', 'Mapa i dugme za poziv na svakom ekranu', 'Galerija torti i fotografije proizvodnje'],
@@ -152,7 +152,7 @@ export const djelatnosti = [
     ],
   },
   {
-    slug: 'prijevoz-i-selidbe', vrsta: 'usluge', ime: 'prijevoz i selidbe', nominativ: 'Prijevoz i selidbe', primjer: 'Selidbe Hodžić',
+    slug: 'prijevoz-i-selidbe', vrsta: 'selidbe', ime: 'prijevoz i selidbe', nominativ: 'Prijevoz i selidbe', primjer: 'Selidbe Hodžić',
     uvod: 'Stranica na kojoj kupac opiše posao, pošalje slike i dobije procjenu, a Vi vidite sve što Vam treba prije prvog poziva.',
     kupci: 'Kupac selidbe ili prijevoza želi okvirnu cijenu i sigurnost da će firma doći na dogovoreni dan. Zove više firmi, a odgovora onoj koja odmah pita pravo: odakle, kuda, koliko stvari i koji sprat. Forma koja to skupi prije poziva štedi Vam telefoniranje i daje kupcu osjećaj da je upit shvaćen ozbiljno.',
     ima: ['Forma za procjenu: adresa polaska i dolaska, spratovi, obim stvari', 'Slanje fotografija stvari za tačniju ponudu', 'Opis usluga: selidbe, prijevoz, montaža, pakovanje', 'Područje rada i vozila kojima raspolažete', 'Recenzije kupaca i broj telefona koji se zove dodirom'],

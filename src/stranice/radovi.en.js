@@ -3,6 +3,7 @@
 // Ananas a large online marketplace in the region. Every number carries its date.
 
 import { katalogMrt, oglasiMrt, satoviSmarttime } from '../brojke.js'
+import { recenzije } from '../recenzije.js'
 
 export const jezik = 'en'
 
@@ -20,7 +21,7 @@ export const seo = {
 export const vrh = {
   nad: 'Work',
   naslov: 'Work you can open and check yourself.',
-  uvod: 'We do not show sketches, we show stores that run. Open them on your phone, browse the catalogue, look at the cart.',
+  uvod: 'Only live sites are listed here. Open them on your phone, browse the catalogue, look at the cart. We have worked on many more, so ask us for an example from your line of business.',
 }
 
 export const kartica = {
@@ -60,7 +61,7 @@ export const radovi = [
     ],
     mjerac: { vrijednost: 52, poslije: ' ms', udio: 0.9, opis: 'Server response, mrt.ba (lower is better)', datum: 'measured 27 Sep 2026', izmjeri: 'https://mrt.ba/' },
     citat: {
-      tekst: 'We needed a store that could carry thousands of products and keep them current on OLX by itself. Today we have over 7,400 products, the listings update themselves, and we change the content ourselves from the admin.',
+      tekst: recenzije.mrt.en,
       ko: 'mrt.ba (translated from Bosnian)',
     },
     slika: { src: '/project-mrt.webp', width: 1200, height: 769, alt: 'The mrt.ba home page on a desktop: a catalogue of tools, machines and equipment' },
@@ -99,7 +100,7 @@ export const radovi = [
     ],
     mjerac: { vrijednost: 89, poslije: '', udio: 0.89, opis: 'PageSpeed, desktop, smarttime.ba', datum: 'Lighthouse, median of three runs, 27 Sep 2026', izmjeri: 'https://smarttime.ba/' },
     citat: {
-      tekst: 'The online store looks professional, and customers easily find and order a watch on their phones. Next to a catalogue of over 500 models we also have dedicated pages for engraving and repairs.',
+      tekst: recenzije.smarttime.en,
       ko: 'SmartTime (translated from Bosnian)',
     },
     slika: { src: '/project-smarttime.webp', width: 1200, height: 769, alt: 'The smarttime.ba home page on a desktop: a catalogue of wristwatches' },
@@ -137,7 +138,7 @@ export const radovi = [
       { do: 3, opis: 'vehicle types in the filters', datum: 'checked 20 Nov 2026' },
     ],
     citat: {
-      tekst: 'We needed a site where buyers compare our models and see right away which one suits them. Now they filter bikes, scooters and tricycles and see them side by side in a table. The site looks exactly the way we imagined the brand.',
+      tekst: recenzije.caneras.en,
       ko: 'caneras.ba',
     },
     slika: { src: '/project-caneras.webp', width: 1200, height: 769, alt: 'The caneras.ba home page on a computer: Caneras electric bikes and scooters' },

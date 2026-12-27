@@ -4,6 +4,7 @@
 // Duga priča studije je u src/content/radovi/<slug>.md.
 
 import { katalogMrt, oglasiMrt, satoviSmarttime } from '../brojke.js'
+import { recenzije } from '../recenzije.js'
 
 export const jezik = 'bs'
 
@@ -21,7 +22,7 @@ export const seo = {
 export const vrh = {
   nad: 'Radovi',
   naslov: 'Radovi koje možete otvoriti i provjeriti.',
-  uvod: 'Ne pokazujemo skice, nego trgovine koje rade. Otvorite ih na telefonu, prošetajte kroz katalog, pogledajte korpu.',
+  uvod: 'Ovdje su samo stranice koje rade uživo. Otvorite ih na telefonu, prošetajte kroz katalog, pogledajte korpu. Radili smo i na još dosta projekata, pa nas pitajte za primjer iz Vaše branše.',
 }
 
 export const kartica = {
@@ -61,7 +62,7 @@ export const radovi = [
     ],
     mjerac: { vrijednost: 52, poslije: ' ms', udio: 0.9, opis: 'Odziv servera, mrt.ba (manje je bolje)', datum: 'mjereno 27. 9. 2026', izmjeri: 'https://mrt.ba/' },
     citat: {
-      tekst: 'Trebala nam je trgovina koja može nositi hiljade artikala i sama ih držati ažurnim na OLX-u. Danas imamo preko 7.400 artikala, oglasi se sami ažuriraju, a sadržaj mijenjamo i sami iz administracije.',
+      tekst: recenzije.mrt.bs,
       ko: 'mrt.ba',
     },
     slika: { src: '/project-mrt.webp', width: 1200, height: 769, alt: 'Početna stranica mrt.ba na računaru: katalog alata, mašina i opreme' },
@@ -100,7 +101,7 @@ export const radovi = [
     ],
     mjerac: { vrijednost: 89, poslije: '', udio: 0.89, opis: 'PageSpeed, računar, smarttime.ba', datum: 'Lighthouse, srednje od tri mjerenja, 27. 9. 2026', izmjeri: 'https://smarttime.ba/' },
     citat: {
-      tekst: 'Web trgovina izgleda profesionalno, a kupci na telefonu lako pronađu i naruče sat. Uz katalog od preko 500 modela imamo i posebne stranice za graviranje i servis.',
+      tekst: recenzije.smarttime.bs,
       ko: 'SmartTime',
     },
     slika: { src: '/project-smarttime.webp', width: 1200, height: 769, alt: 'Početna stranica smarttime.ba na računaru: katalog ručnih satova' },
@@ -138,7 +139,7 @@ export const radovi = [
       { do: 3, opis: 'vrste vozila u filterima', datum: 'provjereno 20. 11. 2026' },
     ],
     citat: {
-      tekst: 'Trebala nam je stranica na kojoj kupac uporedi naše modele i odmah vidi koji mu odgovara. Sada filtrira bicikle, skutere i tricikle i gleda ih jedan pored drugog u tabeli. Stranica izgleda tačno kako smo zamislili brend.',
+      tekst: recenzije.caneras.bs,
       ko: 'caneras.ba',
     },
     slika: { src: '/project-caneras.webp', width: 1200, height: 769, alt: 'Početna stranica caneras.ba na računaru: električni bicikli i skuteri Caneras' },

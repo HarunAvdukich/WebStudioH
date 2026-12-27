@@ -4,6 +4,7 @@
 // se ne predstavljaju kao urađen posao. Svaka brojka ima datum.
 
 import { oglasiMrt } from '../brojke.js'
+import { mjeracPocetne } from '../mjerenja.js'
 
 export const jezik = 'bs'
 
@@ -118,7 +119,7 @@ export const odrzavanje = {
     'Pomoć kad nešto zapne, od studija koji je stranicu i pravio',
   ],
   usluge: [{ ime: 'Održavanje i hosting', uPoruci: 'održavanje i hosting' }],
-  mjerac: { vrijednost: 100, opis: 'Lighthouse, računar, početna hunar.ba', datum: 'mjereno 29. 9. 2026', izmjeri: 'https://hunar.ba/' },
+  mjerac: mjeracPocetne('bs'),
 }
 
 // Scena "Sajt koji raste": jedan izmišljen sajt koji raste kroz stepenice. Ilustracija.

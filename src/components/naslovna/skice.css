@@ -62,7 +62,7 @@
 .h .sk-brzina path{fill:none;stroke-width:9;stroke-linecap:round}
 .h .sb-pod{stroke:rgba(244,241,234,.09)}
 .h .sb-luk{stroke:var(--b);stroke-dasharray:100;stroke-dashoffset:1;filter:drop-shadow(0 0 6px color-mix(in oklab,var(--b) 50%,transparent))}
-.h .sb-br{position:absolute;left:0;right:0;top:46px;text-align:center;font-family:Urbanist,system-ui,sans-serif;font-size:28px;font-weight:800;color:var(--tekst);letter-spacing:-.02em;line-height:1}
+.h .sb-br{position:absolute;left:0;right:0;top:46px;text-align:center;font-family:'Urbanist Variable',Urbanist,system-ui,sans-serif;font-size:28px;font-weight:800;color:var(--tekst);letter-spacing:-.02em;line-height:1}
 .h .sb-br::after{counter-reset:skn var(--sk-n);content:counter(skn);font-variant-numeric:tabular-nums}
 .h .sb-ozn{margin-top:8px;color:var(--tise)}
 
@@ -193,7 +193,7 @@
 .h .m-tac{fill:var(--c);stroke:var(--bg2);stroke-width:2;transition:transform .25s cubic-bezier(.2,.8,.2,1),fill .25s}
 .h .m-val{fill:none;stroke:var(--c);stroke-width:1.5;opacity:0}
 .h .m-hit{fill:transparent}
-.h .mjesto text{font-family:Urbanist,system-ui,sans-serif;font-size:14px;font-weight:600;fill:var(--tiho);paint-order:stroke;stroke:var(--bg2);stroke-width:4px;stroke-linejoin:round;opacity:0;transition:opacity .2s,fill .2s;pointer-events:none}
+.h .mjesto text{font-family:'Urbanist Variable',Urbanist,system-ui,sans-serif;font-size:14px;font-weight:600;fill:var(--tiho);paint-order:stroke;stroke:var(--bg2);stroke-width:4px;stroke-linejoin:round;opacity:0;transition:opacity .2s,fill .2s;pointer-events:none}
 .h .mjesto.stalno text{opacity:1}
 .h .mjesto:hover,.h .mjesto:focus-visible,.h .mjesto.on{--c:var(--zlato)}
 .h .mjesto:hover text,.h .mjesto:focus-visible text,.h .mjesto.on text{opacity:1;fill:var(--tekst)}

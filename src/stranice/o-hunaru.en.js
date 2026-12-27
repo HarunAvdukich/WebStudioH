@@ -2,6 +2,7 @@
 // (PRODUCT.md).
 
 import { contact } from '../data.js'
+import { mjeracPocetne } from '../mjerenja.js'
 
 export const jezik = 'en'
 export const put = '/en/about'
@@ -49,7 +50,7 @@ export const kako = {
     { naslov: 'Honest.', opis: 'We promise nothing that you or your customers cannot check.' },
     { naslov: 'A short path.', opis: 'You message us on WhatsApp, we answer personally.' },
   ],
-  mjerac: { vrijednost: 100, opis: 'Lighthouse, desktop, hunar.ba home page', datum: 'measured 29 Sep 2026', izmjeri: 'https://hunar.ba/' },
+  mjerac: mjeracPocetne('en'),
 }
 
 // Company facts in one place, for people and search engines; the same as the JSON-LD (JsonLd.jsx).

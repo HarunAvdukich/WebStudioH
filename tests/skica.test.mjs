@@ -4,6 +4,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync, existsSync } from 'node:fs'
 import * as t from '../src/stranice/skica.js'
+import { skicaVrste } from '../src/skicaVrste.js'
 
 function strings(v, out = []) {
   if (typeof v === 'string') out.push(v)
@@ -33,8 +34,7 @@ test('skica: meta naslov i opis u granicama', () => {
 
 test('skica: šablon postoji i zna sve ponuđene vrste', () => {
   assert.ok(existsSync(`public${t.sablon}`), t.sablon)
-  const sablon = readFileSync(`public${t.sablon}`, 'utf8')
-  for (const v of t.odmah.vrste) assert.match(sablon, new RegExp(`data-vrsta="${v.v}"|\\b${v.v}\\b`), v.v)
+  assert.deepEqual(t.odmah.vrste.map((v) => v.v), skicaVrste.map((v) => v.id))
 })
 
 test('skica (dist): forma za Netlify, okvir ne kreće pri učitavanju, sitemap i dugmad', () => {

@@ -21,6 +21,8 @@ export const META = ['https://connect.facebook.net', 'https://www.facebook.com']
 export const BLAZE = ['/sati']
 // Putanje demo aplikacija sa prepisivanjem adresa u netlify.toml.
 export const DODATNE_BLAZE = ['/demoskica/*', '/demo-dellshop/*', '/demo-zakimobil/*', '/demo-autobecarevic/*', '/demo-mafashion/*', '/demo-nino1805/*', '/demo-abrol/*', '/demo-vetanova/*', '/demo-taxi-crnalic/*', '/demo-autodom/*', '/demo-masterfitness/*', '/demo-vortex/*', '/demo-yoshan/*', '/demo-motoshop/*']
+// Šablon skice stoji u okviru na /skica, pa ga smije uokviriti samo hunar.ba. Ostalo je 'none'.
+export const U_OKVIRU = ['/demoskica', '/demoskica.html']
 // Bez CSP-a: Decap CMS (unpkg, eval) i ponude iz funkcije.
 export const BEZ_CSP = ['/admin']
 
@@ -103,6 +105,8 @@ export function napravi(dist) {
     for (const put of p) pravila.push([put, csp])
   }
   for (const put of DODATNE_BLAZE) pravila.push([put, blaziCsp()])
+  // frame-ancestors ima prednost nad X-Frame-Options: DENY iz netlify.toml.
+  for (const x of pravila) if (U_OKVIRU.includes(x[0])) x[1] = x[1].replace("frame-ancestors 'none'", "frame-ancestors 'self'")
   // TechZone skica smije čitati WooCommerce (Store API) sa bilo kojeg HTTPS WordPressa: stranica /headless.
   pravila.push(['/demo-techzone/*', blaziCsp().replace("connect-src 'self'", "connect-src 'self' https:")])
   // Emporium skica čita galerije oglasa uživo iz njihovog WordPressa.

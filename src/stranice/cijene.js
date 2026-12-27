@@ -4,6 +4,7 @@
 // ostalo je po dogovoru.
 
 import { oglasiMrt } from '../brojke.js'
+import { mjeracPocetne } from '../mjerenja.js'
 
 export const jezik = 'bs'
 
@@ -108,7 +109,7 @@ export const odrzavanje = {
   opis: 'Jedna mjesečna cijena, bez ugovaranja svake sitnice. Možete ga uzeti kad Vam zatreba, a ne morate.',
   cijena: '99 KM mjesečno',
   stavke: ['hosting i domena', 'ažuriranja i sigurnosne kopije', 'praćenje brzine, nadzor maila i narudžbi', 'manje izmjene sadržaja', 'pomoć kad nešto zapne'],
-  mjerac: { vrijednost: 100, opis: 'Lighthouse, računar, početna hunar.ba', datum: 'mjereno 29. 9. 2026', izmjeri: 'https://hunar.ba/' },
+  mjerac: mjeracPocetne('bs'),
 }
 
 export const troskovi = {

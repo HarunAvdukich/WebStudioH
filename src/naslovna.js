@@ -1,5 +1,5 @@
 // Nova početna (Claude Design, 19. 11. 2026): podaci za liste. Tekst ostalih dijelova je u Naslovna.jsx.
-import { gradovi as sviGradovi, putGrada } from './stranice/gradovi.js'
+import { gradovi as sviGradovi, putGrada, cijeneOd } from './stranice/gradovi.js'
 
 export const WA = 'https://wa.me/387603000751'
 export const WA_SKICA = `${WA}?text=${encodeURIComponent('Zdravo, želim besplatnu skicu stranice za svoju firmu.')}`
@@ -52,10 +52,10 @@ export const gradovi = sviGradovi.map((g) => ({ ime: g.ime, slug: g.slug, link: 
 
 export const pitanja = [
   { q: 'Mogu li prvo vidjeti skicu, prije nego išta platim?', a: 'Možete. Besplatnu skicu stranice pravimo za svaku firmu iz BiH, prije ponude i prije plaćanja. Pošaljite naziv firme i čime se bavite, a mi Vam pošaljemo link koji otvorite na telefonu. Ako Vam se ne sviđa, ništa ne dugujete.' },
-  { q: 'Koliko košta izrada web stranice?', a: 'Zavisi od broja stranica i od toga trebaju li Vam web shop, veza sa OLX-om ili uvoz od dobavljača. Poslije kratkog razgovora šaljemo pisanu ponudu sa cijenom i rokom.' },
-  { q: 'Koliko traje izrada?', a: 'Rok pišemo u ponudi i držimo ga. Jednostavna stranica je gotova brže, a web shop sa vezama treba više vremena.' },
+  { q: 'Koliko košta izrada web stranice?', a: `Web stranica je ${cijeneOd.stranica}, web shop ${cijeneOd.shop}, a online zakazivanje ${cijeneOd.zakazivanje}. Tačan iznos zavisi od broja stranica, veze sa OLX-om i uvoza od dobavljača. Napišemo ga u ponudi prije nego što počnemo.` },
+  { q: 'Koliko traje izrada?', a: 'Stranicu, web shop ili zakazivanje dobijete za 2 dana od kad pošaljete tekst i slike. Trgovina sa OLX vezom i uvozom od dobavljača traje duže, a rok stoji u ponudi.' },
   { q: 'Da li je stranica moja?', a: 'Da. Stranica, domena i materijali su Vaši.' },
-  { q: 'Plaćam li nešto svaki mjesec?', a: 'Izradu plaćate jednom. Domena, hosting i održavanje stoje odvojeno u ponudi, pa znate šta je jednokratno, a šta mjesečno.' },
+  { q: 'Plaćam li nešto svaki mjesec?', a: 'Izradu plaćate jednom. Održavanje sa hostingom je 99 KM mjesečno i uzimate ga samo ako Vam treba. Domena i hosting bez održavanja stoje odvojeno u ponudi.' },
   { q: 'Šta ako nešto zatreba poslije predaje?', a: 'U prvih 30 dana poslije predaje sitne izmjene i odgovori na pitanja ulaze u cijenu. Na poruke odgovaramo najkasnije za 24 sata.' },
   { q: 'Mogu li sam mijenjati sadržaj?', a: 'Da. Tekst, slike i artikle mijenjate sami, a mi pomognemo kad zatreba.' },
   { q: 'Možete li povezati trgovinu sa OLX-om?', a: 'Možemo. Na mrt.ba se OLX oglasi prave i ažuriraju iz istog kataloga kao web shop, pa cijenu ili zalihu mijenjate na jednom mjestu.' },
