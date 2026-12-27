@@ -112,7 +112,7 @@ export function napravi(dist) {
   // Emporium skica čita galerije oglasa uživo iz njihovog WordPressa.
   const emporium = blaziCsp().replace("connect-src 'self'", "connect-src 'self' https://emporium-nekretnine.com")
   for (const x of pravila) if (x[0].startsWith('/demo-emporium')) x[1] = emporium
-  pravila.push(['/demo-emporium/*', emporium])
+  pravila.push(['/demo-emporium/*', emporium], ['/demo-emporium-2/*', emporium])
   return pravila
 }
 
