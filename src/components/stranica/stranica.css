@@ -294,3 +294,20 @@
 .pz-liste ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
 .pz-liste a { color: var(--krec); text-underline-offset: 3px; }
 .pz-liste a:hover { color: var(--svijetli); }
+
+/* Svijetli dio, kao "svijetla" sekcija na početnoj: iste klase, samo se boje obrnu.
+   Stavlja se na <section className="... st-krem">; dugmad i linije uzimaju boje odavde. */
+.st-krem {
+  --zelena: #f3efe4;
+  --zelena-dublja: #ebe5d6;
+  --zelena-svjetlija: #fbf9f3;
+  --krec: #161513;
+  --mint: #161513;
+  --siva: #5f5a4f;
+  --tekst2: #3f3b33;
+  --svijetli: #7d6230;
+  --smaragd: #7d6230;
+  --linija: rgba(22, 21, 19, 0.16);
+  background: var(--zelena);
+  color: var(--krec);
+}
