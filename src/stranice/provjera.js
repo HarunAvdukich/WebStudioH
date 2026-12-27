@@ -6,12 +6,12 @@ export const jezik = 'bs'
 export const put = '/provjera'
 
 export const seo = {
-  naslov: 'Besplatna provjera sajta: šta Vam odnosi upite · Hunar',
-  opis: 'Upišite adresu svoje stranice i za nekoliko sekundi vidite šta je u redu, a šta treba popraviti: naslov, opis, telefon, kontakt i brzina. Besplatno.',
+  naslov: 'Besplatna provjera web stranice za nekoliko sekundi · Hunar',
+  opis: 'Besplatna provjera web stranice: upišite adresu i odmah vidite šta je u redu, a šta treba popraviti. Naslov, opis, telefon, kontakt i brzina odgovora.',
 }
 
 export const vrh = {
-  nad: 'Besplatna provjera',
+  nad: 'Besplatna provjera web stranice',
   naslov: 'Šta Vašoj stranici odnosi upite?',
   uvod: 'Upišite adresu stranice. Za nekoliko sekundi vidite šta je u redu, a šta treba popraviti da Vas kupci nađu i pozovu. Bez prijave i bez obaveze.',
 }
@@ -66,6 +66,7 @@ export const pitanja = {
     { p: 'Koliko traje provjera?', o: 'Nekoliko sekundi. Pregledamo početnu stranicu i mapu sajta, pa odmah pokažemo izvještaj.' },
     { p: 'Da li ostavljate trag na mojoj stranici?', o: 'Otvorimo je kao običan posjetilac, jednom, i ništa ne mijenjamo. Adresu i izvještaj ne čuvamo.' },
     { p: 'Zašto nema ocjene brzine na telefonu?', o: 'Googleovo mjerenje traje oko pola minute i radi se na njihovoj strani, pa dugme otvara mjerenje sa Vašom adresom. Naša provjera gleda brzinu odgovora servera i ono što je u Vašoj moći.' },
+    { p: 'Kako provjeriti da li je tuđa stranica sigurna za kupovinu?', o: 'Naš alat to ne ocjenjuje, on gleda da li stranica dobro radi za kupca. Za sigurnost upišite adresu u Google Safe Browsing, provjerite naziv i telefon firme i pročitajte uslove povrata. Katanac znači samo da je veza šifrovana, ne i da je prodavac pouzdan.' },
     { p: 'Može li se provjeriti i web shop?', o: 'Može, ali pregledamo samo početnu stranicu. Za shop sa velikim katalogom pošaljite nam adresu pa pregledamo i kategorije i artikle.' },
     { p: 'Treba li mi nova stranica ako je ocjena niska?', o: 'Ne mora. Ponekad je dovoljno popraviti naslov, opis i dugme za poziv. Reći ćemo Vam iskreno, bez pritiska da naručite izradu.' },
   ],
