@@ -113,6 +113,12 @@
   to = "/demo-emporium/index.html"
   status = 200
 
+# Isto, raniji izgled kao drugi link za poređenje: demoi/emporium-2.
+[[redirects]]
+  from = "/demo-emporium-2/*"
+  to = "/demo-emporium-2/index.html"
+  status = 200
+
 # Skica web shopa za YOSHAN (Cazin, video nadzor i tehnika): demoi/yoshan.
 [[redirects]]
   from = "/demo-yoshan/*"
