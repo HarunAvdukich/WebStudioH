@@ -34,10 +34,10 @@ export const profili = [
 // Datum otvaranja, isti kao na Google profilu (odluka vlasnika 9. 10. 2026).
 export const osnovano = '2026-06-01'
 
-// Ko vodi Hunar i kad radimo (radno vrijeme kao na Google profilu). Ime je na sajtu od
-// 27. 12. 2026, odluka vlasnika. Broj ljudi, slika i pravni podaci se ne izmišljaju.
+// Ko vodi Hunar i kad smo dostupni: uvijek, i vikendom (odluka vlasnika 27. 12. 2026). Ime je
+// na sajtu od istog dana, odluka vlasnika. Broj ljudi, slika i pravni podaci se ne izmišljaju.
 export const vlasnik = 'Harun Avdukić'
-export const radnoVrijeme = { bs: 'ponedjeljak do petak, 09:00 do 17:00', en: 'Monday to Friday, 09:00 to 17:00 (CET)', od: '09:00', do: '17:00' }
+export const dostupnost = { bs: 'svaki dan, 0 do 24', en: 'every day, 24/7' }
 
 // Radovi koji imaju svoju stranicu (/radovi/<slug>). urez.ba je u izradi: bez linka i slike.
 export const projects = [

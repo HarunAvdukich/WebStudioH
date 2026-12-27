@@ -1,0 +1,6 @@
+/* Put kupca kroz skicu (PutKupca.jsx); telefoni su u traka-telefona.css */
+.pk-put { background: var(--zelena-dublja); }
+.pk-put .st-uvod { margin-top: 16px; }
+.pk-put__dno { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; margin-top: 44px; }
+.pk-put__dno p { flex: 1 1 320px; max-width: 60ch; font-size: 16px; line-height: 1.55; color: var(--siva); }
+@media (max-width: 760px) { .pk-put__dno { margin-top: 32px; } }

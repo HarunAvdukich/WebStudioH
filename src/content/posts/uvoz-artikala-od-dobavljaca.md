@@ -14,6 +14,12 @@ Uvoz zvuči jednostavno: uzmeš dobavljačev spisak i ubaciš ga u trgovinu. U p
 
 Kako se web shop povezuje sa više dobavljača odjednom, uz pravila za iste artikle i cijene, opisano je u vodiču [Web shop sa više dobavljača](/savjeti/web-shop-sa-vise-dobavljaca).
 
+<figure class="tel-par">
+<img src="/radovi/mrt-pocetna-artikli.webp" width="780" height="1688" alt="Motorne pile na mrt.ba sa cijenom, zalihom i garancijom, snimak ekrana telefona" loading="lazy" decoding="async">
+<img src="/radovi/mrt-artikal.webp" width="780" height="1688" alt="Stranica kosilice Stiga na mrt.ba, snimak ekrana telefona" loading="lazy" decoding="async">
+<figcaption>Artikli na mrt.ba, na početnoj i na svojoj stranici. Snimljeno 19. 11. i 29. 9. 2026.</figcaption>
+</figure>
+
 ## Automatski uvoz proizvoda u web shop, korak po korak
 
 1. **Tražite uzorak.** Dvadesetak redova iz kataloga pokaže više nego opis: vidi se koja polja su prazna i kako su pisane cijene.

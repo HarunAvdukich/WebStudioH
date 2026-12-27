@@ -1,7 +1,7 @@
 // Isti podatak svuda stoji isti: cijene, recenzije i mjerenja (ocjena stranice 27. 12. 2026).
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { readdirSync, readFileSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { recenzije } from '../src/recenzije.js'
 import { POCETNA } from '../src/mjerenja.js'
 import { cijeneOd } from '../src/stranice/gradovi.js'
@@ -83,4 +83,38 @@ test('engleske stranice nemaju bosanskog teksta', () => {
     const t = tekst(f).replace(/^.*?<body/s, '').replace(imena, '')
     assert.doesNotMatch(t, /[čćžšđ]|\b(Besplatna|Pogledajte|Pišite|stranica)\b/i, `${f}: ${t.match(/.{0,40}([čćžšđ]|\b(Besplatna|Pogledajte|Pišite|stranica)\b).{0,30}/i)?.[0]}`)
   }
+})
+
+const clanci = () => readdirSync('src/content', { recursive: true }).filter((f) => f.endsWith('.md')).map((f) => `src/content/${f}`)
+
+test('održavanje je 50 KM mjesečno svuda, i u člancima', async () => {
+  const { MJESECNO, GODISNJE } = await import('../src/odrzavanje.js')
+  assert.deepEqual([MJESECNO, GODISNJE], [50, 600])
+  for (const f of clanci()) assert.doesNotMatch(citaj(f), /\b(od )?99 KM|1\.188 KM|891 KM/, `${f}: stara cijena održavanja`)
+  for (const f of ['index', 'cijene', 'usluge']) assert.ok(tekst(`dist/${f}.html`).includes('50 KM mjesečno'), f)
+  for (const f of ['en', 'en/pricing', 'en/services']) assert.ok(tekst(`dist/${f}.html`).includes('50 KM a month'), f)
+  for (const f of ['odrzavanje-web-stranice', 'odrzavanje-web-shopa']) assert.match(citaj(`src/content/posts/${f}.md`), /50 KM/, f)
+})
+
+test('399 KM je one page stranica, na početnoj, Cijenama i Uslugama', () => {
+  for (const f of ['index', 'cijene', 'usluge']) assert.match(tekst(`dist/${f}.html`), /one page/i, f)
+})
+
+test('dostupni smo svaki dan, 0 do 24: nigdje nema starog radnog vremena', () => {
+  const fajlovi = readdirSync('dist', { recursive: true }).filter((f) => f.endsWith('.html') && !/(^|[\\/])(demo|skica|sati|kalkulator)/.test(f)).map((f) => `dist/${f}`)
+  assert.ok(fajlovi.length > 60)
+  for (const f of fajlovi) {
+    // demo skice izmišljenih firmi imaju svoje radno vrijeme
+    const t = tekst(f)
+    assert.doesNotMatch(t, /ponedjeljak do petak|Monday to Friday|radnim danima|on working days|09:00 do 17:00/i, f)
+  }
+  for (const f of ['index', 'kontakt', 'o-nama']) assert.match(tekst(`dist/${f}.html`), /svaki dan, 0 do 24/, f)
+  for (const f of ['en', 'en/contact', 'en/about']) assert.match(tekst(`dist/${f}.html`), /every day, 24\/7/, f)
+})
+
+test('svaka slika koju stranica traži postoji', () => {
+  const fajlovi = readdirSync('dist', { recursive: true }).filter((f) => f.endsWith('.html') && !/(^|[\\/])demo/.test(f)).map((f) => `dist/${f}`)
+  const nema = new Set()
+  for (const f of fajlovi) for (const m of citaj(f).matchAll(/<img[^>]+src="(\/[^"?]+)/g)) if (!existsSync(`dist${decodeURI(m[1])}`)) nema.add(`${f}: ${m[1]}`)
+  assert.deepEqual([...nema], [])
 })

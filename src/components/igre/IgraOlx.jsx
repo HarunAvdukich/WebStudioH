@@ -7,8 +7,8 @@ const smanjenoKretanje = () => typeof window !== 'undefined' && window.matchMedi
 // Probajte sami: OLX veza (26). Promjena cijene ili zalihe u "vašoj trgovini" pošalje signal
 // preko linije, a oglas na OLX-u se ažurira sam. Ilustracija, sa napomenom ispod.
 export default function IgraOlx({ t }) {
-  const [trgovina, setTrgovina] = useState({ cijena: 459, zaliha: 3 })
-  const [oglas, setOglas] = useState({ cijena: 459, zaliha: 3, svjeze: false })
+  const [trgovina, setTrgovina] = useState({ cijena: 799, zaliha: 3 })
+  const [oglas, setOglas] = useState({ cijena: 799, zaliha: 3, svjeze: false })
   const puls = useRef(null)
   const red = useRef(Promise.resolve())
 
@@ -72,7 +72,7 @@ export default function IgraOlx({ t }) {
       </div>
       <div className={`ig-olx__k ig-olx__oglas${oglas.zaliha <= 0 ? ' je-nema' : ''}${oglas.svjeze ? ' je-svjeze' : ''}`} aria-live="polite">
         <p className="ig-lbl">{t.oglas}</p>
-        <div className="ig-olx__slika" aria-hidden="true" />
+        <div className="ig-olx__slika"><img src="/radovi/kosilica.webp" width="359" height="420" alt={t.alt} loading="lazy" decoding="async" /></div>
         <b>{t.artikal}</b>
         <span className="ig-olx__cijena">{cijena(oglas.cijena)}</span>
         <small>{oglas.zaliha > 0 ? popuni(t.naStanju, { n: oglas.zaliha }) : t.nema}</small>

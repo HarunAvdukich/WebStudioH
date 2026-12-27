@@ -1,6 +1,6 @@
 // English Contact page (/en/contact), same shape as kontakt.js.
 
-import { vlasnik, radnoVrijeme } from '../data.js'
+import { vlasnik, dostupnost } from '../data.js'
 
 export const jezik = 'en'
 export const put = '/en/contact'
@@ -34,7 +34,7 @@ export const poruka = {
 }
 
 export const kanali = {
-  ko: `Hunar is run by ${vlasnik}. Open ${radnoVrijeme.en}, and we reply to every message within 24 hours.`,
+  ko: `Hunar is run by ${vlasnik}. We are available ${dostupnost.en}, weekends and holidays included.`,
   naslov: 'Or reach us like this',
   lista: [
     { ime: 'WhatsApp', vrijednost: '+387 60 3000 751', vrsta: 'whatsapp' },

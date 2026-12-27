@@ -1,7 +1,7 @@
 // English home page ("Through the mark"), same shape as pocetna.js. Written for
 // companies outside Bosnia and Herzegovina: local terms (OLX, Ananas, cash on
 // delivery) are explained. Numbers carry their date. No long dashes.
-import { contact, vlasnik, radnoVrijeme } from './data.js'
+import { contact, vlasnik, dostupnost } from './data.js'
 import { pitanja as pitanjaCijene } from './stranice/cijene.en.js'
 import { katalogMrt, oglasiMrt, satoviSmarttime } from './brojke.js'
 import { radovi as radoviStranice, studija } from './stranice/radovi.en.js'
@@ -241,7 +241,7 @@ export const finale = {
 }
 
 export const podnozje = {
-  opis: `Hunar is a web studio from Bosnia and Herzegovina. Websites, online stores and custom systems, from design to hosting and maintenance. Run by ${vlasnik}. Open ${radnoVrijeme.en}.`,
+  opis: `Hunar is a web studio from Bosnia and Herzegovina. Websites, online stores and custom systems, from design to hosting and maintenance. Run by ${vlasnik}. Available ${dostupnost.en}.`,
   znacenje: 'hunar: Bosnian for skill, craft',
 }
 

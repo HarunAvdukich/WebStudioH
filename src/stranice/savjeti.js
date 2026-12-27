@@ -25,22 +25,22 @@ export const izdvojeno = {
 }
 
 // Članci po temama, istim redom kojim se čitaju na stranici. Svaki članak je u tačno jednoj temi
-// (tests/uskladjeno.test.mjs), pa nov članak ne može ostati van liste.
+// (tests/uskladjeno.test.mjs), pa nov članak ne može ostati van liste. `slika` je ukras uz naslov teme.
 export const teme = [
   {
-    id: 'cijene', naslov: 'Cijene i rok', opis: 'Koliko košta, šta je u cijeni i koliko se čeka.',
+    id: 'cijene', slika: { src: '/djelatnosti/majstore-2.webp', w: 480, h: 960 }, naslov: 'Cijene i rok', opis: 'Koliko košta, šta je u cijeni i koliko se čeka.',
     clanci: ['koliko-kosta-web-stranica', 'koliko-kosta-web-shop', 'sta-ulazi-u-cijenu-web-stranice', 'koliko-traje-izrada-web-stranice', 'odrzavanje-web-stranice', 'odrzavanje-web-shopa'],
   },
   {
-    id: 'prije-izrade', naslov: 'Prije izrade', opis: 'Šta odlučiti i pripremiti prije nego što naručite.',
+    id: 'prije-izrade', slika: { src: '/djelatnosti/restorane-1.webp', w: 480, h: 960 }, naslov: 'Prije izrade', opis: 'Šta odlučiti i pripremiti prije nego što naručite.',
     clanci: ['besplatna-skica-web-stranice', 'sta-pripremiti-za-izradu-web-stranice', 'sta-mora-imati-web-stranica-firme', 'domena-i-hosting-sta-kupiti', 'wordpress-ili-custom'],
   },
   {
-    id: 'web-shop', naslov: 'Web shop i OLX', opis: 'Prodaja na dva mjesta, a unos na jednom.',
+    id: 'web-shop', slika: { src: '/radovi/mrt-olx.webp', w: 780, h: 1688 }, naslov: 'Web shop i OLX', opis: 'Prodaja na dva mjesta, a unos na jednom.',
     clanci: ['web-shop-ili-olx', 'povezivanje-web-shopa-sa-olx-om', 'uvoz-artikala-od-dobavljaca', 'web-shop-sa-vise-dobavljaca'],
   },
   {
-    id: 'kupci', naslov: 'Da Vas kupci nađu i jave se', opis: 'Google, brzina, provjera stranice i termini.',
+    id: 'kupci', slika: { src: '/radovi/smarttime-termin.webp', w: 780, h: 1688 }, naslov: 'Da Vas kupci nađu i jave se', opis: 'Google, brzina, provjera stranice i termini.',
     clanci: ['google-profil-firme', 'provjera-web-stranice-10-stvari', 'brzina-web-stranice', 'online-zakazivanje-termina'],
   },
 ]

@@ -3,10 +3,10 @@ title: "Održavanje web stranice: cijena, šta je uključeno i da li Vam treba"
 seoTitle: "Održavanje web stranice: cijena i šta uključuje"
 date: "2026-12-13"
 updated: "2026-12-27"
-excerpt: "Održavanje web stranice kod nas košta 99 KM mjesečno, sa hostingom i domenom. Šta ulazi u cijenu, kome treba, a kome ne, i šta pitati prije ugovaranja."
+excerpt: "Održavanje web stranice kod nas košta 50 KM mjesečno, sa hostingom i domenom. Šta ulazi u cijenu, kome treba, a kome ne, i šta pitati prije ugovaranja."
 ---
 
-Održavanje web stranice kod nas košta 99 KM mjesečno i uključuje hosting, domenu, ažuriranja, sigurnosne kopije, praćenje brzine, manje izmjene i pomoć (stanje 27. 12. 2026, izvor: [Cijene](/cijene)). Nije obavezno: izradu plaćate jednom, a održavanje ugovarate samo ako Vam treba.
+Održavanje web stranice kod nas košta 50 KM mjesečno i uključuje hosting, domenu, ažuriranja, sigurnosne kopije, praćenje brzine, manje izmjene i pomoć (stanje 27. 12. 2026, izvor: [Cijene](/cijene)). Nije obavezno: izradu plaćate jednom, a održavanje ugovarate samo ako Vam treba.
 
 Održavanje je jedna od onih usluga za koju se često ne zna šta tačno obuhvata. Neke firme ga uključe u cijenu, neke naplate mjesečno, a neke uopće ne spomenu, pa se tek poslije dvije godine desi da stranica prestane raditi i niko ne zna kome se javiti.
 
@@ -24,7 +24,7 @@ Ako imate običnu stranicu sa uslugama koju rijetko mijenjate, često je dovoljn
 
 ## Kod nas
 
-Jedna mjesečna cijena, 99 KM, pokriva hosting i domenu, ažuriranja i kopije, praćenje brzine, nadzor maila, manje izmjene sadržaja i pomoć kad nešto zapne. Kod paketa Plus je uključeno prva 3 mjeseca, zavisno od usluge. Domena, sadržaj i stranica pripadaju Vama, pa niste vezani za našu platformu. Stavke i iznose pogledajte na stranici [Cijene](/cijene).
+Jedna mjesečna cijena, 50 KM, pokriva hosting i domenu, ažuriranja i kopije, praćenje brzine, nadzor maila, manje izmjene sadržaja i pomoć kad nešto zapne. Kod paketa Plus je uključeno prva 3 mjeseca, zavisno od usluge. Domena, sadržaj i stranica pripadaju Vama, pa niste vezani za našu platformu. Stavke i iznose pogledajte na stranici [Cijene](/cijene).
 
 ## Šta pitati prije ugovaranja
 
@@ -42,7 +42,7 @@ Jedna mjesečna cijena, 99 KM, pokriva hosting i domenu, ažuriranja i kopije, p
 
 ### Koliko košta održavanje web stranice u BiH?
 
-Kod nas 99 KM mjesečno, sa hostingom i domenom (stanje 27. 12. 2026). Kad poredite ponude, provjerite da li su hosting i domena u cijeni i koliko izmjena je uključeno, jer se tu ponude najviše razlikuju.
+Kod nas 50 KM mjesečno, sa hostingom i domenom (stanje 27. 12. 2026). Kad poredite ponude, provjerite da li su hosting i domena u cijeni i koliko izmjena je uključeno, jer se tu ponude najviše razlikuju.
 
 ### Da li je održavanje obavezno?
 

@@ -2,10 +2,10 @@
 title: "Održavanje web shopa: šta uključuje i koliko košta mjesečno"
 seoTitle: "Održavanje web shopa: cijena i šta uključuje"
 date: "2026-12-27"
-excerpt: "Održavanje web shopa kod nas košta 99 KM mjesečno, sa hostingom i domenom. Šta se radi svaki dan, a šta svaki mjesec, i šta se desi kad shop niko ne održava."
+excerpt: "Održavanje web shopa kod nas košta 50 KM mjesečno, sa hostingom i domenom. Šta se radi svaki dan, a šta svaki mjesec, i šta se desi kad shop niko ne održava."
 ---
 
-Održavanje web shopa kod nas košta 99 KM mjesečno i uključuje hosting, domenu, ažuriranja, sigurnosne kopije, nadzor maila i narudžbi, manje izmjene i pomoć (stanje 27. 12. 2026, izvor: [Cijene](/cijene)). Uz paket Web shop Plus prva 3 mjeseca održavanja su u cijeni. Ugovarate ga ako Vam treba, a ne morate.
+Održavanje web shopa kod nas košta 50 KM mjesečno i uključuje hosting, domenu, ažuriranja, sigurnosne kopije, nadzor maila i narudžbi, manje izmjene i pomoć (stanje 27. 12. 2026, izvor: [Cijene](/cijene)). Uz paket Web shop Plus prva 3 mjeseca održavanja su u cijeni. Ugovarate ga ako Vam treba, a ne morate.
 
 Web shop traži više pažnje od obične stranice. Kad obična stranica stane, propadne poneki upit. Kad u shopu stane korpa ili mail o narudžbi, kupac je naručio, a Vi za to ne znate.
 
@@ -54,7 +54,7 @@ Na posljednje pitanje naš odgovor je jednostavan: domena, sadržaj i trgovina p
 
 ### Koliko košta održavanje web shopa mjesečno?
 
-Kod nas 99 KM mjesečno, sa hostingom i domenom (stanje 27. 12. 2026). U cijenu ulaze ažuriranja, sigurnosne kopije, praćenje brzine, nadzor maila i narudžbi, manje izmjene i pomoć kad nešto zapne.
+Kod nas 50 KM mjesečno, sa hostingom i domenom (stanje 27. 12. 2026). U cijenu ulaze ažuriranja, sigurnosne kopije, praćenje brzine, nadzor maila i narudžbi, manje izmjene i pomoć kad nešto zapne.
 
 ### Može li web shop raditi bez održavanja?
 

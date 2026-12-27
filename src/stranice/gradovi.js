@@ -16,11 +16,13 @@ export const pregledano = '2026-12-27'
 
 // Tabela osnovnih i Plus paketa; iznosi su sa stranice Cijene.
 const plusCijena = (ime) => plus.paketi.find((p) => p.ime === `${ime} Plus`).cijena
+// Iznosi se ne lome u dva reda (tvrdi razmak), jer su kolone na telefonu uske.
+const ujedno = (s) => s.replace(/ /g, '\u00a0')
 export const tabelaCijena = `| Usluga | Osnovno | Plus |
 |---|---|---|
-| Web stranica | ${cijeneOd.stranica} | ${plusCijena('Web stranica')} |
-| Web shop | ${cijeneOd.shop} | ${plusCijena('Web shop')} |
-| Online zakazivanje | ${cijeneOd.zakazivanje} | ${plusCijena('Online zakazivanje')} |`
+| Web stranica | ${ujedno(cijeneOd.stranica)} | ${ujedno(plusCijena('Web stranica'))} |
+| Web shop | ${ujedno(cijeneOd.shop)} | ${ujedno(plusCijena('Web shop'))} |
+| Online zakazivanje | ${ujedno(cijeneOd.zakazivanje)} | ${ujedno(plusCijena('Online zakazivanje'))} |`
 
 export const gradovi = [
   {
@@ -238,7 +240,7 @@ Web dizajn krećemo od besplatne skice sa nazivom i uslugama Vaše firme, pa vid
     uvod: 'Pravimo web stranice za firme iz Lukavca i okoline, od Puračića do Banovića. I za male firme koje prvi put izlaze na internet.',
     lokalno: {
       naslov: 'Prva stranica za malu firmu',
-      tekst: 'Mala firma ne mora početi velikom stranicom. Za početak su dovoljne usluge sa kratkim opisom, nekoliko fotografija rada, radno vrijeme, mapa i dugme za poziv ili WhatsApp. Uz to uredimo Google profil, jer ga kupac u manjem mjestu često vidi prije stranice. Kad posao poraste, stranica se dopunjava: novim uslugama, cjenovnikom ili zakazivanjem.',
+      tekst: 'Mala firma ne mora početi velikom stranicom. Za početak su dovoljne usluge sa kratkim opisom, nekoliko fotografija rada, radno vrijeme, mapa i dugme za poziv ili WhatsApp. Uz to uredimo Google profil, jer ga kupac u manjem mjestu često vidi prije stranice. Sve to stane na one page stranicu. Kad posao poraste, dopunjava se novim uslugama, cjenovnikom ili zakazivanjem, a adresa stranice ostaje ista.',
     },
     pitanje: {
       q: 'Šta nam treba za početak?',
@@ -374,7 +376,8 @@ export function pitanjaGrada(g) {
 }
 const poSlugu = Object.fromEntries(gradovi.map((g) => [g.slug, g]))
 
-// Markdown cijele stranice grada; dijeljeni dijelovi su namjerno kratki, a lokalni dio i pitanje su svoji.
+// Markdown stranice grada: samo ono što je za taj grad različito, pa cijena. Šta svaka stranica dobije
+// piše na Uslugama i Cijenama. Pitanja su u Grad.jsx kao lista koja se otvara.
 export function tekstGrada(g) {
   return `## ${g.lokalno.naslov}
 
@@ -392,28 +395,12 @@ ${gradPrimjeri[g.slug].plan.map((p) => `- ${p}`).join('\n')}
 
 Kako bi to izgledalo sa imenom Vaše firme vidite na [besplatnoj skici](/skica), prije nego što išta platite.
 
-## Šta dobijate uz izradu
-
-- Dizajn prilagođen firmi i raspored za telefon, tablet i računar.
-- WhatsApp, telefon, mail i kontakt obrazac prema dogovoru.
-- Tehničku SEO osnovu: naslove, opise, interne linkove, sitemap i provjeru u Search Consoleu.
-- Po potrebi [web shop](/izrada-web-shopa), [online zakazivanje](/zakazivanje) ili [vezu sa OLX-om](/olx).
-- Obuku za izmjene sadržaja i dogovor o domeni, hostingu i održavanju.
-
-## Kako radimo sa firmama ${g.iz}
-
-Ponudu, sadržaj i izmjene dogovaramo preko WhatsAppa, telefona i maila, pa za izradu ne morate dolaziti na sastanke. Pošaljete naziv firme, šta nudite i postojeću stranicu ako je imate. Mi predložimo raspored i obim, a Vi prije objave dobijete pregled na svom telefonu i provjerite svaki podatak.
-
 ## Koliko košta izrada web stranice ${g.u}
 
 ${cijenaGrada(g)}
 
 ${tabelaCijena}
 
-Pogledajte [kako nastaje ponuda](/cijene) i [šta utiče na cijenu web stranice](/savjeti/koliko-kosta-web-stranica), ili nam [pošaljite šta Vam treba](/kontakt).
-
-## Česta pitanja
-
-${pitanjaGrada(g).map((p) => `### ${p.q}\n\n${p.a}`).join('\n\n')}
+Sve dogovaramo preko WhatsAppa, telefona i maila, pa za izradu ne morate dolaziti na sastanke. Pogledajte [šta ulazi u svaki paket](/cijene) ili nam [pošaljite šta Vam treba](/kontakt).
 `
 }

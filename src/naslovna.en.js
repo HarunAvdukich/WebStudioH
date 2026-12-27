@@ -1,8 +1,9 @@
 // English home page (/en), same shape as naslovna.js. Written for companies outside Bosnia and
 // Herzegovina, so local terms (OLX, KM) are explained. No long dashes.
-import { contact, vlasnik, radnoVrijeme } from './data.js'
+import { contact, vlasnik, dostupnost } from './data.js'
 import { narudzba } from './stranice/cijene.en.js'
 import { oglasiMrt, satoviSmarttime, datum } from './brojke.js'
+import { odrzavanjeCijena } from './odrzavanje.js'
 import { placanje, PRVA, OSTATAK } from './placanje.js'
 
 const olx = oglasiMrt('en')
@@ -38,9 +39,10 @@ export const ui = {
 export const hero = {
   znacka: 'Web studio from Bosnia and Herzegovina',
   naslov: ['See your website', 'before you', 'pay anything'],
-  uvod: ['Websites and online stores for companies in Bosnia and abroad.', 'Type in your company name and see right away what your website could look like. We make the real sketch for free, and you decide once you have seen it.'],
+  uvod: ['Websites and online stores for companies in Bosnia and abroad.', 'Type in your company name and see right away what your website could look like. We make the real sketch for free.'],
+  rade: 'Already live:',
   kuke: [
-    { b: `From 399 KM`, s: `a website, about €${eur('399')}` },
+    { b: `From 399 KM`, s: `a one-page website, about €${eur('399')}` },
     { b: 'Ready in 2 days', s: 'once you send the text and photos' },
   ],
 }
@@ -83,7 +85,7 @@ export const usluge = {
     { ime: 'Online booking', opis: 'Clients pick a service and a time themselves, around the clock.', cijena: od('Online booking'), link: '/en/services' },
     { ime: 'Marketplace and supplier links', opis: 'Enter a product once, and listings, prices and stock update themselves.', cijena: 'quoted', link: '/en/services' },
     { ime: 'AI chatbot, app, B2B portal', opis: 'For when you need more than a website.', cijena: 'quoted', link: '/en/services' },
-    { ime: 'Maintenance and hosting', opis: 'Only if you want it. Without it you pay just the domain and hosting.', cijena: `99 KM a month (about €${eur('99')})`, link: '/en/pricing' },
+    { ime: 'Maintenance and hosting', opis: 'Only if you want it. Without it you pay just the domain and hosting.', cijena: odrzavanjeCijena.en.mjesecno, link: '/en/pricing' },
   ],
   sve: { tekst: 'All packages and prices', link: '/en/pricing' },
 }
@@ -111,7 +113,7 @@ export const ko = {
   ime: vlasnik,
   uloga: 'runs Hunar',
   tekst: 'Design, code, hosting and maintenance happen in the same studio. So you have one number for everything, and we still look after the websites you saw above.',
-  vrijeme: `Open ${radnoVrijeme.en}. We reply to every message within 24 hours.`,
+  vrijeme: `We are available ${dostupnost.en}, weekends and holidays included. Write whenever it suits you.`,
   vise: { tekst: 'More about Hunar', link: '/en/about' },
 }
 
@@ -131,11 +133,11 @@ export const pitanja = {
   opis: 'If your question is not here, send it on WhatsApp.',
   dugme: 'Ask a question',
   lista: [
-    { q: 'How much does a website cost?', a: `A website is ${od('Website')}, an online store ${od('Online store')} and online booking ${od('Online booking')}. The exact amount depends on the number of pages, marketplace links and supplier imports. It goes into the quote before we start.` },
+    { q: 'How much does a website cost?', a: `A one-page website is ${od('Website')}, a website with more pages from 799 KM, an online store ${od('Online store')} and online booking ${od('Online booking')}. The exact amount depends on the number of pages, marketplace links and supplier imports. It goes into the quote before we start.` },
     { q: placanje.en.pitanje, a: placanje.en.odgovor },
     { q: 'How long does it take?', a: 'A website, a store or a booking page is ready 2 days after you send the text and photos. A store with marketplace links and supplier imports takes longer, and the deadline is in the quote.' },
     { q: 'Do you work with companies outside Bosnia and Herzegovina?', a: 'Yes. We agree everything in English, by message or by call, and the website can be in the language of your customers.' },
-    { q: 'Do I pay anything every month?', a: 'You pay for the build once. Maintenance with hosting is 99 KM a month and you take it only if you need it. A domain and hosting without maintenance are listed separately in the quote.' },
+    { q: 'Do I pay anything every month?', a: `You pay for the build once. Maintenance with hosting and a domain is ${odrzavanjeCijena.en.mjesecno} and you take it only if you need it. A domain and hosting without maintenance are listed separately in the quote.` },
     { q: 'Can I change the content myself?', a: 'Yes. You change text, photos and products yourself, and we help when you need it. The website, the domain and the materials are yours.' },
   ],
 }
@@ -154,7 +156,7 @@ export const poziv = {
 export const podnozje = {
   opis: 'Websites, online stores and custom systems, from Bosnia and Herzegovina.',
   ko: `Hunar is run by ${vlasnik}.`,
-  vrijeme: radnoVrijeme.en,
+  vrijeme: dostupnost.en,
   stupci: [
     { ime: 'Hunar', linkovi: [['Services', '/en/services'], ['Work', '/en/work'], ['Pricing', '/en/pricing'], ['About', '/en/about']] },
     { ime: 'Work', linkovi: [['mrt.ba', '/en/work/mrt'], ['SmartTime', '/en/work/smarttime'], ['Caneras', '/en/work/caneras']] },

@@ -28,6 +28,12 @@ Web shop je Vaš prostor: katalog sa pretragom i filterima, stranica artikla sa 
 
 Najčešće najbolje radi kombinacija: shop je izvor podataka, a OLX je dodatni kanal. Kad se cijena ili stanje promijene u shopu, promjena ide na oglas, pa ne morate unositi isto na dva mjesta. Tako radi i web shop [mrt.ba](/radovi/mrt), koji smo napravili, a snimak veze možete vidjeti na stranici [OLX veza](/olx). Kako pripremiti podatke, piše u vodiču [kako povezati web shop sa OLX-om](/savjeti/povezivanje-web-shopa-sa-olx-om).
 
+<figure class="tel-par">
+<img src="/radovi/mrt-artikal.webp" width="780" height="1688" alt="Kosilica Stiga Combi 53 SQ na mrt.ba po cijeni od 799 KM, snimak ekrana telefona" loading="lazy" decoding="async">
+<img src="/radovi/mrt-olx.webp" width="780" height="1688" alt="Ista kosilica kao OLX oglas, 799 KM, snimak ekrana telefona" loading="lazy" decoding="async">
+<figcaption>Isti artikal u trgovini mrt.ba i kao OLX oglas. Snimljeno 29. 9. 2026.</figcaption>
+</figure>
+
 ## Kada je dovoljan samo OLX
 
 - Prodajete nekoliko desetina artikala i rijetko se mijenjaju.

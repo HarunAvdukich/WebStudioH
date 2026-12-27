@@ -12,28 +12,26 @@ const price = Object.fromEntries(
   Object.entries(files).map(([path, raw]) => [path.split('/').pop().replace(/\.md$/, ''), raw.trim()]),
 )
 
-const bezOznaka = (html) => html.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&#39;/g, "'").replace(/&quot;/g, '"')
-const idOd = (tekst) =>
-  tekst
-    .toLowerCase()
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .replace(/đ/g, 'dj')
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-|-$/g, '')
+// Priča u dijelovima: prvi (šta je trebalo) stoji kao uvod, ostali se otvaraju na dodir, a česta
+// pitanja su zadnji dio (h3 su pitanja). Sve je u HTML-u i prije otvaranja.
+const naDijelove = (md, oznaka) =>
+  md
+    .split(new RegExp(`^${oznaka} `, 'm'))
+    .slice(1)
+    .map((d) => {
+      const kraj = d.indexOf('\n')
+      return { naslov: d.slice(0, kraj).trim(), md: d.slice(kraj).trim() }
+    })
+const zaListu = (d) => ({ p: d.naslov, blok: marked.parse(d.md) })
 
-// Priča kao HTML, sa id-jem na svakom naslovu dijela (h2), spisak tih naslova i
-// procjena čitanja u minutama (200 riječi u minuti).
 export function pricaRada(slug, jezik = 'bs') {
   const raw = price[jezik === 'en' ? `${slug}.en` : slug]
-  if (!raw) return { html: '', naslovi: [], minuta: 0 }
-  const naslovi = []
-  const html = marked.parse(raw).replace(/<h2>(.*?)<\/h2>/g, (m, t) => {
-    const tekst = bezOznaka(t)
-    const id = idOd(tekst)
-    naslovi.push({ id, tekst })
-    return `<h2 id="${id}">${t}</h2>`
-  })
-  const minuta = Math.max(1, Math.round(raw.split(/\s+/).length / 200))
-  return { html, naslovi, minuta }
+  if (!raw) return null
+  const [uvod, ...ostalo] = naDijelove(raw, '##')
+  const pitanja = ostalo.pop()
+  return {
+    uvod: { naslov: uvod.naslov, html: marked.parse(uvod.md) },
+    dijelovi: ostalo.map(zaListu),
+    pitanja: { naslov: pitanja.naslov, lista: naDijelove(pitanja.md, '###').map(zaListu) },
+  }
 }

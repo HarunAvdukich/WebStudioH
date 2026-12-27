@@ -13,6 +13,12 @@ Skica je prvi pogled na Vašu buduću stranicu: Vaše ime, Vaše usluge, raspore
 
 Besplatna znači da je ne plaćate i da ne morate ništa potpisati. Ako Vam se ne sviđa, ništa ne dugujete.
 
+<figure class="tel-par">
+<img src="/djelatnosti/frizere-i-berbernice-1.webp" width="480" height="960" alt="Skica web stranice za frizerski salon na telefonu" loading="lazy" decoding="async">
+<img src="/djelatnosti/restorane-1.webp" width="480" height="960" alt="Skica web stranice za restoran na telefonu" loading="lazy" decoding="async">
+<figcaption>Dvije skice sa primjerom sadržaja: frizerski salon i restoran. Firme su izmišljene.</figcaption>
+</figure>
+
 ## Skica i šablon nisu isto
 
 Neko Vam pokaže gotov šablon sa tuđim slikama i kaže da je to Vaša skica. Dobra skica ima Vaš naziv, Vaše usluge i tekst koji liči na Vašu firmu. Zato je dobro pitati:

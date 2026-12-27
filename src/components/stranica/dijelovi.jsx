@@ -114,6 +114,8 @@ export function Mjerac({ vrijednost, opis, datum, udio, poslije = '', mali = fal
 }
 
 // Česta pitanja: <details> radi i bez JavaScripta; odgovor uđe glatko, plus postane x.
+// Umjesto `o` može stajati `html` (jedan pasus sa linkovima) ili `blok` (više pasusa i spiskova);
+// oboje je samo naš tekst iz repozitorija.
 export function CestaPitanja({ lista }) {
   return (
     <div className="cp">
@@ -124,7 +126,7 @@ export function CestaPitanja({ lista }) {
             <i className="cp__plus" aria-hidden="true" />
           </summary>
           <div className="cp__o">
-            <p>{x.o}</p>
+            {x.blok ? <div className="st-tekst" dangerouslySetInnerHTML={{ __html: x.blok }} /> : x.html ? <p dangerouslySetInnerHTML={{ __html: x.html }} /> : <p>{x.o}</p>}
           </div>
         </details>
       ))}

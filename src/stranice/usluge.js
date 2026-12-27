@@ -3,6 +3,7 @@
 // od 2. 10. 2026: usluge bez urađenog primjera (mobilne aplikacije, redizajn) se nude, ali
 // se ne predstavljaju kao urađen posao. Svaka brojka ima datum.
 
+import { odrzavanjeCijena } from '../odrzavanje.js'
 import { oglasiMrt } from '../brojke.js'
 
 export const jezik = 'bs'
@@ -18,11 +19,6 @@ export const seo = {
 export const vrh = {
   nad: 'Usluge',
   naslov: 'Web stranice, web shopovi i sistemi za firme.',
-  smjena: {
-    prije: 'Za firme u BiH radimo',
-    rijeci: ['web stranice', 'web shopove', 'mobilne aplikacije', 'SEO optimizaciju', 'online rezervacije', 'AI chatbotove', 'redizajn stranica', 'održavanje i hosting'],
-    poslije: '.',
-  },
   uvod: 'Počnite od onoga što Vam treba danas, a sljedeće dodajte kad posao poraste. Uz svaku uslugu piše od koliko kreće.',
 }
 
@@ -37,7 +33,7 @@ export const stepenice = [
     id: 'stranica',
     oznaka: 'Web stranica',
     ime: 'Web stranica i redizajn',
-    cijena: 'od 399 KM',
+    cijena: 'one page od 399 KM, više stranica od 799 KM',
     naslov: 'Stranica na kojoj kupac za pola minute shvati šta radite.',
     opis: 'Za firme, radnje i udruženja kojima treba uredna i brza stranica, ili nova umjesto stare.',
     stavke: [
@@ -124,7 +120,7 @@ export const odrzavanje = {
   id: 'odrzavanje',
   oznaka: 'Održavanje',
   ime: 'Održavanje i hosting',
-  cijena: '99 KM mjesečno, samo ako želite',
+  cijena: `${odrzavanjeCijena.bs.mjesecno}, samo ako želite`,
   naslov: 'Stranica mora raditi i za godinu dana.',
   stavke: [
     'Hosting, domena i poslovni mail',
@@ -142,7 +138,8 @@ export const igre = {
     naslov: 'Promijenite cijenu, a OLX oglas se ažurira sam.',
     trgovina: 'Vaša trgovina',
     oglas: 'Oglas na OLX-u',
-    artikal: 'Kosilica, 46 cm',
+    artikal: 'Kosilica, 53 cm',
+    alt: 'Motorna kosilica Stiga iz trgovine mrt.ba',
     cijena: 'Cijena',
     zaliha: 'Zaliha',
     valuta: 'KM',

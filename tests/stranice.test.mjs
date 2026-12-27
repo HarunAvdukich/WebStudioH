@@ -66,12 +66,11 @@ test('usluge: osam usluga, svaka sa "Pitajte za ovo"', async () => {
   }
 })
 
-test('cijene: razgovor jasno kaže da je primjer, koraci idu redom', async () => {
+test('cijene: četiri koraka, a svaka usluga ima svoj Plus u istoj kartici', async () => {
   for (const t of [await import('../src/stranice/cijene.js'), await import('../src/stranice/cijene.en.js')]) {
-    assert.equal(t.razgovor.koraci.length, 4)
-    const koraci = t.razgovor.poruke.map((p) => p.korak)
-    assert.deepEqual(koraci, [...koraci].sort((a, b) => a - b))
-    assert.match(t.razgovor.oznaka, /(Primjer|example)/i)
+    assert.equal(t.koraci.lista.length, 4)
+    for (const k of t.narudzba.kartice) assert.ok(t.plus.paketi.some((p) => p.ime === `${k.ime} ${t.plus.oznaka}`), k.ime)
+    assert.match(t.narudzba.poruka, /\{usluga\}.*\{paket\}.*\{cijena\}\{odrzavanje\}/)
   }
 })
 

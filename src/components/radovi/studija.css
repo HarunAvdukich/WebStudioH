@@ -61,6 +61,7 @@
 .gs__zatvori { position: absolute; right: 20px; top: 20px; min-height: 44px; padding: 0 18px; border-radius: 22px; border: 0; background: var(--mint); color: var(--zelena); font: inherit; font-weight: 700; cursor: pointer; }
 
 /* ---------- igra i riječi klijenta ---------- */
+.sd-igra .us-igra__napomena { margin-top: 18px; font-size: 15px; line-height: 1.5; color: var(--siva); }
 .sd-igra__in { display: grid; gap: 32px; align-items: center; }
 @media (min-width: 900px) {
   .sd-igra__in { grid-template-columns: 1fr 1.1fr; gap: 64px; }
@@ -69,3 +70,14 @@
 .sd-citat blockquote { margin: 18px 0 0; max-width: 980px; }
 .sd-citat blockquote p { font-size: clamp(26px, 3.2vw, 44px); line-height: 1.25; font-weight: 600; letter-spacing: -0.02em; color: var(--krec); }
 .sd-citat cite { display: block; margin-top: 22px; font-size: 16px; font-style: normal; font-weight: 700; color: var(--svijetli); }
+
+/* ---------- priča: uvod i dijelovi koji se otvaraju ---------- */
+.sd-prica .st-h2 { font-size: clamp(30px, 3.4vw, 48px); }
+.sd-prica .st-tekst { max-width: none; margin: 20px 0 0; }
+.sd-prica .cp__o .st-tekst { margin: 0; font-size: 17px; }
+.sd-prica .cp__o .st-tekst > :first-child { margin-top: 0; }
+.sd-prica__h { margin: 0 0 24px; font-size: 24px; line-height: 1.2; font-weight: 600; }
+.sd-prica__in { display: grid; gap: 40px; }
+.sd-prica__in + .sd-prica__in { margin-top: clamp(56px, 7vw, 96px); }
+@media (min-width: 960px) { .sd-prica__in { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: clamp(56px, 7vw, 104px); align-items: start; } }
+@media (max-width: 760px) { .sd-prica .cp__o { padding-right: 0; } }

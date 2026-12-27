@@ -150,8 +150,15 @@ export default function Naslovna({ t }) {
             <p className="uvod"><b>{hero.uvod[0]}</b> {hero.uvod[1]}</p>
             <div className="akcije">
               <L l={ui.skica} className="dugme zlatno">{ui.skica.tekst}</L>
-              <a className="dugme drugo" href={t.WA} {...van}><Ik d={WA_IK} />{ui.whatsapp}</a>
+              <a className="dugme drugo" href={t.WA} {...van}><Ik d={WA_IK} /><span>{ui.whatsapp}</span></a>
             </div>
+            {/* samo telefon: radovi se vide na prvom ekranu, a vode na dio ispod */}
+            <p className="rade">
+              <span>{hero.rade}</span>
+              {radovi.lista.map((r) => (
+                <a key={r.id} href="#radovi"><img src={`/radovi/${r.id}-mini.webp`} width="270" height="173" loading="lazy" decoding="async" alt="" />{r.ime}</a>
+              ))}
+            </p>
             <ul className="kuke">
               {hero.kuke.map((k) => <li key={k.b}><b>{k.b}</b>{k.s}</li>)}
               <li><GoogleOcjena jezik={t.jezik} /></li>
@@ -164,7 +171,7 @@ export default function Naslovna({ t }) {
       <section className="sek" id="radovi">
         <div className="okvir">
           <Naslov t={radovi.naslov} opis={radovi.opis} />
-          <div className="radovi">
+          <div className="radovi" role="region" aria-label={radovi.naslov.join(' ')} tabIndex={0}>
             {radovi.lista.map((r) => <Rad key={r.id} r={r} t={radovi} jezik={t.jezik} />)}
           </div>
           <div className="jos">

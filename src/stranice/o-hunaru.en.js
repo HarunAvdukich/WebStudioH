@@ -1,7 +1,7 @@
 // English About page (/en/about), same shape as o-hunaru.js. The owner's name is public since
 // 27 Dec 2026; no headcount (PRODUCT.md).
 
-import { contact, vlasnik, radnoVrijeme } from '../data.js'
+import { contact, vlasnik, dostupnost } from '../data.js'
 
 export const jezik = 'en'
 export const put = '/en/about'
@@ -22,7 +22,7 @@ export const ko = {
   naslov: `Hunar is run by ${vlasnik}.`,
   opis: [
     'You get a personal reply, and the same name stands behind the sketch, the quote, the build and the maintenance. So you never explain things twice.',
-    `Open ${radnoVrijeme.en}. We reply to every message within 24 hours.`,
+    `We are available ${dostupnost.en}, weekends and holidays included. Write or call whenever it suits you.`,
   ],
   whatsapp: 'Message us on WhatsApp',
 }
@@ -85,7 +85,7 @@ export const ukratko = {
         { tekst: '+387 60 3000 751', href: contact.phoneHref },
         ', email ',
         { tekst: contact.email, href: `mailto:${contact.email}` },
-        `. Open ${radnoVrijeme.en}.`,
+        `. Available ${dostupnost.en}.`,
       ],
     },
     { pojam: 'The mark', opis: ['Two identical letters from our name, u and n, joined in a loop: your company and your customers.'] },
