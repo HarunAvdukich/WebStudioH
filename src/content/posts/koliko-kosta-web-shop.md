@@ -2,10 +2,11 @@
 title: "Koliko košta web shop u BiH: cijene i od čega zavise"
 seoTitle: "Koliko košta web shop u BiH 2026"
 date: "2026-12-13"
+updated: "2026-12-27"
 excerpt: "Web shop kod nas košta od 899 KM, a Plus paket sa OLX vezom i uvozom od dobavljača od 1.799 KM. Šta je u cijeni, šta se plaća odvojeno i šta je po dogovoru."
 ---
 
-Web shop (web trgovina, online prodavnica) kod nas košta od 899 KM, a Plus paket sa OLX vezom i uvozom od dobavljača od 1.799 KM (početne cijene, stanje 13. 12. 2026, izvor: [Cijene](/cijene)). Veće trgovine i sistemi po mjeri se dogovaraju po projektu.
+Web shop (web trgovina, online prodavnica) kod nas košta od 899 KM, a Plus paket sa OLX vezom i uvozom od dobavljača od 1.799 KM (početne cijene, stanje 27. 12. 2026, izvor: [Cijene](/cijene)). Veće trgovine i sistemi po mjeri se dogovaraju po projektu.
 
 ## Cijene web shopa po paketima
 
@@ -27,6 +28,10 @@ Osnovna cijena je trenutno snižena (redovna je 1.499 KM); aktuelni iznos uvijek
 ## Šta se plaća odvojeno
 
 Izradu u ponudi odvajamo od domene, hostinga i održavanja, da vidite šta plaćate jednom, a šta svake godine. Osnovni paket ih ne uključuje, a Plus uključuje domenu i hosting za prvu godinu i 3 mjeseca održavanja. Šta tačno ulazi u Vašu ponudu piše u samoj ponudi. Opšti pregled troškova je u članku [Koliko zaista košta web stranica](/savjeti/koliko-kosta-web-stranica).
+
+## Koliko košta poslije izrade
+
+[Održavanje web shopa](/savjeti/odrzavanje-web-shopa) sa hostingom i domenom je 99 KM mjesečno i nije obavezno. Bez njega sami plaćate domenu i hosting i brinete o ažuriranjima.
 
 ## Česta pitanja
 

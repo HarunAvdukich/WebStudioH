@@ -1,9 +1,12 @@
 ---
-title: "Održavanje web stranice: šta je uključeno i da li Vam treba"
-seoTitle: "Održavanje web stranice: šta uključuje"
+title: "Održavanje web stranice: cijena, šta je uključeno i da li Vam treba"
+seoTitle: "Održavanje web stranice: cijena i šta uključuje"
 date: "2026-12-13"
-excerpt: "Šta se podrazumijeva pod održavanjem web stranice, kome je potrebno, a kome ne, i šta pitati prije nego ga ugovorite."
+updated: "2026-12-27"
+excerpt: "Održavanje web stranice kod nas košta 99 KM mjesečno, sa hostingom i domenom. Šta ulazi u cijenu, kome treba, a kome ne, i šta pitati prije ugovaranja."
 ---
+
+Održavanje web stranice kod nas košta 99 KM mjesečno i uključuje hosting, domenu, ažuriranja, sigurnosne kopije, praćenje brzine, manje izmjene i pomoć (stanje 27. 12. 2026, izvor: [Cijene](/cijene)). Nije obavezno: izradu plaćate jednom, a održavanje ugovarate samo ako Vam treba.
 
 Održavanje je jedna od onih usluga za koju se često ne zna šta tačno obuhvata. Neke firme ga uključe u cijenu, neke naplate mjesečno, a neke uopće ne spomenu, pa se tek poslije dvije godine desi da stranica prestane raditi i niko ne zna kome se javiti.
 
@@ -17,11 +20,11 @@ Održavanje je jedna od onih usluga za koju se često ne zna šta tačno obuhvat
 
 ## Kome je potrebno
 
-Ako imate običnu stranicu sa uslugama koju rijetko mijenjate, često je dovoljno da znate kome se javiti kad zatreba. Ako imate web shop, zakazivanje ili stranicu na kojoj se cijene i ponuda mijenjaju, održavanje se isplati, jer svaka greška košta narudžbe i termine. Više o razlici u izboru sistema u vodiču [WordPress ili izrada po mjeri](/savjeti/wordpress-ili-custom).
+Ako imate običnu stranicu sa uslugama koju rijetko mijenjate, često je dovoljno da znate kome se javiti kad zatreba. Ako imate web shop, zakazivanje ili stranicu na kojoj se cijene i ponuda mijenjaju, održavanje se isplati, jer svaka greška košta narudžbe i termine. Za trgovinu smo napisali poseban vodič: [održavanje web shopa](/savjeti/odrzavanje-web-shopa). Više o razlici u izboru sistema u vodiču [WordPress ili izrada po mjeri](/savjeti/wordpress-ili-custom).
 
 ## Kod nas
 
-Održavanje je po želji: ugovarate ga ako Vam treba, a ne morate. Kod paketa Plus je uključeno prva 3 mjeseca, zavisno od usluge. Domena, sadržaj i stranica pripadaju Vama, pa niste vezani za našu platformu. Stavke i iznose pogledajte na stranici [Cijene](/cijene).
+Jedna mjesečna cijena, 99 KM, pokriva hosting i domenu, ažuriranja i kopije, praćenje brzine, nadzor maila, manje izmjene sadržaja i pomoć kad nešto zapne. Kod paketa Plus je uključeno prva 3 mjeseca, zavisno od usluge. Domena, sadržaj i stranica pripadaju Vama, pa niste vezani za našu platformu. Stavke i iznose pogledajte na stranici [Cijene](/cijene).
 
 ## Šta pitati prije ugovaranja
 
@@ -34,6 +37,20 @@ Održavanje je po želji: ugovarate ga ako Vam treba, a ne morate. Kod paketa Pl
 ## Šta možete provjeriti sami
 
 Čak i bez ugovora o održavanju možete jednom mjesečno provjeriti da li se stranica otvara, da li forma šalje upite i da li radi na telefonu. Brzu provjeru osnovnih stvari daje [besplatna provjera sajta](/provjera), a za brzinu pročitajte [kako izmjeriti brzinu stranice](/savjeti/brzina-web-stranice). O domeni i hostingu, koji se obnavljaju svake godine, piše [domena i hosting: šta kupiti](/savjeti/domena-i-hosting-sta-kupiti).
+
+## Česta pitanja
+
+### Koliko košta održavanje web stranice u BiH?
+
+Kod nas 99 KM mjesečno, sa hostingom i domenom (stanje 27. 12. 2026). Kad poredite ponude, provjerite da li su hosting i domena u cijeni i koliko izmjena je uključeno, jer se tu ponude najviše razlikuju.
+
+### Da li je održavanje obavezno?
+
+Nije. Stranica je Vaša i radi i bez ugovora o održavanju, ali tada sami plaćate domenu i hosting i pratite da li sve radi.
+
+### Šta ako mi treba samo jedna izmjena?
+
+Pišite nam šta treba promijeniti, pa kažemo iznos prije nego što počnemo. Mnoge izmjene, kao tekst i slike, možete uraditi i sami, jer uz predaju dobijete kratku obuku.
 
 ## Kratko
 
