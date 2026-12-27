@@ -20,7 +20,7 @@ Nekoliko odluka se kupcu ne vidi, a vlasniku mnogo znači:
 - **Vlastiti opisi.** Dobavljačev opis ne prepisujemo svaki dan preko onoga što vlasnik napiše. Isti opis ima svaki preprodavač, a vlastiti tekst je ono po čemu Google razlikuje mrt.ba od ostalih.
 - **Provjera pri uvozu.** Barkod koji ne prolazi kontrolnu cifru se ne upisuje. Kad dobavljač umjesto slike artikla vrati svoj logo, uvoz to prepozna i takvu sliku odbije.
 
-Šta smo pri tome naučili opisali smo u vodiču [Uvoz artikala od dobavljača u web shop](/savjeti/uvoz-artikala-od-dobavljaca).
+Šta smo pri tome naučili opisali smo u vodičima [Uvoz kataloga proizvoda u web shop](/savjeti/uvoz-artikala-od-dobavljaca) i [Web shop sa više dobavljača](/savjeti/web-shop-sa-vise-dobavljaca).
 
 Kupac traži po nazivu, po šifri ili po EAN barkodu sa kutije. Filteri se slažu iz karakteristika artikala, pa kod agregata, na primjer, može birati po naponu.
 
