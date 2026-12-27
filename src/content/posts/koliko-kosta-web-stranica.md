@@ -1,11 +1,12 @@
 ---
-title: "Koliko zaista košta web stranica u 2026?"
+title: "Koliko košta izrada web stranice u BiH u 2026?"
+seoTitle: "Koliko košta izrada web stranice u BiH (2026)"
 date: "2026-06-18"
-updated: "2026-12-13"
+updated: "2026-12-27"
 excerpt: "Web stranica košta od 399 KM, Plus paket od 799 KM. Od čega zavisi cijena, šta se plaća jednom a šta svake godine i kako izbjeći skrivene troškove."
 ---
 
-Web stranica kod nas košta od 399 KM, web shop od 899 KM, a online zakazivanje od 499 KM (početne cijene, stanje 13. 12. 2026, vidi [Cijene](/cijene)). Koliko će koštati Vaša, zavisi od broja stranica, pripreme sadržaja i funkcija.
+Izrada web stranice u BiH kod nas košta od 399 KM, web shop od 899 KM, a online zakazivanje od 499 KM (početne cijene, stanje 27. 12. 2026, vidi [Cijene](/cijene)). Koliko će koštati Vaša, zavisi od broja stranica, pripreme sadržaja i funkcija.
 
 Najčešće pitanje koje dobijemo glasi: „Koliko košta web stranica?“ Iskren odgovor je: zavisi. Jednostavna prezentacijska stranica i web trgovina sa hiljadama artikala nisu isti posao, kao što ni kuća i garaža nisu ista gradnja.
 
@@ -18,7 +19,24 @@ Ali to ne znači da cijena mora biti misterija. U nastavku je sve od čega cijen
 | Web stranica (osnovno) | od 399 KM | Dizajn po mjeri, za telefon i računar, kontakt, mapa i poruke na WhatsApp, osnovni SEO |
 | Web stranica Plus | od 799 KM | Sve iz osnovnog, plus više stranica, galerija i novosti, prevod na engleski ili njemački, podešen Google profil i jači SEO, domena i hosting za prvu godinu, 3 mjeseca održavanja |
 
-Stanje 13. 12. 2026, izvor: [Cijene](/cijene). Osnovna cijena je trenutno snižena (redovna je 669 KM). Web shop počinje od 899 KM, a detalji su u članku [koliko košta web shop](/savjeti/koliko-kosta-web-shop). Stranicu dobijete gotovu za 2 dana od kad pošaljete tekst i slike.
+Stanje 27. 12. 2026, izvor: [Cijene](/cijene). Osnovna cijena je trenutno snižena (redovna je 669 KM). Web shop počinje od 899 KM, a detalji su u članku [koliko košta web shop](/savjeti/koliko-kosta-web-shop). Stranicu dobijete gotovu za 2 dana od kad pošaljete tekst i slike.
+
+## Koliko stranica košta u prvoj godini
+
+| Stavka | Web stranica | Web stranica Plus |
+|---|---|---|
+| Izrada, jednom | od 399 KM | od 799 KM |
+| Održavanje sa hostingom i domenom, 99 KM mjesečno, po želji | 1.188 KM godišnje | 891 KM (prva 3 mjeseca su uključena) |
+| Prva godina bez održavanja | od 399 KM, plus domena i hosting | od 799 KM, domena i hosting su uključeni |
+| Prva godina sa održavanjem | od 1.587 KM | od 1.690 KM |
+
+Računica je po našim cijenama, stanje 27. 12. 2026. Ako stranicu rijetko mijenjate, održavanje Vam možda i ne treba. Šta tačno pokriva piše u vodiču [održavanje web stranice](/savjeti/odrzavanje-web-stranice).
+
+## Zašto neko traži 400 KM, a neko 1.000 KM
+
+Javno objavljene početne cijene izrade web stranice kod drugih bh. studija koje smo pregledali 27. 12. 2026. kreću se od oko 590 do 1.000 KM, neke bez PDV-a. Razlika obično nije u broju stranica, nego u tome šta je uključeno: ko piše tekst, da li je dizajn Vaš ili gotov šablon, da li su domena i hosting u cijeni i ko pomaže poslije objave.
+
+Niska cijena nije loš znak ako jasno piše šta dobijate. Loš znak je ponuda u kojoj to ne piše.
 
 ## Tri vrste stranica, tri različita posla
 
@@ -102,9 +120,13 @@ Može, i često je to pametno. Stranica se može praviti tako da se trgovina ili
 
 Često jeste na početku, ali ne uvijek. O tome smo pisali posebno: [WordPress ili izrada po mjeri](/savjeti/wordpress-ili-custom).
 
+### Koliko košta web stranica za malu firmu?
+
+Za malu firmu je obično dovoljna osnovna stranica od 399 KM: usluge, kontakt, mapa i poruke na WhatsApp. Ako trebaju više stranica, prevod ili uređen Google profil, paket Plus je od 799 KM.
+
 ### Koliko traje izrada?
 
-Prezentacijska stranica traje kraće od trgovine. Kod mrt.ba, velike trgovine sa vezama, prvi katalog je uvezen 10. 8. 2026, a trgovina je javna od 6. 9. 2026.
+Osnovna stranica je gotova za 2 dana od kad pošaljete tekst i slike. Prezentacijska stranica traje kraće od trgovine. Kod mrt.ba, velike trgovine sa vezama, prvi katalog je uvezen 10. 8. 2026, a trgovina je javna od 6. 9. 2026.
 
 ## Zanima Vas cijena za Vašu stranicu?
 

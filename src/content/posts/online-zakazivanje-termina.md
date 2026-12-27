@@ -12,6 +12,12 @@ Ovako smo to postavili za [SmartTime](/radovi/smarttime), radnju za satove koja 
 
 ## Kako izgleda za kupca
 
+<figure class="tel-par">
+<img src="/radovi/smarttime-termin.webp" width="780" height="1688" alt="Zakazivanje termina na smarttime.ba: izbor usluge na telefonu" loading="lazy" decoding="async">
+<img src="/radovi/smarttime-sat.webp" width="780" height="1688" alt="Stranica sata na smarttime.ba na telefonu" loading="lazy" decoding="async">
+<figcaption>Zakazivanje i stranica artikla na smarttime.ba. Snimljeno 29. 9. 2026.</figcaption>
+</figure>
+
 Na SmartTimeu kupac na stranici Zakaži termin:
 
 1. bira uslugu, na primjer zamjenu baterije, graviranje ili popravku,

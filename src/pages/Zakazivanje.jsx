@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import Seo from '../components/Seo.jsx'
-import { mrvice, usluga } from '../components/JsonLd.jsx'
+import { mrvice, pitanjaClanka, usluga } from '../components/JsonLd.jsx'
 import { Vrh, DioNaslov, Kvacice, CestaPitanja } from '../components/stranica/dijelovi.jsx'
 import ZavrsniPoziv from '../components/stranica/ZavrsniPoziv.jsx'
 import { waLink } from '../lib/whatsapp.js'
@@ -20,6 +20,7 @@ export default function Zakazivanje() {
         path={t.put}
         podaci={[
           usluga({ path: t.put, naziv: 'Online zakazivanje termina', opis: t.seo.opis }),
+          pitanjaClanka({ pitanja: t.pitanja.lista }),
           mrvice([
             { ime: 'Početna', path: '/' },
             { ime: 'Zakazivanje termina', path: t.put },

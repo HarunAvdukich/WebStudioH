@@ -13,6 +13,7 @@ import { popuni } from '../lib/whatsapp.js'
 import { clanak as t, poziv } from '../stranice/savjeti.js'
 import '../components/stranica/stranica.css'
 import '../components/savjeti/savjeti.css'
+import '../components/stranica/dokaz.css'
 
 // Članak (/savjeti/<slug>): napredak čitanja i oznaka dijela, naslovi dijelova izranjaju,
 // a na kraju je završni poziv. Tekst je u src/content/posts/<slug>.md.

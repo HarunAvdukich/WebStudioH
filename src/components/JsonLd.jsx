@@ -152,7 +152,9 @@ export function mrvice(koraci) {
 
 // Usluga na vlastitoj stranici, sa istim pružaocem iz zajedničkog JSON-LD-a.
 // grad: ime grada za stranice /izrada-web-stranica/<grad>; tada je područje usluge taj grad.
-export function usluga({ path, naziv, opis, grad }) {
+// od: početna cijena kao na stranici Cijene ("od 1.499 KM"), za ponudu u schema.org.
+export function usluga({ path, naziv, opis, grad, od }) {
+  const iznos = od && Number(od.replace(/\D/g, ''))
   const bih = { '@type': 'Country', name: 'Bosna i Hercegovina' }
   return {
     '@context': 'https://schema.org',
@@ -163,6 +165,7 @@ export function usluga({ path, naziv, opis, grad }) {
     description: opis,
     url: SITE_URL + path,
     provider: { '@id': ORGANIZACIJA_ID },
+    ...(iznos && { offers: { '@type': 'Offer', url: `${SITE_URL}/cijene`, priceCurrency: 'BAM', priceSpecification: { '@type': 'PriceSpecification', minPrice: iznos, priceCurrency: 'BAM' } } }),
     areaServed: grad ? { '@type': 'City', name: grad, containedInPlace: bih } : bih,
     availableChannel: { '@type': 'ServiceChannel', serviceUrl: `${SITE_URL}/kontakt` },
   }

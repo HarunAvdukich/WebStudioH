@@ -3,11 +3,23 @@
 // Stvaran rad navodimo samo gdje postoji: SmartTime (poslovnice u Kantonu Sarajevo, smarttime.ba/kontakt)
 // i mrt.ba (Brčko, mrt.ba/kontakt), provjereno 19. 11. 2026.
 
-import { narudzba } from './cijene.js'
+import { narudzba, plus } from './cijene.js'
+import { gradPrimjeri } from './gradPrimjeri.js'
 
 // Početne cijene se čitaju sa stranice Cijene, da gradske stranice ne zastare kad se cijena promijeni.
 const odCijena = (ime) => narudzba.kartice.find((k) => k.ime === ime).cijena.od
 export const cijeneOd = { stranica: odCijena('Web stranica'), shop: odCijena('Web shop'), zakazivanje: odCijena('Online zakazivanje') }
+
+// Kad su cijene i tekst usluga i gradova zadnji put pregledani (vidljivo na stranici).
+export const pregledano = '2026-12-27'
+
+// Tabela osnovnih i Plus paketa; iznosi su sa stranice Cijene.
+const plusCijena = (ime) => plus.paketi.find((p) => p.ime === `${ime} Plus`).cijena
+export const tabelaCijena = `| Usluga | Osnovno | Plus |
+|---|---|---|
+| Web stranica | ${cijeneOd.stranica} | ${plusCijena('Web stranica')} |
+| Web shop | ${cijeneOd.shop} | ${plusCijena('Web shop')} |
+| Online zakazivanje | ${cijeneOd.zakazivanje} | ${plusCijena('Online zakazivanje')} |`
 
 export const gradovi = [
   {
@@ -380,6 +392,14 @@ ${POTREBE[g.slug].map((p) => `- ${p}`).join('\n')}
 
 ${g.dodatno ? `${g.dodatno}\n\n` : ''}${POSEBNI_PRIMJERI[g.slug] || PRIMJERI}
 
+## Primjer: ${gradPrimjeri[g.slug].firma}
+
+Ovo je izmišljena firma, da vidite kako razmišljamo o stranici. Kupac u Google piše, na primjer, ${gradPrimjeri[g.slug].upiti.map((u) => `„${u}“`).join(' ili ')}. Stranica zato treba imati:
+
+${gradPrimjeri[g.slug].plan.map((p) => `- ${p}`).join('\n')}
+
+Kako bi to izgledalo sa imenom Vaše firme vidite na [besplatnoj skici](/skica), prije nego što išta platite.
+
 ## Šta dobijate uz izradu
 
 - Dizajn prilagođen firmi i raspored za telefon, tablet i računar.
@@ -394,7 +414,11 @@ Ponudu, sadržaj i izmjene dogovaramo preko WhatsAppa, telefona i maila, pa za i
 
 ## Koliko košta izrada web stranice ${g.u}
 
-${cijenaGrada(g)} Pogledajte [kako nastaje ponuda](/cijene) i [šta utiče na cijenu web stranice](/savjeti/koliko-kosta-web-stranica), ili nam [pošaljite šta Vam treba](/kontakt).
+${cijenaGrada(g)}
+
+${tabelaCijena}
+
+Pogledajte [kako nastaje ponuda](/cijene) i [šta utiče na cijenu web stranice](/savjeti/koliko-kosta-web-stranica), ili nam [pošaljite šta Vam treba](/kontakt).
 
 ## Česta pitanja
 

@@ -3,9 +3,11 @@ import Seo from '../components/Seo.jsx'
 import { mrvice, usluga } from '../components/JsonLd.jsx'
 import { Vrh } from '../components/stranica/dijelovi.jsx'
 import ZavrsniPoziv from '../components/stranica/ZavrsniPoziv.jsx'
+import Dokaz from '../components/stranica/Dokaz.jsx'
 import Povezano from '../components/stranica/Povezano.jsx'
 import { waLink } from '../lib/whatsapp.js'
-import { cijeneOd, cijenaGrada, opisGrada, pitanjaGrada, putGrada, tekstGrada } from '../stranice/gradovi.js'
+import { formatDate } from '../data.js'
+import { cijeneOd, cijenaGrada, opisGrada, pitanjaGrada, pregledano, putGrada, tekstGrada } from '../stranice/gradovi.js'
 import '../components/stranica/stranica.css'
 
 // Izrada web stranica za firme iz jednog grada (/izrada-web-stranica/<slug>).
@@ -31,7 +33,7 @@ export default function Grad({ g }) {
         path={put}
         image="/og/izrada-web-stranica.png"
         podaci={[
-          usluga({ path: put, naziv: `Izrada web stranica ${g.ime}`, opis, grad: g.ime }),
+          usluga({ path: put, naziv: `Izrada web stranica ${g.ime}`, opis, grad: g.ime, od: cijeneOd.stranica }),
           faq,
           mrvice([
             { ime: 'Početna', path: '/' },
@@ -43,8 +45,10 @@ export default function Grad({ g }) {
       <Vrh nad={`Hunar · ${g.podrucje}`} naslov={`Izrada web stranica za firme ${g.iz}.`} uvod={g.uvod}>
         <a className="ok-dugme" href={waLink(poruka)} target="_blank" rel="noopener">Zatražite ponudu</a>
       </Vrh>
+      <Dokaz redoslijed={g.slug === 'sarajevo' ? ['smarttime', 'mrt', 'caneras'] : undefined} />
       <section className="st-tekst-dio">
         <div className="st-sirina">
+          <p className="st-pregledano">Cijene i podaci pregledani <time dateTime={pregledano}>{formatDate(pregledano)}</time></p>
           <article className="st-tekst" dangerouslySetInnerHTML={{ __html: marked.parse(tekstGrada(g)) }} />
         </div>
       </section>
