@@ -1,10 +1,28 @@
 ## Od prve online narudžbe do povezanog kataloga
 
-Web shop (web trgovina, online prodavnica) kod nas počinje od 899 KM, a Plus paket sa OLX vezom i uvozom od dobavljača od 1.799 KM (početne cijene, stanje 13. 12. 2026, vidi [Cijene](/cijene)). Izrada web shopa po mjeri traje koliko traje priprema kataloga, pa je konačan rok i cijena u ponudi.
+Izrada web shopa u BiH kod nas počinje od 899 KM, a osnovna online trgovina je gotova za 2 dana od kad pošaljete tekst i slike. Plus paket sa OLX vezom i uvozom od dobavljača je od 1.799 KM (početne cijene, stanje 27. 12. 2026, vidi [Cijene](/cijene)).
+
+| Paket | Početna cijena | Za koga je |
+|---|---|---|
+| Web shop | od 899 KM | Prodavnica koja prvi put prodaje online: katalog, korpa, pouzeće i uplata na račun |
+| Web shop Plus | od 1.799 KM | Trgovina koja prodaje i na OLX-u, uzima robu od dobavljača ili želi plaćanje karticom |
+| Web shop po mjeri | po dogovoru | Veliki katalog, više dobavljača, Ananas, B2B portal |
 
 Ako danas prodajete u radnji, preko OLX-a ili društvenih mreža, vlastiti web shop daje katalog koji kupac može pretražiti i naručiti bez dopisivanja za svaki artikal. Zajedno dogovorimo kategorije, podatke o proizvodima, načine plaćanja i dostave te poruke koje kupac dobija poslije narudžbe.
 
 Trgovini sa većim katalogom često je važnije izbjeći prepisivanje nego dodati još jedan prodajni kanal. Zato prije izrade provjerimo odakle dolaze artikli, cijene i zalihe, ko ih uređuje i šta treba slati na druga mjesta. Shop postaje izvor podataka, a veze se prilagođavaju Vašem načinu rada.
+
+## Kako teče izrada online trgovine
+
+1. **Besplatna skica.** Vidite kako bi Vaš shop izgledao prije nego što išta platite.
+2. **Ponuda.** Dogovorimo broj artikala, plaćanje, dostavu i veze, pa dobijete iznos i rok.
+3. **Artikli i dizajn.** Pošaljete tekst, slike i cijene. Kod paketa Plus artikle unosimo mi.
+4. **Pregled.** Prije objave shop otvorite na svom telefonu, prođete narudžbu do kraja i provjerite svaki podatak.
+5. **Objava i obuka.** Shop ide na Vašu domenu, a Vi dobijete kratku obuku za artikle i narudžbe.
+
+## Web shop po mjeri ili gotov šablon
+
+Za desetak artikala i pouzeće dovoljna je jednostavna trgovina, i nju pokriva osnovni paket. Izrada web shopa po mjeri ima smisla kad gotov šablon ne može pratiti Vaš posao: kad se cijene razlikuju za veleprodaju i maloprodaju, kad kupac bira po tehničkim osobinama ili kad se katalog puni od više dobavljača. Tako je urađen mrt.ba, sa temom pisanom samo za tu trgovinu.
 
 ## Šta dobijate uz izradu web shopa
 
@@ -39,9 +57,21 @@ Za mrt.ba smo napravili trgovinu alata sa temom po mjeri, uvozom od više dobavl
 
 Na cijenu utiču priprema kataloga, filteri, načini plaćanja i dostave te veze sa drugim sistemima. Za razgovor pripremite okviran broj artikala, postojeći OLX ili shop i podatak o tome odakle dobijate cijene i zalihe.
 
-U [cjenovniku web shopa](/cijene) su početni iznosi za osnovni paket i Plus, a u članku [koliko košta web shop u BiH](/savjeti/koliko-kosta-web-shop) šta ulazi u koji. U ponudi navedemo šta ulazi u izradu, a šta se posebno dogovara za hosting i održavanje. Ako Vam treba OLX veza, uvoz ili veleprodaja, [pošaljite nam broj artikala i šta želite povezati](/kontakt).
+U [cjenovniku web shopa](/cijene) su početni iznosi za osnovni paket i Plus, a u članku [koliko košta web shop u BiH](/savjeti/koliko-kosta-web-shop) šta ulazi u koji. U ponudi navedemo šta ulazi u izradu, a šta se posebno dogovara. [Održavanje web shopa](/savjeti/odrzavanje-web-shopa) sa hostingom je 99 KM mjesečno, po želji. Ako Vam treba OLX veza, uvoz ili veleprodaja, [pošaljite nam broj artikala i šta želite povezati](/kontakt).
 
 ## Česta pitanja
+
+### Koliko košta izrada web shopa u BiH?
+
+Kod nas osnovni web shop počinje od 899 KM, a Web shop Plus od 1.799 KM (stanje 27. 12. 2026). Trgovine sa više dobavljača, Ananas feedom ili B2B portalom dobijaju ponudu prema obimu.
+
+### Koliko traje izrada web shopa?
+
+Osnovni web shop je gotov za 2 dana od kad pošaljete tekst i slike. Trgovina sa OLX vezom i uvozom od dobavljača traje duže, a rok stoji u ponudi.
+
+### Radite li web shop za firme van većih gradova?
+
+Da, dogovor ide preko WhatsAppa, telefona i maila, pa radimo za cijelu BiH. Imamo i stranice po gradovima, na primjer za [web shop u Cazinu](/izrada-web-stranica/cazin), [Bihaću](/izrada-web-stranica/bihac), [Brčkom](/izrada-web-stranica/brcko) i [Gračanici](/izrada-web-stranica/gracanica).
 
 ### Može li postojeći web shop dobiti OLX vezu?
 

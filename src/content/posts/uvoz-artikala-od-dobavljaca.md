@@ -1,18 +1,39 @@
 ---
-title: "Uvoz artikala od dobavljača u web shop: šta zaista treba"
-seoTitle: "Uvoz artikala od dobavljača: šifre, slike, barkodovi"
+title: "Uvoz kataloga proizvoda od dobavljača u web shop: šta zaista treba"
+seoTitle: "Uvoz kataloga proizvoda u web shop: CSV, XML, API"
 date: "2026-10-01"
-updated: "2026-12-13"
-excerpt: "Hiljade artikala od više dobavljača, svaki u svom obliku. Kako ih uvesti tako da cijene, slike, barkodovi i opisi budu tačni, iz prakse sa mrt.ba."
+updated: "2026-12-27"
+excerpt: "Kako se katalog proizvoda uvozi u web shop: koraci, kolone koje tražite od dobavljača i šta uvoz smije mijenjati sam. Iz prakse sa mrt.ba."
 ---
 
-Web shop sa više dobavljača radi tako što se katalog svakog dobavljača (API, njegova stranica ili tabela) svede na isti oblik i automatski uveze: naziv, kategorija, cijena, zaliha, slike i barkod. Taj uvoz kataloga proizvoda se ponavlja, pa treba unaprijed dogovoriti šta smije mijenjati automatika, a šta ostaje Vaš ručni tekst.
+Uvoz kataloga proizvoda u web shop znači da se podaci dobavljača (CSV ili Excel tabela, XML feed, API ili njegova stranica) svedu na isti oblik i automatski upišu u trgovinu: naziv, kategorija, cijena, zaliha, slike i barkod. Prvi uvoz pravi artikle, a svaki sljedeći mijenja samo ono što ste dopustili, najčešće cijenu i zalihu.
 
 Trgovina koja prodaje robu od više dobavljača ne može artikle unositi ručno. Kod [mrt.ba](/radovi/mrt) katalog je 1. 10. 2026. imao 7.447 artikala u 262 kategorije, od više dobavljača. Ručni unos tolikog kataloga bi trajao mjesecima, a cijene bi zastarjele prije nego što se završi.
 
 Uvoz zvuči jednostavno: uzmeš dobavljačev spisak i ubaciš ga u trgovinu. U praksi svaki dobavljač šalje podatke na svoj način, i tu nastaje većina problema.
 
 Kako se web shop povezuje sa više dobavljača odjednom, uz pravila za iste artikle i cijene, opisano je u vodiču [Web shop sa više dobavljača](/savjeti/web-shop-sa-vise-dobavljaca).
+
+## Automatski uvoz proizvoda u web shop, korak po korak
+
+1. **Tražite uzorak.** Dvadesetak redova iz kataloga pokaže više nego opis: vidi se koja polja su prazna i kako su pisane cijene.
+2. **Povežite kategorije.** Dobavljačeva kategorija se jednom poveže sa Vašom. Nova, nepoznata kategorija čeka odluku i ne objavljuje se sama.
+3. **Odredite ko mijenja koje polje.** Cijena i zaliha dolaze od dobavljača, a naziv, opis i slike uređujete Vi.
+4. **Probni uvoz.** Mali broj artikala, na probnom sajtu, uz ručnu provjeru cijene, slike i barkoda.
+5. **Cijeli katalog.** Tek kad proba prođe, uz sigurnosnu kopiju trgovine.
+6. **Redovno ažuriranje.** Uvoz se ponavlja sam i javlja ono što nije mogao obraditi.
+
+## Koje podatke tražiti od dobavljača
+
+| Podatak | Treba li | Na šta paziti |
+|---|---|---|
+| Dobavljačeva šifra | Obavezno | Mora ostati ista kroz vrijeme, jer se po njoj artikal nađe pri sljedećem uvozu |
+| Naziv i kategorija | Obavezno | Interne skraćenice koje kupac ne razumije |
+| Cijena | Obavezno | Da li je sa PDV-om ili bez, i da li je nabavna ili preporučena |
+| Zaliha | Obavezno | Broj ili barem „ima“ i „nema“ |
+| Slike | Obavezno za objavu | Veličina, pozadina i pravo da ih koristite |
+| EAN barkod | Poželjno | Kontrolna cifra; prazno polje je bolje od pogrešnog |
+| Karakteristike | Poželjno | Ista jedinica svuda, na primjer cm, W ili kg |
 
 ## Odakle podaci dolaze
 
@@ -85,6 +106,10 @@ Isto pravilo važi i za veze dalje, na OLX i Ananas: uvoz sam ne treba da šalje
 
 Za cijene i zalihe može, ako dobavljač ima stalan izvor podataka. Za opise i slike ne preporučujemo, jer bi prepisali ono što ste sami uredili.
 
+### Može li se uvoz raditi iz Excel tabele?
+
+Može. Tabela se sačuva kao CSV i uveze po istim pravilima. Razlika je u tome što je neko mora poslati svaki put, pa cijene i zalihe nisu ažurne kao kod API-ja ili feeda.
+
 ### Kako se katalog proizvoda uveze u web shop?
 
 Najprije se podaci dobavljača svedu na isti oblik (naziv, kategorija, cijena, zaliha, slike, barkod), pa se uvoze u WooCommerce po dobavljačevoj šifri, da ponovni uvoz ne pravi duplikate. Cijeli postupak je opisan gore, a [za veće kataloge pišite nam](/kontakt).
@@ -99,4 +124,4 @@ mrt.ba ima preko 7.400 artikala na WordPressu i WooCommerceu. Uz dobro postavlje
 
 ## Imate dobavljače i hiljade artikala?
 
-Pogledajte [kako smo to riješili za mrt.ba](/radovi/mrt) ili nam [pišite](/kontakt) koje dobavljače imate i u kom obliku Vam šalju podatke.
+Uvoz od dobavljača ulazi u paket Web shop Plus, od 1.799 KM (stanje 27. 12. 2026, vidi [Cijene](/cijene)). Šta još ulazi piše na stranici [izrada web shopa](/izrada-web-shopa). Pogledajte [kako smo to riješili za mrt.ba](/radovi/mrt) ili nam [pišite](/kontakt) koje dobavljače imate i u kom obliku Vam šalju podatke.

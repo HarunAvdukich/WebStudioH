@@ -2,10 +2,11 @@
 title: "Kako provjeriti svoju web stranicu: 10 stvari koje kupac i Google vide prvo"
 seoTitle: "Provjera web stranice: 10 stvari koje provjerite"
 date: "2026-12-13"
+updated: "2026-12-27"
 excerpt: "Deset provjera koje možete uraditi za pet minuta: naslov, opis, telefon, kontakt, brzina i druge. Šta je u redu, a šta treba popraviti."
 ---
 
-Nije potrebno biti programer da biste vidjeli da li je stranica u redu. Većina problema koji odnose upite vidljiva je za nekoliko minuta. Evo deset stvari koje provjeravamo i na stranici [besplatna provjera sajta](/provjera), a možete ih proći i sami.
+Provjera web stranice počinje sa tri pitanja: da li se otvara sigurno i brzo na telefonu, da li naslov kaže čime se bavite i da li kupac može nazvati jednim dodirom. Za to ne morate biti programer. Većina problema koji odnose upite vidljiva je za nekoliko minuta. Ako želite odgovor odmah, upišite adresu u alat za [besplatnu provjeru web stranice](/provjera). Ispod je deset stvari koje možete proći i sami.
 
 ## 1. Sigurna veza
 
@@ -47,9 +48,34 @@ Pošaljite link sebi na Viber. Ako se pokaže naslov i slika, stranica izgleda o
 
 Brzina se mijeri na telefonu. Google je pokazuje preko alata PageSpeed. Kako ga pročitati, piše u vodiču [brzina web stranice](/savjeti/brzina-web-stranice). Naša provjera mjeri i brzinu odgovora servera, stisnut prenos i broj skripti.
 
+## Kako provjeriti da li je tuđa stranica sigurna
+
+Ako želite provjeriti stranicu na kojoj namjeravate kupiti, gledajte druge stvari:
+
+- **Adresa.** Pročitajte je slovo po slovo. Lažne stranice često mijenjaju jedno slovo ili završetak.
+- **Podaci o firmi.** Naziv, adresa, telefon i uslovi povrata moraju postojati. Nazovite broj prije prve veće kupovine.
+- **Googleova provjera.** Alat [Google Safe Browsing](https://transparencyreport.google.com/safe-browsing/search) kaže da li je Google na toj adresi našao opasan sadržaj.
+- **Način plaćanja.** Pouzeće je manji rizik od uplate unaprijed nepoznatom prodavcu.
+
+Katanac i https znače samo da je veza šifrovana. Ne znače da je prodavac pošten.
+
 ## Ima li više
 
 Ima, naravno: mapa sajta, podaci o firmi za Google, opisi slika. Za [Google profil firme](/savjeti/google-profil-firme) pogledajte poseban vodič, a za ukupan spisak [šta mora imati web stranica firme](/savjeti/sta-mora-imati-web-stranica-firme).
+
+## Česta pitanja
+
+### Kako besplatno provjeriti web stranicu?
+
+Upišite adresu u našu [besplatnu provjeru](/provjera) i za nekoliko sekundi dobijete spisak onoga što je u redu i onoga što treba popraviti. Brzinu na telefonu mjeri Googleov alat PageSpeed Insights, također besplatno.
+
+### Koliko često treba provjeravati stranicu?
+
+Jednom mjesečno je za većinu firmi dovoljno, i poslije svake veće izmjene. Posebno provjerite da forma šalje upite i da telefon radi na dodir.
+
+### Kako znam da li je stranica na Googleu?
+
+U Google upišite site: i adresu bez razmaka, na primjer site:vasafirma.ba. Ako nema nijednog rezultata, stranica nije u indeksu i treba je prijaviti kroz Google Search Console.
 
 ## Kratko
 

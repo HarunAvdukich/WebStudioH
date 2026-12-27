@@ -14,7 +14,7 @@ export const TEME = {
   priprema: ['sta-pripremiti-za-izradu-web-stranice', 'koliko-traje-izrada-web-stranice', 'domena-i-hosting-sta-kupiti'],
   pretraga: ['google-profil-firme', 'sta-mora-imati-web-stranica-firme', 'provjera-web-stranice-10-stvari'],
   brzina: ['brzina-web-stranice', 'provjera-web-stranice-10-stvari', 'odrzavanje-web-stranice'],
-  shop: ['povezivanje-web-shopa-sa-olx-om', 'uvoz-artikala-od-dobavljaca', 'web-shop-ili-olx', 'koliko-kosta-web-shop'],
+  shop: ['povezivanje-web-shopa-sa-olx-om', 'uvoz-artikala-od-dobavljaca', 'web-shop-ili-olx', 'koliko-kosta-web-shop', 'web-shop-sa-vise-dobavljaca', 'odrzavanje-web-shopa'],
   termini: ['online-zakazivanje-termina', 'besplatna-skica-web-stranice', 'google-profil-firme'],
   izbor: ['wordpress-ili-custom', 'besplatna-skica-web-stranice', 'odrzavanje-web-stranice'],
 }
@@ -32,13 +32,15 @@ const PO_VRSTI = {
 // Članci uz članak: dvije do tri bliske teme, bez samog sebe.
 export const UZ_CLANAK = {
   'koliko-kosta-web-stranica': ['sta-ulazi-u-cijenu-web-stranice', 'koliko-traje-izrada-web-stranice', 'besplatna-skica-web-stranice'],
-  'koliko-kosta-web-shop': ['web-shop-ili-olx', 'povezivanje-web-shopa-sa-olx-om', 'sta-ulazi-u-cijenu-web-stranice'],
+  'koliko-kosta-web-shop': ['web-shop-ili-olx', 'povezivanje-web-shopa-sa-olx-om', 'odrzavanje-web-shopa'],
+  'odrzavanje-web-shopa': ['odrzavanje-web-stranice', 'koliko-kosta-web-shop', 'web-shop-sa-vise-dobavljaca'],
+  'web-shop-sa-vise-dobavljaca': ['uvoz-artikala-od-dobavljaca', 'povezivanje-web-shopa-sa-olx-om', 'odrzavanje-web-shopa'],
   'sta-ulazi-u-cijenu-web-stranice': ['koliko-kosta-web-stranica', 'domena-i-hosting-sta-kupiti', 'odrzavanje-web-stranice'],
   'koliko-traje-izrada-web-stranice': ['sta-pripremiti-za-izradu-web-stranice', 'koliko-kosta-web-stranica', 'besplatna-skica-web-stranice'],
   'sta-pripremiti-za-izradu-web-stranice': ['koliko-traje-izrada-web-stranice', 'sta-mora-imati-web-stranica-firme', 'besplatna-skica-web-stranice'],
   'besplatna-skica-web-stranice': ['sta-pripremiti-za-izradu-web-stranice', 'koliko-kosta-web-stranica', 'provjera-web-stranice-10-stvari'],
   'domena-i-hosting-sta-kupiti': ['odrzavanje-web-stranice', 'sta-ulazi-u-cijenu-web-stranice', 'brzina-web-stranice'],
-  'odrzavanje-web-stranice': ['domena-i-hosting-sta-kupiti', 'brzina-web-stranice', 'sta-ulazi-u-cijenu-web-stranice'],
+  'odrzavanje-web-stranice': ['odrzavanje-web-shopa', 'domena-i-hosting-sta-kupiti', 'brzina-web-stranice'],
   'brzina-web-stranice': ['provjera-web-stranice-10-stvari', 'odrzavanje-web-stranice', 'wordpress-ili-custom'],
   'provjera-web-stranice-10-stvari': ['brzina-web-stranice', 'google-profil-firme', 'sta-mora-imati-web-stranica-firme'],
   'sta-mora-imati-web-stranica-firme': ['google-profil-firme', 'provjera-web-stranice-10-stvari', 'sta-pripremiti-za-izradu-web-stranice'],
@@ -46,7 +48,7 @@ export const UZ_CLANAK = {
   'wordpress-ili-custom': ['koliko-kosta-web-stranica', 'odrzavanje-web-stranice', 'besplatna-skica-web-stranice'],
   'online-zakazivanje-termina': ['google-profil-firme', 'koliko-kosta-web-stranica', 'besplatna-skica-web-stranice'],
   'povezivanje-web-shopa-sa-olx-om': ['uvoz-artikala-od-dobavljaca', 'web-shop-ili-olx', 'koliko-kosta-web-shop'],
-  'uvoz-artikala-od-dobavljaca': ['povezivanje-web-shopa-sa-olx-om', 'web-shop-ili-olx', 'koliko-kosta-web-shop'],
+  'uvoz-artikala-od-dobavljaca': ['web-shop-sa-vise-dobavljaca', 'povezivanje-web-shopa-sa-olx-om', 'koliko-kosta-web-shop'],
   'web-shop-ili-olx': ['povezivanje-web-shopa-sa-olx-om', 'koliko-kosta-web-shop', 'uvoz-artikala-od-dobavljaca'],
 }
 
@@ -55,6 +57,8 @@ const DJ_UZ_CLANAK = {
   'online-zakazivanje-termina': ['frizere-i-berbernice', 'salone-ljepote', 'stomatologe'],
   'povezivanje-web-shopa-sa-olx-om': ['trgovine', 'autodijelove'],
   'uvoz-artikala-od-dobavljaca': ['trgovine', 'autodijelove'],
+  'web-shop-sa-vise-dobavljaca': ['trgovine', 'autodijelove'],
+  'odrzavanje-web-shopa': ['trgovine', 'odjecu-i-obucu'],
   'koliko-kosta-web-shop': ['trgovine', 'autodijelove'],
   'web-shop-ili-olx': ['trgovine', 'autodijelove'],
   'google-profil-firme': ['majstore', 'restorane'],

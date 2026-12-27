@@ -75,4 +75,4 @@ Može, ali drugim putem. Ananas preuzima katalog iz feeda koji trgovina pravi sa
 
 ## Hoćete i Vi ovako?
 
-Pogledajte [kako radi mrt.ba](/radovi/mrt) ili nam [pišite](/kontakt) koliko artikala imate i u kojim kategorijama. Reći ćemo Vam šta treba i koliko traje.
+Ako artikle dobijate od dobavljača, pročitajte i [web shop sa više dobavljača](/savjeti/web-shop-sa-vise-dobavljaca). Pogledajte [kako radi mrt.ba](/radovi/mrt) ili nam [pišite](/kontakt) koliko artikala imate i u kojim kategorijama. Reći ćemo Vam šta treba i koliko traje.
