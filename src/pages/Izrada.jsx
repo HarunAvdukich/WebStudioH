@@ -3,8 +3,11 @@ import Seo from '../components/Seo.jsx'
 import { mrvice, pitanjaClanka, usluga } from '../components/JsonLd.jsx'
 import { Vrh } from '../components/stranica/dijelovi.jsx'
 import ZavrsniPoziv from '../components/stranica/ZavrsniPoziv.jsx'
+import Dokaz from '../components/stranica/Dokaz.jsx'
 import Povezano from '../components/stranica/Povezano.jsx'
 import { pitanjaIz } from '../lib/pitanja.js'
+import { formatDate } from '../data.js'
+import { cijeneOd, pregledano } from '../stranice/gradovi.js'
 import { waLink } from '../lib/whatsapp.js'
 import '../components/stranica/stranica.css'
 
@@ -22,7 +25,7 @@ export default function Izrada({ t }) {
         path={t.put}
         image={`/og${t.put}.png`}
         podaci={[
-          usluga({ path: t.put, naziv: t.ime, opis: t.seo.opis }),
+          usluga({ path: t.put, naziv: t.ime, opis: t.seo.opis, od: t.put === '/izrada-web-shopa' ? cijeneOd.shop : cijeneOd.stranica }),
           ...(pitanja.length ? [pitanjaClanka({ pitanja })] : []),
           mrvice([
             { ime: 'Početna', path: '/' },
@@ -34,8 +37,10 @@ export default function Izrada({ t }) {
       <Vrh nad="Hunar · za firme u Bosni i Hercegovini" naslov={t.naslov} uvod={t.uvod}>
         <a className="ok-dugme" href={waLink(t.poruka)} target="_blank" rel="noopener">Zatražite ponudu</a>
       </Vrh>
+      <Dokaz />
       <section className="st-tekst-dio">
         <div className="st-sirina">
+          <p className="st-pregledano">Cijene i podaci pregledani <time dateTime={pregledano}>{formatDate(pregledano)}</time></p>
           <article className="st-tekst" dangerouslySetInnerHTML={{ __html: html[t.put.slice(1)] }} />
         </div>
       </section>

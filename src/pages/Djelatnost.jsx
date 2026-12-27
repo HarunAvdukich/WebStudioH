@@ -2,6 +2,7 @@ import Seo from '../components/Seo.jsx'
 import { mrvice, usluga } from '../components/JsonLd.jsx'
 import { Vrh } from '../components/stranica/dijelovi.jsx'
 import ZavrsniPoziv from '../components/stranica/ZavrsniPoziv.jsx'
+import Dokaz from '../components/stranica/Dokaz.jsx'
 import Povezano from '../components/stranica/Povezano.jsx'
 import SkicaUzivo from '../components/naslovna/SkicaUzivo.jsx'
 import { waLink } from '../lib/whatsapp.js'
@@ -33,7 +34,7 @@ export default function Djelatnost({ d }) {
         path={put}
         image="/og/izrada-web-stranica.png"
         podaci={[
-          usluga({ path: put, naziv: `Web stranica za ${d.ime}`, opis }),
+          usluga({ path: put, naziv: `Web stranica za ${d.ime}`, opis, od: cijeneOd.stranica }),
           faq,
           mrvice([
             { ime: 'Početna', path: '/' },
@@ -64,6 +65,7 @@ export default function Djelatnost({ d }) {
           </article>
         </div>
       </section>
+      <Dokaz redoslijed={d.rad.put === '/radovi/mrt' ? undefined : ['smarttime', 'mrt', 'caneras']} />
       <Povezano kontekst={{ tip: 'djelatnost', d }} />
       <ZavrsniPoziv nad={d.nominativ} naslov="Pošaljite naziv firme." opis="Napišite čime se bavite, a mi pripremimo skicu sa Vašim imenom i uslugama. Odgovaramo lično." dugme="Pišite nam na WhatsApp" ili="ili nazovite" poruka={poruka} />
     </div>
