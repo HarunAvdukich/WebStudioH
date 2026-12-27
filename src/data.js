@@ -44,6 +44,7 @@ export const projects = [
   { slug: 'mrt', name: 'mrt.ba', url: 'https://mrt.ba', image: '/project-mrt.webp' },
   { slug: 'smarttime', name: 'SmartTime', url: 'https://smarttime.ba', image: '/project-smarttime.webp' },
   { slug: 'caneras', name: 'caneras.ba', url: 'https://caneras.ba', image: '/project-caneras.webp' },
+  { slug: 'pizzeria-toto', name: 'Pizzeria Toto', url: 'https://pizzeria-toto-wien.com', image: '/project-pizzeria-toto.webp' },
   { slug: 'urez', name: 'urez.ba' },
 ]
 

@@ -49,7 +49,7 @@ function Ploca({ r, t, prefiks, navigate }) {
           </Link>
           {r.url && (
             <a href={r.url} target="_blank" rel="noopener" className="vg__otvori">
-              {popuni(t.kartica.otvori, { ime: r.ime })} ↗
+              {popuni(t.kartica.otvori, { ime: r.koga || r.ime })} ↗
             </a>
           )}
           {r.url && <StatusUzivo url={r.url} />}

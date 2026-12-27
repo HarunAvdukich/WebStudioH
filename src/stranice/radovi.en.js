@@ -15,7 +15,7 @@ export const put = '/en/work'
 
 export const seo = {
   naslov: 'Work · mrt.ba, SmartTime and caneras.ba · Hunar',
-  opis: 'Work you can check: mrt.ba linked to OLX, SmartTime with online booking and caneras.ba, a brand site for electric bikes.',
+  opis: 'Work you can check: mrt.ba linked to OLX, SmartTime with online booking, caneras.ba and Pizzeria Toto in Vienna, with its menu on a phone.',
 }
 
 export const vrh = {
@@ -148,6 +148,40 @@ export const radovi = [
     snimciNaslov: 'Models and comparison, both on a phone.',
     snimciOpis: 'Models with filters and the comparison table on caneras.ba. Captured on a phone on 20 Nov 2026.',
     poziv: { naslov: 'Representing a brand?', opis: 'We can build a site where buyers compare models and know where to buy.' },
+  },
+  {
+    slug: 'pizzeria-toto',
+    ime: 'Pizzeria Toto',
+    koga: 'Pizzeria Toto',
+    oznaka: 'Restaurant in Vienna',
+    opis: 'We reworked an existing restaurant site: a menu you can read on a phone, delivery through three services and booking with one call.',
+    url: 'https://pizzeria-toto-wien.com',
+    seo: {
+      naslov: 'Pizzeria Toto: a restaurant site with its menu · Hunar',
+      opis: 'How we reworked the site of Pizzeria Toto in Vienna: a 90-item menu with prices and allergens, delivery links and booking by phone.',
+    },
+    naslov: 'Pizzeria Toto: the printed menu, now on a phone.',
+    uvod: 'Pizzeria Toto is a restaurant in Vienna. They already had a site, and in December 2026 we reworked it around what guests look for: the menu, the opening hours and the phone number.',
+    napravili: [
+      'The printed menu moved online, with prices, descriptions and allergens',
+      'A new home page with photos of their pizzas',
+      'Ordering explained in three steps, with links to Wolt, foodora and Lieferando',
+      'Booking with one tap: the button calls the restaurant',
+      'The same content in German and English',
+      'Titles, descriptions and restaurant data for Google',
+    ],
+    brojke: [
+      { do: 90, opis: 'items on the menu', datum: 'checked 27 Dec 2026' },
+      { do: 3, opis: 'delivery services', datum: 'checked 27 Dec 2026' },
+    ],
+    slika: { src: '/project-pizzeria-toto.webp', width: 1200, height: 769, alt: 'The Pizzeria Toto home page on a computer: booking and menu buttons, opening hours and address' },
+    snimci: [
+      { src: '/radovi/pizzeria-toto-jelovnik.webp', width: 780, height: 1688, alt: 'The Pizzeria Toto menu on a phone: pizzas with a photo, price, ingredients and allergens', opis: 'The menu' },
+      { src: '/radovi/pizzeria-toto-pizze.webp', width: 780, height: 1688, alt: 'The Pizzeria Toto home page on a phone: a Margherita with its photo and price, and a call button below', opis: 'Pizzas on the home page' },
+    ],
+    snimciNaslov: 'The menu and the pizzas, both on a phone.',
+    snimciOpis: 'The menu and the home page on pizzeria-toto-wien.com. Captured at phone size on 27 Dec 2026.',
+    poziv: { naslov: 'Running a restaurant or a café?', opis: 'Send us a photo of your menu and we will show you how it would look on a phone.' },
   },
   {
     slug: 'urez',

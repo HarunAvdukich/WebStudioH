@@ -24,6 +24,7 @@ English: Hunar is a web studio from Bosnia and Herzegovina building websites, on
 
 - [mrt.ba, trgovina alata povezana sa OLX-om](https://hunar.ba/radovi/mrt): WooCommerce trgovina sa temom po mjeri. {mrt-katalog}, {mrt-olx}, uvoz od više dobavljača, feed za Ananas, B2B portal b2b.mrt.ba, AI asistent Kobi. Odziv servera 52 ms (27. 9. 2026).
 - [SmartTime, trgovina satova sa zakazivanjem termina](https://hunar.ba/radovi/smarttime): WooCommerce trgovina sa {smarttime-katalog}, stranice za graviranje i servis, zakazivanje termina na stranici.
+- [Pizzeria Toto, restoran u Beču](https://hunar.ba/radovi/pizzeria-toto): preuređena postojeća stranica (decembar 2026), jelovnik od 90 stavki sa cijenama i alergenima, dostava preko tri servisa, njemački i engleski.
 - [Svi radovi](https://hunar.ba/radovi)
 
 ## Usluge
@@ -36,7 +37,7 @@ English: Hunar is a web studio from Bosnia and Herzegovina building websites, on
 - Web stranice po djelatnostima (svaka sa skicom): [frizeri i berbernice](https://hunar.ba/web-stranice-za/frizere-i-berbernice), [saloni ljepote](https://hunar.ba/web-stranice-za/salone-ljepote), [stomatolozi](https://hunar.ba/web-stranice-za/stomatologe), [restorani i kafići](https://hunar.ba/web-stranice-za/restorane), [trgovine](https://hunar.ba/web-stranice-za/trgovine), [majstori i zanatlije](https://hunar.ba/web-stranice-za/majstore), [autoservisi i vulkanizeri](https://hunar.ba/web-stranice-za/autoservise), [trgovine autodijelovima](https://hunar.ba/web-stranice-za/autodijelove), [klima servisi i grijanje](https://hunar.ba/web-stranice-za/klima-servise), [trgovine odjećom i obućom](https://hunar.ba/web-stranice-za/odjecu-i-obucu), [pekare i poslastičarnice](https://hunar.ba/web-stranice-za/pekare), [prijevoz i selidbe](https://hunar.ba/web-stranice-za/prijevoz-i-selidbe), [autoškole](https://hunar.ba/web-stranice-za/autoskole), [veterinari i pet shopovi](https://hunar.ba/web-stranice-za/veterinare).
 - [Online zakazivanje termina](https://hunar.ba/zakazivanje): ponuda za berbernice i salone, sa interaktivnim demom.
 
-- [Usluge](https://hunar.ba/usluge): web stranice i redizajn, web shop sa OLX vezom, SEO optimizacija, online rezervacije, AI chatbot, mobilne aplikacije, hosting i održavanje. Mobilne aplikacije i redizajn nudimo, ali za njih još nema javnog primjera; kao dokaz navodimo samo mrt.ba, SmartTime i asistenta Kobi na mrt.ba.
+- [Usluge](https://hunar.ba/usluge): web stranice i redizajn, web shop sa OLX vezom, SEO optimizacija, online rezervacije, AI chatbot, mobilne aplikacije, hosting i održavanje. Mobilne aplikacije nudimo, ali za njih još nema javnog primjera; primjer preuređene stranice je Pizzeria Toto, a AI chatbota asistent Kobi na mrt.ba.
 - [OLX veza za trgovine](https://hunar.ba/olx): web shop iz kojeg se OLX oglasi ažuriraju sami, sa snimkom sa mrt.ba (cijena na OLX-u promijenjena 14 sekundi poslije klika, 6. 10. 2026; 8.073 aktivna oglasa, 11. 12. 2026).
 - [Cijene izrade](https://hunar.ba/cijene): početni iznosi za osnovne i Plus pakete web stranica, web shopova i online zakazivanja, sa obimom i rokom izrade. Osnovna stranica od 399 KM je one page, a održavanje sa hostingom i domenom je 50 KM mjesečno, po želji. Prvih 30% plaća se tek kad kupac vidi demo verziju stranice, a ostalih 70% na kraju, prije objave.
 - [Kontakt](https://hunar.ba/kontakt): WhatsApp, telefon, mail i obrazac.
