@@ -24,8 +24,7 @@ export const google = {
 }
 
 // Profili firme na drugim mjestima (sameAs u JSON-LD): po njima Google i AI asistenti znaju da
-// je Hunar firma, a ne samo riječ. Samo profili firme Hunar; lični profili vlasnika ne idu ovdje
-// (PRODUCT.md: bez imena vlasnika).
+// je Hunar firma, a ne samo riječ. Samo profili firme Hunar; lični profili vlasnika ne idu ovdje.
 export const profili = [
   google.profil,
   'https://www.facebook.com/hunarweb',
@@ -34,6 +33,11 @@ export const profili = [
 
 // Datum otvaranja, isti kao na Google profilu (odluka vlasnika 9. 10. 2026).
 export const osnovano = '2026-06-01'
+
+// Ko vodi Hunar i kad radimo (radno vrijeme kao na Google profilu). Ime je na sajtu od
+// 27. 12. 2026, odluka vlasnika. Broj ljudi, slika i pravni podaci se ne izmišljaju.
+export const vlasnik = 'Harun Avdukić'
+export const radnoVrijeme = { bs: 'ponedjeljak do petak, 09:00 do 17:00', en: 'Monday to Friday, 09:00 to 17:00 (CET)', od: '09:00', do: '17:00' }
 
 // Radovi koji imaju svoju stranicu (/radovi/<slug>). urez.ba je u izradi: bez linka i slike.
 export const projects = [

@@ -4,7 +4,6 @@
 // se ne predstavljaju kao urađen posao. Svaka brojka ima datum.
 
 import { oglasiMrt } from '../brojke.js'
-import { mjeracPocetne } from '../mjerenja.js'
 
 export const jezik = 'bs'
 
@@ -24,7 +23,7 @@ export const vrh = {
     rijeci: ['web stranice', 'web shopove', 'mobilne aplikacije', 'SEO optimizaciju', 'online rezervacije', 'AI chatbotove', 'redizajn stranica', 'održavanje i hosting'],
     poslije: '.',
   },
-  uvod: 'Mala radnja i firma sa velikim sistemom ne trebaju isto. Zato usluge idu redom: počnite od one koja Vam treba danas, a sljedeću dodajte kad posao poraste.',
+  uvod: 'Počnite od onoga što Vam treba danas, a sljedeće dodajte kad posao poraste. Uz svaku uslugu piše od koliko kreće.',
 }
 
 // "Pitajte za ovo": WhatsApp poruka sa imenom usluge.
@@ -38,6 +37,7 @@ export const stepenice = [
     id: 'stranica',
     oznaka: 'Web stranica',
     ime: 'Web stranica i redizajn',
+    cijena: 'od 399 KM',
     naslov: 'Stranica na kojoj kupac za pola minute shvati šta radite.',
     opis: 'Za firme, radnje i udruženja kojima treba uredna i brza stranica, ili nova umjesto stare.',
     stavke: [
@@ -51,11 +51,17 @@ export const stepenice = [
       { ime: 'Web stranice', uPoruci: 'web stranica' },
       { ime: 'Redizajn stranica', uPoruci: 'redizajn stranice' },
     ],
+    slike: {
+      vrsta: 'racunar',
+      opis: 'caneras.ba, stranica brenda električnih bicikala',
+      lista: [{ src: '/project-caneras.webp', w: 1200, h: 769, alt: 'Početna stranica caneras.ba na računaru: električni bicikli i skuteri' }],
+    },
   },
   {
     id: 'shop',
     oznaka: 'Web shop',
     ime: 'Web shop',
+    cijena: 'od 899 KM',
     naslov: 'Prodajete i kad je radnja zatvorena.',
     opis: 'Za prodavnice koje hoće prodavati i preko interneta, bez komplikacija.',
     stavke: [
@@ -67,11 +73,20 @@ export const stepenice = [
     ],
     uzivo: { tekst: 'Kako to izgleda uživo:', linkovi: [{ ime: 'mrt.ba', url: 'https://mrt.ba' }, { ime: 'smarttime.ba', url: 'https://smarttime.ba' }] },
     usluge: [{ ime: 'Web shop', uPoruci: 'web shop' }],
+    slike: {
+      vrsta: 'telefon',
+      opis: 'Artikal na mrt.ba i na smarttime.ba, snimljeno na telefonu',
+      lista: [
+        { src: '/radovi/mrt-artikal.webp', w: 780, h: 1688, alt: 'Kosilica Stiga na mrt.ba sa cijenom, stanjem i dugmetom za korpu' },
+        { src: '/radovi/smarttime-sat.webp', w: 780, h: 1688, alt: 'Casio sat na smarttime.ba sa galerijom slika' },
+      ],
+    },
   },
   {
     id: 'seo',
     oznaka: 'SEO i veze',
     ime: 'SEO i veze sa bh. tržištem',
+    cijena: 'uključeno u Web shop Plus, od 1.799 KM',
     naslov: 'Artikal unesete jednom, a pojavi se svugdje.',
     opis: 'Da Vas kupci nađu na Googleu, a da artikli sami stignu na OLX i Ananas. Sve je prilagođeno bh. tržištu.',
     stavke: [
@@ -79,7 +94,6 @@ export const stepenice = [
       'Artikli se sami objavljuju i ažuriraju na OLX-u kad promijenite cijenu ili zalihu',
       'Katalog ide u feed za Ananas',
       'Cijene i zalihe se preuzimaju od dobavljača, bez prepisivanja',
-      `Na mrt.ba tako radi ${olx.o.broj} ${olx.imenica} (provjereno ${olx.o.datum})`,
     ],
     usluge: [{ ime: 'SEO optimizacija', uPoruci: 'SEO optimizacija' }],
     igra: 'olx',
@@ -88,6 +102,7 @@ export const stepenice = [
     id: 'sistemi',
     oznaka: 'Sistemi',
     ime: 'Sistemi i aplikacije',
+    cijena: 'zakazivanje od 499 KM, ostalo po dogovoru',
     naslov: 'Kad Vam treba više od web shopa.',
     opis: 'Za firme koje hoće da im internet radi dio posla umjesto njih.',
     stavke: [
@@ -109,7 +124,7 @@ export const odrzavanje = {
   id: 'odrzavanje',
   oznaka: 'Održavanje',
   ime: 'Održavanje i hosting',
-  nad: 'Uvijek uz stranicu',
+  cijena: '99 KM mjesečno, samo ako želite',
   naslov: 'Stranica mora raditi i za godinu dana.',
   stavke: [
     'Hosting, domena i poslovni mail',
@@ -119,36 +134,7 @@ export const odrzavanje = {
     'Pomoć kad nešto zapne, od studija koji je stranicu i pravio',
   ],
   usluge: [{ ime: 'Održavanje i hosting', uPoruci: 'održavanje i hosting' }],
-  mjerac: mjeracPocetne('bs'),
 }
-
-// Scena "Sajt koji raste": jedan izmišljen sajt koji raste kroz stepenice. Ilustracija.
-export const scena = {
-  oznaka: 'Ilustracija: jedan sajt raste od obične stranice do sistema',
-  stepenica: 'Stepenica',
-  adresa: 'vasafirma.ba',
-  dugme: 'Pišite nam na WhatsApp',
-  pouzece: 'Pouzeće ✓  Uplata na račun ✓',
-  cijenaPrije: '89 KM',
-  cijenaPoslije: '79 KM',
-  cijene: ['145 KM', '59 KM', '320 KM'],
-  veze: [
-    { ime: 'Google', prije: 'pretraga', poslije: 'naslovi i brzina ✓' },
-    { ime: 'OLX', prije: 'oglasi', poslije: 'oglas ažuriran ✓' },
-    { ime: 'Ananas', prije: 'feed', poslije: 'feed osvježen ✓' },
-    { ime: 'Dobavljač', prije: 'cijene i zalihe', poslije: 'zalihe preuzete ✓' },
-  ],
-  b2b: 'B2B',
-  termin: { naslov: 'Zakažite termin', potvrda: 'utorak, 10:00 ✓' },
-  asistent: 'Asistent: Mogu li pomoći oko izbora?',
-  aplikacija: 'Aplikacija',
-  odrzavanje: 'Održavanje: hosting, kopije, nadzor i pomoć',
-}
-
-export const trake = [
-  ['web stranice', 'web shop', 'mobilne aplikacije', 'SEO', 'online rezervacije', 'AI chatbot', 'redizajn', 'hosting i održavanje'],
-  ['pouzeće', 'zaliha', 'dobavljač', 'OLX oglas', 'Ananas feed', 'termin', 'B2B', 'brzina na telefonu'],
-]
 
 export const igre = {
   olx: {

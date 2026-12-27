@@ -2,6 +2,8 @@
 // /api/provjera pregleda stranicu (naslov, opis, telefon, kontakt, brzina odgovora i drugo) i
 // odmah vrati izvještaj. Na kraju je poziv na besplatnu skicu. Samo na bosanskom, kao /skica.
 
+import { analiziraj } from '../lib/provjera.js'
+
 export const jezik = 'bs'
 export const put = '/provjera'
 
@@ -19,15 +21,17 @@ export const vrh = {
 export const alat = {
   oznaka: 'Adresa Vaše stranice',
   prazno: 'vasafirma.ba',
-  dugme: 'Provjeri stranicu',
-  radim: 'Pregledam stranicu…',
+  dugme: 'Provjerite stranicu',
+  radim: 'Pregledamo stranicu…',
   nepravilna: 'Upišite adresu stranice, na primjer vasafirma.ba.',
-  nedostupno: 'Ne mogu otvoriti tu stranicu. Provjerite adresu, pa pokušajte ponovo. Ako se stranica otvara kod Vas, pošaljite nam adresu pa je pregledamo mi.',
-  nijeStranica: 'Na toj adresi nije obična web stranica, pa je ne mogu pregledati.',
+  nedostupno: 'Ne možemo otvoriti tu stranicu. Provjerite adresu, pa pokušajte ponovo. Ako se stranica otvara kod Vas, pošaljite nam adresu pa je pregledamo mi.',
+  nijeStranica: 'Na toj adresi nije obična web stranica, pa je ne možemo pregledati.',
   greska: 'Provjera trenutno ne radi. Pokušajte za koji minut ili nam pošaljite adresu.',
   napomena: 'Pregledamo samo početnu stranicu, bez prijave. Ništa ne čuvamo.',
   rezultat: {
     nad: 'Izvještaj za',
+    primjer: 'Primjer izvještaja, stranica je izmišljena',
+    cijeli: 'Cijeli izvještaj',
     ocjena: 'Osnova',
     od: 'od 100',
     sazetak: '{u} od {n} stvari je u redu, {p} treba popraviti.',
@@ -38,6 +42,15 @@ export const alat = {
     skica: 'Pogledajte besplatnu skicu nove stranice',
     posalji: 'Pošaljite nam izvještaj, pomažemo besplatno',
   },
+}
+
+// Primjer izvještaja na prvom ekranu: isti račun kao za pravu stranicu, nad izmišljenom stranicom
+// kakvih ima mnogo (naslov „Početna“, bez opisa i bez dugmeta za poziv).
+const primjerStranice = `<!doctype html><html><head><title>Početna</title><meta name="viewport" content="width=device-width"></head>
+<body><h1>Dobro došli</h1><img src="1.jpg"><img src="2.jpg"><p>${'Bavimo se servisom i prodajom. '.repeat(40)}</p><form></form></body></html>`
+export const primjer = {
+  adresa: 'servis-primjer.ba',
+  ...analiziraj(primjerStranice, { url: 'https://servis-primjer.ba/', ms: 900, bajtova: 90 * 1024, kompresija: true, sitemap: false }),
 }
 
 export const kako = {

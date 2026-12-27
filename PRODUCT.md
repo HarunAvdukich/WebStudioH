@@ -32,7 +32,7 @@ Ono što lokalna agencija ili freelancer ne mogu iskreno tvrditi:
 
 ## Operating Context
 
-Posjetilac poredi Hunar sa lokalnim agencijama i freelancerima, često na telefonu, često poslije preporuke ili klika na potpis u podnožju klijentovog sajta. Kontakt ide najčešće preko WhatsAppa. Cijene se ne objavljuju; ponuda se daje u razgovoru.
+Posjetilac poredi Hunar sa lokalnim agencijama i freelancerima, često na telefonu, često poslije preporuke ili klika na potpis u podnožju klijentovog sajta. Kontakt ide najčešće preko WhatsAppa. Početne cijene su objavljene, a tačan iznos stoji u ponudi.
 
 ## Capabilities and Constraints
 
@@ -40,13 +40,14 @@ Posjetilac poredi Hunar sa lokalnim agencijama i freelancerima, često na telefo
 - Stranice: početna, O nama, Usluge, Radovi (+ studija slučaja po projektu), Cijene, Savjeti (blog iz markdowna), Kontakt, Politika privatnosti.
 - Domen hunar.ba živ od 29. 9. 2026; mail info@hunar.ba preko ImprovMX.
 - Jezik: bosanski, ijekavica. Bez dugih crta (— i –) u tekstu.
-- Cijene: "po dogovoru", bez iznosa.
+- Cijene: početne cijene i paketi su na `/cijene` (`src/stranice/cijene.js`); veće trgovine i sistemi su po dogovoru.
+- Plaćanje (odluka vlasnika 21. 12. 2026, na sajtu od 27. 12. 2026): prvih 30% tek kad kupac vidi demo verziju, ostalih 70% na kraju, prije objave. Tekst je u `src/placanje.js`.
 - Brzina je dio ponude: početna drži Lighthouse 90+ na telefonu i 100 na računaru (29. 9. 2026). Teške stvari (3D, video) ne smiju usporiti prvi ekran.
 
 ## Brand Commitments
 
 - Ime Hunar, logotip "petlja u+n" u smaragdnoj (#0E8A64); vektor se pravi skriptom `hunar_logo.py` u `Documents\Hunar\logo`, nikad ručno. Ostale boje stranice nisu vezane za logotip.
-- Stranica govori glasom studija (mi, Hunar), a kupcu se obraća sa "Vi" (odluka vlasnika 30. 9. 2026). Ne pokazuje ime ni lice vlasnika i ne izmišlja tim: bez broja ljudi, imena i fotografija tima.
+- Stranica govori glasom studija (mi, Hunar), a kupcu se obraća sa "Vi" (odluka vlasnika 30. 9. 2026). Od 27. 12. 2026 stoji da Hunar vodi Harun Avdukić (odluka vlasnika). I dalje bez broja ljudi i bez izmišljenog tima; fotografija samo ako je vlasnik da.
 - UPTOS Breza se ne prikazuje nigdje (vlasnik nije zadovoljan tim radom), ni kao rad, ni kao primjer, ni kao recenzija.
 - Nijedna brojka ni tvrdnja bez izvora i datuma; brzina uvijek sa uređajem na kojem je izmjerena.
 
@@ -55,10 +56,11 @@ Posjetilac poredi Hunar sa lokalnim agencijama i freelancerima, često na telefo
 - mrt.ba (produkcija od 6. 9. 2026): 7.460 artikala, 278 kategorija, 4.453 OLX oglasa (provjereno 29. 9. 2026), odziv servera 52 ms (27. 9. 2026), asistent Kobi, B2B portal b2b.mrt.ba. Stvarne fotografije artikala i snimci ekrana smiju se koristiti.
 - SmartTime (smarttime.ba): 542 artikla, od toga 526 ručnih satova (29. 9. 2026), zakazivanje termina. Artikli i snimci ekrana smiju se koristiti.
 - urez.ba: vlastita trgovina gravura po mjeri, u izradi (lokalno), bez javnog linka.
-- Recenzije mrt.ba i SmartTime, potpisane nazivom firme.
+- Recenzije mrt.ba, SmartTime i caneras.ba, potpisane nazivom firme.
+- Google profil: ocjena 5,0 i 3 recenzije (provjereno 27. 12. 2026), prepisane od riječi do riječi u `src/recenzije.js`.
 - Logotipi klijenata smiju na stranicu.
 - AI generisane scene, 3D i video smiju, ali kao ilustracija, nikad predstavljene kao stvaran snimak. Vidljiva oznaka "Ilustracija (AI)" nije potrebna (vlasnik, 30. 9. 2026); alt tekst slike kaže da je ilustracija, a tekst ne tvrdi da je fotografija.
-- Ne postoje: fotografije vlasnika ili tima, nagrade, medijski napisi, objavljene cijene. Ne izmišljati ih.
+- Ne postoje: fotografije vlasnika ili tima, nagrade, medijski napisi, pravni podaci firme za objavu (registrovani naziv, ID, adresa). Ne izmišljati ih.
 
 ## Product Principles
 

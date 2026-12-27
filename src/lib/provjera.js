@@ -98,7 +98,7 @@ export function analiziraj(html, ctx = {}) {
   const kontakt = /href\s*=\s*["'](?:tel:|mailto:|https?:\/\/(?:wa\.me|api\.whatsapp\.com|wa\.link|m\.me|ig\.me|[a-z.]*viber\.com)|viber:|whatsapp:)/i.test(html)
   dodaj('kontakt', 3, kontakt, 'Poziv ili poruka jednim dodirom',
     'Na stranici ima veza za poziv, mail ili poruku.',
-    'Nisam našao vezu za poziv, mail, WhatsApp ili Viber. Kupac na telefonu mora moći nazvati jednim dodirom.')
+    'Nismo našli vezu za poziv, mail, WhatsApp ili Viber. Kupac na telefonu mora moći nazvati jednim dodirom.')
 
   // 5. Naslov stranice
   const naslov = ((html.match(/<title[^>]*>([\s\S]*?)<\/title>/i) || [])[1] || '').replace(/\s+/g, ' ').trim()
@@ -159,7 +159,7 @@ export function analiziraj(html, ctx = {}) {
   // 13. Mapa sajta
   if (sitemap !== null) dodaj('sitemap', 1, sitemap, 'Mapa sajta',
     'Postoji sitemap.xml.',
-    'Nisam našao sitemap.xml. Mapa sajta Googleu kaže koje stranice da pročita.')
+    'Nismo našli sitemap.xml. Mapa sajta Googleu kaže koje stranice da pročita.')
 
   // 14. Brzina odgovora, kompresija i veličina
   if (ms !== null) dodaj('odgovor', 2, ms <= 1500, 'Brzina odgovora servera',

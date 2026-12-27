@@ -1,7 +1,10 @@
 import { Link } from 'react-router-dom'
 import Seo from '../components/Seo.jsx'
 import { mrvice, pitanjaClanka, usluga } from '../components/JsonLd.jsx'
-import { Vrh, DioNaslov, Kvacice, CestaPitanja } from '../components/stranica/dijelovi.jsx'
+import { VrhDvoje, DioNaslov, Kvacice, CestaPitanja } from '../components/stranica/dijelovi.jsx'
+import IgraTermin from '../components/igre/IgraTermin.jsx'
+import { igre } from '../stranice/usluge.js'
+import '../components/igre/igre.css'
 import ZavrsniPoziv from '../components/stranica/ZavrsniPoziv.jsx'
 import { waLink } from '../lib/whatsapp.js'
 import * as t from '../stranice/zakazivanje.js'
@@ -28,22 +31,21 @@ export default function Zakazivanje() {
         ]}
       />
 
-      <Vrh nad={t.vrh.nad} naslov={t.vrh.naslov}>
-        <div className="ox-vrh">
-          <p className="st-uvod">{t.vrh.uvod}</p>
-          <div className="ox-vrh__dugmad">
-            <a className="ok-dugme" href={t.demo} data-bez-zavjese>
-              {t.vrh.demo}
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <path d="M5 12h14M13 6l6 6-6 6" />
-              </svg>
-            </a>
-            <a className="ox-link" href={waLink(t.poziv.poruka)} target="_blank" rel="noopener">
-              {t.vrh.pitaj}
-            </a>
+      <VrhDvoje
+        {...t.vrh}
+        desno={
+          <div className="ox-igra">
+            <h2 className="zk-proba">{t.proba.naslov}</h2>
+            <IgraTermin t={{ ...igre.termin, usluga: t.proba.usluga }} />
+            <p className="ox-igra__napomena">{t.proba.napomena}</p>
           </div>
+        }
+      >
+        <div className="st-dvoje__akcije">
+          <a className="ok-dugme" href={t.demo} data-bez-zavjese>{t.dugmad.demo}</a>
+          <a className="ox-link" href={waLink(t.poziv.poruka)} target="_blank" rel="noopener">{t.dugmad.pitaj}</a>
         </div>
-      </Vrh>
+      </VrhDvoje>
 
       <section className="st-dio zk-demo-dio" id="demo">
         <div className="st-sirina">
@@ -78,9 +80,6 @@ export default function Zakazivanje() {
           <ol className="ox-koraci">
             {t.koraci.lista.map((k, i) => (
               <li key={k.naslov} data-pokret="pojavi" style={{ '--i': i }}>
-                <span className="ox-koraci__br" aria-hidden="true">
-                  {String(i + 1).padStart(2, '0')}
-                </span>
                 <h3>{k.naslov}</h3>
                 <p>{k.opis}</p>
               </li>

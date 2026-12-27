@@ -1,21 +1,21 @@
 import { Link } from 'react-router-dom'
 import Seo from '../components/Seo.jsx'
 import { oFirmi } from '../components/JsonLd.jsx'
-import { DioNaslov, Mjerac } from '../components/stranica/dijelovi.jsx'
-import Trake from '../components/stranica/Trake.jsx'
+import { DioNaslov } from '../components/stranica/dijelovi.jsx'
 import ZavrsniPoziv from '../components/stranica/ZavrsniPoziv.jsx'
-import TekstOkoZnaka from '../components/okvir/TekstOkoZnaka.jsx'
+import GoogleRecenzije from '../components/stranica/GoogleRecenzije.jsx'
+import BrojTelefona from '../components/okvir/BrojTelefona.jsx'
+import { useOkvir } from '../lib/useOkvir.js'
 import PodebljanaSlova from '../components/onama/PodebljanaSlova.jsx'
 import IzJedneRuke from '../components/onama/IzJedneRuke.jsx'
 import { PAROVI } from '../lib/jezik.js'
 import '../components/stranica/stranica.css'
 import '../components/onama/onama.css'
 
-// O Hunaru (/o-nama i /en/about): naslov čija se slova podebljaju pod mišem, veliki trenutak
-// "Iz jedne ruke", znak sa tekstom oko njega, četiri pravila rada, činjenice o firmi ("Ukratko"),
-// trake i završni poziv.
-// Bez imena, lica i broja ljudi (PRODUCT.md).
+// O Hunaru (/o-nama i /en/about): naslov, ko vodi Hunar uz Google recenzije, "Iz jedne ruke",
+// četiri pravila rada, činjenice o firmi ("Ukratko") i završni poziv. Bez broja ljudi (PRODUCT.md).
 export default function ONama({ t }) {
+  const { whatsappLink } = useOkvir()
   return (
     <div className="st st-onama">
       <Seo
@@ -41,19 +41,21 @@ export default function ONama({ t }) {
         </div>
       </header>
 
-      <IzJedneRuke t={t.ruka} />
-
-      <section className="st-dio on-znak">
-        <div className="st-sirina on-znak__in">
-          <TekstOkoZnaka className="on-znak__svg" />
+      <section className="on-ko">
+        <div className="st-sirina on-ko__in">
           <div>
-            <p className="st-nad">{t.znak.nad}</p>
-            <p className="on-znak__recenica" data-pokret="pali">
-              {t.znak.recenica}
+            <h2>{t.ko.naslov}</h2>
+            {t.ko.opis.map((o) => <p key={o}>{o}</p>)}
+            <p className="on-ko__veze">
+              <a className="on-ko__wa" href={whatsappLink} target="_blank" rel="noopener">{t.ko.whatsapp}</a>
+              <BrojTelefona />
             </p>
           </div>
+          <GoogleRecenzije jezik={t.jezik} />
         </div>
       </section>
+
+      <IzJedneRuke t={t.ruka} />
 
       <section className="st-dio on-kako">
         <div className="st-sirina">
@@ -62,10 +64,8 @@ export default function ONama({ t }) {
             {t.kako.pravila.map((p, i) => (
               <div key={p.naslov} data-pokret="pojavi" style={{ '--i': i }}>
                 <div className="on-k" data-nagib="5">
-                  <span className="on-k__br">{String(i + 1).padStart(2, '0')}</span>
                   <h3>{p.naslov}</h3>
                   <p>{p.opis}</p>
-                  {p.mjerac && <Mjerac {...t.kako.mjerac} mali />}
                 </div>
               </div>
             ))}
@@ -100,8 +100,6 @@ export default function ONama({ t }) {
           </dl>
         </div>
       </section>
-
-      <Trake redovi={t.trake} />
 
       <ZavrsniPoziv {...t.poziv} />
     </div>

@@ -1,10 +1,12 @@
+import { Link } from 'react-router-dom'
 import Seo from '../components/Seo.jsx'
 import { mrvice, usluga } from '../components/JsonLd.jsx'
-import { Vrh } from '../components/stranica/dijelovi.jsx'
+import { VrhDvoje } from '../components/stranica/dijelovi.jsx'
 import ZavrsniPoziv from '../components/stranica/ZavrsniPoziv.jsx'
 import Dokaz from '../components/stranica/Dokaz.jsx'
 import Povezano from '../components/stranica/Povezano.jsx'
 import SkicaUzivo from '../components/naslovna/SkicaUzivo.jsx'
+import { placanje } from '../placanje.js'
 import { waLink } from '../lib/whatsapp.js'
 import { cijeneOd } from '../stranice/gradovi.js'
 import { djelatnosti, putDjelatnosti, opisDjelatnosti, naslovDjelatnosti } from '../stranice/djelatnosti.js'
@@ -43,12 +45,19 @@ export default function Djelatnost({ d }) {
           ]),
         ]}
       />
-      <Vrh nad="Hunar · besplatna skica" naslov={`Web stranica za ${d.ime}.`} uvod={d.uvod}>
-        <a className="ok-dugme" href={waLink(poruka)} target="_blank" rel="noopener">Tražite besplatnu skicu</a>
-      </Vrh>
+      <VrhDvoje
+        nad="Hunar · besplatna skica"
+        naslov={`Web stranica za ${d.ime}.`}
+        uvod={d.uvod}
+        desno={<SkicaUzivo vrsta={d.vrsta} ime={d.primjer} />}
+      >
+        <div className="st-dvoje__akcije">
+          <a className="ok-dugme" href={waLink(poruka)} target="_blank" rel="noopener">Tražite besplatnu skicu</a>
+          <Link className="st-veza" to="/cijene">Web stranica {cijeneOd.stranica}</Link>
+        </div>
+      </VrhDvoje>
       <section className="st-tekst-dio">
         <div className="st-sirina">
-          <div className="dj-skica"><SkicaUzivo vrsta={d.vrsta} ime={d.primjer} dugme={false} izbor={false} /></div>
           <article className="st-tekst">
             <h2>Šta traže Vaši kupci</h2>
             <p>{d.kupci}</p>
@@ -57,7 +66,7 @@ export default function Djelatnost({ d }) {
             <h2>{d.rad.naslov}</h2>
             <p>{d.rad.tekst} <a href={d.rad.put}>{d.rad.ime}</a>.</p>
             <h2>Cijena i skica</h2>
-            <p>Prije svega dobijete besplatnu skicu, pa tek onda razgovaramo o cijeni. Web stranica je {cijeneOd.stranica}, a web shop {cijeneOd.shop}. Cijena zavisi od broja stranica i funkcija, a u ponudi odvojimo izradu od domene, hostinga i održavanja. Sve brojke i pakete vidite na stranici <a href="/cijene">Cijene</a>, a za pitanja pišite na <a href="/kontakt">kontakt</a>.</p>
+            <p>Prije svega dobijete besplatnu skicu, pa tek onda razgovaramo o cijeni. Web stranica je {cijeneOd.stranica}, a web shop {cijeneOd.shop}. Cijena zavisi od broja stranica i funkcija. {placanje.bs.kratko} Sve brojke i pakete vidite na stranici <a href="/cijene">Cijene</a>, a za pitanja pišite na <a href="/kontakt">kontakt</a>.</p>
             <h2>Pitanja</h2>
             {d.pitanja.map((x) => (<div key={x.q}><h3>{x.q}</h3><p>{x.a}</p></div>))}
             <h2>Druge djelatnosti</h2>

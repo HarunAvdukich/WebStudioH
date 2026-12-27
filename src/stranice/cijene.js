@@ -4,7 +4,7 @@
 // ostalo je po dogovoru.
 
 import { oglasiMrt } from '../brojke.js'
-import { mjeracPocetne } from '../mjerenja.js'
+import { placanje, PRVA, OSTATAK } from '../placanje.js'
 
 export const jezik = 'bs'
 
@@ -19,45 +19,58 @@ export const seo = {
 export const vrh = {
   nad: 'Cijene',
   naslov: 'Cijena izrade web stranice i web shopa.',
-  uvod: 'Web stranica od 399 KM, web shop od 899 KM i online zakazivanje od 499 KM. Kad pošaljete tekst i slike, stranicu dobijete gotovu za 2 dana. Za svaku postoji i jači paket Plus. Veće trgovine, OLX veza i sistemi po mjeri su po dogovoru.',
+  uvod: 'Web stranica od 399 KM, web shop od 899 KM i online zakazivanje od 499 KM. Gotovo za 2 dana od kad pošaljete tekst i slike. ' + placanje.bs.kratko,
 }
 
 // Veliki trenutak "Razgovor": primjer, ne prepiska sa stvarnim klijentom.
 export const razgovor = {
-  nad: 'Kako nastaje ponuda',
-  naslov: 'Od prve poruke do ponude u četiri koraka.',
+  nad: 'Kako ide',
+  naslov: 'Od prve poruke do objave.',
   koraci: [
-    { naslov: 'Napišete šta prodajete i šta Vam treba.', opis: 'WhatsApp, telefon ili mail, kako Vam je lakše.' },
-    { naslov: 'Kratko razgovaramo.', opis: 'Pitamo samo ono što mijenja posao: broj artikala, OLX, dobavljači, termini.' },
-    { naslov: 'Dobijete ponudu sa jasnim obimom.', opis: 'Tačno piše šta dobijate.' },
-    { naslov: 'Kad se dogovorimo, krećemo.', opis: 'Vi pratite kako napreduje.' },
+    { naslov: 'Napišete šta Vam treba.', opis: 'WhatsApp, telefon ili mail. Pitamo samo ono što mijenja posao: artikli, OLX, termini.' },
+    { naslov: 'Dobijete skicu i ponudu.', opis: 'Besplatno. U ponudi piše šta dobijate, koliko košta i kad je gotovo.' },
+    { naslov: `Vidite demo verziju i platite prvih ${PRVA}%.`, opis: 'Stranica je na probnom linku. Kažete šta da promijenimo.' },
+    { naslov: `Platite ostalih ${OSTATAK}% i stranica ide na Vašu domenu.`, opis: 'Podesimo domenu, hosting i Google, a pristup je Vaš.' },
   ],
   kontakt: { ime: 'Hunar', status: 'odgovaramo lično' },
   pise: 'piše',
   poruke: [
-    { od: 'vi', korak: 0, tekst: 'Zdravo, imam firmu i zanima me web stranica. Možemo li se čuti?' },
-    { od: 'mi', korak: 0, tekst: 'Zdravo! Šta prodajete i šta Vam treba?' },
-    { od: 'vi', korak: 1, tekst: 'Prodajem alate, imam oko 500 artikala i oglase na OLX-u.' },
-    { od: 'mi', korak: 1, tekst: 'Uzimate li artikle od dobavljača? I treba li da se oglasi na OLX-u sami ažuriraju?' },
-    { od: 'vi', korak: 1, tekst: 'Da, od dva dobavljača. I da, to bi nam mnogo pomoglo.' },
-    { od: 'mi', korak: 2, dokument: { ime: 'Ponuda.pdf', opis: 'trgovina, OLX veza, uvoz od dobavljača' } },
-    { od: 'vi', korak: 3, tekst: 'Dogovoreno.' },
-    { od: 'mi', korak: 3, tekst: 'Krećemo. Šaljemo Vam link da pratite kako napreduje.' },
+    { od: 'vi', korak: 0, tekst: 'Zdravo, prodajem alate i treba mi web shop. Imam oko 500 artikala.' },
+    { od: 'mi', korak: 0, tekst: 'Zdravo! Imate li oglase na OLX-u i uzimate li robu od dobavljača?' },
+    { od: 'vi', korak: 0, tekst: 'Da, od dva dobavljača.' },
+    { od: 'mi', korak: 1, dokument: { ime: 'Skica i ponuda', opis: 'šta dobijate, cijena i rok' } },
+    { od: 'vi', korak: 1, tekst: 'Dogovoreno.' },
+    { od: 'mi', korak: 2, tekst: 'Demo verzija je gotova, evo linka. Otvorite je na telefonu.' },
+    { od: 'vi', korak: 2, tekst: 'Odlično. Samo neka broj telefona bude veći.' },
+    { od: 'mi', korak: 3, tekst: 'Promijenjeno. Stranica je sada na Vašoj domeni.' },
   ],
   oznaka: 'Primjer razgovora. Nije prepiska sa stvarnim klijentom.',
 }
 
 export const narudzba = {
   nad: 'Šta možete naručiti',
-  naslov: 'Početne cijene, a stranica gotova za 2 dana.',
-  akcija: { oznaka: 'Sniženo', tekst: 'Web stranica od 399 KM umjesto 669 KM (-40%). Uz svaku narudžbu dobijete besplatnu skicu unaprijed, pa odlučite.' },
+  naslov: 'Početne cijene, a stranica gotova za 2 dana.',
+  akcija: { oznaka: 'Sniženo', tekst: 'Web stranica od 399 KM umjesto 669 KM (-40%). Besplatnu skicu dobijete prije nego što odlučite.' },
   bilo: 'bilo',
   rok: 'gotovo za 2 dana',
-  okreni: 'Pogledajte šta dobijate',
+  dugme: 'Naručite',
+  poruka: 'Zdravo, zanima me {usluga}. Možemo li se čuti?',
   kartice: [
-    { ime: 'Web stranica', paket: 'Osnovno', cijena: { od: 'od 399 KM', bilo: '669 KM' }, opis: 'Za firme i udruženja kojima treba uredna i brza stranica: dizajn po mjeri, za telefon i računar, kontakt, mapa i poruke na WhatsApp, osnovni SEO. Može i redizajn postojeće.' },
-    { ime: 'Web shop', paket: 'Osnovno', cijena: { od: 'od 899 KM', bilo: '1.499 KM' }, opis: 'Za prodavnice koje hoće prodavati online: katalog, korpa, pouzeće i uplata na račun. Narudžbe stižu i kad ste zatvoreni.' },
-    { ime: 'Online zakazivanje', paket: 'Osnovno', cijena: { od: 'od 499 KM', bilo: '829 KM' }, opis: 'Za salone, berbernice i ordinacije: klijenti sami zakazuju termin, 0 do 24, a Vi imate manje poziva.' },
+    {
+      ime: 'Web stranica', paket: 'Osnovno', cijena: { od: 'od 399 KM', bilo: '669 KM' }, uPoruci: 'web stranica',
+      opis: 'Za firme i udruženja kojima treba uredna i brza stranica. Može i redizajn postojeće.',
+      stavke: ['dizajn po mjeri, za telefon i računar', 'kontakt, mapa i poruke na WhatsApp', 'osnovni SEO, da Vas Google nađe', 'podrška 30 dana'],
+    },
+    {
+      ime: 'Web shop', paket: 'Osnovno', cijena: { od: 'od 899 KM', bilo: '1.499 KM' }, uPoruci: 'web shop',
+      opis: 'Za prodavnice koje hoće prodavati online, i kad su zatvorene.',
+      stavke: ['katalog i korpa', 'pouzeće i uplata na račun', 'artikle i cijene mijenjate sami', 'podrška 30 dana'],
+    },
+    {
+      ime: 'Online zakazivanje', paket: 'Osnovno', cijena: { od: 'od 499 KM', bilo: '829 KM' }, uPoruci: 'online zakazivanje',
+      opis: 'Za salone, berbernice i ordinacije koje gube vrijeme na pozive.',
+      stavke: ['klijent sam bira uslugu i termin', 'zakazuje 0 do 24, i kad radite', 'raspored vidite na telefonu', 'podrška 30 dana'],
+    },
     { ime: 'Trgovina sa bh. vezama', cijena: { od: 'po dogovoru' }, opis: 'Sve iz web shopa, plus OLX koji se sam ažurira, feed za Ananas i uvoz od dobavljača. Po potrebi i B2B portal.' },
     { ime: 'Sistem po mjeri', cijena: { od: 'po dogovoru' }, opis: 'AI chatbot, mobilna aplikacija ili B2B portal za Vaš način rada.' },
   ],
@@ -103,22 +116,13 @@ export const kalkulator = {
   uzOdrzavanje: ', uz održavanje od {mj} KM mjesečno',
 }
 
-export const odrzavanje = {
-  nad: 'Održavanje',
-  naslov: 'Održavanje i hosting, 99 KM mjesečno.',
-  opis: 'Jedna mjesečna cijena, bez ugovaranja svake sitnice. Možete ga uzeti kad Vam zatreba, a ne morate.',
-  cijena: '99 KM mjesečno',
-  stavke: ['hosting i domena', 'ažuriranja i sigurnosne kopije', 'praćenje brzine, nadzor maila i narudžbi', 'manje izmjene sadržaja', 'pomoć kad nešto zapne'],
-  mjerac: mjeracPocetne('bs'),
-}
-
 export const troskovi = {
   nad: 'Šta plaćate i kada',
   naslov: 'Bez iznenađenja poslije izrade.',
   stavke: [
-    { ime: 'Izrada, jednom', opis: 'Kad je stranica gotova, sve je Vaše: stranica, sadržaj i pristup prelaze na Vas.' },
+    { ime: `Izrada, ${PRVA}% pa ${OSTATAK}%`, opis: `Prvih ${PRVA}% kad vidite demo verziju, a ostalih ${OSTATAK}% na kraju, prije objave. Do demo verzije ne plaćate ništa.` },
     { ime: 'Domena i hosting, godišnje', opis: 'Iznos stoji u ponudi unaprijed, odvojeno od izrade. Kod paketa Plus je prva godina uključena, zavisno od usluge.' },
-    { ime: 'Održavanje, 99 KM mjesečno', opis: 'Hosting, domena, kopije, manje izmjene i pomoć. Ugovarate ga ako Vam treba, a ne morate.' },
+    { ime: 'Održavanje, ako želite', opis: '99 KM mjesečno, odnosno 1.188 KM godišnje, sa hostingom i domenom. Uključuje ažuriranja, sigurnosne kopije, nadzor maila i narudžbi, manje izmjene i pomoć kad nešto zapne.' },
     { ime: 'Stranica je Vaša', opis: 'Domena, sadržaj i stranica pripadaju Vama. Ne vežemo Vas za našu platformu.' },
   ],
 }
@@ -128,9 +132,10 @@ export const pitanja = {
   naslov: 'Šta nas najčešće pitate.',
   lista: [
     { p: 'Šta ulazi u cijenu od 399 KM?', o: 'Stranica po mjeri za telefon i računar, kontakt, mapa i poruke na WhatsApp, uz besplatnu skicu unaprijed. Ako Vam treba više, kažemo cijenu prije nego počnemo, bez skrivenih troškova.' },
+    { p: placanje.bs.pitanje, o: placanje.bs.odgovor },
     { p: 'Šta je paket Plus?', o: 'Jači paket za svaku uslugu: sve iz osnovnog, plus prevod, više stranica, OLX veza, podsjetnici, domena i hosting za prvu godinu i 3 mjeseca održavanja, zavisno od usluge. Web stranica Plus je od 799 KM, web shop Plus od 1.799 KM, a zakazivanje Plus od 999 KM.' },
     { p: 'Koliko traje izrada?', o: 'Stranica, web shop ili zakazivanje dobijete gotove za 2 dana od kad pošaljete tekst i slike. Trgovina sa OLX vezom i uvozom od dobavljača traje duže, a rok stoji u ponudi.' },
-    { p: 'Plaćam li nešto svaki mjesec?', o: 'Izradu plaćate jednom. Održavanje sa hostingom je 99 KM mjesečno i ugovarate ga samo ako Vam treba. Kod paketa Plus za web stranicu i web shop prva godina hostinga i 3 mjeseca održavanja su uključeni.' },
+    { p: 'Plaćam li nešto svaki mjesec?', o: 'Izradu plaćate jednom. Održavanje sa hostingom je 99 KM mjesečno (1.188 KM godišnje) i ugovarate ga samo ako Vam treba. Kod paketa Plus za web stranicu i web shop prva godina hostinga i 3 mjeseca održavanja su uključeni.' },
     { p: 'Da li je stranica moja?', o: 'Da. Stranica i materijali su Vaši.' },
     { p: 'Mogu li sam mijenjati sadržaj?', o: 'Da. Tekst, slike i artikle mijenjate sami, a uz predaju dobijete kratku obuku.' },
     { p: 'Radite li redizajn postojeće stranice?', o: 'Da. Pošaljite link, pa Vam kažemo šta bismo promijenili i zašto.' },

@@ -28,3 +28,4 @@
 
 .zk-dokaz h3 { margin: 14px 0 0; font-size: clamp(24px, 2.4vw, 32px); line-height: 1.15; font-weight: 700; color: var(--svijetli); }
 .zk-dokaz p:not(.st-nad) { margin: 12px 0 18px; font-size: 17px; line-height: 1.55; color: var(--tekst2); }
+.zk-proba { margin: 0 0 18px; font-size: 26px; line-height: 1.15; font-weight: 700; }

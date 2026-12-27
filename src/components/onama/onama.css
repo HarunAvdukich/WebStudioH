@@ -89,20 +89,23 @@
   box-shadow: 0 30px 70px rgba(0, 0, 0, 0.45);
 }
 
-/* ---------- znak ---------- */
-.on-znak__in { display: grid; gap: 40px; align-items: center; }
-.on-znak__svg { width: min(400px, 78vw); margin: 0 auto; }
-.on-znak__recenica { margin-top: 14px; max-width: 640px; font-size: clamp(24px, 2.8vw, 38px); line-height: 1.3; font-weight: 600; letter-spacing: -0.02em; color: var(--krec); }
-@media (min-width: 900px) {
-  .on-znak__in { grid-template-columns: auto 1fr; gap: clamp(48px, 7vw, 110px); }
+/* ---------- ko vodi Hunar i Google recenzije ---------- */
+.on-ko { padding: clamp(20px, 3vw, 40px) 0 clamp(40px, 6vw, 80px); }
+.on-ko__in { display: grid; gap: 40px; align-items: center; }
+.on-ko h2 { margin: 0; font-size: clamp(32px, 3.6vw, 48px); line-height: 1.08; font-weight: 600; text-wrap: balance; }
+.on-ko__in > div > p { margin-top: 18px; max-width: 54ch; font-size: 18px; line-height: 1.6; color: var(--tekst2); }
+.on-ko__in > div > .on-ko__veze { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-top: 28px; }
+.on-ko__wa { display: inline-flex; align-items: center; height: 54px; padding: 0 24px; border-radius: 10px; background: var(--mint); color: var(--zelena); font-weight: 700; font-size: 17px; text-decoration: none; transition: background-color 0.2s; }
+.on-ko__wa:hover { background: #fff; }
+@media (min-width: 960px) {
+  .on-ko__in { grid-template-columns: 1fr 1fr; gap: clamp(48px, 6vw, 88px); }
 }
 
 /* ---------- kako radimo ---------- */
 .on-kako__mreza { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
 .on-k { height: 100%; padding: 28px; border-radius: 26px; background: rgba(244, 241, 234, 0.04); border: 1px solid var(--linija); transition: background-color 0.3s, border-color 0.3s; }
 .on-k:hover { background: rgba(244, 241, 234, 0.07); border-color: rgba(244, 241, 234, 0.24); }
-.on-k__br { font-size: 14px; font-weight: 800; color: var(--svijetli); }
-.on-k h3 { margin: 18px 0 0; font-size: 24px; line-height: 1.15; }
+.on-k h3 { margin: 0; font-size: 24px; line-height: 1.15; }
 .on-k p { margin-top: 10px; font-size: 16px; line-height: 1.55; color: var(--tekst2); }
 .on-k .mj { margin-top: 18px; }
 

@@ -1,13 +1,16 @@
 import { marked } from 'marked'
+import { Link } from 'react-router-dom'
 import Seo from '../components/Seo.jsx'
 import { mrvice, usluga } from '../components/JsonLd.jsx'
-import { Vrh } from '../components/stranica/dijelovi.jsx'
+import { VrhDvoje } from '../components/stranica/dijelovi.jsx'
 import ZavrsniPoziv from '../components/stranica/ZavrsniPoziv.jsx'
 import Dokaz from '../components/stranica/Dokaz.jsx'
+import SkicaUzivo from '../components/naslovna/SkicaUzivo.jsx'
 import Povezano from '../components/stranica/Povezano.jsx'
 import { waLink } from '../lib/whatsapp.js'
 import { formatDate } from '../data.js'
 import { cijeneOd, cijenaGrada, opisGrada, pitanjaGrada, pregledano, putGrada, tekstGrada } from '../stranice/gradovi.js'
+import { gradPrimjeri } from '../stranice/gradPrimjeri.js'
 import '../components/stranica/stranica.css'
 
 // Izrada web stranica za firme iz jednog grada (/izrada-web-stranica/<slug>).
@@ -42,9 +45,17 @@ export default function Grad({ g }) {
           ]),
         ]}
       />
-      <Vrh nad={`Hunar · ${g.podrucje}`} naslov={`Izrada web stranica za firme ${g.iz}.`} uvod={g.uvod}>
-        <a className="ok-dugme" href={waLink(poruka)} target="_blank" rel="noopener">Zatražite ponudu</a>
-      </Vrh>
+      <VrhDvoje
+        nad={`Hunar · ${g.podrucje}`}
+        naslov={`Izrada web stranica za firme ${g.iz}.`}
+        uvod={g.uvod}
+        desno={<SkicaUzivo pocetna={gradPrimjeri[g.slug].skica} ime={`Vaša firma ${g.ime}`} dugme={false} />}
+      >
+        <div className="st-dvoje__akcije">
+          <a className="ok-dugme" href={waLink(poruka)} target="_blank" rel="noopener">Zatražite ponudu</a>
+          <Link className="st-veza" to="/cijene">Web stranica {cijeneOd.stranica}</Link>
+        </div>
+      </VrhDvoje>
       <Dokaz redoslijed={g.slug === 'sarajevo' ? ['smarttime', 'mrt', 'caneras'] : undefined} />
       <section className="st-tekst-dio">
         <div className="st-sirina">

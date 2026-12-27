@@ -20,14 +20,11 @@ import { pokreniStatistiku } from './lib/statistika.js'
 
 export default function App() {
   const { pathname } = useLocation()
-  // Početna (bosanska i engleska) na širokom ekranu ima svoje zaglavlje u priči; u toku
-  // (telefon, uski prozor, bez JavaScripta) koristi zajednički okvir kao i ostale stranice.
-  const pocetna = pathname === '/' || pathname === '/en' || pathname === '/en/'
+  // Početna (bosanska i engleska) ima svoje zaglavlje i podnožje (naslovna/Naslovna.jsx).
+  const naslovna = pathname === '/' || pathname === '/en' || pathname === '/en/'
   const engleski = pathname === '/en' || pathname.startsWith('/en/')
   // Evidencija rada (/sati) je alat za klijenta: bez okvira, statistike i naslova koji zove nazad.
   const bezOkvira = pathname === '/sati' || pathname === '/sati/'
-  // Bosanska početna (19. 11. 2026) ima svoje zaglavlje i podnožje iz dizajna.
-  const naslovna = pathname === '/'
 
   // Statistika bez kolačića (Umami), samo na hunar.ba; učita se poslije stranice.
   useEffect(() => {
@@ -41,8 +38,8 @@ export default function App() {
     () => (bezOkvira ? undefined : pratiNaslovKartice(document, engleski ? naslovKartice.en : naslovKartice.bs)),
     [engleski, bezOkvira],
   )
-  // Glatki skrol na svim stranicama osim početne (početna ima svoj) i evidencije rada.
-  useGlatkiSkrol(!pocetna && !bezOkvira)
+  // Glatki skrol na svim stranicama osim početne i evidencije rada.
+  useGlatkiSkrol(!naslovna && !bezOkvira)
 
   // Vlastiti kursor samo za miš; kod se učita tek na prvi pokret miša.
   useEffect(() => {
@@ -77,7 +74,7 @@ export default function App() {
   }
 
   return (
-    <div className={naslovna ? 'page page--naslovna' : pocetna ? 'page page--pocetna' : 'page'}>
+    <div className={naslovna ? 'page page--naslovna' : 'page'}>
       <JsonLd />
       <ScrollToTop />
       {!naslovna && <Zaglavlje />}

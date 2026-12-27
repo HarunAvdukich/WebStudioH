@@ -37,7 +37,8 @@ const FORBIDDEN = [
   ['Zakaži poziv', 'dugme bez podešenog zakazivanja'],
   ['href="#"', 'mrtav link'],
   ['MotoHub', 'trgovina još nije objavljena'],
-  ['Rahmedin', 'nepotvrđena recenzija'],
+  // Stari izmišljeni citat iz predloška. Ime je dozvoljeno: ista osoba ima pravu recenziju na Google profilu (27. 12. 2026).
+  ['radi besprijekorno', 'nepotvrđena recenzija'],
   ['Mirza B.', 'nepotvrđena recenzija'],
   ['Eldar Z.', 'nepotvrđena recenzija'],
   ['—', 'duga crta'],

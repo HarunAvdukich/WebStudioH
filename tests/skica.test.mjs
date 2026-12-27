@@ -37,7 +37,7 @@ test('skica: šablon postoji i zna sve ponuđene vrste', () => {
   assert.deepEqual(t.odmah.vrste.map((v) => v.v), skicaVrste.map((v) => v.id))
 })
 
-test('skica (dist): forma za Netlify, okvir ne kreće pri učitavanju, sitemap i dugmad', () => {
+test('skica (dist): forma za Netlify, šablon se ne učitava unaprijed, sitemap i dugmad', () => {
   const html = readFileSync('dist/skica.html', 'utf8')
   assert.match(html, /<form[^>]*name="skica"[^>]*data-netlify="true"/, 'Netlify mora vidjeti formu "skica"')
   assert.match(html, /name="form-name" value="skica"/)

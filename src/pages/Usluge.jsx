@@ -1,11 +1,9 @@
-import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import Seo from '../components/Seo.jsx'
-import { Vrh, DioNaslov, Kvacice, Mjerac, PitajteZaOvo } from '../components/stranica/dijelovi.jsx'
+import { Vrh, DioNaslov, Kvacice, PitajteZaOvo } from '../components/stranica/dijelovi.jsx'
 import SmjenaRijeci from '../components/stranica/SmjenaRijeci.jsx'
-import Trake from '../components/stranica/Trake.jsx'
+import Snimci from '../components/stranica/Snimci.jsx'
 import ZavrsniPoziv from '../components/stranica/ZavrsniPoziv.jsx'
-import SajtKojiRaste, { MiniSajt } from '../components/usluge/SajtKojiRaste.jsx'
 import IgraOlx from '../components/igre/IgraOlx.jsx'
 import IgraTermin from '../components/igre/IgraTermin.jsx'
 import Vodic from '../components/igre/Vodic.jsx'
@@ -15,8 +13,8 @@ import '../components/stranica/stranica.css'
 import '../components/igre/igre.css'
 import '../components/usluge/usluge.css'
 
-// Boja pozadine po stepenici (pretapa se dok skrolate) i oznaka "02 / 05 · Web shop".
-const BOJE = ['#131312', '#161513', '#141412', '#12120f', '#0e0e0d']
+// Stranice koje detaljno opisuju uslugu (samo na bosanskom).
+const linkoviZa = (id) => uslugeLinkovi.filter((l) => l.id === id || (id === 'seo' && l.id === 'olx') || (id === 'sistemi' && l.id === 'termin'))
 
 // Stavka sa linkovima (npr. "Kako to izgleda uživo: mrt.ba i smarttime.ba").
 function Uzivo({ uzivo }) {
@@ -35,30 +33,13 @@ function Uzivo({ uzivo }) {
   )
 }
 
+// Pravi snimci urađenih stranica uz uslugu (računar ili telefoni).
 export default function Usluge({ t }) {
-  const dijelovi = [...t.stepenice, t.odrzavanje]
-  const [aktivni, setAktivni] = useState(0)
-  const omotac = useRef(null)
-
-  // Koji dio je na sredini ekrana: od njega boja pozadine i oznaka dijela.
-  useEffect(() => {
-    const sekcije = [...omotac.current.querySelectorAll('[data-dio]')]
-    const io = new IntersectionObserver(
-      (ulazi) => {
-        for (const u of ulazi) if (u.isIntersecting) setAktivni(Number(u.target.dataset.dio))
-      },
-      { rootMargin: '-45% 0px -45% 0px' },
-    )
-    sekcije.forEach((s) => io.observe(s))
-    return () => io.disconnect()
-  }, [])
-
   const igra = (s) => {
     if (!s.igra) return null
     const ti = t.igre[s.igra]
     return (
       <div className="us-igra" data-pokret="pojavi">
-        <p className="st-nad">{ti.nad}</p>
         <h3 className="us-igra__naslov">{ti.naslov}</h3>
         {s.igra === 'olx' ? <IgraOlx t={ti} /> : <IgraTermin t={ti} />}
         <p className="us-igra__napomena">{ti.napomena}</p>
@@ -84,75 +65,33 @@ export default function Usluge({ t }) {
         </span>
       </Vrh>
 
-      <SajtKojiRaste t={t.scena} stepenice={t.stepenice} />
-
-      <div className="us-dijelovi" ref={omotac} style={{ '--boja': BOJE[aktivni] }}>
-        <div className="us-oznaka" aria-hidden="true">
-          <span className="us-oznaka__in">
-            <SmjenaRijeci rijeci={dijelovi.map((_, i) => String(i + 1).padStart(2, '0'))} indeks={aktivni} />
-            <span className="us-oznaka__od">/ {String(dijelovi.length).padStart(2, '0')} ·</span>
-            <SmjenaRijeci rijeci={dijelovi.map((d) => d.oznaka)} indeks={aktivni} />
-          </span>
-        </div>
-
-        {t.stepenice.map((s, i) => (
-          <section className="us-korak" id={s.id} key={s.id} data-dio={i}>
-            <div className="st-sirina us-korak__in">
-              <div className="us-korak__lijevo">
-                <p className="us-korak__broj" aria-hidden="true">
-                  {String(i + 1).padStart(2, '0')}
-                </p>
-                <p className="st-nad">{s.ime}</p>
-                <h2 className="st-h2" data-pokret="izroni">
-                  {s.naslov}
-                </h2>
-                <p className="st-uvod" data-pokret="pali">
-                  {s.opis}
-                </p>
-                {t.jezik === 'bs' && (
-                  <ul className="us-detalji">
-                    {uslugeLinkovi.filter(l => l.id === s.id || (s.id === 'seo' && l.id === 'olx') || (s.id === 'sistemi' && l.id === 'termin')).map(l => (
-                      <li key={l.put}><Link to={l.put}>{l.naziv} ↗</Link></li>
-                    ))}
-                  </ul>
-                )}
-                <div className="us-pitaj">
-                  {s.usluge.map((u) => (
-                    <PitajteZaOvo key={u.ime} usluga={u} pitaj={t.pitaj} />
-                  ))}
-                </div>
-              </div>
-              <div className="us-korak__desno">
-                <Kvacice stavke={s.uzivo ? [...s.stavke, <Uzivo key="uzivo" uzivo={s.uzivo} />] : s.stavke} />
-                {igra(s)}
-              </div>
-              <MiniSajt t={t.scena} korak={i} />
-            </div>
-          </section>
-        ))}
-
-        <Trake redovi={t.trake} />
-
-        <section className="us-korak us-odrzavanje" id={t.odrzavanje.id} data-dio={t.stepenice.length}>
-          <div className="st-sirina us-korak__in">
-            <div className="us-korak__lijevo">
-              <p className="st-nad">{t.odrzavanje.nad}</p>
-              <h2 className="st-h2" data-pokret="izroni">
-                {t.odrzavanje.naslov}
-              </h2>
+      {[...t.stepenice, t.odrzavanje].map((s) => (
+        <section className="us-korak" id={s.id} key={s.id}>
+          <div className={`st-sirina us-korak__in${s.slike || s.igra ? '' : ' us-korak__in--tekst'}`}>
+            <div>
+              <h2 className="us-korak__ime">{s.ime}</h2>
+              <p className="us-korak__cijena">{s.cijena}</p>
+              <p className="us-korak__naslov">{s.naslov}</p>
+              {s.opis && <p className="us-korak__opis">{s.opis}</p>}
               <div className="us-pitaj">
-                {t.odrzavanje.usluge.map((u) => (
+                {s.usluge.map((u) => (
                   <PitajteZaOvo key={u.ime} usluga={u} pitaj={t.pitaj} />
                 ))}
               </div>
+              {t.jezik === 'bs' && linkoviZa(s.id).length > 0 && (
+                <ul className="us-detalji">
+                  {linkoviZa(s.id).map((l) => (
+                    <li key={l.put}><Link to={l.put}>{l.naziv}</Link></li>
+                  ))}
+                </ul>
+              )}
             </div>
-            <div className="us-korak__desno us-odrzavanje__desno">
-              <Kvacice stavke={t.odrzavanje.stavke} />
-              <Mjerac {...t.odrzavanje.mjerac} />
-            </div>
+            <Kvacice stavke={s.uzivo ? [...s.stavke, <Uzivo key="uzivo" uzivo={s.uzivo} />] : s.stavke} />
+            {s.slike && <Snimci s={s.slike} />}
+            {igra(s)}
           </div>
         </section>
-      </div>
+      ))}
 
       <section className="st-dio us-vodic">
         <div className="st-sirina us-vodic__in">

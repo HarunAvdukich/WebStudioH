@@ -2,7 +2,7 @@
 // ads: Discounted (-40%) after Black Friday (from 5 Dec 2026, no end date); everything else is quoted.
 
 import { oglasiMrt } from '../brojke.js'
-import { mjeracPocetne } from '../mjerenja.js'
+import { placanje, PRVA, OSTATAK } from '../placanje.js'
 
 export const jezik = 'en'
 
@@ -17,44 +17,57 @@ export const seo = {
 export const vrh = {
   nad: 'Pricing',
   naslov: 'Clear starting prices. Ready in days, not months.',
-  uvod: 'A website from 399 KM, an online store from 899 KM and online booking from 499 KM (1 EUR is about 1.96 KM). Once you send the text and photos, you get it ready in 2 days. Each one also comes as a stronger Plus package. Larger stores, marketplace links and custom systems are quoted for the job.',
+  uvod: 'A website from 399 KM, an online store from 899 KM and online booking from 499 KM (1 EUR is about 1.96 KM). Ready 2 days after you send the text and photos. ' + placanje.en.kratko,
 }
 
 export const razgovor = {
-  nad: 'How a quote is made',
-  naslov: 'From the first message to a quote, in four steps.',
+  nad: 'How it goes',
+  naslov: 'From the first message to launch.',
   koraci: [
-    { naslov: 'You tell us what you sell and what you need.', opis: 'WhatsApp, phone or email, whatever suits you.' },
-    { naslov: 'We have a short talk.', opis: 'We only ask what changes the job: number of products, marketplaces, suppliers, bookings.' },
-    { naslov: 'You get a quote with a clear scope.', opis: 'It says exactly what you get.' },
-    { naslov: 'Once we agree, we start.', opis: 'You follow the progress.' },
+    { naslov: 'You tell us what you need.', opis: 'WhatsApp, phone or email. We only ask what changes the job: products, marketplaces, bookings.' },
+    { naslov: 'You get a sketch and a quote.', opis: 'Free. The quote says what you get, what it costs and when it is ready.' },
+    { naslov: `You see the demo version and pay the first ${PRVA}%.`, opis: 'The website is on a test link. You tell us what to change.' },
+    { naslov: `You pay the remaining ${OSTATAK}% and the site goes live.`, opis: 'We set up the domain, hosting and Google, and the access is yours.' },
   ],
   kontakt: { ime: 'Hunar', status: 'we answer personally' },
   pise: 'typing',
   poruke: [
-    { od: 'vi', korak: 0, tekst: 'Hi, I run a company and I am interested in a website. Can we talk?' },
-    { od: 'mi', korak: 0, tekst: 'Hi! What do you sell and what do you need?' },
-    { od: 'vi', korak: 1, tekst: 'I sell tools, I have about 500 products and listings on OLX.' },
-    { od: 'mi', korak: 1, tekst: 'Do you get products from suppliers? And should the OLX listings update themselves?' },
-    { od: 'vi', korak: 1, tekst: 'Yes, from two suppliers. And yes, that would help a lot.' },
-    { od: 'mi', korak: 2, dokument: { ime: 'Quote.pdf', opis: 'store, OLX link, supplier import' } },
-    { od: 'vi', korak: 3, tekst: 'Deal.' },
-    { od: 'mi', korak: 3, tekst: 'We are starting. We are sending you a link to follow the progress.' },
+    { od: 'vi', korak: 0, tekst: 'Hi, I sell tools and need an online store. I have about 500 products.' },
+    { od: 'mi', korak: 0, tekst: 'Hi! Do you have marketplace listings, and do you get stock from suppliers?' },
+    { od: 'vi', korak: 0, tekst: 'Yes, from two suppliers.' },
+    { od: 'mi', korak: 1, dokument: { ime: 'Sketch and quote', opis: 'what you get, price, deadline' } },
+    { od: 'vi', korak: 1, tekst: 'Deal.' },
+    { od: 'mi', korak: 2, tekst: 'The demo version is ready, here is the link. Open it on your phone.' },
+    { od: 'vi', korak: 2, tekst: 'Great. Just make the phone number bigger.' },
+    { od: 'mi', korak: 3, tekst: 'Changed. The website is now on your domain.' },
   ],
   oznaka: 'An example conversation. Not a real client chat.',
 }
 
 export const narudzba = {
   nad: 'What you can order',
-  naslov: 'Clear starting prices, ready in 2 days.',
-  akcija: { oznaka: 'Discounted', tekst: 'A website from 399 KM instead of 669 KM (-40%). Every order comes with a free sketch first, so you decide before you pay.' },
+  naslov: 'Pick a package, see the website in 2 days.',
+  akcija: { oznaka: 'Discounted', tekst: 'A website from 399 KM instead of 669 KM (-40%). You get a free sketch before you decide.' },
   bilo: 'was',
   rok: 'ready in 2 days',
-  okreni: 'See what you get',
+  dugme: 'Order',
+  poruka: 'Hi, I am interested in {usluga}. Can we talk?',
   kartice: [
-    { ime: 'Website', paket: 'Basic', cijena: { od: 'from 399 KM', bilo: '669 KM' }, opis: 'For companies and associations that need a clean, fast website: custom design, for phone and desktop, contact, map and WhatsApp messages, basic SEO. A redesign of your current site works too.' },
-    { ime: 'Online store', paket: 'Basic', cijena: { od: 'from 899 KM', bilo: '1,499 KM' }, opis: 'For retailers who want to sell online: catalogue, cart, cash on delivery and bank transfer. Orders come in even when you are closed.' },
-    { ime: 'Online booking', paket: 'Basic', cijena: { od: 'from 499 KM', bilo: '829 KM' }, opis: 'For salons, barbers and clinics: clients book a slot themselves, around the clock, and you get fewer calls.' },
+    {
+      ime: 'Website', paket: 'Basic', cijena: { od: 'from 399 KM', bilo: '669 KM' }, uPoruci: 'a website',
+      opis: 'For companies and associations that need a clean, fast website. A redesign works too.',
+      stavke: ['custom design, for phone and desktop', 'contact, map and WhatsApp messages', 'basic SEO, so Google finds you', '30 days of support'],
+    },
+    {
+      ime: 'Online store', paket: 'Basic', cijena: { od: 'from 899 KM', bilo: '1,499 KM' }, uPoruci: 'an online store',
+      opis: 'For retailers who want to sell online, even when the shop is closed.',
+      stavke: ['catalogue and cart', 'cash on delivery and bank transfer', 'you change products and prices yourself', '30 days of support'],
+    },
+    {
+      ime: 'Online booking', paket: 'Basic', cijena: { od: 'from 499 KM', bilo: '829 KM' }, uPoruci: 'online booking',
+      opis: 'For salons, barbers and clinics that lose time on phone calls.',
+      stavke: ['clients pick a service and a time themselves', 'booking around the clock, even while you work', 'you see the schedule on your phone', '30 days of support'],
+    },
     { ime: 'Store with marketplace links', cijena: { od: 'quoted' }, opis: 'Everything in the online store, plus OLX listings that update themselves, a feed for Ananas and supplier import. A B2B portal if you need one.' },
     { ime: 'Custom system', cijena: { od: 'quoted' }, opis: 'An AI chatbot, a mobile app or a B2B portal built around how you work.' },
   ],
@@ -99,22 +112,13 @@ export const kalkulator = {
   uzOdrzavanje: ', with maintenance at {mj} KM a month',
 }
 
-export const odrzavanje = {
-  nad: 'Maintenance',
-  naslov: 'Maintenance and hosting, 99 KM a month.',
-  opis: 'One monthly price, with no haggling over small jobs. Take it when you need it, or not at all.',
-  cijena: '99 KM a month',
-  stavke: ['hosting and domain', 'updates and backups', 'speed monitoring, email and order monitoring', 'small content changes', 'help when something gets stuck'],
-  mjerac: mjeracPocetne('en'),
-}
-
 export const troskovi = {
   nad: 'What you pay and when',
-  naslov: 'No surprises after launch.',
+  naslov: 'No surprises after the build.',
   stavke: [
-    { ime: 'Build, once', opis: 'Once the site is done, everything is yours: the site, content and access are handed over to you.' },
-    { ime: 'Domain and hosting, yearly', opis: 'The amount is in the quote up front, separate from the build. The first year is included in the Plus package, depending on the service.' },
-    { ime: 'Maintenance, 99 KM a month', opis: 'Hosting, domain, backups, small changes and help. You sign up only if you want it.' },
+    { ime: `The build, ${PRVA}% then ${OSTATAK}%`, opis: `The first ${PRVA}% once you see the demo version, the remaining ${OSTATAK}% at the end, before launch. Until the demo you pay nothing.` },
+    { ime: 'Domain and hosting, yearly', opis: 'The amount is in the quote up front, separate from the build. With Plus packages the first year is included, depending on the service.' },
+    { ime: 'Maintenance, if you want it', opis: '99 KM a month, or 1,188 KM a year, hosting and domain included. It covers updates, backups, email and order monitoring, small changes and help when something gets stuck.' },
     { ime: 'The site is yours', opis: 'The domain, content and site belong to you. We do not lock you into our platform.' },
   ],
 }
@@ -124,9 +128,10 @@ export const pitanja = {
   naslov: 'What people ask us most.',
   lista: [
     { p: 'What does the 399 KM website include?', o: 'A custom website for phone and desktop, contact, map and WhatsApp messages, with a free sketch first. If you need more, we tell you the price before we start, with no hidden costs.' },
+    { p: placanje.en.pitanje, o: placanje.en.odgovor },
     { p: 'What is the Plus package?', o: 'A stronger package for each service: everything in basic, plus a second language, more pages, OLX links, reminders, domain and hosting for the first year and 3 months of maintenance, depending on the service. Website Plus is from 799 KM, online store Plus from 1,799 KM and booking Plus from 999 KM.' },
     { p: 'How long does it take?', o: 'A website, an online store or booking is ready in 2 days after you send the text and photos. A store with marketplace links and supplier import takes longer, and the deadline is in the quote.' },
-    { p: 'Do I pay anything every month?', o: 'You pay for the build once. Maintenance with hosting is 99 KM a month and you sign up only if you need it. With the Plus package for a website or an online store, the first year of hosting and 3 months of maintenance are included.' },
+    { p: 'Do I pay anything every month?', o: 'You pay for the build once. Maintenance with hosting is 99 KM a month (1,188 KM a year) and you sign up only if you need it. With the Plus package for a website or an online store, the first year of hosting and 3 months of maintenance are included.' },
     { p: 'Is the website mine?', o: 'Yes. The website and the materials are yours.' },
     { p: 'Can I change the content myself?', o: 'Yes. You edit text, images and products yourself, and you get a short training at handover.' },
     { p: 'Do you redesign existing websites?', o: 'Yes. Send us the link and we tell you what we would change and why.' },

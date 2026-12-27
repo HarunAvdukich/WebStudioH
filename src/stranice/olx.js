@@ -17,21 +17,18 @@ export const seo = {
 export const vrh = {
   nad: 'OLX veza za trgovine',
   naslov: 'Povezivanje web shopa sa OLX-om.',
-  uvod: 'Za trgovinu mrt.ba smo napravili web shop koji sam drži njihove OLX oglase ažurnim (OLX.ba je danas PIK.ba, a vezu radimo za oba imena). Pogledajte snimak od 40 sekundi sa stvarnim artiklom.',
-  snimak: 'Pogledajte snimak',
-  pitaj: 'Pitajte za svoju trgovinu',
+  uvod: 'Za trgovinu mrt.ba smo napravili web shop koji sam drži njihove OLX oglase ažurnim (OLX.ba je danas PIK.ba, a vezu radimo za oba imena). Na snimku od 40 sekundi cijena se promijeni u shopu, a 14 sekundi kasnije i na oglasu.',
 }
 
+export const pitaj = 'Pitajte za svoju trgovinu'
+
 export const snimak = {
-  nad: 'Stvaran snimak, 6. 10. 2026.',
-  naslov: '14 sekundi od klika do OLX-a.',
-  uvod: 'Na mrt.ba smo kosilici promijenili cijenu sa 1.399 na 1.400 KM i kliknuli Ažuriraj (6. 10. 2026). Oglas na OLX-u je novu cijenu pokazao 14 sekundi kasnije, bez ijednog klika na OLX-u. Cijenu smo odmah vratili, a OLX je vraćenu cijenu pokazao za 31 sekundu.',
   video: '/olx/mrt-olx.mp4',
   slika: { src: '/olx/mrt-olx.webp', width: 720, height: 1280 },
   alt: 'Snimak: oglas za kosilicu na OLX-u pokazuje novu cijenu 14 sekundi poslije promjene na mrt.ba',
   pusti: 'Pusti snimak',
   trajanje: '40 s',
-  opis: 'Snimak je napravljen na živom mrt.ba i živom OLX-u. Zvuka nema.',
+  opis: 'Stvaran snimak sa mrt.ba i OLX-a, 6. 10. 2026. Bez zvuka.',
 }
 
 export const koraci = {

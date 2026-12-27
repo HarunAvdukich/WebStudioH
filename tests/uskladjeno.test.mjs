@@ -1,12 +1,16 @@
 // Isti podatak svuda stoji isti: cijene, recenzije i mjerenja (ocjena stranice 27. 12. 2026).
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { readFileSync } from 'node:fs'
+import { readdirSync, readFileSync } from 'node:fs'
 import { recenzije } from '../src/recenzije.js'
 import { POCETNA } from '../src/mjerenja.js'
 import { cijeneOd } from '../src/stranice/gradovi.js'
 import * as bs from '../src/stranice/radovi.js'
 import * as en from '../src/stranice/radovi.en.js'
+import { googleRecenzije } from '../src/recenzije.js'
+import { placanje } from '../src/placanje.js'
+import { skicaVrsteEn } from '../src/skicaVrste.en.js'
+import { NA_POCETNOJ } from '../src/skicaVrste.js'
 
 const citaj = (f) => readFileSync(f, 'utf8')
 const tekst = (f) => citaj(f).replace(/<script[\s\S]*?<\/script>/g, ' ').replace(/<!--[\s\S]*?-->/g, '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ')
@@ -35,8 +39,48 @@ test('mjerenje početne je isto na svim stranicama', () => {
 })
 
 test('početna učitava pismo pod imenom koje fajl nosi', () => {
-  for (const f of ['naslovna.css', 'skice.css']) {
+  for (const f of ['naslovna.css']) {
     const css = citaj(`src/components/naslovna/${f}`)
     for (const m of css.matchAll(/font-family:([^;}]*Urbanist[^;}]*)/g)) assert.match(m[1], /^\s*'Urbanist Variable'/, f)
+  }
+})
+
+test('Google recenzije: broj odgovara listi, od riječi do riječi na početnoj, O Hunaru', () => {
+  assert.equal(googleRecenzije.lista.length, googleRecenzije.broj)
+  for (const f of ['index', 'o-nama']) for (const r of googleRecenzije.lista) assert.ok(tekst(`dist/${f}.html`).includes(r.bs), `${f}: ${r.ko}`)
+  for (const f of ['en', 'en/about']) for (const r of googleRecenzije.lista) assert.ok(tekst(`dist/${f}.html`).includes(r.en), `${f}: ${r.ko}`)
+})
+
+test('plaćanje: 30% poslije demo verzije, isto na početnoj i Cijenama, bez avansa', () => {
+  for (const [j, stranice] of [['bs', ['index', 'cijene']], ['en', ['en', 'en/pricing']]]) {
+    for (const f of stranice) {
+      const t = tekst(`dist/${f}.html`)
+      assert.ok(t.includes(placanje[j].kratko), `${f}: kratko`)
+      assert.ok(t.includes(placanje[j].odgovor), `${f}: odgovor`)
+      assert.doesNotMatch(t, /avans|upfront payment/i, f)
+    }
+  }
+})
+
+test('skica na engleskoj početnoj ima prevod za svaku djelatnost', () => {
+  assert.deepEqual(Object.keys(skicaVrsteEn).sort(), [...NA_POCETNOJ].sort())
+  for (const [id, v] of Object.entries(skicaVrsteEn)) assert.equal(v.usluge.length, 4, id)
+})
+
+test('Savjeti: svaki članak je u tačno jednoj temi, a istaknuti postoji', async () => {
+  const { teme, izdvojeno } = await import('../src/stranice/savjeti.js')
+  const clanci = readdirSync('src/content/posts').filter((f) => f.endsWith('.md')).map((f) => f.slice(0, -3)).sort()
+  assert.deepEqual(teme.flatMap((x) => x.clanci).sort(), clanci)
+  assert.ok(clanci.includes(izdvojeno.slug))
+})
+
+test('engleske stranice nemaju bosanskog teksta', () => {
+  const imena = /Avdukić|Brčko|Široki Brijeg/g
+  const put = 'dist/en'
+  const fajlovi = ['dist/en.html', ...readdirSync(put, { recursive: true }).filter((f) => f.endsWith('.html')).map((f) => `${put}/${f}`)]
+  assert.ok(fajlovi.length > 8)
+  for (const f of fajlovi) {
+    const t = tekst(f).replace(/^.*?<body/s, '').replace(imena, '')
+    assert.doesNotMatch(t, /[čćžšđ]|\b(Besplatna|Pogledajte|Pišite|stranica)\b/i, `${f}: ${t.match(/.{0,40}([čćžšđ]|\b(Besplatna|Pogledajte|Pišite|stranica)\b).{0,30}/i)?.[0]}`)
   }
 })

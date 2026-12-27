@@ -1,5 +1,7 @@
 // English Contact page (/en/contact), same shape as kontakt.js.
 
+import { vlasnik, radnoVrijeme } from '../data.js'
+
 export const jezik = 'en'
 export const put = '/en/contact'
 
@@ -24,12 +26,15 @@ export const poruka = {
   tekst: 'Hi, I run a company and I am interested in {x}. Can we talk?',
   tekstNeZnam: 'Hi, I run a company and I am not sure yet what I need. Can we talk?',
   telefon: { ime: 'Hunar', status: 'we answer personally' },
+  // Our greeting in the phone, so it is clear what happens after the message is sent.
+  pozdrav: ['Hi! Tell us what your company does and what you need.', 'The sketch is free. We write down the price and the deadline before we start.'],
   posalji: 'Open WhatsApp with this message',
   otvara: '✓✓ opening WhatsApp',
   polje: 'WhatsApp message',
 }
 
 export const kanali = {
+  ko: `Hunar is run by ${vlasnik}. Open ${radnoVrijeme.en}, and we reply to every message within 24 hours.`,
   naslov: 'Or reach us like this',
   lista: [
     { ime: 'WhatsApp', vrijednost: '+387 60 3000 751', vrsta: 'whatsapp' },

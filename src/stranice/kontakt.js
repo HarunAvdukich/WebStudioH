@@ -1,6 +1,8 @@
 // Tekst stranice Kontakt (/kontakt). Engleska verzija je kontakt.en.js, istog oblika.
 // Izvor je platno "Tekst sajta" (T-kontakt), prebačeno u "mi".
 
+import { vlasnik, radnoVrijeme } from '../data.js'
+
 export const jezik = 'bs'
 export const put = '/kontakt'
 
@@ -26,12 +28,15 @@ export const poruka = {
   tekst: 'Zdravo, imam firmu i zanima me {x}. Možemo li se čuti?',
   tekstNeZnam: 'Zdravo, imam firmu i još ne znam šta mi treba. Možemo li se čuti?',
   telefon: { ime: 'Hunar', status: 'odgovaramo lično' },
+  // Naš pozdrav u telefonu, da se vidi šta slijedi kad se poruka pošalje.
+  pozdrav: ['Zdravo! Recite nam čime se bavite i šta Vam treba.', 'Skicu pošaljemo besplatno. Cijenu i rok napišemo prije nego što počnemo.'],
   posalji: 'Otvorite WhatsApp sa ovom porukom',
   otvara: '✓✓ otvara se WhatsApp',
   polje: 'Poruka za WhatsApp',
 }
 
 export const kanali = {
+  ko: `Hunar vodi ${vlasnik}. Radimo ${radnoVrijeme.bs}, a na poruku odgovaramo najkasnije za 24 sata.`,
   naslov: 'Ili nas nađite ovako',
   lista: [
     { ime: 'WhatsApp', vrijednost: '060 3000 751', vrsta: 'whatsapp' },

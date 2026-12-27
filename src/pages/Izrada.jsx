@@ -1,13 +1,17 @@
 import { marked } from 'marked'
+import { Link } from 'react-router-dom'
 import Seo from '../components/Seo.jsx'
 import { mrvice, pitanjaClanka, usluga } from '../components/JsonLd.jsx'
-import { Vrh } from '../components/stranica/dijelovi.jsx'
+import { VrhDvoje } from '../components/stranica/dijelovi.jsx'
 import ZavrsniPoziv from '../components/stranica/ZavrsniPoziv.jsx'
 import Dokaz from '../components/stranica/Dokaz.jsx'
+import Snimci from '../components/stranica/Snimci.jsx'
+import SkicaUzivo from '../components/naslovna/SkicaUzivo.jsx'
 import Povezano from '../components/stranica/Povezano.jsx'
 import { pitanjaIz } from '../lib/pitanja.js'
 import { formatDate } from '../data.js'
 import { cijeneOd, pregledano } from '../stranice/gradovi.js'
+import { stepenice } from '../stranice/usluge.js'
 import { waLink } from '../lib/whatsapp.js'
 import '../components/stranica/stranica.css'
 
@@ -15,8 +19,11 @@ import '../components/stranica/stranica.css'
 const tekstovi = import.meta.glob('../content/usluge/*.md', { eager: true, query: '?raw', import: 'default' })
 const html = Object.fromEntries(Object.entries(tekstovi).map(([path, tekst]) => [path.split('/').pop().replace(/\.md$/, ''), marked.parse(tekst)]))
 
+const slikeShopa = stepenice.find((d) => d.id === 'shop').slike
+
 export default function Izrada({ t }) {
   const pitanja = pitanjaIz(html[t.put.slice(1)])
+  const shop = t.put === '/izrada-web-shopa'
   return (
     <div className="st st-izrada">
       <Seo
@@ -25,7 +32,7 @@ export default function Izrada({ t }) {
         path={t.put}
         image={`/og${t.put}.png`}
         podaci={[
-          usluga({ path: t.put, naziv: t.ime, opis: t.seo.opis, od: t.put === '/izrada-web-shopa' ? cijeneOd.shop : cijeneOd.stranica }),
+          usluga({ path: t.put, naziv: t.ime, opis: t.seo.opis, od: shop ? cijeneOd.shop : cijeneOd.stranica }),
           ...(pitanja.length ? [pitanjaClanka({ pitanja })] : []),
           mrvice([
             { ime: 'Početna', path: '/' },
@@ -34,9 +41,17 @@ export default function Izrada({ t }) {
           ]),
         ]}
       />
-      <Vrh nad="Hunar · za firme u Bosni i Hercegovini" naslov={t.naslov} uvod={t.uvod}>
-        <a className="ok-dugme" href={waLink(t.poruka)} target="_blank" rel="noopener">Zatražite ponudu</a>
-      </Vrh>
+      <VrhDvoje
+        nad="Hunar · za firme u Bosni i Hercegovini"
+        naslov={t.naslov}
+        uvod={t.uvod}
+        desno={shop ? <Snimci s={slikeShopa} /> : <SkicaUzivo dugme={false} />}
+      >
+        <div className="st-dvoje__akcije">
+          <a className="ok-dugme" href={waLink(t.poruka)} target="_blank" rel="noopener">Zatražite ponudu</a>
+          <Link className="st-veza" to="/cijene">{shop ? `Web shop ${cijeneOd.shop}` : `Web stranica ${cijeneOd.stranica}`}</Link>
+        </div>
+      </VrhDvoje>
       <Dokaz />
       <section className="st-tekst-dio">
         <div className="st-sirina">
