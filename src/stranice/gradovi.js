@@ -151,7 +151,7 @@ export const gradovi = [
   {
     slug: 'cazin', ime: 'Cazin', gen: 'Cazina', iz: 'iz Cazina', u: 'u Cazinu',
     podrucje: 'Unsko-sanski kanton', susjedi: ['bihac', 'prijedor', 'banja-luka'],
-    opis: 'Izrada internet stranica i web shopa u Cazinu: kupci iz dijaspore, njemački jezik, plaćanje karticom, dizajn za telefon. Ponuda po dogovoru.',
+    opis: 'Izrada web stranica i web shopa u Cazinu: web dizajn, SEO, njemački jezik i kupci iz dijaspore. Gotovo za 2 dana. Ponuda po dogovoru.',
     uvod: 'Pravimo internet stranice, web shopove i web trgovine za firme iz Cazina i okoline, od Bužima do Velike Kladuše i Bosanske Krupe. I za one čiji su kupci u dijaspori.',
     lokalno: {
       naslov: 'Kupci iz dijaspore',
@@ -161,7 +161,17 @@ export const gradovi = [
       q: 'Može li kupac iz inostranstva platiti karticom?',
       a: 'Da, uz dogovor sa Vašom bankom o naplati karticom. Za usluge kojima ne treba naplata unaprijed dovoljni su rezervacija ili upit, a plaćanje ide na licu mjesta.',
     },
+    dodatno: `## Izrada web shopa u Cazinu
+
+Web shop za firmu iz Cazina počinje ${cijeneOd.shop}: katalog, korpa, pouzeće i uplata na račun, prilagođeno telefonu. Kupac iz Bihaća ili Velike Kladuše naruči pouzećem, a kupac iz Njemačke ili Austrije može platiti karticom kad imate ugovor sa bankom, i poslati paket porodici u Krajini. Ako već prodajete na OLX-u, artikle i cijene možemo povezati, da ih ne upisujete dva puta. Šta ulazi u koji paket piše na stranici [izrada web shopa](/izrada-web-shopa).
+
+## Web dizajn i SEO za firme iz Cazina
+
+Web dizajn krećemo od besplatne skice sa nazivom i uslugama Vaše firme, pa vidite kako bi stranica izgledala prije nego što išta platite. Uz izradu ide i SEO osnova: svaka usluga ima svoj naslov i opis, a u tekstu piše gdje radite, na primjer Cazin, Bužim, Velika Kladuša i Bosanska Krupa. Za pretragu „usluga + Cazin“ jednako je važan [Google profil firme](/savjeti/google-profil-firme) sa tačnom adresom, radnim vremenom i svježim recenzijama.`,
     jos: [{
+      q: 'Koliko traje izrada internet stranice?',
+      a: 'Osnovna stranica ili web shop su gotovi za 2 dana od kad pošaljete tekst i slike. Verzija na njemačkom, veza sa OLX-om ili uvoz od dobavljača traju duže, a rok stoji u ponudi.',
+    }, {
       q: 'Pravite li web shop za firmu iz Cazina?',
       a: 'Da. Web shop radimo za trgovine iz cijele BiH: katalog, korpa, pouzeće i uplata na račun, a po potrebi i veza sa OLX-om. Početne cijene su na stranici [Cijene](/cijene), a za trgovinu sa više dobavljača pročitajte [kako izgleda uvoz artikala](/savjeti/uvoz-artikala-od-dobavljaca).',
     }],
@@ -368,7 +378,7 @@ ${g.lokalno.tekst}
 
 ${POTREBE[g.slug].map((p) => `- ${p}`).join('\n')}
 
-${POSEBNI_PRIMJERI[g.slug] || PRIMJERI}
+${g.dodatno ? `${g.dodatno}\n\n` : ''}${POSEBNI_PRIMJERI[g.slug] || PRIMJERI}
 
 ## Šta dobijate uz izradu
 
