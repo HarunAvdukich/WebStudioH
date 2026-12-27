@@ -1,10 +1,9 @@
-import { useMemo, useRef } from 'react'
+import { useMemo } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import Seo from '../components/Seo.jsx'
 import { mrvice } from '../components/JsonLd.jsx'
-import { DioNaslov, Kvacice, Mjerac } from '../components/stranica/dijelovi.jsx'
+import { CestaPitanja, DioNaslov, Kvacice, Mjerac } from '../components/stranica/dijelovi.jsx'
 import StatusUzivo from '../components/radovi/StatusUzivo.jsx'
-import Citanje from '../components/stranica/Citanje.jsx'
 import ZavrsniPoziv from '../components/stranica/ZavrsniPoziv.jsx'
 import GalerijaSnimaka from '../components/radovi/GalerijaSnimaka.jsx'
 import IgraOlx from '../components/igre/IgraOlx.jsx'
@@ -20,12 +19,11 @@ import '../components/igre/igre.css'
 import '../components/radovi/radovi.css'
 import '../components/radovi/studija.css'
 
-// Studija slučaja (/radovi/<slug> i /en/work/<slug>): vrh sa snimkom koji se otkrije, šta smo
-// napravili, brojke sa datumom i mjerač, duga priča sa napretkom čitanja i oznakom dijela,
-// snimci u galeriji sa lupom, igra (OLX veza ili termin), riječi klijenta i završni poziv.
+// Studija slučaja (/radovi/<slug> i /en/work/<slug>): vrh sa snimkom, šta smo napravili i brojke sa
+// datumom, snimci u galeriji, riječi klijenta, igra (OLX veza ili termin), pa priča: šta je trebalo
+// i dijelovi koji se otvaraju na dodir. Ko hoće detalje, otvori ih; ostali vide rad u par ekrana.
 export default function Studija({ t }) {
   const { slug } = useParams()
-  const clanak = useRef(null)
   const r = t.radovi.find((x) => x.slug === slug)
   const prica = useMemo(() => pricaRada(slug, t.jezik), [slug, t.jezik])
   if (!r) return <NotFound />
@@ -56,8 +54,6 @@ export default function Studija({ t }) {
           ]),
         ]}
       />
-      {prica.naslovi.length > 0 && <Citanje clanak={clanak} naslovi={prica.naslovi} minuta={prica.minuta} t={s} />}
-
       <header className="sd-vrh">
         <div className="st-vrh__sjaj" aria-hidden="true" />
         <div className="st-sirina sd-vrh__in">
@@ -115,14 +111,6 @@ export default function Studija({ t }) {
         </div>
       </section>
 
-      {prica.html && (
-        <section className="st-tekst-dio">
-          <div className="st-sirina">
-            <article className="st-tekst" ref={clanak} dangerouslySetInnerHTML={{ __html: prica.html }} />
-          </div>
-        </section>
-      )}
-
       {r.snimci && (
         <section className="st-dio sd-snimci">
           <div className="st-sirina">
@@ -130,6 +118,18 @@ export default function Studija({ t }) {
           </div>
           <div className="sd-snimci__traka">
             <GalerijaSnimaka snimci={[{ ...r.slika, siroka: true, opis: r.ime }, ...r.snimci]} opis={r.snimciOpis} t={s} />
+          </div>
+        </section>
+      )}
+
+      {r.citat && (
+        <section className="st-dio sd-citat">
+          <div className="st-sirina">
+            <p className="st-nad">{s.klijent}</p>
+            <blockquote>
+              <p data-pokret="pali">{en ? '“' : '„'}{r.citat.tekst}{en ? '”' : '“'}</p>
+              <cite>{r.citat.ko}</cite>
+            </blockquote>
           </div>
         </section>
       )}
@@ -146,14 +146,23 @@ export default function Studija({ t }) {
         </section>
       )}
 
-      {r.citat && (
-        <section className="st-dio sd-citat">
+      {prica && (
+        <section className="st-dio sd-prica">
           <div className="st-sirina">
-            <p className="st-nad">{s.klijent}</p>
-            <blockquote>
-              <p data-pokret="pali">„{r.citat.tekst}“</p>
-              <cite>{r.citat.ko}</cite>
-            </blockquote>
+            <div className="sd-prica__in">
+              <div>
+                <h2 className="st-h2">{prica.uvod.naslov}</h2>
+                <div className="st-tekst" dangerouslySetInnerHTML={{ __html: prica.uvod.html }} />
+              </div>
+              <div>
+                <h2 className="sd-prica__h">{s.kako}</h2>
+                <CestaPitanja lista={prica.dijelovi} />
+              </div>
+            </div>
+            <div className="sd-prica__in">
+              <h2 className="st-h2">{prica.pitanja.naslov}</h2>
+              <CestaPitanja lista={prica.pitanja.lista} />
+            </div>
           </div>
         </section>
       )}

@@ -169,6 +169,7 @@ export const radovi = [
 
 // Natpisi na stranici studije.
 export const studija = {
+  kako: 'Kako smo to uradili',
   mrvice: { pocetna: 'Početna', radovi: 'Radovi' },
   napravili: 'Šta smo napravili',
   brojke: 'Brojke',
@@ -179,13 +180,23 @@ export const studija = {
   uvecaj: 'Uvećajte snimak',
   zatvori: 'Zatvori',
   probajte: 'Probajte sami',
-  citanje: 'još {n} min',
-  procitano: 'pročitano',
   svi: 'Svi radovi',
   otvori: 'Otvorite {ime}',
   dugme: 'Pišite nam na WhatsApp',
   ili: 'ili nazovite',
   nad: 'Vaš posao',
+}
+
+// Sistemi koje smo napravili kao probne: rade, a firma i podaci u njima su izmišljeni.
+// Snimke pravi scripts/snimci-djelatnosti.py.
+export const probe = {
+  naslov: 'Isprobajte i ove sisteme.',
+  uvod: 'Napravili smo ih da vidite kako rade prije nego što išta naručite. Firme, mušterije i red vožnje su izmišljeni, a sve možete kliknuti.',
+  lista: [
+    { slika: '/radovi/proba-raspored.webp', alt: 'Raspored berbera na telefonu: termini po satima, slobodna mjesta i promet dana, izmišljeni podaci', naslov: 'Raspored za salon', tekst: 'Mušterija zakaže sama, a berber na telefonu vidi dan, slobodne termine i promet.', link: { put: '/demo-termini.html#raspored', ime: 'Otvorite raspored' } },
+    { slika: '/radovi/proba-karte.webp', alt: 'Autobuske karte na telefonu: polasci iz Brčkog, izbor dana i cijena karte, izmišljen prevoznik', naslov: 'Karte za prevoznika', tekst: 'Putnik izabere polazak i sjedište, a prevoznik vidi spisak putnika.', link: { put: '/demo-prevoz.html', ime: 'Kupite probnu kartu' } },
+    { slika: '/radovi/proba-kalkulator.webp', alt: 'Kalkulator registracije vozila na telefonu: izbor entiteta, kantona i podataka o vozilu', naslov: 'Kalkulator registracije', tekst: 'Vozač upiše podatke iz potvrde i vidi šta plaća, stavku po stavku, za cijelu BiH.', link: { put: '/kalkulator-registracije.html', ime: 'Izračunajte' } },
+  ],
 }
 
 export const poziv = {

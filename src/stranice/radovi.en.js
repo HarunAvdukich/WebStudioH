@@ -167,6 +167,7 @@ export const radovi = [
 ]
 
 export const studija = {
+  kako: 'How we did it',
   mrvice: { pocetna: 'Home', radovi: 'Work' },
   napravili: 'What we built',
   brojke: 'Numbers',
@@ -177,13 +178,22 @@ export const studija = {
   uvecaj: 'Enlarge screenshot',
   zatvori: 'Close',
   probajte: 'Try it',
-  citanje: '{n} min left',
-  procitano: 'read',
   svi: 'All work',
   otvori: 'Open {ime}',
   dugme: 'Message us on WhatsApp',
   ili: 'or call',
   nad: 'Your business',
+}
+
+// Working trial systems with an invented company and data. Screens by scripts/snimci-djelatnosti.py.
+export const probe = {
+  naslov: 'Try these systems too.',
+  uvod: 'We built them so you can see how they work before you order anything. The companies, clients and timetable are invented, everything can be clicked, and the text is in Bosnian.',
+  lista: [
+    { slika: '/radovi/proba-raspored.webp', alt: 'Barber schedule on a phone: appointments by the hour, free slots and takings of the day, invented data', naslov: 'Schedule for a salon', tekst: 'Clients book on their own, and the barber sees the day, free slots and takings on a phone.', link: { put: '/demo-termini.html#raspored', ime: 'Open the schedule' } },
+    { slika: '/radovi/proba-karte.webp', alt: 'Bus tickets on a phone: departures, choice of day and ticket price, invented carrier', naslov: 'Tickets for a bus line', tekst: 'Passengers pick a departure and a seat, and the carrier sees the passenger list.', link: { put: '/demo-prevoz.html', ime: 'Buy a trial ticket' } },
+    { slika: '/radovi/proba-kalkulator.webp', alt: 'Vehicle registration calculator on a phone: choice of region and vehicle details', naslov: 'Registration calculator', tekst: 'Drivers enter the vehicle details and see every item they pay, for all of Bosnia and Herzegovina.', link: { put: '/kalkulator-registracije.html', ime: 'Calculate' } },
+  ],
 }
 
 export const poziv = {

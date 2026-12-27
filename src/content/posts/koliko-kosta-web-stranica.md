@@ -16,7 +16,7 @@ Ali to ne znači da cijena mora biti misterija. U nastavku je sve od čega cijen
 
 | Paket | Početna cijena | Šta ulazi |
 |---|---|---|
-| Web stranica (osnovno) | od 399 KM | Dizajn po mjeri, za telefon i računar, kontakt, mapa i poruke na WhatsApp, osnovni SEO |
+| Web stranica (osnovno) | od 399 KM | Jedna stranica (one page) sa uslugama, slikama i kontaktom, dizajn po mjeri, za telefon i računar, kontakt, mapa i poruke na WhatsApp, osnovni SEO |
 | Web stranica Plus | od 799 KM | Sve iz osnovnog, plus više stranica, galerija i novosti, prevod na engleski ili njemački, podešen Google profil i jači SEO, domena i hosting za prvu godinu, 3 mjeseca održavanja |
 
 Stanje 27. 12. 2026, izvor: [Cijene](/cijene). Osnovna cijena je trenutno snižena (redovna je 669 KM). Web shop počinje od 899 KM, a detalji su u članku [koliko košta web shop](/savjeti/koliko-kosta-web-shop). Stranicu dobijete gotovu za 2 dana od kad pošaljete tekst i slike.
@@ -26,9 +26,9 @@ Stanje 27. 12. 2026, izvor: [Cijene](/cijene). Osnovna cijena je trenutno sniže
 | Stavka | Web stranica | Web stranica Plus |
 |---|---|---|
 | Izrada, jednom | od 399 KM | od 799 KM |
-| Održavanje sa hostingom i domenom, 99 KM mjesečno, po želji | 1.188 KM godišnje | 891 KM (prva 3 mjeseca su uključena) |
+| Održavanje sa hostingom i domenom, 50 KM mjesečno, po želji | 600 KM godišnje | 450 KM (prva 3 mjeseca su uključena) |
 | Prva godina bez održavanja | od 399 KM, plus domena i hosting | od 799 KM, domena i hosting su uključeni |
-| Prva godina sa održavanjem | od 1.587 KM | od 1.690 KM |
+| Prva godina sa održavanjem | od 999 KM | od 1.249 KM |
 
 Računica je po našim cijenama, stanje 27. 12. 2026. Ako stranicu rijetko mijenjate, održavanje Vam možda i ne treba. Šta tačno pokriva piše u vodiču [održavanje web stranice](/savjeti/odrzavanje-web-stranice).
 
@@ -122,7 +122,7 @@ Može, i često je to pametno. Stranica se može praviti tako da se trgovina ili
 
 ### Koliko košta web stranica za malu firmu?
 
-Za malu firmu je obično dovoljna osnovna stranica od 399 KM: usluge, kontakt, mapa i poruke na WhatsApp. Ako trebaju više stranica, prevod ili uređen Google profil, paket Plus je od 799 KM.
+Za malu firmu je obično dovoljna osnovna one page stranica od 399 KM: usluge, slike, kontakt, mapa i poruke na WhatsApp, sve u jednom nizu. Ako trebaju više stranica, prevod ili uređen Google profil, paket Plus je od 799 KM.
 
 ### Koliko traje izrada?
 

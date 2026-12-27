@@ -19,7 +19,7 @@ export default function Savjeti() {
     <div className="st st-savjeti">
       <Seo punNaslov={seo.naslov} description={seo.opis} path="/savjeti" />
       <Vrh nad={vrh.nad} naslov={vrh.naslov} uvod={vrh.uvod}>
-        <nav className="sv-teme" aria-label="Teme">
+        <nav className="st-skok" aria-label="Teme">
           {teme.map((t) => (
             <a key={t.id} href={`#${t.id}`}>{t.naslov}</a>
           ))}
@@ -43,8 +43,11 @@ export default function Savjeti() {
           {teme.map((t) => (
             <section key={t.id} id={t.id} className="sv-tema" aria-labelledby={`${t.id}-n`}>
               <div className="sv-tema__n">
-                <h2 id={`${t.id}-n`}>{t.naslov}</h2>
-                <p>{t.opis}</p>
+                <div>
+                  <h2 id={`${t.id}-n`}>{t.naslov}</h2>
+                  <p>{t.opis}</p>
+                </div>
+                <img src={t.slika.src} width={t.slika.w} height={t.slika.h} alt="" loading="lazy" decoding="async" />
               </div>
               <ul className="sv-lista">
                 {t.clanci.map(clanak).map((p) => (

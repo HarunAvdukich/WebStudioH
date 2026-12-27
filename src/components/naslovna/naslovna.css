@@ -61,6 +61,7 @@ body:has(.h){background:#131312}
 .h .uvod{font-size:19px;line-height:1.6;color:var(--tiho);max-width:600px}
 .h .uvod b{color:var(--tekst);font-weight:600}
 .h .hero .akcije{margin-top:30px}
+.h .rade{display:none}
 .h .kuke{display:flex;flex-wrap:wrap;gap:18px 40px;margin-top:34px;padding-top:26px;border-top:1px solid var(--linija);font-size:15.5px;line-height:1.45;color:var(--tiho)}
 .h .kuke b{display:block;color:var(--tekst);font-size:19px;font-weight:600;letter-spacing:-.01em;line-height:1.3}
 .h .kuke .gr-oznaka{gap:4px}
@@ -240,26 +241,42 @@ body:has(.h){background:#131312}
   .h .zag .okvir{height:66px;gap:12px}
   .h .zag .logo svg{height:24px}
   .h .tel{display:none}
-  .h .hero{padding:36px 0 64px}
+  .h .hero{padding:30px 0 52px}
   .h .hero-mreza{gap:44px}
   .h h1.naslov{font-size:42px;margin:14px 0 18px}
   .h .uvod{font-size:17.5px}
   .h .akcije .dugme{width:100%;justify-content:center}
+  /* WhatsApp je ovdje samo znak: traka "Pišite nam" se pojavi tek poslije skrolanja */
+  .h .hero .akcije{display:grid;grid-template-columns:minmax(0,1fr) 54px;gap:10px;margin-top:24px}
+  .h .hero .akcije .zlatno{padding:0 14px}
+  .h .hero .akcije .drugo{padding:0}
+  .h .hero .akcije .drugo svg{width:23px;height:23px}
+  .h .hero .akcije .drugo span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .h .rade{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 10px;margin-top:26px;font-size:14px;line-height:1.3;color:var(--tiho)}
+  .h .rade span{grid-column:1/-1;font-size:15px}
+  .h .rade a{font-weight:600;color:var(--tekst)}
+  .h .rade img{display:block;width:100%;height:auto;margin-bottom:7px;border-radius:8px}
   .h .kuke{gap:16px 28px;margin-top:26px;padding-top:22px}
-  .h .sek{padding:72px 0}
+  .h .sek{padding:60px 0}
   .h .sek-zag{grid-template-columns:minmax(0,1fr);gap:14px;margin-bottom:32px}
   .h h2.n2{font-size:35px}
-  .h .rad,.h .rad.siroki{grid-template-columns:minmax(0,1fr)}
+  /* radovi se listaju prstom, da tri rada ne zauzmu tri ekrana */
+  .h .radovi{display:flex;gap:14px;margin:0 -16px;padding:0 16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:16px;scrollbar-width:none}
+  .h .radovi::-webkit-scrollbar{display:none}
+  .h .radovi:focus-visible{outline:2px solid var(--svijetli);outline-offset:-2px}
+  .h .radovi .rad{flex:none;width:85%;scroll-snap-align:start}
+  .h .rad,.h .rad.siroki{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr}
   .h .rad .tekst{padding:24px 20px 20px}
   .h .rad .slika{min-height:0;height:270px;order:-1}
   .h .rad .slika img{left:50%;top:26px;width:210px;transform:translateX(-50%)}
-  .h .rad.siroki .slika{min-height:0;height:220px}
-  .h .rad.siroki .slika img{left:20px;top:22px;width:calc(100% + 30px);transform:none}
+  .h .rad.siroki .slika{min-height:0;height:270px}
+  .h .rad.siroki .slika img{left:20px;top:40px;width:calc(100% + 60px);transform:none}
   .h .jos{flex-direction:column;align-items:flex-start}
-  .h .cj-lista a{padding:16px 0;grid-template-columns:minmax(0,1fr) 20px}
-  .h .cj-opis{grid-row:2}
-  .h .cj-cijena{grid-column:1;grid-row:3;text-align:left;font-size:18px;margin-top:4px;white-space:normal}
-  .h .cj-lista svg{grid-column:2;grid-row:1/4}
+  .h .cj-lista a{padding:15px 0;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;align-items:baseline}
+  .h .cj-lista b{font-size:18.5px}
+  .h .cj-opis{grid-column:1/-1;grid-row:2}
+  .h .cj-cijena{grid-row:1;font-size:17px}
+  .h .cj-lista svg{display:none}
   .h .koraci{grid-template-columns:minmax(0,1fr);row-gap:0}
   .h .koraci li{display:grid;grid-template-columns:92px minmax(0,1fr);gap:0 16px;border-top-width:2px;padding:16px 0 20px}
   .h .koraci .iznos{grid-row:1/3}

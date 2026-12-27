@@ -15,9 +15,10 @@
 .ig-olx__puls { position: absolute; left: 0; top: -5px; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; background: var(--svijetli); box-shadow: 0 0 14px var(--svijetli); opacity: 0; }
 .ig-olx__oglas { background: var(--krec); color: var(--zelena); border-color: transparent; transition: opacity 0.4s, filter 0.4s, transform 0.4s cubic-bezier(0.22, 1, 0.36, 1); }
 .ig-olx__oglas .ig-lbl { color: #6b665c; }
-.ig-olx__slika { height: 64px; border-radius: 10px; background: linear-gradient(135deg, #e6e1d6, #d8d3c7); }
+.ig-olx__slika { height: 104px; border-radius: 10px; background: #fff; }
+.ig-olx__slika img { display: block; width: 100%; height: 100%; padding: 6px; object-fit: contain; }
 .ig-olx__oglas b { margin-top: 10px; }
-.ig-olx__cijena { display: inline-block; margin-top: 4px; padding: 1px 6px; border-radius: 6px; font-size: 20px; font-weight: 800; font-variant-numeric: tabular-nums; transition: background-color 1.2s, color 1.2s; }
+.ig-olx__cijena { display: inline-block; margin: 4px 0 0 -6px; padding: 1px 6px; border-radius: 6px; font-size: 20px; font-weight: 800; font-variant-numeric: tabular-nums; transition: background-color 1.2s, color 1.2s; }
 .ig-olx__oglas small { display: block; margin-top: 4px; font-size: 12px; color: #6b665c; }
 .ig-olx__oglas.je-svjeze { transform: scale(1.03); }
 .ig-olx__oglas.je-svjeze .ig-olx__cijena { background: var(--svijetli); color: #fff; transition: none; }

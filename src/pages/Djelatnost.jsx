@@ -1,19 +1,20 @@
 import { Link } from 'react-router-dom'
 import Seo from '../components/Seo.jsx'
 import { mrvice, usluga } from '../components/JsonLd.jsx'
-import { VrhDvoje } from '../components/stranica/dijelovi.jsx'
+import { CestaPitanja, Kvacice, VrhDvoje } from '../components/stranica/dijelovi.jsx'
 import ZavrsniPoziv from '../components/stranica/ZavrsniPoziv.jsx'
 import Dokaz from '../components/stranica/Dokaz.jsx'
+import PutKupca from '../components/stranica/PutKupca.jsx'
 import Povezano from '../components/stranica/Povezano.jsx'
 import SkicaUzivo from '../components/naslovna/SkicaUzivo.jsx'
 import { placanje } from '../placanje.js'
 import { waLink } from '../lib/whatsapp.js'
 import { cijeneOd } from '../stranice/gradovi.js'
-import { djelatnosti, putDjelatnosti, opisDjelatnosti, naslovDjelatnosti } from '../stranice/djelatnosti.js'
+import { putDjelatnosti, opisDjelatnosti, naslovDjelatnosti } from '../stranice/djelatnosti.js'
 import '../components/stranica/stranica.css'
 
 // Web stranica za jednu djelatnost (/web-stranice-za/<slug>): skica u bojama te djelatnosti,
-// šta stranica ima, jedan stvaran rad i pitanja. Tekst je različit za svaku djelatnost.
+// put kupca kroz nju, šta stranica ima, stvarni radovi i pitanja. Tekst je različit za svaku djelatnost.
 export default function Djelatnost({ d }) {
   const put = putDjelatnosti(d)
   const poruka = `Dobar dan, zanima me besplatna skica web stranice za ${d.ime}.`
@@ -27,7 +28,6 @@ export default function Djelatnost({ d }) {
       ...d.pitanja,
     ].map((x) => ({ '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: x.a } })),
   }
-  const druge = djelatnosti.filter((x) => x.slug !== d.slug)
   return (
     <div className="st st-izrada">
       <Seo
@@ -56,25 +56,30 @@ export default function Djelatnost({ d }) {
           <Link className="st-veza" to="/cijene">Web stranica {cijeneOd.stranica}</Link>
         </div>
       </VrhDvoje>
-      <section className="st-tekst-dio">
-        <div className="st-sirina">
-          <article className="st-tekst">
-            <h2>Šta traže Vaši kupci</h2>
-            <p>{d.kupci}</p>
-            <h2>Šta stranica ima</h2>
-            <ul>{d.ima.map((x) => <li key={x}>{x}</li>)}</ul>
-            <h2>{d.rad.naslov}</h2>
-            <p>{d.rad.tekst} <a href={d.rad.put}>{d.rad.ime}</a>.</p>
-            <h2>Cijena i skica</h2>
-            <p>Prije svega dobijete besplatnu skicu, pa tek onda razgovaramo o cijeni. Web stranica je {cijeneOd.stranica}, a web shop {cijeneOd.shop}. Cijena zavisi od broja stranica i funkcija. {placanje.bs.kratko} Sve brojke i pakete vidite na stranici <a href="/cijene">Cijene</a>, a za pitanja pišite na <a href="/kontakt">kontakt</a>.</p>
-            <h2>Pitanja</h2>
-            {d.pitanja.map((x) => (<div key={x.q}><h3>{x.q}</h3><p>{x.a}</p></div>))}
-            <h2>Druge djelatnosti</h2>
-            <p>{druge.map((x, i) => (<span key={x.slug}>{i > 0 ? ', ' : ''}<a href={putDjelatnosti(x)}>{x.nominativ.toLowerCase()}</a></span>))}.</p>
-          </article>
+      <PutKupca d={d} />
+      <section className="st-dio dj-tekst">
+        <div className="st-sirina dj-tekst__in">
+          <div>
+            <h2 className="st-h2">Šta traže Vaši kupci</h2>
+            <p className="dj-tekst__p">{d.kupci}</p>
+          </div>
+          <div>
+            <h2 className="dj-tekst__h">Šta stranica ima</h2>
+            <Kvacice stavke={d.ima} />
+          </div>
         </div>
       </section>
-      <Dokaz redoslijed={d.rad.put === '/radovi/mrt' ? undefined : ['smarttime', 'mrt', 'caneras']} />
+      <Dokaz redoslijed={d.rad?.put === '/radovi/mrt' || d.rad?.put === '/olx' ? undefined : ['smarttime', 'mrt', 'caneras']} uvod={d.rad && <>{d.rad.tekst} <Link to={d.rad.put}>{d.rad.ime}</Link>.</>} />
+      <section className="st-dio dj-pitanja">
+        <div className="st-sirina dj-pitanja__in">
+          <div>
+            <h2 className="st-h2">Cijena i pitanja</h2>
+            <p className="dj-tekst__p">Web stranica je {cijeneOd.stranica}, a web shop {cijeneOd.shop}. Prvo dobijete besplatnu skicu, pa tek onda razgovaramo o cijeni. {placanje.bs.kratko}</p>
+            <p className="dj-tekst__p"><Link to="/cijene">Šta ulazi u cijenu</Link></p>
+          </div>
+          <CestaPitanja lista={d.pitanja.map((x) => ({ p: x.q, o: x.a }))} />
+        </div>
+      </section>
       <Povezano kontekst={{ tip: 'djelatnost', d }} />
       <ZavrsniPoziv nad={d.nominativ} naslov="Pošaljite naziv firme." opis="Napišite čime se bavite, a mi pripremimo skicu sa Vašim imenom i uslugama. Odgovaramo lično." dugme="Pišite nam na WhatsApp" ili="ili nazovite" poruka={poruka} />
     </div>

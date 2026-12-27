@@ -1,0 +1,17 @@
+/* Red telefona (TrakaTelefona.jsx) */
+.tt { width: min(1200px, 100% - 2 * var(--rub)); margin: 44px auto 0; }
+.tt > * { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px clamp(28px, 4vw, 56px); margin: 0; padding: 0; list-style: none; }
+.tt img { display: block; width: 100%; max-width: 300px; height: auto; border: 7px solid #2a2926; border-radius: 34px; background: #2a2926; }
+.tt h3 { display: flex; align-items: baseline; gap: 12px; margin: 24px 0 0; font-size: 22px; font-weight: 600; line-height: 1.25; }
+.tt h3 span { color: var(--svijetli); font-variant-numeric: tabular-nums; }
+.tt p { margin: 8px 0 0; max-width: 36ch; font-size: 17px; line-height: 1.6; color: var(--tekst2); }
+.tt a { display: inline-block; margin-top: 10px; padding: 6px 0; font-size: 17px; font-weight: 600; text-underline-offset: 4px; text-decoration-color: var(--svijetli); }
+
+/* Na telefonu se lista prstom; sljedeća kartica viri, pa se vidi da ima još. */
+@media (max-width: 760px) {
+  .tt { width: 100%; margin-top: 32px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-left: var(--rub); scrollbar-width: none; }
+  .tt::-webkit-scrollbar { display: none; }
+  .tt:focus-visible { outline: 2px solid var(--mint); outline-offset: -2px; }
+  .tt > * { display: flex; gap: 20px; width: max-content; padding: 0 var(--rub); }
+  .tt li { flex: none; width: 66vw; max-width: 280px; scroll-snap-align: start; }
+}

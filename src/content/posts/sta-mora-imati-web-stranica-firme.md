@@ -19,6 +19,12 @@ Broj telefona koji se zove dodirom, WhatsApp ili Viber poruka i adresa na mapi. 
 
 Spisak usluga sa kratkim opisom i, gdje je moguće, okvir cijene. Cijene smanjuju broj pozivâ koji završe pitanjem „koliko košta“ i privuku one koji zaista kupuju.
 
+<figure class="tel-par">
+<img src="/djelatnosti/klima-servise-1.webp" width="480" height="960" alt="Prvi ekran skice za klima servis: čime se firma bavi, grad i dugme za poziv" loading="lazy" decoding="async">
+<img src="/djelatnosti/klima-servise-2.webp" width="480" height="960" alt="Usluge na istoj skici" loading="lazy" decoding="async">
+<figcaption>Skica za klima servis: na prvom ekranu piše šta firma radi i kako da je pozovete, a usluge su odmah ispod. Firma je izmišljena.</figcaption>
+</figure>
+
 ## 4. Dokaz da ste pouzdani
 
 Slike urađenih poslova, recenzije kupaca, imena firmi sa kojima radite. Brojke koje se mogu provjeriti vrijede više od općih riječi. Na našim stranicama [radovi](/radovi) svaka brojka ima datum i izvor.

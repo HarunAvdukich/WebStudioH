@@ -119,7 +119,8 @@ test('stranice gradova imaju svoj tekst, stvaran rad, grad u JSON-LD i link sa h
     assert.ok(p, `${path} nije izgrađena`)
     const article = p.html.match(/<article\b[^>]*>([\s\S]*?)<\/article>/)?.[1] || ''
     const rijeci = article.replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length
-    assert.ok(rijeci >= 400, `${path}: ${rijeci} riječi`)
+    // Tekst koji je bio isti na svim gradovima izbačen je 27. 12. 2026, ostaje samo ono što je za grad svoje.
+    assert.ok(rijeci >= 380, `${path}: ${rijeci} riječi`)
     assert.match(p.html, /href="\/radovi\/(mrt|smarttime)"/, path)
     assert.match(article, /href="\/cijene"/, path)
     assert.match(article, /href="\/kontakt"/, path)

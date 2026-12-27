@@ -1,105 +1,84 @@
-/* Cijene: usluge sa cijenom, od prve poruke do objave (koraci i razgovor), Plus, kalkulator,
-   troškovi, održavanje i česta pitanja. */
+/* manji vrh nego na drugim stranicama: cijene se vide odmah */
+.st-cijene .st-vrh { padding: clamp(44px, 5vw, 76px) 0 clamp(32px, 3.4vw, 52px); }
+.st-cijene .st-vrh .st-h1 { font-size: clamp(36px, 4.6vw, 64px); }
+/* Cijene: paketi po usluzi, tok posla i šta se još plaća, česta pitanja. */
 
-/* ---------- razgovor: poruke ---------- */
-.rz__m { max-width: 82%; padding: 10px 14px; font-size: 15px; line-height: 1.45; }
-.rz__m--vi { align-self: flex-end; border-radius: 18px 18px 4px 18px; background: var(--smaragd); color: #fff; }
-.rz__m--mi { align-self: flex-start; border-radius: 18px 18px 18px 4px; background: #2e2d29; color: var(--krec); }
-.rz__m--dok { display: flex; align-items: center; gap: 12px; }
-.rz__m--dok i { position: relative; flex: none; width: 34px; height: 42px; border-radius: 6px; background: var(--krec); }
-.rz__m--dok i::after { content: ''; position: absolute; left: 7px; right: 7px; top: 10px; height: 3px; border-radius: 2px; background: #b5b0a4; box-shadow: 0 8px 0 #b5b0a4, 0 16px 0 #b5b0a4; }
-.rz__m--dok span { font-weight: 700; }
-.rz__m--dok small { display: block; font-weight: 500; font-size: 12px; color: var(--siva); }
-.rz__oznaka { margin-top: 16px !important; max-width: 340px; text-align: center; font-size: 14px; line-height: 1.5; color: var(--siva); }
+/* ---------- vrh dijela: sniženje i prekidač za održavanje ---------- */
+.ci-narudzba { padding-top: clamp(40px, 5vw, 72px); }
+.ci-vrh { display: grid; gap: 18px; margin-top: 24px; }
+.ci-akcija { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; font-size: 17px; line-height: 1.5; color: var(--tekst2); }
+.ci-akcija b { padding: 2px 12px; border-radius: 999px; background: var(--mint); color: var(--zelena); font-size: 15px; font-weight: 700; }
+.ci-odr { display: inline-flex; align-items: center; gap: 12px; justify-self: start; min-height: 44px; font-size: 17px; font-weight: 600; line-height: 1.4; cursor: pointer; }
+.ci-odr input { flex: none; width: 24px; height: 24px; margin: 0; accent-color: var(--svijetli); cursor: pointer; }
+.ci-odr:focus-within { outline: 2px solid var(--mint); outline-offset: 4px; border-radius: 8px; }
+.st .ci-odr input:focus-visible { outline: none; }
 
-.rz { background: var(--zelena-dublja); }
-.rz__in { display: grid; gap: 48px; align-items: center; }
-.rz__in .st-dn { margin-bottom: 0; }
-.rz__koraci { margin: 32px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--linija); }
-.rz__koraci li { display: grid; gap: 6px; padding: 20px 0; border-bottom: 1px solid var(--linija); font-size: 17px; line-height: 1.55; color: var(--tekst2); }
-.rz__koraci strong { font-size: 20px; line-height: 1.35; font-weight: 600; color: var(--krec); }
-.rz__desno { display: flex; flex-direction: column; align-items: center; margin: 0; }
-.rz__tel { width: 340px; max-width: 100%; border-radius: 42px; border: 10px solid #2a2926; background: #101010; overflow: hidden; }
-.rz__zag { display: flex; align-items: center; gap: 10px; padding: 18px 16px 12px; background: #1f1e1b; border-bottom: 1px solid var(--linija); }
-.rz__zag svg { width: 36px; height: auto; }
-.rz__zag b { display: block; font-size: 16px; }
-.rz__zag small { display: block; font-size: 13px; color: var(--svijetli); }
-.rz__poruke { display: flex; flex-direction: column; gap: 8px; padding: 16px 14px 22px; }
-@media (min-width: 960px) { .rz__in { grid-template-columns: minmax(0, 1.2fr) auto; gap: clamp(56px, 8vw, 120px); } }
-
-/* ---------- usluge sa cijenom ---------- */
-.ci-kartice { display: grid; gap: 16px; }
-.pk { display: flex; flex-direction: column; padding: 28px 28px 30px; border-radius: 18px; border: 1px solid var(--linija); background: var(--zelena-svjetlija); }
-.pk h3 { margin: 0; font-size: 24px; line-height: 1.15; font-weight: 600; letter-spacing: -0.02em; }
-.pk__cijena { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; margin-top: 18px; font-size: 18px; color: var(--siva); }
-.pk__cijena strong { font-size: 38px; line-height: 1; font-weight: 600; letter-spacing: -0.03em; color: var(--svijetli); font-variant-numeric: tabular-nums; }
-.pk__cijena--dogovor strong { font-size: 24px; }
-.pk__rok { margin-top: 10px; font-size: 16px; font-weight: 600; color: var(--krec); }
-.pk__opis { margin-top: 16px; font-size: 17px; line-height: 1.55; color: var(--tekst2); }
-.pk .ci-kv { margin-top: 18px; padding-top: 20px; border-top: 1px solid var(--linija); }
-.pk__dugme { display: inline-flex; align-items: center; justify-content: center; height: 50px; margin-top: auto; border-radius: 10px; border: 1px solid rgba(244, 241, 234, 0.3); font-size: 17px; font-weight: 700; text-decoration: none; transition: background-color 0.2s, color 0.2s; }
-.pk .ci-kv + .pk__dugme { margin-top: auto; }
-.pk .ci-kv { margin-bottom: 26px; }
-.pk__dugme:hover { background: var(--mint); color: var(--zelena); }
-.ci-kv { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; font-size: 17px; line-height: 1.45; }
+/* ---------- usluga: opis, pa Osnovno i Plus ---------- */
+.pk { display: grid; gap: 24px; margin-top: 40px; padding-top: 32px; border-top: 1px solid var(--linija); }
+.pk h3 { margin: 0; font-size: 30px; line-height: 1.15; font-weight: 600; }
+.pk__usluga p { margin-top: 12px; max-width: 44ch; font-size: 17px; line-height: 1.6; color: var(--tekst2); }
+.pk__paket { display: flex; flex-direction: column; padding: 26px; border-radius: 16px; background: var(--zelena-svjetlija); }
+.pk__paket--plus { background: var(--mint); color: var(--zelena); }
+.pk__ime { font-size: 17px; font-weight: 600; }
+.pk__cijena { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; margin-top: 8px; font-size: 18px; color: var(--siva); }
+.pk__cijena strong { font-size: 34px; line-height: 1.05; font-weight: 600; letter-spacing: -0.03em; color: var(--krec); font-variant-numeric: tabular-nums; }
+.pk__paket--plus .pk__cijena strong { color: var(--zelena); }
+.pk__rok { margin-top: 10px; font-size: 16px; font-weight: 600; }
+.ci-kv { margin: 18px 0 26px; padding: 0; list-style: none; display: grid; gap: 10px; font-size: 17px; line-height: 1.45; }
 .ci-kv li { position: relative; padding-left: 28px; }
 .ci-kv li::before { content: ''; position: absolute; left: 2px; top: 6px; width: 12px; height: 7px; border-left: 2px solid var(--svijetli); border-bottom: 2px solid var(--svijetli); transform: rotate(-45deg); }
+.pk__paket--plus .ci-kv li::before { border-color: var(--smaragd); }
+.pk__dugme { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; margin-top: auto; padding: 0 24px; border-radius: 10px; border: 1px solid rgba(244, 241, 234, 0.3); font-size: 17px; font-weight: 700; text-decoration: none; transition: background-color 0.2s, color 0.2s; }
+.pk__dugme:hover { background: var(--mint); color: var(--zelena); }
+.pk__paket--plus .pk__dugme { border-color: var(--zelena); background: var(--zelena); color: var(--krec); }
+.pk__paket--plus .pk__dugme:hover { background: #33322e; color: var(--krec); }
+.pk__paket--plus .pk__dugme:focus-visible { outline-color: var(--smaragd); }
+.pk__izbor { display: none; }
 @media (min-width: 900px) {
-  .ci-kartice { grid-template-columns: repeat(6, 1fr); }
-  .pk { grid-column: span 2; }
-  .pk--red { grid-column: span 3; }
+  .ci-vrh { grid-template-columns: 1fr auto; align-items: center; gap: 24px 40px; }
+  .pk { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr) minmax(0, 1fr); gap: 24px; }
+  .pk__usluga { padding-right: 24px; }
 }
-.ci-akcija { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; margin: -8px 0 24px; font-size: 17px; line-height: 1.5; color: var(--siva); }
-.ci-akcija b { padding: 3px 12px; border-radius: 999px; background: var(--mint); color: var(--zelena); font-size: 14px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; }
 
+/* Telefon i uski ekran: jedan paket na ekranu, a drugi iza prekidača na kojem piše cijena. */
+@media (max-width: 899px) {
+  .pk { gap: 18px; }
+  .pk__izbor { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; border-radius: 14px; background: var(--zelena-svjetlija); }
+  .pk__izbor label { position: relative; display: grid; place-items: center; min-height: 52px; padding: 6px 8px; border-radius: 11px; text-align: center; font-size: 16px; line-height: 1.25; cursor: pointer; }
+  .pk__izbor input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+  .pk__izbor b { display: block; font-weight: 700; }
+  .pk__izbor label:has(:checked) { background: var(--mint); color: var(--zelena); }
+  .pk__izbor label:focus-within { outline: 2px solid var(--mint); outline-offset: 2px; }
+  .pk:has([value='osnovno']:checked) .pk__paket--plus,
+  .pk:has([value='plus']:checked) .pk__paket--osnovno { display: none; }
+}
 
-/* ---------- paket Plus ---------- */
-.ci-plus__lista { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
-@media (min-width: 900px) { .ci-plus__lista { grid-template-columns: repeat(3, 1fr); } }
-.ci-plus__kartica { display: flex; flex-direction: column; padding: 28px 26px; border-radius: 26px; background: var(--mint); color: var(--zelena); }
-.ci-plus__oznaka { align-self: flex-start; padding: 3px 12px; border-radius: 999px; background: var(--zelena); color: var(--mint); font-size: 13px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; }
-.ci-plus__kartica h3 { margin: 16px 0 0; font-size: 24px; line-height: 1.1; letter-spacing: -0.02em; }
-.ci-plus__cijena { margin-top: 10px; font-size: 30px; line-height: 1; font-weight: 800; letter-spacing: -0.02em; }
-.ci-plus__sve { margin: 18px 0 8px; font-size: 15px; font-weight: 700; }
-.ci-plus__kartica .ci-kv li::before { border-color: currentColor; }
+.ci-dokaz { margin-top: 36px; font-size: 17px; line-height: 1.5; color: var(--siva); }
+.ci-dokaz a { color: var(--krec); font-weight: 600; text-underline-offset: 4px; text-decoration-color: var(--svijetli); }
+.ci-vece { display: grid; gap: 22px; margin-top: 36px; padding-top: 32px; border-top: 1px solid var(--linija); }
+.ci-vece h3 { margin: 0; font-size: 24px; font-weight: 600; line-height: 1.2; }
+.ci-vece p { margin-top: 10px; max-width: 62ch; font-size: 17px; line-height: 1.6; color: var(--tekst2); }
+@media (min-width: 900px) { .ci-vece { grid-template-columns: 1fr auto; align-items: center; } }
 
-/* ---------- održavanje i pitanja ---------- */
+/* ---------- koraci i šta se još plaća ---------- */
+.ci-tok { background: var(--zelena-dublja); }
+.ci-tok__in { display: grid; gap: 56px; }
+.ci-tok .st-h2 { font-size: clamp(30px, 3.4vw, 48px); }
+.ci-koraci { margin: 28px 0 0; padding: 0; list-style: none; }
+.ci-koraci li { display: grid; grid-template-columns: 32px 1fr; gap: 14px; padding: 18px 0; }
+.ci-koraci li + li { border-top: 1px solid var(--linija); }
+.ci-koraci i { font-style: normal; font-size: 24px; line-height: 1.2; font-weight: 600; color: var(--svijetli); font-variant-numeric: tabular-nums; }
+.ci-koraci strong { font-size: 20px; line-height: 1.35; font-weight: 600; }
+.ci-koraci p { margin-top: 6px; font-size: 17px; line-height: 1.55; color: var(--tekst2); }
+.ci-jos h2 { margin: 0; font-size: 24px; line-height: 1.2; font-weight: 600; }
+.ci-jos dl { margin: 12px 0 0; }
+.ci-jos dl > div { padding: 18px 0; }
+.ci-jos dl > div + div { border-top: 1px solid var(--linija); }
+.ci-jos dt { font-size: 18px; font-weight: 600; }
+.ci-jos dd { margin: 6px 0 0; font-size: 17px; line-height: 1.6; color: var(--tekst2); }
+@media (min-width: 960px) { .ci-tok__in { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(56px, 8vw, 120px); } .ci-jos { padding-top: 14px; } }
+
+/* ---------- pitanja ---------- */
 .ci-pitanja__in { display: grid; gap: 24px; }
-@media (min-width: 900px) {
-  .ci-pitanja__in { grid-template-columns: 1fr 1.5fr; gap: 64px; align-items: start; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .pk__dugme { transition: none; }
-}
-
-/* Šta plaćate i kada (11. 12. 2026) */
-.ci-tr { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; margin: 28px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--linija); }
-.ci-tr li { display: grid; gap: 8px; align-content: start; padding: 22px 24px 8px 0; }
-.ci-tr li + li { padding-left: 24px; border-left: 1px solid var(--linija); }
-.ci-tr b { font-size: 19px; font-weight: 600; color: var(--krec); }
-.ci-tr span { font-size: 17px; line-height: 1.6; color: var(--tekst2); }
-@media (max-width: 900px) { .ci-tr { grid-template-columns: 1fr; } .ci-tr li, .ci-tr li + li { padding: 20px 0; border-left: 0; border-bottom: 1px solid var(--linija); } }
-
-/* ---------- kalkulator ---------- */
-.kal { display: grid; gap: 24px; margin-top: 8px; }
-@media (min-width: 900px) { .kal { grid-template-columns: 1.2fr 1fr; align-items: stretch; } }
-.kal__lijevo, .kal__desno { padding: 28px 26px; border-radius: 26px; border: 1px solid var(--linija); background: linear-gradient(160deg, #2e2d29, #1b1b19); }
-.kal__lijevo { display: grid; gap: 22px; align-content: start; }
-.kal__grupa { margin: 0; padding: 0; border: 0; }
-.kal__grupa legend { margin-bottom: 10px; padding: 0; font-size: 14px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--siva); }
-.kal__izbor { display: flex; flex-wrap: wrap; gap: 10px; }
-.kal__opcija, .kal__odr { position: relative; display: inline-flex; align-items: center; padding: 11px 18px; border-radius: 999px; border: 1px solid var(--linija); font-size: 17px; font-weight: 600; cursor: pointer; transition: background-color 0.2s, color 0.2s, border-color 0.2s; }
-.kal__opcija input, .kal__odr input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
-.kal__opcija.je-izabrano, .kal__odr.je-izabrano { background: var(--mint); border-color: var(--mint); color: var(--zelena); }
-.kal__opcija:focus-within, .kal__odr:focus-within { outline: 2px solid var(--mint); outline-offset: 3px; }
-.kal__odr { align-self: start; justify-self: start; }
-.kal__desno { display: flex; flex-direction: column; gap: 14px; }
-.kal__red { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 4px 12px; margin: 0; padding-bottom: 14px; border-bottom: 1px solid var(--linija); font-size: 17px; color: var(--siva); }
-.kal__red strong { font-size: 30px; line-height: 1; font-weight: 800; letter-spacing: -0.02em; color: var(--svijetli); }
-.kal__napomena { margin: 0; font-size: 15px; line-height: 1.5; color: var(--siva); }
-.kal__dugme { align-self: flex-start; margin-top: auto; }
-
-/* ---------- održavanje: stavke ---------- */
-
-.ci-dokaz { margin: 28px 0 0; font-size: 17px; line-height: 1.5; color: var(--siva); }
-.ci-dokaz a { color: var(--svijetli); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+@media (min-width: 900px) { .ci-pitanja__in { grid-template-columns: 1fr 1.5fr; gap: 64px; align-items: start; } }
+@media (prefers-reduced-motion: reduce) { .pk__dugme { transition: none; } }

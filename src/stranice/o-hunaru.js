@@ -2,7 +2,7 @@
 // Od 27. 12. 2026 stoji ko vodi Hunar i Google recenzije (odluka vlasnika). Broj ljudi se i dalje
 // ne navodi (PRODUCT.md).
 
-import { contact, vlasnik, radnoVrijeme } from '../data.js'
+import { contact, vlasnik, dostupnost } from '../data.js'
 
 export const jezik = 'bs'
 export const put = '/o-nama'
@@ -25,7 +25,7 @@ export const ko = {
   naslov: `Hunar vodi ${vlasnik}.`,
   opis: [
     'Na poruke odgovara lično, a isto ime stoji iza skice, ponude, izrade i održavanja. Zato ništa ne objašnjavate dvaput.',
-    `Radimo ${radnoVrijeme.bs}. Na poruku odgovaramo najkasnije za 24 sata.`,
+    `Dostupni smo ${dostupnost.bs}, i vikendom i praznikom. Pišite ili zovite kad Vama odgovara.`,
   ],
   whatsapp: 'Pišite na WhatsApp',
 }
@@ -90,7 +90,7 @@ export const ukratko = {
         { tekst: contact.phoneDisplay, href: contact.phoneHref },
         ', mail ',
         { tekst: contact.email, href: `mailto:${contact.email}` },
-        `. Radimo ${radnoVrijeme.bs}.`,
+        `. Dostupni smo ${dostupnost.bs}.`,
       ],
     },
     { pojam: 'Znak', opis: ['Dva ista slova iz imena, u i n, spojena u petlju: Vaša firma i Vaši kupci.'] },

@@ -1,46 +1,14 @@
-import { Link } from 'react-router-dom'
 import Seo from '../components/Seo.jsx'
 import { Vrh, DioNaslov, CestaPitanja } from '../components/stranica/dijelovi.jsx'
 import ZavrsniPoziv from '../components/stranica/ZavrsniPoziv.jsx'
 import Povezano from '../components/stranica/Povezano.jsx'
-import Razgovor from '../components/cijene/Razgovor.jsx'
-import Kalkulator from '../components/cijene/Kalkulator.jsx'
+import Paketi from '../components/cijene/Paketi.jsx'
 import { PAROVI } from '../lib/jezik.js'
-import { waLink, popuni } from '../lib/whatsapp.js'
 import '../components/stranica/stranica.css'
 import '../components/cijene/cijene.css'
 
-// Kartica usluge: cijena, šta dobijate i dugme, sve vidljivo odmah.
-function Kartica({ k, i, t }) {
-  const cijena = (
-    <p className={`pk__cijena${k.cijena.bilo ? '' : ' pk__cijena--dogovor'}`}>
-      <strong>{k.cijena.od}</strong>
-      {k.cijena.bilo && (
-        <span>
-          <span className="sr-only">{t.bilo} </span>
-          <s>{k.cijena.bilo}</s>
-        </span>
-      )}
-    </p>
-  )
-  return (
-    <article className={`pk${k.stavke ? '' : ' pk--red'}`} data-pokret="pojavi" style={{ '--i': i }}>
-      <h3>{k.ime}</h3>
-      {cijena}
-      {k.cijena.bilo && <p className="pk__rok">{t.rok}</p>}
-      <p className="pk__opis">{k.opis}</p>
-      {k.stavke && (
-        <>
-          <ul className="ci-kv">
-            {k.stavke.map((s) => <li key={s}>{s}</li>)}
-          </ul>
-          <a className="pk__dugme" href={waLink(popuni(t.poruka, { usluga: k.uPoruci }))} target="_blank" rel="noopener">{t.dugme}<span className="sr-only">: {k.ime}</span></a>
-        </>
-      )}
-    </article>
-  )
-}
-
+// Cijene (/cijene i /en/pricing): paketi, pa kako posao ide i šta se još plaća, pa pitanja.
+// Svaki iznos stoji jednom u kartici usluge; kalkulator i poseban dio za Plus su spojeni u nju.
 export default function Cijene({ t }) {
   const faq = {
     '@context': 'https://schema.org',
@@ -63,63 +31,32 @@ export default function Cijene({ t }) {
       />
       <Vrh nad={t.vrh.nad} naslov={t.vrh.naslov} uvod={t.vrh.uvod} />
 
-      <section className="st-dio ci-narudzba">
-        <div className="st-sirina">
-          <DioNaslov nad={t.narudzba.nad} naslov={t.narudzba.naslov} />
-          {t.narudzba.akcija && (
-            <p className="ci-akcija">
-              <b>{t.narudzba.akcija.oznaka}</b>
-              <span>{t.narudzba.akcija.tekst}</span>
-            </p>
-          )}
-          <div className="ci-kartice">
-            {t.narudzba.kartice.map((k, i) => (
-              <Kartica key={k.ime} k={k} i={i} t={t.narudzba} />
-            ))}
-          </div>
-        </div>
-      </section>
+      <Paketi n={t.narudzba} plus={t.plus} />
 
-      <Razgovor t={t.razgovor} />
-
-      {t.plus && (
-        <section className="st-dio ci-plus">
-          <div className="st-sirina">
-            <DioNaslov nad={t.plus.nad} naslov={t.plus.naslov} uvod={t.plus.uvod} />
-            <div className="ci-plus__lista">
-              {t.plus.paketi.map((p, i) => (
-                <article key={p.ime} className="ci-plus__kartica" data-pokret="pojavi" style={{ '--i': i }}>
-                  <span className="ci-plus__oznaka">{t.plus.oznaka}</span>
-                  <h3>{p.ime}</h3>
-                  <strong className="ci-plus__cijena">{p.cijena}</strong>
-                  <p className="ci-plus__sve">{t.plus.sve}</p>
-                  <ul className="ci-kv">
-                    {p.stavke.map((x) => (
-                      <li key={x}>{x}</li>
-                    ))}
-                  </ul>
-                </article>
+      <section className="st-dio ci-tok">
+        <div className="st-sirina ci-tok__in">
+          <div>
+            <h2 className="st-h2">{t.koraci.naslov}</h2>
+            <ol className="ci-koraci">
+              {t.koraci.lista.map((k, i) => (
+                <li key={k.naslov}>
+                  <i aria-hidden="true">{i + 1}</i>
+                  <div>
+                    <strong>{k.naslov}</strong>
+                    <p>{k.opis}</p>
+                  </div>
+                </li>
               ))}
-            </div>
-            {t.plus.dokaz && (
-              <p className="ci-dokaz">
-                {t.plus.dokaz.tekst} <Link to={t.plus.dokaz.put}>{t.plus.dokaz.ime}</Link>
-              </p>
-            )}
+            </ol>
           </div>
-        </section>
-      )}
-
-      {t.kalkulator && <Kalkulator t={t.kalkulator} />}
-
-      <section className="st-dio ci-troskovi">
-        <div className="st-sirina">
-          <DioNaslov nad={t.troskovi.nad} naslov={t.troskovi.naslov} />
-          <ul className="ci-tr">
-            {t.troskovi.stavke.map((x) => (
-              <li key={x.ime}><b>{x.ime}</b><span>{x.opis}</span></li>
-            ))}
-          </ul>
+          <div className="ci-jos">
+            <h2>{t.troskovi.naslov}</h2>
+            <dl>
+              {t.troskovi.stavke.map((x) => (
+                <div key={x.ime}><dt>{x.ime}</dt><dd>{x.opis}</dd></div>
+              ))}
+            </dl>
+          </div>
         </div>
       </section>
 

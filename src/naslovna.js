@@ -1,10 +1,11 @@
 // Tekst početne (/). Engleska verzija je naslovna.en.js, istog oblika; crta ih ista komponenta
 // (src/components/naslovna/Naslovna.jsx). Skraćena 27. 12. 2026: svaka stvar se kaže jednom.
 // Cijene, brojke, recenzije, mjerenja i pravilo plaćanja se čitaju iz svojih fajlova.
-import { contact, vlasnik, radnoVrijeme } from './data.js'
+import { contact, vlasnik, dostupnost } from './data.js'
 import { gradovi as sviGradovi, putGrada, cijeneOd } from './stranice/gradovi.js'
 import { oglasiMrt, satoviSmarttime, datum } from './brojke.js'
 import { placanje, PRVA, OSTATAK } from './placanje.js'
+import { odrzavanjeCijena } from './odrzavanje.js'
 
 const olx = oglasiMrt()
 const satovi = satoviSmarttime()
@@ -34,9 +35,10 @@ export const ui = {
 export const hero = {
   znacka: 'Web studio za firme iz cijele BiH',
   naslov: ['Vidite svoju stranicu', 'prije nego', 'išta platite'],
-  uvod: ['Izrada web stranica i web shopova za firme iz cijele BiH.', 'Upišite naziv firme i odmah vidite kako bi izgledala Vaša stranica. Pravu skicu pošaljemo besplatno, a odlučite tek kad je vidite.'],
+  uvod: ['Izrada web stranica i web shopova.', 'Upišite naziv firme i odmah vidite kako bi izgledala Vaša stranica. Pravu skicu pošaljemo besplatno.'],
+  rade: 'Već rade:',
   kuke: [
-    { b: cijeneOd.stranica[0].toUpperCase() + cijeneOd.stranica.slice(1), s: 'web stranica' },
+    { b: cijeneOd.stranica[0].toUpperCase() + cijeneOd.stranica.slice(1), s: 'one page web stranica' },
     { b: 'Gotovo za 2 dana', s: 'od kad pošaljete tekst i slike' },
   ],
 }
@@ -80,7 +82,7 @@ export const usluge = {
     { ime: 'Online zakazivanje', opis: 'Klijent sam izabere uslugu i termin, u bilo koje doba dana.', cijena: cijeneOd.zakazivanje, link: '/zakazivanje' },
     { ime: 'Veza sa OLX-om i dobavljačima', opis: 'Artikal unesete jednom, a oglasi, cijene i zalihe se ažuriraju sami.', cijena: 'po dogovoru', link: '/olx' },
     { ime: 'AI chatbot, aplikacija, B2B portal', opis: 'Kad Vam treba više od stranice.', cijena: 'po dogovoru', link: '/usluge' },
-    { ime: 'Održavanje i hosting', opis: 'Samo ako želite. Bez njega plaćate samo domenu i hosting.', cijena: '99 KM mjesečno', link: '/cijene' },
+    { ime: 'Održavanje i hosting', opis: 'Samo ako želite. Bez njega plaćate samo domenu i hosting.', cijena: odrzavanjeCijena.bs.mjesecno, link: '/cijene' },
   ],
   sve: { tekst: 'Svi paketi i cijene', link: '/cijene' },
 }
@@ -109,7 +111,7 @@ export const ko = {
   ime: vlasnik,
   uloga: 'vodi Hunar',
   tekst: 'Dizajn, izradu, hosting i održavanje radimo u istom studiju. Zato za sve imate jedan broj, a stranice koje ste gore vidjeli održavamo i danas.',
-  vrijeme: `Radimo ${radnoVrijeme.bs}. Na poruku odgovaramo najkasnije za 24 sata.`,
+  vrijeme: `Dostupni smo ${dostupnost.bs}, i vikendom i praznikom. Pišite kad Vama odgovara.`,
   vise: { tekst: 'Više o Hunaru', link: '/o-nama' },
 }
 
@@ -140,11 +142,11 @@ export const pitanja = {
   opis: 'Ako ovdje nema Vašeg pitanja, pošaljite ga na WhatsApp.',
   dugme: 'Postavite pitanje',
   lista: [
-    { q: 'Koliko košta izrada web stranice?', a: `Web stranica je ${cijeneOd.stranica}, web shop ${cijeneOd.shop}, a online zakazivanje ${cijeneOd.zakazivanje}. Tačan iznos zavisi od broja stranica, veze sa OLX-om i uvoza od dobavljača. Napišemo ga u ponudi prije nego što počnemo.` },
+    { q: 'Koliko košta izrada web stranice?', a: `One page stranica je ${cijeneOd.stranica}, stranica sa više strana od 799 KM, web shop ${cijeneOd.shop}, a online zakazivanje ${cijeneOd.zakazivanje}. Tačan iznos zavisi od broja stranica, veze sa OLX-om i uvoza od dobavljača. Napišemo ga u ponudi prije nego što počnemo.` },
     { q: placanje.bs.pitanje, a: placanje.bs.odgovor },
     { q: 'Koliko traje izrada?', a: 'Stranicu, web shop ili zakazivanje dobijete za 2 dana od kad pošaljete tekst i slike. Trgovina sa OLX vezom i uvozom od dobavljača traje duže, a rok stoji u ponudi.' },
     { q: 'Šta ako mi se skica ne svidi?', a: 'Ništa ne dugujete. Skicu pravimo besplatno za svaku firmu iz BiH, prije ponude i prije plaćanja.' },
-    { q: 'Plaćam li nešto svaki mjesec?', a: 'Izradu plaćate jednom. Održavanje sa hostingom je 99 KM mjesečno i uzimate ga samo ako Vam treba. Domena i hosting bez održavanja stoje odvojeno u ponudi.' },
+    { q: 'Plaćam li nešto svaki mjesec?', a: `Izradu plaćate jednom. Održavanje sa hostingom i domenom je ${odrzavanjeCijena.bs.mjesecno} i uzimate ga samo ako Vam treba. Domena i hosting bez održavanja stoje odvojeno u ponudi.` },
     { q: 'Mogu li sam mijenjati sadržaj?', a: 'Da. Tekst, slike i artikle mijenjate sami, a mi pomognemo kad zatreba. Stranica, domena i materijali su Vaši.' },
     { q: 'Možete li povezati trgovinu sa OLX-om?', a: 'Možemo. Na mrt.ba se OLX oglasi prave i ažuriraju iz istog kataloga kao web shop, pa cijenu ili zalihu mijenjate na jednom mjestu.' },
   ],
@@ -164,7 +166,7 @@ export const poziv = {
 export const podnozje = {
   opis: 'Web stranice, web shopovi i sistemi za firme iz cijele Bosne i Hercegovine.',
   ko: `Hunar vodi ${vlasnik}.`,
-  vrijeme: radnoVrijeme.bs,
+  vrijeme: dostupnost.bs,
   stupci: [
     { ime: 'Usluge', linkovi: [['Web stranice', '/izrada-web-stranica'], ['Web shop', '/izrada-web-shopa'], ['Online rezervacije', '/zakazivanje'], ['Veza sa OLX-om', '/olx']] },
     { ime: 'Hunar', linkovi: [['Radovi', '/radovi'], ['O Hunaru', '/o-nama'], ['Savjeti', '/savjeti'], ['Cijene', '/cijene']] },

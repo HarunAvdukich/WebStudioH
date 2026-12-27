@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react'
 import Seo from '../components/Seo.jsx'
 import { Vrh } from '../components/stranica/dijelovi.jsx'
 import ZavrsniPoziv from '../components/stranica/ZavrsniPoziv.jsx'
+import TrakaTelefona from '../components/stranica/TrakaTelefona.jsx'
 import VodoravnaGalerija from '../components/radovi/VodoravnaGalerija.jsx'
 import { PAROVI } from '../lib/jezik.js'
 import '../components/stranica/stranica.css'
@@ -66,6 +67,14 @@ export default function Radovi({ t }) {
       </div>
 
       <VodoravnaGalerija t={t} />
+
+      <section className="st-dio rd-probe" aria-labelledby="probe">
+        <div className="st-sirina">
+          <h2 className="st-h2" id="probe">{t.probe.naslov}</h2>
+          <p className="st-uvod">{t.probe.uvod}</p>
+        </div>
+        <TrakaTelefona lista={t.probe.lista} opis={t.probe.naslov} />
+      </section>
 
       <ZavrsniPoziv {...t.poziv} />
     </div>

@@ -1,7 +1,7 @@
 // Tekst i podaci nove početne ("Kroz znak"). Brojke imaju izvor i datum u tekstu;
 // prije objave se mjere ponovo. Glas: studio (mi, Hunar), kupcu se obraća sa "Vi".
 // Bez dugih crta. Engleska verzija je u pocetna.en.js, istog oblika.
-import { contact, vlasnik, radnoVrijeme } from './data.js'
+import { contact, vlasnik, dostupnost } from './data.js'
 import { cijeneOd } from './stranice/gradovi.js'
 import { pitanja as pitanjaCijene } from './stranice/cijene.js'
 import { katalogMrt, oglasiMrt, satoviSmarttime } from './brojke.js'
@@ -257,7 +257,7 @@ export const finale = {
 }
 
 export const podnozje = {
-  opis: `Hunar je web studio iz Bosne i Hercegovine. Pravimo web stranice, trgovine i sisteme za firme u BiH. Vodi ga ${vlasnik}. Radimo ${radnoVrijeme.bs}.`,
+  opis: `Hunar je web studio iz Bosne i Hercegovine. Pravimo web stranice, trgovine i sisteme za firme u BiH. Vodi ga ${vlasnik}. Dostupni smo ${dostupnost.bs}.`,
   znacenje: 'hunar: vještina, umijeće',
 }
 

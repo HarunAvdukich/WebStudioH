@@ -1,7 +1,6 @@
 import { Link } from 'react-router-dom'
 import Seo from '../components/Seo.jsx'
 import { Vrh, DioNaslov, Kvacice, PitajteZaOvo } from '../components/stranica/dijelovi.jsx'
-import SmjenaRijeci from '../components/stranica/SmjenaRijeci.jsx'
 import Snimci from '../components/stranica/Snimci.jsx'
 import ZavrsniPoziv from '../components/stranica/ZavrsniPoziv.jsx'
 import IgraOlx from '../components/igre/IgraOlx.jsx'
@@ -60,9 +59,9 @@ export default function Usluge({ t }) {
         ]}
       />
       <Vrh nad={t.vrh.nad} naslov={t.vrh.naslov} uvod={t.vrh.uvod}>
-        <span className="smj-red">
-          {t.vrh.smjena.prije} <SmjenaRijeci rijeci={t.vrh.smjena.rijeci} iza={t.vrh.smjena.poslije} />
-        </span>
+        <nav className="st-skok" aria-label={t.vrh.nad}>
+          {[...t.stepenice, t.odrzavanje].map((s) => <a key={s.id} href={`#${s.id}`}>{s.oznaka}</a>)}
+        </nav>
       </Vrh>
 
       {[...t.stepenice, t.odrzavanje].map((s) => (

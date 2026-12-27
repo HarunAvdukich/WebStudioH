@@ -33,14 +33,14 @@ Osnovna cijena je trenutno snižena (redovna je 1.499 KM); aktuelni iznos uvijek
 
 ## Koliko web shop košta u prvoj godini
 
-Početna cijena je samo dio računa. Ovo je računica sa našim početnim cijenama i održavanjem od 99 KM mjesečno, u kojem su hosting i domena (stanje 27. 12. 2026):
+Početna cijena je samo dio računa. Ovo je računica sa našim početnim cijenama i održavanjem od 50 KM mjesečno, u kojem su hosting i domena (stanje 27. 12. 2026):
 
 | Stavka | Web shop | Web shop Plus |
 |---|---|---|
 | Izrada, jednom | od 899 KM | od 1.799 KM |
-| Održavanje, 12 mjeseci | 1.188 KM | 891 KM (prva 3 mjeseca su uključena) |
-| Ukupno prva godina sa održavanjem | od 2.087 KM | od 2.690 KM |
-| Svaka sljedeća godina sa održavanjem | 1.188 KM | 1.188 KM |
+| Održavanje, 12 mjeseci | 600 KM | 450 KM (prva 3 mjeseca su uključena) |
+| Ukupno prva godina sa održavanjem | od 1.499 KM | od 2.249 KM |
+| Svaka sljedeća godina sa održavanjem | 600 KM | 600 KM |
 
 Održavanje nije obavezno. Bez njega sami plaćate domenu i hosting i brinete o ažuriranjima. Provizija banke za kartice i cijena kurira nisu u tabeli, jer ih dogovarate direktno sa njima.
 
@@ -77,7 +77,7 @@ Izradu u ponudi odvajamo od domene, hostinga i održavanja, da vidite šta plać
 
 ## Koliko košta poslije izrade
 
-[Održavanje web shopa](/savjeti/odrzavanje-web-shopa) sa hostingom i domenom je 99 KM mjesečno i nije obavezno. Bez njega sami plaćate domenu i hosting i brinete o ažuriranjima.
+[Održavanje web shopa](/savjeti/odrzavanje-web-shopa) sa hostingom i domenom je 50 KM mjesečno i nije obavezno. Bez njega sami plaćate domenu i hosting i brinete o ažuriranjima.
 
 ## Česta pitanja
 

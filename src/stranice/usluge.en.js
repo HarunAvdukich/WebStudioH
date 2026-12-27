@@ -3,6 +3,7 @@
 // explained. Services without a finished example (mobile apps, redesign) are offered,
 // never presented as done work. Every number carries its date.
 
+import { odrzavanjeCijena } from '../odrzavanje.js'
 import { oglasiMrt } from '../brojke.js'
 
 export const jezik = 'en'
@@ -18,11 +19,6 @@ export const seo = {
 export const vrh = {
   nad: 'Services',
   naslov: 'From a first website to a system that runs itself.',
-  smjena: {
-    prije: 'For companies anywhere, we build',
-    rijeci: ['websites', 'online stores', 'mobile apps', 'SEO', 'online booking', 'AI chatbots', 'website redesigns', 'hosting and upkeep'],
-    poslije: '.',
-  },
   uvod: 'Start with what you need today and add the rest when the business grows. Each service says what it starts from.',
 }
 
@@ -36,7 +32,7 @@ export const stepenice = [
     id: 'stranica',
     oznaka: 'Website',
     ime: 'Website and redesign',
-    cijena: 'from 399 KM (about €204)',
+    cijena: 'one page from 399 KM (about €204), more pages from 799 KM (about €409)',
     naslov: 'So customers find you and get it in thirty seconds.',
     opis: 'For companies, shops and associations that need a clean, fast website, or a new one in place of the old.',
     stavke: [
@@ -123,7 +119,7 @@ export const odrzavanje = {
   id: 'odrzavanje',
   oznaka: 'Maintenance',
   ime: 'Hosting and maintenance',
-  cijena: '99 KM a month (about €51), only if you want it',
+  cijena: `${odrzavanjeCijena.en.mjesecno}, only if you want it`,
   naslov: 'A website is finished only when it still works tomorrow.',
   stavke: [
     'Hosting, domain and business email',
@@ -141,7 +137,8 @@ export const igre = {
     naslov: 'Change the price, and the listing updates itself.',
     trgovina: 'Your store',
     oglas: 'Listing on OLX',
-    artikal: 'Lawn mower, 46 cm',
+    artikal: 'Lawn mower, 53 cm',
+    alt: 'Stiga petrol lawn mower from the mrt.ba store',
     cijena: 'Price',
     zaliha: 'Stock',
     valuta: '€',
