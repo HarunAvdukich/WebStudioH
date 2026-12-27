@@ -4,7 +4,7 @@
 
 import { oglasiMrt } from '../brojke.js'
 
-const { o, imenica } = oglasiMrt('bs')
+const { o, imenica, aktivni } = oglasiMrt('bs')
 
 export const jezik = 'bs'
 export const put = '/olx'
@@ -64,14 +64,14 @@ export const dobijate = {
     'Kad objavite puno artikala odjednom, objava sama nastavi sljedeći dan, jer OLX prima najviše 350 novih oglasa dnevno.',
   ],
   brojke: [
-    { do: o.vrijednost, opis: 'Aktivnih oglasa Motorremonta na OLX-u. Gotovo cijeli katalog je povezan i drži se ažurnim iz web shopa.', datum: `provjereno ${o.datum}` },
+    { do: o.vrijednost, opis: `${aktivni[0].toUpperCase()}${aktivni.slice(1)} Motorremonta na OLX-u. Gotovo cijeli katalog je povezan i drži se ažurnim iz web shopa.`, datum: `provjereno ${o.datum}` },
     { do: 14, poslije: ' s', opis: 'Od klika na Ažuriraj do nove cijene na OLX-u.', datum: 'izmjereno 6. 10. 2026.' },
   ],
   brojkeNad: 'Na mrt.ba',
 }
 
 // Igra je ista kao na Uslugama; napomena ispod nje nosi broj oglasa sa ove stranice.
-export const igraNapomena = `Ilustracija. Ovako se jedna izmjena iz kataloga mrt.ba prenese na oglas (${o.broj} aktivnih oglasa, ${o.datum}).`
+export const igraNapomena = `Ilustracija. Ovako se jedna izmjena iz kataloga mrt.ba prenese na oglas (${o.broj} ${aktivni}, ${o.datum}).`
 
 export const pitanja = {
   nad: 'Česta pitanja',

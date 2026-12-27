@@ -21,6 +21,11 @@ export const TEME = {
 
 // Članci uz vrstu djelatnosti (skicaVrste id).
 const PO_VRSTI = {
+  veterinar: [...TEME.termini, 'sta-mora-imati-web-stranica-firme'],
+  autoservis: [...TEME.termini, 'koliko-kosta-web-stranica'],
+  autodijelovi: TEME.shop,
+  odjeca: TEME.shop,
+  pekara: ['google-profil-firme', 'sta-mora-imati-web-stranica-firme', 'brzina-web-stranice', 'besplatna-skica-web-stranice'],
   frizer: [...TEME.termini, 'koliko-kosta-web-stranica'],
   ljepota: [...TEME.termini, 'koliko-kosta-web-stranica'],
   stomatolog: [...TEME.termini, 'sta-mora-imati-web-stranica-firme'],

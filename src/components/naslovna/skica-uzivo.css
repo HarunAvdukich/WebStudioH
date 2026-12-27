@@ -17,9 +17,12 @@
 .skz-red b { font-weight: 600; }
 .skz-red span { font-size: 12px; padding: 3px 9px; border-radius: 999px; border: 1px solid currentColor; opacity: 0.75; }
 .skz-naslov { margin: 34px 0 0; max-width: 18ch; font-size: clamp(26px, 3vw, 34px); line-height: 1.12; font-weight: 600; letter-spacing: -0.02em; text-wrap: balance; }
+/* Pismo kao u punoj skici: serif za salone i restorane, široki sans za ostale. */
+.skz-stranica.je-serif .skz-naslov, .skz-stranica.je-serif .skz-red b { font-family: Georgia, 'Noto Serif', 'Times New Roman', serif; }
+.skz-stranica.je-sans .skz-naslov { font-weight: 800; }
 .skz-stranica ul { display: flex; flex-wrap: wrap; gap: 7px; margin: 16px 0 0; padding: 0; list-style: none; }
 .skz-stranica li { font-size: 14px; padding: 5px 11px; border-radius: 999px; border: 1px solid color-mix(in srgb, currentColor 30%, transparent); }
-.skz-akcija { display: inline-block; margin-top: 20px; padding: 10px 18px; border-radius: 9px; background: var(--ak); color: #fff; font-size: 15px; font-weight: 600; }
+.skz-akcija { display: inline-block; margin-top: 20px; padding: 10px 18px; border-radius: 9px; background: var(--ak); color: var(--ak-tekst, #fff); font-size: 15px; font-weight: 600; }
 .skz-poziv { display: inline-flex; justify-content: center; align-items: center; height: 50px; padding: 0 22px; border-radius: 12px; background: #efe9dc; color: #161513; font-size: 17px; font-weight: 600; text-decoration: none; }
 .skz-poziv:hover { background: #fff; }
 .skz-wa { justify-self: center; font-size: 15px; color: #d8c39a; text-decoration: underline; text-underline-offset: 3px; }

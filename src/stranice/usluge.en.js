@@ -4,6 +4,7 @@
 // never presented as done work. Every number carries its date.
 
 import { oglasiMrt } from '../brojke.js'
+import { mjeracPocetne } from '../mjerenja.js'
 
 export const jezik = 'en'
 
@@ -117,7 +118,7 @@ export const odrzavanje = {
     'Help when something gets stuck, from the studio that built the site',
   ],
   usluge: [{ ime: 'Hosting and maintenance', uPoruci: 'hosting and maintenance' }],
-  mjerac: { vrijednost: 100, opis: 'Lighthouse, desktop, hunar.ba home page', datum: 'measured 29 Sep 2026', izmjeri: 'https://hunar.ba/' },
+  mjerac: mjeracPocetne('en'),
 }
 
 export const scena = {

@@ -4,6 +4,7 @@ import assert from 'node:assert/strict'
 import { readFileSync, readdirSync } from 'node:fs'
 import { join } from 'node:path'
 import { VRSTE, MAPA, slugOd, mail, link } from '../scripts/demoskica.mjs'
+import { skicaVrste } from '../src/skicaVrste.js'
 
 const html = readFileSync('public/demoskica.html', 'utf8')
 const CRTE = /[–—]/
@@ -12,7 +13,8 @@ test('šablon se ne indeksira, broji posjete i nema dugih crta', () => {
   assert.match(html, /<meta name="robots" content="noindex">/)
   assert.match(html, /cloud\.umami\.is\/script\.js/)
   assert.doesNotMatch(html, CRTE)
-  for (const v of VRSTE) assert.ok(html.includes(`    ${v}: {`), `vrsta ${v} nema predložak`)
+  assert.match(html, /<script src="\/demoskica-vrste\.js"/, 'predlošci dolaze iz src/skicaVrste.js')
+  for (const v of VRSTE) assert.ok(skicaVrste.some((x) => x.id === v), `vrsta ${v} nema predložak`)
 })
 
 test('šablon ne ubacuje podatke firme kao HTML', () => {

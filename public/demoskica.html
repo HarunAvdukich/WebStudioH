@@ -10,18 +10,28 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Fraunces:opsz,wght@9..144,400..700&display=swap">
+<!-- Boje, tekst i usluge po djelatnosti: generisano iz src/skicaVrste.js (scripts/skica-vrste.mjs). -->
+<script src="/demoskica-vrste.js"></script>
 <script>
-// Vrsta firme se bira prije crtanja (iz ?vrsta=), da boje ne trepnu. Iz JSON-a se dopuni poslije.
-(function () {
-  var v = new URLSearchParams(location.search).get('vrsta')
-  if (/^(frizer|ljepota|stomatolog|restoran|radnja|usluge)$/.test(v || '')) document.documentElement.dataset.vrsta = v
-})()
+// Boje i pismo se postave prije crtanja (iz ?vrsta=), da ne trepnu. Iz JSON-a se dopune poslije.
+window.skicaBoje = function (id) {
+  var V = (window.DEMOSKICA_VRSTE || {})[id]
+  if (!V) return
+  var r = document.documentElement, p = V.paleta
+  r.dataset.vrsta = id
+  r.dataset.pismo = V.pismo
+  r.style.colorScheme = p.tamna ? 'dark' : 'light'
+  var ime = { bg: '--bg', pov: '--surface', pov2: '--surface-2', fg: '--ink', tiho: '--muted', linija: '--line', ak: '--accent', akTekst: '--accent-ink' }
+  for (var k in ime) r.style.setProperty(ime[k], p[k])
+}
+window.skicaBoje(new URLSearchParams(location.search).get('vrsta') || 'frizer')
+if (window.top !== window.self) document.documentElement.dataset.okvir = '1'
 </script>
 <style>
 /* Skica sajta za konkretnu firmu (hladni mail, hunar.ba/demoskica/<slug>).
    Podaci firme su u /demoskica-podaci/<slug>.json, a prave se skriptom scripts/demoskica.mjs.
    Bez JSON-a radi i sa ?ime=&grad=&vrsta=&tel=&adresa=. Stranica glumi sajt firme,
-   a gornja traka kaže da je to skica Hunara. Šest vrsta dijeli isti markup, a razlikuju se
+   a gornja traka kaže da je to skica Hunara. Djelatnosti dijele isti markup, a razlikuju se
    bojama, tekstom i akcijom (zakazivanje, rezervacija stola, narudžba, upit). */
 :root {
   color-scheme: light;
@@ -40,35 +50,11 @@
   --display-stretch: 100%;
   --r: 14px;
   --shadow: 0 1px 2px rgba(20, 18, 14, .05), 0 14px 34px rgba(20, 18, 14, .07);
-  --hunar: #0F241D;
-  --hunar-ink: #E9F1EC;
-  --hunar-accent: #7FD1A8;
+  --hunar: #131312;
+  --hunar-ink: #D8D3C7;
+  --hunar-accent: #EFE9DC;
 }
-:root[data-vrsta="ljepota"] {
-  --bg: #FBF5F2; --surface: #FFFFFF; --surface-2: #F5EAE5; --ink: #2B1F1D; --muted: #74625E;
-  --line: #EBDAD3; --accent: #A45A63;
-}
-:root[data-vrsta="stomatolog"] {
-  --bg: #F2F7F8; --surface: #FFFFFF; --surface-2: #E6F0F2; --ink: #0E2A32; --muted: #4F656C;
-  --line: #D3E2E6; --accent: #0D7383;
-  --display: "Archivo", "Segoe UI", system-ui, sans-serif; --display-weight: 750; --display-stretch: 108%;
-}
-:root[data-vrsta="restoran"] {
-  color-scheme: dark;
-  --bg: #15110D; --surface: #1E1914; --surface-2: #262019; --ink: #F3E9DA; --muted: #B3A58F;
-  --line: #3A3128; --accent: #E2A354; --accent-ink: #1A130B;
-  --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 16px 40px rgba(0, 0, 0, .35);
-}
-:root[data-vrsta="radnja"] {
-  --bg: #F5F3EE; --surface: #FFFFFF; --surface-2: #ECE9E1; --ink: #18191A; --muted: #5E6062;
-  --line: #DCD8CE; --accent: #2D5C4E;
-  --display: "Archivo", "Segoe UI", system-ui, sans-serif; --display-weight: 800; --display-stretch: 115%;
-}
-:root[data-vrsta="usluge"] {
-  --bg: #F1F1EE; --surface: #FFFFFF; --surface-2: #E7E7E2; --ink: #15171B; --muted: #5A5D63;
-  --line: #D7D7D0; --accent: #D9531E;
-  --display: "Archivo", "Segoe UI", system-ui, sans-serif; --display-weight: 800; --display-stretch: 112%;
-}
+:root[data-pismo="sans"] { --display: "Archivo", "Segoe UI", system-ui, sans-serif; --display-weight: 800; --display-stretch: 112%; }
 
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 120px; }
@@ -76,7 +62,9 @@ body {
   margin: 0; background: var(--bg); color: var(--ink);
   font: 400 16px/1.55 var(--font); -webkit-font-smoothing: antialiased;
 }
+::selection { background: var(--accent); color: var(--accent-ink); }
 a { color: inherit; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 button, input, select, textarea { font: inherit; color: inherit; }
 .omot { width: min(1120px, 100% - 32px); margin-inline: auto; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
@@ -110,7 +98,10 @@ button, input, select, textarea { font: inherit; color: inherit; }
   font: var(--display-weight) 15px/1 var(--display); letter-spacing: .02em;
 }
 .logo-firme { flex: none; height: 38px; width: auto; max-width: 120px; object-fit: contain; }
-.znak span:last-child { font: var(--display-weight) 18px/1.1 var(--display); font-stretch: var(--display-stretch); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.znak-ime { display: grid; gap: 3px; min-width: 0; }
+.znak-ime b, .znak-ime small { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.znak-ime b { font: var(--display-weight) 18px/1.15 var(--display); font-stretch: var(--display-stretch); }
+.znak-ime small { color: var(--muted); font-size: 13px; line-height: 1.2; }
 .meni { margin-left: auto; display: flex; gap: 22px; font-size: 15px; }
 .meni a { text-decoration: none; color: var(--muted); }
 .meni a:hover { color: var(--ink); }
@@ -131,30 +122,39 @@ button, input, select, textarea { font: inherit; color: inherit; }
 @media (max-width: 520px) { .zaglavlje .dugme { display: none; } }
 
 /* Prvi ekran */
-.hero { padding: clamp(36px, 5vw, 80px) 0 clamp(36px, 5vw, 72px); position: relative; overflow: hidden; }
-.hero .omot { display: grid; grid-template-columns: 1.25fr .75fr; gap: clamp(28px, 5vw, 64px); align-items: center; }
-@media (max-width: 860px) { .hero .omot { grid-template-columns: 1fr; } }
-.oznaka { display: inline-flex; gap: 8px; align-items: center; margin: 0 0 18px; color: var(--accent); font-weight: 650; font-size: 13.5px; letter-spacing: .08em; text-transform: uppercase; }
-.oznaka::before { content: ""; width: 22px; height: 2px; background: currentColor; }
+.hero { padding: clamp(32px, 4.6vw, 72px) 0 clamp(36px, 5vw, 72px); }
+.hero .omot { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: clamp(28px, 5vw, 64px); align-items: center; }
+@media (max-width: 860px) { .hero .omot { grid-template-columns: minmax(0, 1fr); } }
 h1, h2, h3 { font-family: var(--display); font-weight: var(--display-weight); font-stretch: var(--display-stretch); line-height: 1.04; letter-spacing: -.015em; margin: 0; text-wrap: balance; }
-h1 { font-size: clamp(38px, 6.2vw, 72px); }
-.hero p.uvod { font-size: clamp(17px, 1.6vw, 19.5px); color: var(--muted); max-width: 34em; margin: 22px 0 30px; }
+h1 { font-size: clamp(38px, 5.2vw, 64px); }
+:root[data-pismo="sans"] h1 { font-size: clamp(33px, 4.3vw, 54px); }
+.hero p.uvod { font-size: clamp(17px, 1.6vw, 19.5px); color: var(--muted); max-width: 34em; margin: 20px 0 28px; }
 .hero .dugmad { display: flex; flex-wrap: wrap; gap: 12px; }
-.kartica-info {
-  background: var(--surface); border: 1px solid var(--line); border-radius: calc(var(--r) + 6px);
-  box-shadow: var(--shadow); padding: 22px; display: grid; gap: 16px;
-}
-.kartica-info .red { display: grid; grid-template-columns: 22px 1fr; gap: 12px; align-items: start; }
-.kartica-info svg { width: 20px; height: 20px; color: var(--accent); margin-top: 2px; }
-.kartica-info small { display: block; color: var(--muted); font-size: 13px; }
-.kartica-info strong { font-weight: 600; }
-.otvoreno { display: inline-flex; align-items: center; gap: 7px; font-weight: 650; }
+.podaci { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 26px 0 0; padding: 0; list-style: none; font-size: 14.5px; color: var(--muted); }
+.podaci li { display: inline-flex; align-items: center; gap: 8px; }
+.podaci a { color: var(--ink); font-weight: 600; text-underline-offset: 3px; }
+.otvoreno { display: inline-flex; align-items: center; gap: 9px; font-weight: 650; color: var(--ink); }
 .otvoreno::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #2E9B5F; box-shadow: 0 0 0 4px color-mix(in oklab, #2E9B5F 18%, transparent); }
 .otvoreno.zatvoreno::before { background: #B4472F; box-shadow: 0 0 0 4px color-mix(in oklab, #B4472F 18%, transparent); }
-.ukras {
-  position: absolute; inset: auto -10% -40% auto; width: 520px; height: 520px; border-radius: 50%;
-  background: radial-gradient(circle, var(--soft), transparent 68%); pointer-events: none;
-}
+
+/* Živi dio prvog ekrana: slobodni termini, stolovi, artikli ili početak upita. Klik bira to i u formi ispod. */
+.uzivo { background: var(--surface); border: 1px solid var(--line); border-radius: calc(var(--r) + 6px); box-shadow: var(--shadow); padding: clamp(18px, 2.2vw, 26px); }
+.uzivo-vrh { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 14px; margin-bottom: 16px; }
+.uzivo-vrh h2 { font-size: 22px; line-height: 1.15; }
+.uzivo-vrh span { color: var(--muted); font-size: 14.5px; }
+.uzivo-sati { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.uzivo-sati button { min-height: 54px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); font-size: 17px; font-weight: 650; font-variant-numeric: tabular-nums; cursor: pointer; transition: background .15s, color .15s, border-color .15s; }
+.uzivo-sati button:hover { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.uzivo-red { display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 4px 14px; padding: 12px 0; border-top: 1px solid var(--line); }
+.uzivo-red strong { font-weight: 650; }
+.uzivo-red small { display: block; color: var(--muted); font-size: 13.5px; }
+.uzivo-red .cijena { font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.uzivo-red button { min-height: 40px; padding: 0 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--bg); font-size: 14px; font-weight: 650; cursor: pointer; }
+.uzivo-red button:hover, .uzivo-red button.je-dodano { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.uzivo .polje { margin-top: 14px; }
+.uzivo .dugme { width: 100%; margin-top: 16px; }
+.uzivo-kraj { margin: 14px 0 0; font-size: 13.5px; color: var(--muted); }
+.uzivo-kraj a { color: var(--ink); font-weight: 650; text-underline-offset: 3px; }
 
 /* Odjeljci */
 section.dio { padding: clamp(48px, 7vw, 88px) 0; border-top: 1px solid var(--line); }
@@ -170,12 +170,10 @@ h2 { font-size: clamp(30px, 4vw, 46px); }
 .usluga small { color: var(--muted); grid-column: 1 / -1; font-size: 14px; }
 .napomena { margin: 18px 0 0; color: var(--muted); font-size: 13.5px; }
 
-.prednosti { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-@media (max-width: 820px) { .prednosti { grid-template-columns: 1fr; } }
-.prednost { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 24px; }
-.prednost b { display: block; font: var(--display-weight) 22px/1.15 var(--display); font-stretch: var(--display-stretch); margin-bottom: 8px; }
-.prednost span { color: var(--muted); }
-.prednost .br { color: var(--accent); font: 700 13px/1 var(--font); letter-spacing: .1em; display: block; margin-bottom: 16px; }
+.prednosti { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px clamp(24px, 4vw, 48px); }
+@media (max-width: 820px) { .prednosti { grid-template-columns: 1fr; gap: 22px; } }
+.prednost h3 { font-size: 22px; line-height: 1.15; margin-bottom: 8px; }
+.prednost p { margin: 0; color: var(--muted); max-width: 34em; }
 
 /* Akcija: zakazivanje, rezervacija, narudžba, upit */
 .akcija { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(24px, 4vw, 56px); align-items: start; }
@@ -184,7 +182,7 @@ h2 { font-size: clamp(30px, 4vw, 46px); }
 .panel { background: var(--surface); border: 1px solid var(--line); border-radius: calc(var(--r) + 6px); box-shadow: var(--shadow); padding: clamp(18px, 3vw, 28px); }
 .korak { margin-bottom: 22px; }
 .korak > span { display: block; font-weight: 650; margin-bottom: 10px; }
-.korak > span i { font-style: normal; color: var(--accent); margin-right: 6px; font-variant-numeric: tabular-nums; }
+.korak > span i { font-style: normal; color: var(--muted); margin-right: 6px; font-variant-numeric: tabular-nums; }
 .izbori { display: flex; flex-wrap: wrap; gap: 8px; }
 .izbor {
   border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 9px 14px;
@@ -229,7 +227,7 @@ h2 { font-size: clamp(30px, 4vw, 46px); }
 .sati { width: 100%; border-collapse: collapse; }
 .sati td { padding: 9px 0; border-bottom: 1px solid var(--line); }
 .sati td:last-child { text-align: right; font-variant-numeric: tabular-nums; }
-.sati tr.danas td { font-weight: 700; color: var(--accent); }
+.sati tr.danas td { font-weight: 700; }
 .kontakt-dugmad { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
 
 footer.podnozje { padding: 32px 0 calc(40px + env(safe-area-inset-bottom)); color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); }
@@ -241,11 +239,14 @@ body { padding-bottom: 76px; }
 .poziv-dno {
   position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 40; margin-inline: auto; max-width: 640px;
   display: flex; align-items: center; gap: 10px; padding: 10px 10px 10px 18px; border-radius: 999px;
-  background: var(--hunar); color: var(--hunar-ink); box-shadow: 0 12px 40px rgba(0, 0, 0, .35);
+  background: var(--hunar); color: var(--hunar-ink); border: 1px solid rgba(255, 255, 255, .16); box-shadow: 0 12px 40px rgba(0, 0, 0, .35);
   font-size: 14px; line-height: 1.25;
 }
 .poziv-dno p { margin: 0; flex: 1; min-width: 0; }
 .poziv-dno b { color: #fff; font-weight: 650; }
+/* Skica u okviru na /skica: poziv već stoji na toj stranici. */
+:root[data-okvir] .poziv-dno { display: none; }
+:root[data-okvir] body { padding-bottom: 0; }
 .poziv-dno a, .poziv-dno button {
   flex: none; display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 999px;
   font: 700 14px/1 inherit; text-decoration: none; cursor: pointer; border: 0;
@@ -259,10 +260,10 @@ dialog.hunar-panel {
   border: 0; padding: 0; border-radius: 20px; width: min(440px, calc(100% - 32px));
   background: var(--hunar); color: var(--hunar-ink); box-shadow: 0 30px 80px rgba(0, 0, 0, .4);
 }
-dialog.hunar-panel::backdrop { background: rgba(8, 14, 12, .55); backdrop-filter: blur(3px); }
+dialog.hunar-panel::backdrop { background: rgba(12, 12, 11, .6); backdrop-filter: blur(3px); }
 .hunar-panel .unutra { padding: 26px; }
-.hunar-panel h2 { font: 600 26px/1.15 "Fraunces", Georgia, serif; color: #fff; margin-bottom: 12px; }
-.hunar-panel p { margin: 0 0 12px; color: #C4D3CB; }
+.hunar-panel h2 { font: 750 25px/1.15 "Archivo", "Segoe UI", system-ui, sans-serif; color: #fff; margin-bottom: 12px; }
+.hunar-panel p { margin: 0 0 12px; color: #D8D3C7; }
 .hunar-panel .kanali { display: grid; gap: 10px; margin-top: 18px; }
 .hunar-panel .kanali a {
   display: flex; align-items: center; justify-content: space-between; gap: 12px;
@@ -270,7 +271,7 @@ dialog.hunar-panel::backdrop { background: rgba(8, 14, 12, .55); backdrop-filter
   background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .1); color: #fff;
 }
 .hunar-panel .kanali a:hover { background: rgba(255, 255, 255, .11); }
-.hunar-panel .kanali small { color: #9DB4A8; font-weight: 400; }
+.hunar-panel .kanali small { color: #B5B0A4; font-weight: 400; }
 .hunar-panel .zatvori { position: absolute; top: 12px; right: 12px; width: 36px; height: 36px; border-radius: 50%; border: 0; background: rgba(255, 255, 255, .08); color: #fff; cursor: pointer; font-size: 20px; line-height: 1; }
 
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .dugme { transition: none; } }
@@ -353,9 +354,6 @@ dialog.hunar-panel::backdrop { background: rgba(8, 14, 12, .55); backdrop-filter
     return s
   }
   var IKONA = {
-    sat: 'M12 7v5l3 2|M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z',
-    mjesto: 'M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z|M12 12a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z',
-    tel: 'M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2',
     kvaka: 'M5 12.5l4.5 4.5L19 7.5'
   }
   function prati(ime, podaci) {
@@ -373,124 +371,7 @@ dialog.hunar-panel::backdrop { background: rgba(8, 14, 12, .55); backdrop-filter
   // ---------- Vrste firmi ----------
   var SEDMICA = ['Nedjelja', 'Ponedjeljak', 'Utorak', 'Srijeda', 'Četvrtak', 'Petak', 'Subota']
   var KRATKO = ['Ned', 'Pon', 'Uto', 'Sri', 'Čet', 'Pet', 'Sub']
-  var VRSTE = {
-    frizer: {
-      oznaka: 'Frizerski salon', akcija: 'zakazivanje', dugme: 'Zakažite termin',
-      naslov: 'Vaš termin, bez čekanja na odgovor.',
-      uvod: 'Izaberite uslugu i slobodan termin. Potvrda stiže odmah, a dan prije Vas podsjetimo porukom.',
-      uslugeNaslov: 'Usluge i cijene', uslugeUvod: 'Cijene su jasne prije nego što sjednete u stolicu.',
-      usluge: [
-        { naziv: 'Muško šišanje', cijena: 15, trajanje: '30 min' },
-        { naziv: 'Šišanje i brada', cijena: 22, trajanje: '45 min' },
-        { naziv: 'Žensko šišanje i feniranje', cijena: 30, trajanje: '60 min' },
-        { naziv: 'Feniranje', cijena: 15, trajanje: '30 min' },
-        { naziv: 'Bojenje', cijena: 'od 50 KM', trajanje: '90 min' },
-        { naziv: 'Pramenovi', cijena: 'od 70 KM', trajanje: '120 min' }
-      ],
-      sati: [['Ponedjeljak do petak', '09:00', '20:00'], ['Subota', '09:00', '15:00'], ['Nedjelja', null, null]],
-      prednosti: [
-        ['Termin u tri klika', 'Usluga, dan i sat. Bez dopisivanja i bez čekanja da se javimo.'],
-        ['Podsjetnik dan prije', 'Poruka stiže dan prije termina, pa se termini ne zaborave.'],
-        ['Cijene unaprijed', 'Znate koliko košta prije nego što dođete.']
-      ]
-    },
-    ljepota: {
-      oznaka: 'Salon ljepote', akcija: 'zakazivanje', dugme: 'Zakažite tretman',
-      naslov: 'Njega koja se vidi. Termin za par klikova.',
-      uvod: 'Pogledajte tretmane i cijene, pa izaberite termin koji Vam odgovara. Potvrda stiže odmah.',
-      uslugeNaslov: 'Tretmani i cijene', uslugeUvod: 'Svaki tretman sa trajanjem i cijenom, bez iznenađenja.',
-      usluge: [
-        { naziv: 'Nadogradnja trepavica 1:1', cijena: 60, trajanje: '120 min' },
-        { naziv: 'Volumen trepavica', cijena: 75, trajanje: '150 min' },
-        { naziv: 'Korekcija trepavica', cijena: 40, trajanje: '75 min' },
-        { naziv: 'Lash lift', cijena: 45, trajanje: '60 min' },
-        { naziv: 'Laminacija obrva', cijena: 35, trajanje: '45 min' },
-        { naziv: 'Gel lak', cijena: 30, trajanje: '60 min' }
-      ],
-      sati: [['Ponedjeljak do petak', '09:00', '19:00'], ['Subota', '09:00', '14:00'], ['Nedjelja', null, null]],
-      prednosti: [
-        ['Slobodni termini uživo', 'Vidite šta je slobodno i zakažete sami, i kad je salon zatvoren.'],
-        ['Podsjetnik dan prije', 'Poruka stiže dan prije, pa termin ne propadne.'],
-        ['Tretmani sa cijenom', 'Trajanje i cijena svakog tretmana su na jednom mjestu.']
-      ]
-    },
-    stomatolog: {
-      oznaka: 'Stomatološka ordinacija', akcija: 'zakazivanje', dugme: 'Zakažite pregled',
-      naslov: 'Zdrav osmijeh, bez dugog čekanja.',
-      uvod: 'Pregled zakažite online, u terminu koji Vam odgovara. Okvirne cijene usluga su jasne prije dolaska.',
-      uslugeNaslov: 'Usluge i okvirne cijene', uslugeUvod: 'Tačna cijena se dogovara poslije pregleda.',
-      usluge: [
-        { naziv: 'Pregled i savjet', cijena: 20, trajanje: '20 min' },
-        { naziv: 'Čišćenje kamenca', cijena: 40, trajanje: '40 min' },
-        { naziv: 'Plomba (kompozit)', cijena: 'od 50 KM', trajanje: '45 min' },
-        { naziv: 'Liječenje kanala', cijena: 'od 120 KM', trajanje: '60 min' },
-        { naziv: 'Izbjeljivanje', cijena: 250, trajanje: '90 min' },
-        { naziv: 'Vađenje zuba', cijena: 'od 40 KM', trajanje: '30 min' }
-      ],
-      sati: [['Ponedjeljak do petak', '08:00', '20:00'], ['Subota', '08:00', '14:00'], ['Nedjelja', null, null]],
-      prednosti: [
-        ['Termin bez telefona', 'Zahtjev za pregled pošaljete u bilo koje doba dana.'],
-        ['Podsjetnik dan prije', 'Poruka stiže dan prije pregleda.'],
-        ['Jasne cijene', 'Okvirne cijene usluga su na sajtu, prije dolaska.']
-      ]
-    },
-    restoran: {
-      oznaka: 'Restoran', akcija: 'rezervacija', dugme: 'Rezervišite sto',
-      naslov: 'Sto je spreman kad Vi stignete.',
-      uvod: 'Pogledajte meni i rezervišite sto za par sekundi, za dvoje ili za cijelo društvo.',
-      uslugeNaslov: 'Iz menija', uslugeUvod: 'Izdvojeno iz menija. Cijeli meni dopunjavamo po Vašem.',
-      usluge: [
-        { naziv: 'Ćevapi (10 kom.)', cijena: 12, trajanje: 'sa lepinjom i lukom' },
-        { naziv: 'Mješano meso za dvoje', cijena: 38, trajanje: 'prilog po izboru' },
-        { naziv: 'Teleća čorba', cijena: 6, trajanje: 'domaća' },
-        { naziv: 'Pileći file na žaru', cijena: 16, trajanje: 'sa povrćem' },
-        { naziv: 'Sezonska salata', cijena: 7, trajanje: 'velika' },
-        { naziv: 'Tufahija', cijena: 5, trajanje: 'domaći kolač' }
-      ],
-      sati: [['Ponedjeljak do četvrtak', '08:00', '23:00'], ['Petak i subota', '08:00', '24:00'], ['Nedjelja', '10:00', '22:00']],
-      prednosti: [
-        ['Rezervacija u par klikova', 'Datum, sat i broj osoba. Potvrda stiže odmah.'],
-        ['Meni na telefonu', 'Gosti pogledaju meni i cijene prije nego što dođu.'],
-        ['Lako za proslave', 'Za veće društvo se ostavi napomena uz rezervaciju.']
-      ]
-    },
-    radnja: {
-      oznaka: 'Radnja', akcija: 'narudzba', dugme: 'Naručite',
-      naslov: 'Pogledajte ponudu, naručite porukom.',
-      uvod: 'Izdvojeni artikli sa cijenama. Narudžbu pošaljete jednim klikom, a dostavu i preuzimanje dogovorimo.',
-      uslugeNaslov: 'Izdvojeno iz ponude', uslugeUvod: 'Cijene i artikle dopunjavamo po Vašoj ponudi.',
-      usluge: [
-        { naziv: 'Artikal po izboru', cijena: 25, trajanje: 'na stanju' },
-        { naziv: 'Drugi artikal', cijena: 40, trajanje: 'na stanju' },
-        { naziv: 'Poklon paket', cijena: 55, trajanje: 'po narudžbi' },
-        { naziv: 'Akcijski artikal', cijena: 18, trajanje: 'do isteka zaliha' }
-      ],
-      sati: [['Ponedjeljak do petak', '08:00', '20:00'], ['Subota', '08:00', '16:00'], ['Nedjelja', null, null]],
-      prednosti: [
-        ['Narudžba jednom porukom', 'Kupac izabere artikle, a narudžba Vam stigne sa svim podacima.'],
-        ['Cijene na vidiku', 'Manje pitanja "koliko košta", više narudžbi.'],
-        ['Dostava ili preuzimanje', 'Kupac odmah kaže kako želi robu.']
-      ]
-    },
-    usluge: {
-      oznaka: 'Usluge', akcija: 'upit', dugme: 'Pošaljite upit',
-      naslov: 'Posao urađen kako treba, na vrijeme.',
-      uvod: 'Opišite šta treba uraditi, a mi Vam javimo cijenu i termin. Bez obaveze.',
-      uslugeNaslov: 'Šta radimo', uslugeUvod: 'Spisak usluga dopunjavamo po Vašem poslu.',
-      usluge: [
-        { naziv: 'Pregled i procjena', cijena: 'besplatno', trajanje: 'na licu mjesta' },
-        { naziv: 'Popravka', cijena: 'po dogovoru', trajanje: 'isti ili sljedeći dan' },
-        { naziv: 'Ugradnja', cijena: 'po dogovoru', trajanje: 'po dogovoru' },
-        { naziv: 'Redovno održavanje', cijena: 'po dogovoru', trajanje: 'mjesečno ili godišnje' }
-      ],
-      sati: [['Ponedjeljak do petak', '07:00', '17:00'], ['Subota', '08:00', '13:00'], ['Nedjelja', null, null]],
-      prednosti: [
-        ['Upit sa opisom posla', 'Kupac odmah napiše šta treba, pa nema dopisivanja ukrug.'],
-        ['Cijena prije posla', 'Javimo okvirnu cijenu i termin prije dolaska.'],
-        ['Rad se vidi', 'Slike urađenih poslova grade povjerenje prije prvog poziva.']
-      ]
-    }
-  }
+  var VRSTE = window.DEMOSKICA_VRSTE || {}
 
   // ---------- Podaci firme ----------
   var q = new URLSearchParams(location.search)
@@ -549,7 +430,7 @@ dialog.hunar-panel::backdrop { background: rgba(8, 14, 12, .55); backdrop-filter
   function crtaj(f) {
     var v = VRSTE[f.vrsta] ? f.vrsta : (VRSTE[q.get('vrsta')] ? q.get('vrsta') : 'frizer')
     var V = VRSTE[v]
-    document.documentElement.dataset.vrsta = v
+    window.skicaBoje(v)
     if (f.boja && /^#[0-9a-f]{6}$/i.test(f.boja)) document.documentElement.style.setProperty('--accent', f.boja)
 
     var ime = f.ime || 'Vaša firma'
@@ -572,14 +453,14 @@ dialog.hunar-panel::backdrop { background: rgba(8, 14, 12, .55); backdrop-filter
     document.getElementById('h-viber').href = 'viber://chat?number=%2B387603000751'
     if (sablon) {
       document.getElementById('h-traka').textContent = ''
-      document.getElementById('h-traka').appendChild(h('span', null, h('b', { text: 'Ovo je šablon' }), ' za ' + V.oznaka.toLowerCase() + '. Skicu sa Vašim podacima pravimo besplatno.'))
+      document.getElementById('h-traka').appendChild(h('span', null, h('b', { text: 'Ovo je šablon.' }), ' Skicu sa Vašim podacima pravimo besplatno.'))
       document.getElementById('h-dno').textContent = ''
       document.getElementById('h-dno').appendChild(h('span', null, h('b', { text: 'Želite ovo?' }), h('span', { class: 'dug', text: ' Šablon i skica su besplatni.' })))
       document.getElementById('h-naslov').textContent = 'Šablon i skica po mjeri, oba besplatna'
       document.getElementById('h-besplatno').textContent = 'Šablon vidite ovdje odmah. Pošaljite nam naziv firme i šta radite pa pravimo skicu sa Vašim podacima, bez obaveze.'
     }
     document.getElementById('h-mail').href = 'mailto:info@hunar.ba?subject=' + encodeURIComponent('Skica sajta za ' + ime)
-    if (sablon) document.getElementById('h-tekst').textContent = 'Ovo je šablon za ' + V.oznaka.toLowerCase() + '. Tekst, boje, usluge i cijene prilagodimo Vašoj firmi, a slike dodajemo Vaše.'
+    if (sablon) document.getElementById('h-tekst').textContent = 'Ovo je šablon. Tekst, boje, usluge i cijene prilagodimo Vašoj firmi, a slike dodajemo Vaše.'
     if (!sablon) document.getElementById('h-tekst').textContent = 'Ovo je prijedlog kako bi sajt za ' + ime + ' mogao izgledati. Tekst, boje, usluge i cijene mijenjamo po Vašoj želji, a slike dodajemo Vaše.'
 
     var mapa = f.adresa ? 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(ime + ', ' + f.adresa + (grad ? ', ' + grad : '')) : null
@@ -590,10 +471,10 @@ dialog.hunar-panel::backdrop { background: rgba(8, 14, 12, .55); backdrop-filter
     // Zaglavlje
     app.appendChild(h('header', { class: 'zaglavlje' },
       h('div', { class: 'omot' },
-        h('a', { class: 'znak', href: '#vrh' }, znakFirme(f, ime), h('span', { text: ime })),
+        h('a', { class: 'znak', href: '#vrh' }, znakFirme(f, ime), h('span', { class: 'znak-ime' }, h('b', { text: ime }), h('small', { text: oznaka + (grad ? ', ' + grad : '') }))),
         h('nav', { class: 'meni', 'aria-label': 'Meni' },
-          h('a', { href: '#usluge', text: v === 'restoran' ? 'Meni' : v === 'radnja' ? 'Ponuda' : 'Usluge' }),
-          h('a', { href: '#' + akcijaId, text: { zakazivanje: 'Zakazivanje', rezervacija: 'Rezervacija', narudzba: 'Narudžba', upit: 'Upit' }[V.akcija] }),
+          V.akcija === 'narudzba' ? null : h('a', { href: '#usluge', text: v === 'restoran' ? 'Meni' : 'Usluge' }),
+          h('a', { href: '#' + akcijaId, text: { zakazivanje: 'Zakazivanje', rezervacija: 'Rezervacija', narudzba: 'Ponuda', upit: 'Upit' }[V.akcija] }),
           h('a', { href: '#kontakt', text: 'Kontakt' })
         ),
         h('a', { class: 'dugme', href: '#' + akcijaId, text: V.dugme })
@@ -601,29 +482,31 @@ dialog.hunar-panel::backdrop { background: rgba(8, 14, 12, .55); backdrop-filter
     ))
 
     // Prvi ekran
-    var info = h('div', { class: 'kartica-info' },
-      h('div', { class: 'red' }, svg(IKONA.sat), h('div', null, h('small', { text: 'Radno vrijeme' }), h('span', { class: 'otvoreno' + (stanje.otvoreno ? '' : ' zatvoreno'), text: stanje.tekst }))),
-      f.adresa ? h('div', { class: 'red' }, svg(IKONA.mjesto), h('div', null, h('small', { text: 'Adresa' }), h('strong', { text: f.adresa + (grad ? ', ' + grad : '') }))) : null,
-      f.tel ? h('div', { class: 'red' }, svg(IKONA.tel), h('div', null, h('small', { text: 'Telefon' }), h('a', { href: telHref(f.tel), text: f.tel }))) : null
+    // Forma ispod prva nastaje, jer živi dio prvog ekrana bira u njoj (izbor.termin, izbor.dodaj...).
+    var izbor = {}
+    var forma = dioAkcija(v, V, usluge, sati, ime, akcijaId, izbor, primjerCijena)
+    var podaci = h('ul', { class: 'podaci' },
+      h('li', { class: 'otvoreno' + (stanje.otvoreno ? '' : ' zatvoreno'), text: stanje.tekst }),
+      f.adresa ? h('li', { text: f.adresa + (grad ? ', ' + grad : '') }) : null,
+      f.tel ? h('li', null, h('a', { href: telHref(f.tel), text: f.tel })) : null
     )
     app.appendChild(h('main', { id: 'vrh' },
       h('section', { class: 'hero' },
-        h('div', { class: 'ukras', 'aria-hidden': 'true' }),
         h('div', { class: 'omot' },
           h('div', null,
-            h('p', { class: 'oznaka', text: oznaka + (grad ? ' · ' + grad : '') }),
             h('h1', { text: f.naslov || V.naslov }),
             h('p', { class: 'uvod', text: f.uvod || V.uvod }),
             h('div', { class: 'dugmad' },
               h('a', { class: 'dugme', href: '#' + akcijaId, text: V.dugme }),
-              f.tel ? h('a', { class: 'dugme sporedno', href: telHref(f.tel), text: 'Pozovite nas' }) : h('a', { class: 'dugme sporedno', href: '#usluge', text: v === 'restoran' ? 'Pogledajte meni' : 'Pogledajte cijene' })
-            )
+              f.tel ? h('a', { class: 'dugme sporedno', href: telHref(f.tel), text: 'Pozovite nas' }) : (V.akcija === 'narudzba' ? null : h('a', { class: 'dugme sporedno', href: '#usluge', text: v === 'restoran' ? 'Pogledajte meni' : 'Pogledajte cijene' }))
+            ),
+            podaci
           ),
-          info
+          uzivo(V, usluge, sati, izbor, akcijaId)
         )
       ),
-      dioUsluge(V, usluge, primjerCijena),
-      dioAkcija(v, V, usluge, sati, ime, akcijaId),
+      V.akcija === 'narudzba' ? null : dioUsluge(V, usluge, primjerCijena),
+      forma,
       dioPrednosti(V),
       dioKontakt(f, ime, grad, sati, mapa)
     ))
@@ -636,6 +519,57 @@ dialog.hunar-panel::backdrop { background: rgba(8, 14, 12, .55); backdrop-filter
     ))
 
     prati('demoskica-otvorena', { firma: slug || 'parametri', vrsta: v })
+  }
+
+  // Živi dio prvog ekrana. Klik izabere isto i u formi ispod, pa posjetilac nastavi odatle.
+  function uzivo(V, usluge, sati, izbor, id) {
+    function doForme(polje) {
+      var cilj = document.getElementById(id)
+      cilj.scrollIntoView()
+      if (polje) polje.focus({ preventScroll: true })
+    }
+    function vrhPanela(naslov, mala) { return h('div', { class: 'uzivo-vrh' }, h('h2', { text: naslov }), mala ? h('span', { text: mala }) : null) }
+
+    if (V.akcija === 'zakazivanje' || V.akcija === 'rezervacija') {
+      var sto = V.akcija === 'rezervacija'
+      var ponuda = dani(sati, 7).map(function (d, i) { return { dan: d, i: i, sati: sto ? satiZaSto(d) : slobodniSati(d) } }).filter(function (d) { return d.sati.length >= 6 })[0]
+      if (!ponuda) return null
+      // Šest termina kroz cijeli dan, a ne šest prvih.
+      var korak = (ponuda.sati.length - 1) / 5, svih = []
+      for (var n = 0; n < 6; n++) svih.push(ponuda.sati[Math.round(n * korak)])
+      var x = ponuda.dan.datum, dan = nazivDana(x, 0)
+      return h('div', { class: 'uzivo' },
+        vrhPanela(sto ? 'Slobodni stolovi' : 'Slobodni termini', (/^(Danas|Sutra)$/.test(dan) ? dan : SEDMICA[x.getDay()]) + ', ' + datumTekst(x)),
+        h('div', { class: 'uzivo-sati' }, svih.map(function (t) {
+          return h('button', { type: 'button', text: t, 'aria-label': (sto ? 'Rezervišite u ' : 'Zakažite u ') + t, onclick: function () { izbor.termin(ponuda.i, t); doForme() } })
+        })),
+        h('p', { class: 'uzivo-kraj' }, 'Ne odgovara? ', h('a', { href: '#' + id, text: sto ? 'Izaberite drugi dan' : 'Pogledajte sve termine' }))
+      )
+    }
+    if (V.akcija === 'narudzba') {
+      return h('div', { class: 'uzivo' },
+        vrhPanela(V.uslugeNaslov),
+        usluge.slice(0, 3).map(function (u, i) {
+          var b = h('button', { type: 'button', text: 'Dodaj', 'aria-label': 'Dodaj: ' + u.naziv, onclick: function () {
+            b.textContent = 'Dodano: ' + izbor.dodaj(i); b.classList.add('je-dodano')
+          } })
+          return h('div', { class: 'uzivo-red' },
+            h('div', null, h('strong', { text: u.naziv }), u.trajanje ? h('small', { text: u.trajanje }) : null),
+            h('span', { class: 'cijena', text: km(u.cijena) }), b)
+        }),
+        h('a', { class: 'dugme', href: '#' + id, text: 'Cijela ponuda i narudžba' })
+      )
+    }
+    var opis = h('textarea', { rows: '3', placeholder: V.pitanje })
+    var sta = usluge[0].naziv
+    var grupa = izborGrupa(usluge.map(function (u) { return { oznaka: u.naziv } }), function (s) { sta = s.oznaka })
+    grupa.firstChild.setAttribute('aria-pressed', 'true')
+    return h('div', { class: 'uzivo' },
+      vrhPanela('Šta Vam treba?'),
+      grupa,
+      polje('Ukratko opišite', opis),
+      h('button', { type: 'button', class: 'dugme', text: 'Nastavite', onclick: function () { doForme(izbor.upit(sta, opis.value)) } })
+    )
   }
 
   function dioUsluge(V, usluge, primjer) {
@@ -656,8 +590,8 @@ dialog.hunar-panel::backdrop { background: rgba(8, 14, 12, .55); backdrop-filter
   function dioPrednosti(V) {
     return h('section', { class: 'dio' },
       h('div', { class: 'omot' },
-        h('div', { class: 'prednosti' }, V.prednosti.map(function (p, i) {
-          return h('div', { class: 'prednost' }, h('span', { class: 'br', text: '0' + (i + 1) }), h('b', { text: p[0] }), h('span', { text: p[1] }))
+        h('div', { class: 'prednosti' }, V.prednosti.map(function (p) {
+          return h('div', { class: 'prednost' }, h('h3', { text: p[0] }), h('p', { text: p[1] }))
         }))
       )
     )
@@ -691,25 +625,43 @@ dialog.hunar-panel::backdrop { background: rgba(8, 14, 12, .55); backdrop-filter
   }
 
   // ---------- Akcije ----------
-  function dioAkcija(v, V, usluge, sati, ime, id) {
+  function dioAkcija(v, V, usluge, sati, ime, id, izbor, primjer) {
     var opisi = {
       zakazivanje: ['Zakažite online', 'Izaberite uslugu, dan i slobodan termin. Potvrda stiže odmah, a dan prije Vas podsjetimo.'],
       rezervacija: ['Rezervišite sto', 'Izaberite dan, sat i broj osoba. Potvrdu šaljemo odmah.'],
-      narudzba: ['Naručite porukom', 'Izaberite artikle i količinu, pa pošaljite narudžbu. Javimo se sa potvrdom i dostavom.'],
-      upit: ['Pošaljite upit', 'Napišite šta treba uraditi. Javimo Vam okvirnu cijenu i prvi slobodan termin.']
+      narudzba: ['Cijela ponuda', V.uslugeUvod + ' Izaberite količinu i pošaljite narudžbu, a mi se javimo sa potvrdom.'],
+      upit: [V.dugme, 'Ostavite broj i kratak opis. Javimo Vam okvirnu cijenu i prvi slobodan termin.']
     }
     var o = opisi[V.akcija]
     var panel = h('div', { class: 'panel' })
     var crtaci = { zakazivanje: zakazivanje, rezervacija: rezervacija, narudzba: narudzba, upit: upit }
-    crtaci[V.akcija](panel, usluge, sati, ime, v)
+    crtaci[V.akcija](panel, usluge, sati, V, v, izbor)
     return h('section', { class: 'dio', id: id },
       h('div', { class: 'omot akcija' },
-        h('div', { class: 'opis' }, h('h2', { text: o[0] }), h('p', { text: o[1] })),
+        h('div', { class: 'opis' }, h('h2', { text: o[0] }), h('p', { text: o[1] }),
+          primjer && V.akcija === 'narudzba' ? h('p', { class: 'napomena', text: 'Artikli i cijene na skici su primjer. Na pravom sajtu stoje Vaši.' }) : null),
         panel
       )
     )
   }
 
+  // Slobodni sati za dan, u koracima od pola sata (izmišljeni, ali uvijek isti za isti dan).
+  function termini(dan) {
+    var red = dan.red, od = minute(red[1]), dd = minute(red[2]) - 30, sad = new Date(), st = []
+    var jeDanas = dan.datum.toDateString() === sad.toDateString()
+    for (var m = od; m <= dd; m += 30) {
+      var proslo = jeDanas && m <= sad.getHours() * 60 + sad.getMinutes() + 30
+      st.push({ oznaka: hhmm(m), zauzeto: proslo || zauzeto(dan.datum, m) })
+    }
+    return st
+  }
+  function slobodniSati(dan) { return termini(dan).filter(function (s) { return !s.zauzeto }).map(function (s) { return s.oznaka }) }
+  function satiZaSto(dan) {
+    var red = dan.red, od = minute(red[1]) + 60, dd = minute(red[2]) - 90, sad = new Date(), st = []
+    var granica = dan.datum.toDateString() === sad.toDateString() ? sad.getHours() * 60 + sad.getMinutes() + 60 : 0
+    for (var m = od; m <= dd; m += 30) if (m > granica) st.push(hhmm(m))
+    return st
+  }
   function dani(sati, broj) {
     var r = [], d = new Date()
     d.setHours(0, 0, 0, 0)
@@ -753,7 +705,7 @@ dialog.hunar-panel::backdrop { background: rgba(8, 14, 12, .55); backdrop-filter
   }
   function polje(oznaka, el, puno) { return h('label', { class: 'polje' + (puno ? ' puno' : '') }, oznaka, el) }
 
-  function zakazivanje(panel, usluge, sati, ime, v) {
+  function zakazivanje(panel, usluge, sati, V, v, izbor) {
     var stanje = { usluga: null, dan: null, sat: null }
     var sazetak = h('div', { class: 'sazetak', 'aria-live': 'polite' })
     var satiMjesto = h('div', null, h('p', { class: 'napomena', style: 'margin:0', text: 'Prvo izaberite dan.' }))
@@ -768,12 +720,7 @@ dialog.hunar-panel::backdrop { background: rgba(8, 14, 12, .55); backdrop-filter
     }
     function crtajSate() {
       satiMjesto.textContent = ''
-      var red = stanje.dan.red, od = minute(red[1]), dd = minute(red[2]) - 30, sad = new Date(), st = []
-      var jeDanas = stanje.dan.datum.toDateString() === sad.toDateString()
-      for (var m = od; m <= dd; m += 30) {
-        var proslo = jeDanas && m <= sad.getHours() * 60 + sad.getMinutes() + 30
-        st.push({ oznaka: hhmm(m), zauzeto: proslo || zauzeto(stanje.dan.datum, m) })
-      }
+      var st = termini(stanje.dan)
       if (!st.some(function (s) { return !s.zauzeto })) { satiMjesto.appendChild(h('p', { class: 'napomena', style: 'margin:0', text: 'Za ovaj dan nema slobodnih termina.' })); return }
       satiMjesto.appendChild(izborGrupa(st, function (s) { stanje.sat = s.oznaka; osvjezi() }))
     }
@@ -799,9 +746,13 @@ dialog.hunar-panel::backdrop { background: rgba(8, 14, 12, .55); backdrop-filter
       h('button', { class: 'dugme', type: 'submit', text: 'Potvrdite termin' })
     )
     panel.appendChild(forma)
+    izbor.termin = function (dan, sat) {
+      forma.querySelectorAll('.dani .izbor')[dan].click()
+      satiMjesto.querySelectorAll('.izbor').forEach(function (b) { if (b.textContent === sat) b.click() })
+    }
   }
 
-  function rezervacija(panel, usluge, sati, ime, v) {
+  function rezervacija(panel, usluge, sati, V, v, izbor) {
     var stanje = { dan: null, osobe: 2 }
     var satEl = h('select', null)
     var imeEl = h('input', { autocomplete: 'name', required: true, placeholder: 'Ime i prezime' })
@@ -809,9 +760,7 @@ dialog.hunar-panel::backdrop { background: rgba(8, 14, 12, .55); backdrop-filter
     var napEl = h('input', { placeholder: 'npr. rođendan, sto napolju' })
     function puniSate() {
       satEl.textContent = ''
-      var red = stanje.dan.red, od = minute(red[1]) + 60, dd = minute(red[2]) - 90, sad = new Date()
-      var granica = stanje.dan.datum.toDateString() === sad.toDateString() ? sad.getHours() * 60 + sad.getMinutes() + 60 : 0
-      for (var m = od; m <= dd; m += 30) if (m > granica) satEl.appendChild(h('option', { text: hhmm(m) }))
+      satiZaSto(stanje.dan).forEach(function (t) { satEl.appendChild(h('option', { text: t })) })
     }
     var forma = h('form', { onsubmit: function (e) {
       e.preventDefault()
@@ -835,18 +784,25 @@ dialog.hunar-panel::backdrop { background: rgba(8, 14, 12, .55); backdrop-filter
     panel.appendChild(forma)
     var prvi = forma.querySelector('.dani .izbor'); if (prvi) prvi.click()
     var dvoje = forma.querySelectorAll('.korak')[1].querySelectorAll('.izbor')[1]; if (dvoje) dvoje.click()
+    izbor.termin = function (dan, sat) { forma.querySelectorAll('.dani .izbor')[dan].click(); satEl.value = sat }
   }
 
-  function narudzba(panel, usluge, sati, ime, v) {
+  function narudzba(panel, usluge, sati, V, v, izbor) {
     var kol = usluge.map(function () { return 0 })
     var sazetak = h('div', { class: 'sazetak', 'aria-live': 'polite' })
     var imeEl = h('input', { autocomplete: 'name', required: true, placeholder: 'Ime i prezime' })
     var telEl = h('input', { type: 'tel', autocomplete: 'tel', required: true, placeholder: '06x xxx xxx' })
     var nacinEl = h('select', null, h('option', { text: 'Dostava na adresu' }), h('option', { text: 'Preuzimanje u radnji' }))
+    var napEl = h('input', { placeholder: V.napomena || 'npr. boja, veličina ili vrijeme dostave' })
+    var izlazi = []
     function osvjezi() {
-      var ukupno = 0, kom = 0
-      usluge.forEach(function (u, i) { kom += kol[i]; if (typeof u.cijena === 'number') ukupno += u.cijena * kol[i] })
-      sazetak.textContent = kom ? kom + ' kom. · ukupno ' + km(ukupno) : ''
+      var ukupno = 0, kom = 0, dogovor = false
+      usluge.forEach(function (u, i) {
+        kom += kol[i]
+        if (typeof u.cijena === 'number') ukupno += u.cijena * kol[i]
+        else if (kol[i]) dogovor = true
+      })
+      sazetak.textContent = !kom ? '' : kom + ' kom.' + (ukupno ? ' · ' + km(ukupno) : '') + (dogovor ? ' · ' + (ukupno ? 'ostalo ' : 'cijena ') + 'po dogovoru' : '')
     }
     var forma = h('form', { onsubmit: function (e) {
       e.preventDefault()
@@ -859,7 +815,8 @@ dialog.hunar-panel::backdrop { background: rgba(8, 14, 12, .55); backdrop-filter
     } },
       h('div', { class: 'artikli' }, usluge.map(function (u, i) {
         var out = h('output', { text: '0' })
-        function mijenjaj(d) { kol[i] = Math.max(0, kol[i] + d); out.textContent = kol[i]; osvjezi() }
+        function mijenjaj(d) { kol[i] = Math.max(0, kol[i] + d); out.textContent = kol[i]; osvjezi(); return kol[i] }
+        izlazi.push(mijenjaj)
         return h('div', { class: 'artikal' },
           h('div', null, h('strong', { text: u.naziv }), u.trajanje ? h('small', { text: u.trajanje }) : null),
           h('span', { class: 'cijena', style: 'font-weight:700', text: km(u.cijena) }),
@@ -868,16 +825,17 @@ dialog.hunar-panel::backdrop { background: rgba(8, 14, 12, .55); backdrop-filter
             h('button', { type: 'button', 'aria-label': 'Više: ' + u.naziv, text: '+', onclick: function () { mijenjaj(1) } }))
         )
       })),
-      h('div', { class: 'polja', style: 'margin-top:18px' }, polje('Ime', imeEl), polje('Telefon', telEl), polje('Način', nacinEl, true)),
+      h('div', { class: 'polja', style: 'margin-top:18px' }, polje('Ime', imeEl), polje('Telefon', telEl), polje('Način', nacinEl), polje('Napomena', napEl)),
       sazetak,
       h('button', { class: 'dugme', type: 'submit', text: 'Pošaljite narudžbu' })
     )
     panel.appendChild(forma)
+    izbor.dodaj = function (i) { return izlazi[i](1) }
   }
 
-  function upit(panel, usluge, sati, ime, v) {
+  function upit(panel, usluge, sati, V, v, izbor) {
     var vrstaEl = h('select', null, usluge.map(function (u) { return h('option', { text: u.naziv }) }))
-    var opisEl = h('textarea', { required: true, placeholder: 'Šta treba uraditi, gdje i do kada?' })
+    var opisEl = h('textarea', { required: true, placeholder: V.pitanje })
     var imeEl = h('input', { autocomplete: 'name', required: true, placeholder: 'Ime i prezime' })
     var telEl = h('input', { type: 'tel', autocomplete: 'tel', required: true, placeholder: '06x xxx xxx' })
     var forma = h('form', { onsubmit: function (e) {
@@ -887,11 +845,12 @@ dialog.hunar-panel::backdrop { background: rgba(8, 14, 12, .55); backdrop-filter
       potvrda(panel, 'Upit je poslan', [vrstaEl.value + '.', 'Javimo se na ' + telEl.value.trim() + ' sa cijenom i terminom.'], v)
     } },
       h('div', { class: 'polja' },
-        polje('Vrsta posla', vrstaEl, true), polje('Opis', opisEl, true),
+        polje(V.izborNaziv || 'Vrsta posla', vrstaEl, true), polje('Opis', opisEl, true),
         polje('Ime', imeEl), polje('Telefon', telEl)),
-      h('button', { class: 'dugme', type: 'submit', text: 'Pošaljite upit' })
+      h('button', { class: 'dugme', type: 'submit', text: V.dugme })
     )
     panel.appendChild(forma)
+    izbor.upit = function (sta, opis) { vrstaEl.value = sta; if (opis.trim()) opisEl.value = opis; return opis.trim() ? imeEl : opisEl }
   }
 
   // ---------- Panel Hunara ----------

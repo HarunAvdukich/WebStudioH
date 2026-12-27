@@ -198,7 +198,7 @@ export const kosilica = {
   kraj: {
     naslov: 'Assembled. And selling.',
     opis: 'mrt.ba has been live since 6 Sep 2026. In their words:',
-    citat: '“Listings update themselves, and we edit the content ourselves in the admin panel.”',
+    citat: '“We enter a product once in the admin, and both the site and the OLX listings update themselves.”',
     citatOd: 'mrt.ba, tools and equipment store (translated from Bosnian)',
   },
   sajt: {

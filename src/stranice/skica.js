@@ -3,6 +3,8 @@
 // (Netlify Forms, ime "skica") za jaču skicu po mjeri, koju radi vlasnik. Na nju vode dugmad
 // "Besplatna skica" sa početne, meni i reklame. Samo na bosanskom, kao /olx. Bez cijena.
 
+import { skicaVrste } from '../skicaVrste.js'
+
 export const jezik = 'bs'
 export const put = '/skica'
 export const sablon = '/demoskica.html'
@@ -23,16 +25,9 @@ export const vrh = {
 export const odmah = {
   nad: 'Odmah, iz šablona',
   naslov: 'Osnovna skica za Vašu vrstu firme.',
-  uvod: 'Šablon dobije Vaše ime i grad. Tekst, usluge i slike su primjer, a ništa se ne šalje. Pravu skicu radimo posebno za Vas.',
+  uvod: 'Šablon dobije Vaše ime i grad. Tekst, usluge i cijene su primjer, a ništa se ne šalje. Pravu skicu radimo posebno za Vas.',
   polja: { ime: 'Naziv firme', grad: 'Grad', vrsta: 'Djelatnost' },
-  vrste: [
-    { v: 'frizer', ime: 'Frizer, berbernica' },
-    { v: 'ljepota', ime: 'Kozmetički salon' },
-    { v: 'stomatolog', ime: 'Stomatolog, ordinacija' },
-    { v: 'restoran', ime: 'Restoran, kafić' },
-    { v: 'radnja', ime: 'Radnja, web trgovina' },
-    { v: 'usluge', ime: 'Druge usluge' },
-  ],
+  vrste: skicaVrste.map((v) => ({ v: v.id, ime: v.izbor })),
   dugme: 'Pokažite skicu',
   oznaka: 'Osnovna skica iz šablona',
   cijeli: 'Otvorite preko cijelog ekrana',

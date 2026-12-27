@@ -3,6 +3,7 @@
 // čovjeka" i "jedan majstor"; PRODUCT.md zabranjuje broj ljudi, pa uvod to ne kaže.
 
 import { contact } from '../data.js'
+import { mjeracPocetne } from '../mjerenja.js'
 
 export const jezik = 'bs'
 export const put = '/o-nama'
@@ -53,7 +54,7 @@ export const kako = {
     { naslov: 'Iskreno.', opis: 'Ne obećavamo ništa što Vi ili Vaši kupci ne možete provjeriti.' },
     { naslov: 'Kratak put.', opis: 'Pišete na WhatsApp, odgovaramo lično.' },
   ],
-  mjerac: { vrijednost: 100, opis: 'Lighthouse, računar, početna hunar.ba', datum: 'mjereno 29. 9. 2026', izmjeri: 'https://hunar.ba/' },
+  mjerac: mjeracPocetne('bs'),
 }
 
 // Činjenice o firmi na jednom mjestu, za ljude i za pretraživače; iste su i u JSON-LD (JsonLd.jsx).

@@ -86,12 +86,12 @@
 
 /* mjerač brzine */
 .mj { margin: 0; display: inline-grid; justify-items: center; text-align: center; }
-.mj svg { grid-area: 1 / 1; width: 240px; height: auto; overflow: visible; }
+.mj > svg { grid-area: 1 / 1; width: 240px; height: auto; overflow: visible; }
 .mj__trag, .mj__pun { fill: none; stroke-width: 16; stroke-linecap: round; }
 .mj__trag { stroke: rgba(244, 241, 234, 0.12); }
 .mj__pun { stroke: var(--svijetli); stroke-dasharray: 1 1; stroke-dashoffset: calc(1 - var(--v)); }
 .mj__broj { grid-area: 1 / 1; align-self: end; margin-bottom: 2px; font-size: 60px; line-height: 1; font-weight: 800; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
-.mj--mali svg { width: 170px; }
+.mj--mali > svg { width: 170px; }
 .mj--mali .mj__broj { font-size: 42px; }
 .mj figcaption { margin-top: 12px; font-size: 15px; color: var(--tekst2); }
 .mj figcaption small { display: block; margin-top: 3px; font-size: 13px; color: var(--siva); }

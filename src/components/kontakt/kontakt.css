@@ -76,11 +76,11 @@
 /* ---------- kanali ---------- */
 .kt-kanali { padding: 0 0 clamp(40px, 6vw, 80px); }
 .kt-kanali__red { display: grid; gap: 12px; margin-top: 16px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
-.kt-kanal { display: flex; align-items: center; gap: 14px; height: 100%; padding: 18px 20px; border-radius: 22px; border: 1px solid var(--linija); background: rgba(244, 241, 234, 0.03); text-decoration: none; transition: border-color 0.25s, background-color 0.25s; }
+.kt-kanal { display: grid; grid-template-columns: auto minmax(0, 1fr); align-content: center; align-items: center; gap: 2px 14px; height: 100%; padding: 18px 20px; border-radius: 22px; border: 1px solid var(--linija); background: rgba(244, 241, 234, 0.03); text-decoration: none; transition: border-color 0.25s, background-color 0.25s; }
 a.kt-kanal:hover { border-color: var(--mint); background: rgba(244, 241, 234, 0.06); }
-.kt-kanal__ik { display: flex; flex: none; align-items: center; justify-content: center; width: 46px; height: 46px; border-radius: 50%; background: var(--mint); color: var(--zelena); }
+.kt-kanal__ik { grid-row: 1 / span 2; display: flex; flex: none; align-items: center; justify-content: center; width: 46px; height: 46px; border-radius: 50%; background: var(--mint); color: var(--zelena); }
 .kt-kanal__ime { font-size: 14px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--siva); }
-.kt-kanal__vr, .kt-kanal .ok-broj { margin-left: auto; font-size: 17px; font-weight: 700; color: var(--krec); }
+.kt-kanal__vr, .kt-kanal .ok-broj { justify-self: start; white-space: nowrap; font-size: 17px; font-weight: 700; color: var(--krec); }
 .kt-recenzija { margin: 18px 0 0; font-size: 15px; color: var(--siva); }
 .kt-recenzija a { color: var(--svijetli); font-weight: 700; text-underline-offset: 3px; }
 .kt-recenzija a:hover { color: var(--mint); }
