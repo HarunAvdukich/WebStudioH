@@ -6,12 +6,12 @@ import StatusUzivo from './StatusUzivo.jsx'
 import { popuni } from '../../lib/whatsapp.js'
 import { rasiri } from '../../lib/rasiri.js'
 
-// Veliki trenutak Radova, "Vodoravna galerija": na širokom ekranu skrol vozi radove s lijeva
+// Veliki trenutak Radova: na širokom ekranu skrol vozi radove s lijeva
 // na desno, snimci se pomjeraju različitom brzinom, a brojke se odbroje kad ploča uđe. Na
 // telefonu i bez JavaScripta ploče stoje jedna ispod druge, a snimci se otkriju odozdo.
 // Klik na snimak ili "Kako je napravljeno" raširi karticu u studiju (31).
 
-function Ploca({ r, i, n, t, prefiks, navigate }) {
+function Ploca({ r, t, prefiks, navigate }) {
   const vizual = useRef(null)
   const put = prefiks + r.slug
   const otvori = (e) => {
@@ -21,9 +21,6 @@ function Ploca({ r, i, n, t, prefiks, navigate }) {
   return (
     <article className={`vg__ploca vg__ploca--${r.slug}`}>
       <div className="vg__tekst">
-        <p className="vg__br" aria-hidden="true">
-          {String(i + 1).padStart(2, '0')} / {String(n).padStart(2, '0')}
-        </p>
         <p className="st-nad">{r.oznaka}</p>
         <h2 className="vg__ime">{r.ime}</h2>
         <p className="vg__opis">{r.opis}</p>
@@ -43,10 +40,9 @@ function Ploca({ r, i, n, t, prefiks, navigate }) {
             ))}
           </dl>
         )}
-        {r.uIzradi && <span className="vg__izrada">{r.uIzradi}</span>}
         <div className="vg__linkovi">
           <Link to={put} data-bez-zavjese onClick={otvori} className="vg__kako">
-            {r.uIzradi ? t.kartica.vise : t.kartica.kako}
+            {t.kartica.kako}
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <path d="M5 12h14M13 6l6 6-6 6" />
             </svg>
@@ -60,8 +56,6 @@ function Ploca({ r, i, n, t, prefiks, navigate }) {
         </div>
       </div>
       <Link to={put} ref={vizual} className="vg__vizual" data-kursor={t.kartica.kursor} data-bez-zavjese onClick={otvori} aria-label={`${t.kartica.kako}: ${r.ime}`}>
-        {r.slika ? (
-          <>
             <span className="vg__racunar" data-pokret="otkrij">
               <img src={r.slika.src} width={r.slika.width} height={r.slika.height} alt={r.slika.alt} loading="lazy" decoding="async" />
             </span>
@@ -70,12 +64,6 @@ function Ploca({ r, i, n, t, prefiks, navigate }) {
                 <img src={s.src} width={s.width} height={s.height} alt={s.alt} loading="lazy" decoding="async" />
               </span>
             ))}
-          </>
-        ) : (
-          <span className="vg__gravura" aria-hidden="true">
-            <span>{r.ime}</span>
-          </span>
-        )}
       </Link>
       {r.citat && (
         <blockquote className="vg__citat">
@@ -92,6 +80,9 @@ export default function VodoravnaGalerija({ t }) {
   const dio = useRef(null)
   const navigate = useNavigate()
   const prefiks = t.jezik === 'en' ? '/en/work/' : '/radovi/'
+
+  const gotovi = t.radovi.filter((r) => !r.uIzradi)
+  const uIzradi = t.radovi.filter((r) => r.uIzradi)
 
   const crtaj = useCallback((p) => {
     const sekcija = dio.current
@@ -110,17 +101,22 @@ export default function VodoravnaGalerija({ t }) {
   useScena(dio, crtaj, kaci)
 
   return (
-    <section className={`vg${kaci ? ' je-vodoravno' : ''}`} ref={dio} style={{ '--n': t.radovi.length }}>
+    <section className={`vg${kaci ? ' je-vodoravno' : ''}`} ref={dio} style={{ '--n': gotovi.length }}>
       <div className="vg__ekran">
         <div className="vg__traka">
-          {t.radovi.map((r, i) => (
-            <Ploca key={r.slug} r={r} i={i} n={t.radovi.length} t={t} prefiks={prefiks} navigate={navigate} />
+          {gotovi.map((r) => (
+            <Ploca key={r.slug} r={r} t={t} prefiks={prefiks} navigate={navigate} />
           ))}
         </div>
         <div className="vg__napredak" aria-hidden="true">
           <span />
         </div>
       </div>
+      {uIzradi.map((r) => (
+        <p key={r.slug} className="vg-uskoro">
+          <strong>{r.ime}</strong> {r.opis} <Link to={prefiks + r.slug}>{t.kartica.vise}</Link>
+        </p>
+      ))}
     </section>
   )
 }

@@ -2,20 +2,31 @@
 .pv-forma .ok-dugme { border: 0; cursor: pointer; font: inherit; }
 .pv-forma .ok-dugme:disabled { opacity: 0.6; cursor: progress; }
 .pv-greska { color: #ffb4a2; }
-.pv-izvjestaj { margin-top: 40px; display: grid; gap: 28px; max-width: 820px; }
-.pv-vrh { display: flex; flex-wrap: wrap; align-items: center; gap: 20px 32px; }
-.pv-vrh h3 { margin: 4px 0 8px; font-size: 32px; line-height: 1.15; }
+/* polje je na prvom ekranu (VrhDvoje), kartica sa ocjenom desno */
+.st-dvoje .pa { margin-top: 28px; }
+.st-dvoje .pa .ok-dugme { width: 100%; font-weight: 700; }
+.pv-kartica { padding: clamp(22px, 2.4vw, 32px); border-radius: 20px; background: var(--zelena); border: 1px solid rgba(244, 241, 234, 0.18); }
+.pv-kartica__ime { margin: 0 0 20px; font-size: 16px; color: var(--siva); overflow-wrap: anywhere; }
+.pv-prvo { list-style: none; margin: 24px 0 0; padding: 0; }
+.pv-prvo li { display: grid; gap: 4px; padding: 14px 0; border-top: 1px solid var(--linija); }
+.pv-prvo li:last-child { padding-bottom: 0; }
+.pv-prvo strong { font-size: 17px; }
+.pv-prvo span { font-size: 16px; line-height: 1.5; color: var(--tekst2); }
+.pv-cijeli { padding-top: 0; }
+.pv-izvjestaj { display: grid; gap: 28px; }
+.pv-vrh { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 24px; }
+.pv-vrh h2 { margin: 0 0 6px; font-size: 28px; line-height: 1.15; }
 .pv-vrh p { margin: 0; }
 .pv-ocjena {
-  --o: 0; flex: none; width: 132px; height: 132px; border-radius: 50%; display: grid; place-content: center; text-align: center;
+  --o: 0; flex: none; width: 116px; height: 116px; border-radius: 50%; display: grid; place-content: center; text-align: center;
   background: conic-gradient(var(--svijetli) calc(var(--o) * 1%), rgba(244, 241, 234, 0.12) 0);
   position: relative;
 }
 .pv-ocjena::before { content: ''; position: absolute; inset: 10px; border-radius: 50%; background: var(--zelena); }
 .pv-ocjena strong, .pv-ocjena span { position: relative; }
-.pv-ocjena strong { font-size: 44px; line-height: 1; }
+.pv-ocjena strong { font-size: 40px; line-height: 1; }
 .pv-ocjena span { font-size: 14px; color: var(--tekst2); }
-.pv-izvjestaj h4 { margin: 0 0 12px; font-size: 20px; }
+.pv-izvjestaj h3 { margin: 0 0 12px; font-size: 20px; }
 .pv-lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
 .pv-lista li { display: grid; gap: 4px; padding: 14px 16px; border-radius: 12px; border: 1px solid rgba(244, 241, 234, 0.14); background: rgba(244, 241, 234, 0.04); }
 .pv-lista--popravi li { border-color: rgba(224, 161, 90, 0.55); background: rgba(224, 161, 90, 0.09); }
@@ -26,4 +37,5 @@
 .pv-kako li { padding: 20px; border-radius: 14px; border: 1px solid rgba(244, 241, 234, 0.14); background: rgba(244, 241, 234, 0.04); }
 .pv-kako h3 { margin: 0 0 8px; font-size: 19px; }
 .pv-kako p { margin: 0; font-size: 16px; line-height: 1.55; color: var(--tekst2); }
-@media (max-width: 600px) { .pv-vrh h3 { font-size: 26px; } .pv-ocjena { width: 112px; height: 112px; } .pv-ocjena strong { font-size: 38px; } }
+@media (min-width: 900px) { .pv-izvjestaj .pv-lista { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 600px) { .pv-vrh { gap: 18px; } .pv-vrh h2 { font-size: 24px; } .pv-ocjena { width: 100px; height: 100px; } .pv-ocjena strong { font-size: 34px; } }

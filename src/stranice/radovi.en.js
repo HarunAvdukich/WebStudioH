@@ -59,7 +59,6 @@ export const radovi = [
       { do: olx.o.vrijednost, opis: `${olx.imenica} that update themselves`, datum: `checked ${olx.o.datum}` },
       { do: 52, poslije: ' ms', opis: 'server response', datum: 'measured 27 Sep 2026' },
     ],
-    mjerac: { vrijednost: 52, poslije: ' ms', udio: 0.9, opis: 'Server response, mrt.ba (lower is better)', datum: 'measured 27 Sep 2026', izmjeri: 'https://mrt.ba/' },
     citat: {
       tekst: recenzije.mrt.en,
       ko: 'mrt.ba (translated from Bosnian)',

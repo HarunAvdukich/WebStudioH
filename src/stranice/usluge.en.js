@@ -4,7 +4,6 @@
 // never presented as done work. Every number carries its date.
 
 import { oglasiMrt } from '../brojke.js'
-import { mjeracPocetne } from '../mjerenja.js'
 
 export const jezik = 'en'
 
@@ -24,7 +23,7 @@ export const vrh = {
     rijeci: ['websites', 'online stores', 'mobile apps', 'SEO', 'online booking', 'AI chatbots', 'website redesigns', 'hosting and upkeep'],
     poslije: '.',
   },
-  uvod: 'A shop that just wants a website needs something different from a company that needs a system. So our services work like steps: start with the one you need today and add the next when the business grows.',
+  uvod: 'Start with what you need today and add the rest when the business grows. Each service says what it starts from.',
 }
 
 export const pitaj = {
@@ -37,6 +36,7 @@ export const stepenice = [
     id: 'stranica',
     oznaka: 'Website',
     ime: 'Website and redesign',
+    cijena: 'from 399 KM (about €204)',
     naslov: 'So customers find you and get it in thirty seconds.',
     opis: 'For companies, shops and associations that need a clean, fast website, or a new one in place of the old.',
     stavke: [
@@ -50,11 +50,17 @@ export const stepenice = [
       { ime: 'Websites', uPoruci: 'a website' },
       { ime: 'Website redesign', uPoruci: 'a website redesign' },
     ],
+    slike: {
+      vrsta: 'racunar',
+      opis: 'caneras.ba, a brand website for electric bikes',
+      lista: [{ src: '/project-caneras.webp', w: 1200, h: 769, alt: 'The caneras.ba home page on a desktop: electric bikes and scooters' }],
+    },
   },
   {
     id: 'shop',
     oznaka: 'Online store',
     ime: 'Online store',
+    cijena: 'from 899 KM (about €460)',
     naslov: 'A shop that stays open after you close.',
     opis: 'For retailers who want to sell online too, properly and without complications.',
     stavke: [
@@ -66,11 +72,20 @@ export const stepenice = [
     ],
     uzivo: { tekst: 'See it live:', linkovi: [{ ime: 'mrt.ba', url: 'https://mrt.ba' }, { ime: 'smarttime.ba', url: 'https://smarttime.ba' }] },
     usluge: [{ ime: 'Online store', uPoruci: 'an online store' }],
+    slike: {
+      vrsta: 'telefon',
+      opis: 'A product on mrt.ba and on smarttime.ba, captured on a phone',
+      lista: [
+        { src: '/radovi/mrt-artikal.webp', w: 780, h: 1688, alt: 'A Stiga lawn mower on mrt.ba with the price, stock and the cart button' },
+        { src: '/radovi/smarttime-sat.webp', w: 780, h: 1688, alt: 'A Casio watch on smarttime.ba with a photo gallery' },
+      ],
+    },
   },
   {
     id: 'seo',
     oznaka: 'SEO and links',
     ime: 'SEO and local marketplaces',
+    cijena: 'included in Online store Plus, from 1,799 KM (about €920)',
     naslov: 'Less typing, more time for customers.',
     opis: 'So people find you on Google, and products reach marketplaces on their own. Links built for the Bosnian market, and adaptable to yours.',
     stavke: [
@@ -78,7 +93,6 @@ export const stepenice = [
       'Products are posted and updated on OLX by themselves when you change a price or stock',
       'The catalogue feeds Ananas, a large online marketplace in the region',
       'Prices and stock are imported from suppliers, no retyping',
-      `On mrt.ba this runs ${olx.o.broj} ${olx.imenica} (checked ${olx.o.datum})`,
     ],
     usluge: [{ ime: 'SEO', uPoruci: 'SEO' }],
     igra: 'olx',
@@ -87,6 +101,7 @@ export const stepenice = [
     id: 'sistemi',
     oznaka: 'Systems',
     ime: 'Systems and apps',
+    cijena: 'booking from 499 KM (about €255), the rest is quoted',
     naslov: 'When you need more than a store.',
     opis: 'For companies that want the web to do part of the work.',
     stavke: [
@@ -108,7 +123,7 @@ export const odrzavanje = {
   id: 'odrzavanje',
   oznaka: 'Maintenance',
   ime: 'Hosting and maintenance',
-  nad: 'Always with the site',
+  cijena: '99 KM a month (about €51), only if you want it',
   naslov: 'A website is finished only when it still works tomorrow.',
   stavke: [
     'Hosting, domain and business email',
@@ -118,35 +133,7 @@ export const odrzavanje = {
     'Help when something gets stuck, from the studio that built the site',
   ],
   usluge: [{ ime: 'Hosting and maintenance', uPoruci: 'hosting and maintenance' }],
-  mjerac: mjeracPocetne('en'),
 }
-
-export const scena = {
-  oznaka: 'Illustration: one website grows from a simple page into a system',
-  stepenica: 'Step',
-  adresa: 'yourcompany.com',
-  dugme: 'Message us on WhatsApp',
-  pouzece: 'Cash on delivery ✓  Bank transfer ✓',
-  cijenaPrije: '89 €',
-  cijenaPoslije: '79 €',
-  cijene: ['145 €', '59 €', '320 €'],
-  veze: [
-    { ime: 'Google', prije: 'search', poslije: 'titles and speed ✓' },
-    { ime: 'OLX', prije: 'listings', poslije: 'listing updated ✓' },
-    { ime: 'Ananas', prije: 'feed', poslije: 'feed refreshed ✓' },
-    { ime: 'Supplier', prije: 'prices and stock', poslije: 'stock imported ✓' },
-  ],
-  b2b: 'B2B',
-  termin: { naslov: 'Book a time', potvrda: 'Tuesday, 10:00 ✓' },
-  asistent: 'Assistant: Can I help you choose?',
-  aplikacija: 'App',
-  odrzavanje: 'Maintenance: hosting, backups, monitoring and help',
-}
-
-export const trake = [
-  ['websites', 'online stores', 'mobile apps', 'SEO', 'online booking', 'AI chatbots', 'redesign', 'hosting and upkeep'],
-  ['cash on delivery', 'stock', 'suppliers', 'OLX listings', 'marketplace feeds', 'bookings', 'B2B', 'speed on phones'],
-]
 
 export const igre = {
   olx: {
@@ -180,8 +167,8 @@ export const igre = {
 
 export const vodic = {
   nad: 'Guide',
-  naslov: 'Not sure which step you need?',
-  uvod: 'Two questions, and we tell you where to start.',
+  naslov: 'Not sure where to start?',
+  uvod: 'Two questions, and we tell you what you need.',
   prvo: {
     pitanje: 'What do you sell?',
     odgovori: [

@@ -1,9 +1,8 @@
 // Tekst stranice O Hunaru (/o-nama). Engleska verzija je o-hunaru.en.js, istog oblika.
-// Izvor je platno "Tekst sajta" (T-o-hunaru), prebačeno u "mi". Platno kaže "studio jednog
-// čovjeka" i "jedan majstor"; PRODUCT.md zabranjuje broj ljudi, pa uvod to ne kaže.
+// Od 27. 12. 2026 stoji ko vodi Hunar i Google recenzije (odluka vlasnika). Broj ljudi se i dalje
+// ne navodi (PRODUCT.md).
 
-import { contact } from '../data.js'
-import { mjeracPocetne } from '../mjerenja.js'
+import { contact, vlasnik, radnoVrijeme } from '../data.js'
 
 export const jezik = 'bs'
 export const put = '/o-nama'
@@ -18,8 +17,17 @@ export const seo = {
 export const vrh = {
   nad: 'O Hunaru',
   naslov: 'Hunar znači vještina.',
-  uvod: 'Hunar je web studio iz Bosne i Hercegovine. Dizajn, kod, hosting i održavanje radimo sami, iz jedne ruke, pa nema prebacivanja između dizajnera, programera i hosting firme. Kad nas zovete, javlja se onaj ko je pravio Vašu stranicu.',
-  uvod2: 'Radimo za firme u BiH i govorimo jezikom posla: OLX, pouzeće, dobavljač, zaliha, termin. Ne prodajemo „digitalna rješenja“, nego stranice i trgovine koje rade za Vaš posao i skidaju Vam ručni rad s leđa.',
+  uvod: 'Hunar je web studio iz Bosne i Hercegovine. Pravimo web stranice, web shopove i veze sa OLX-om i dobavljačima, pa ih poslije i održavamo.',
+  uvod2: 'Govorimo jezikom posla: pouzeće, zaliha, dobavljač, termin. Ako Vam nešto ne treba, to Vam i kažemo.',
+}
+
+export const ko = {
+  naslov: `Hunar vodi ${vlasnik}.`,
+  opis: [
+    'Na poruke odgovara lično, a isto ime stoji iza skice, ponude, izrade i održavanja. Zato ništa ne objašnjavate dvaput.',
+    `Radimo ${radnoVrijeme.bs}. Na poruku odgovaramo najkasnije za 24 sata.`,
+  ],
+  whatsapp: 'Pišite na WhatsApp',
 }
 
 // Veliki trenutak "Iz jedne ruke".
@@ -40,21 +48,15 @@ export const ruka = {
   },
 }
 
-export const znak = {
-  nad: 'Znak',
-  recenica: 'Znak su dva ista slova, u i n, spojena u petlju. Tako i radimo: spajamo Vašu firmu sa kupcima, OLX-om, dobavljačima i terminima.',
-}
-
 export const kako = {
   nad: 'Kako radimo',
   naslov: 'Četiri pravila koja ne mijenjamo.',
   pravila: [
     { naslov: 'Dokaz ispred obećanja.', opis: 'Pokazujemo trgovine koje rade i brojke sa datumom.' },
-    { naslov: 'Brzina se mjeri.', opis: 'Kad kažemo da je stranica brza, kažemo i na kojem uređaju i kada je mjereno.', mjerac: true },
+    { naslov: 'Brzina se mjeri.', opis: 'Kad kažemo da je stranica brza, kažemo i na kojem uređaju i kada je mjereno.' },
     { naslov: 'Iskreno.', opis: 'Ne obećavamo ništa što Vi ili Vaši kupci ne možete provjeriti.' },
     { naslov: 'Kratak put.', opis: 'Pišete na WhatsApp, odgovaramo lično.' },
   ],
-  mjerac: mjeracPocetne('bs'),
 }
 
 // Činjenice o firmi na jednom mjestu, za ljude i za pretraživače; iste su i u JSON-LD (JsonLd.jsx).
@@ -63,7 +65,7 @@ export const ukratko = {
   nad: 'Ukratko',
   naslov: 'Hunar na jednom mjestu.',
   stavke: [
-    { pojam: 'Ko smo', opis: ['Hunar (hunar.ba), web studio iz Bosne i Hercegovine. Ranije smo radili pod imenom WebStudioH.'] },
+    { pojam: 'Ko smo', opis: [`Hunar (hunar.ba), web studio iz Bosne i Hercegovine. Vodi ga ${vlasnik}. Ranije smo radili pod imenom WebStudioH.`] },
     {
       pojam: 'Šta radimo',
       opis: ['Web stranice, web trgovine i sisteme po mjeri: veze sa OLX-om, Ananasom i dobavljačima, zakazivanje termina, B2B portale, SEO, AI chatbot, hosting i održavanje.'],
@@ -88,16 +90,12 @@ export const ukratko = {
         { tekst: contact.phoneDisplay, href: contact.phoneHref },
         ', mail ',
         { tekst: contact.email, href: `mailto:${contact.email}` },
-        '.',
+        `. Radimo ${radnoVrijeme.bs}.`,
       ],
     },
+    { pojam: 'Znak', opis: ['Dva ista slova iz imena, u i n, spojena u petlju: Vaša firma i Vaši kupci.'] },
   ],
 }
-
-export const trake = [
-  ['dizajn', 'kod', 'hosting', 'održavanje', 'jedan broj', 'iz jedne ruke'],
-  ['OLX', 'pouzeće', 'dobavljač', 'zaliha', 'termin', 'brzina na telefonu'],
-]
 
 export const poziv = {
   nad: 'Pišite nam',

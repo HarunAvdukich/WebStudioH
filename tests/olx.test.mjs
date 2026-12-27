@@ -27,9 +27,8 @@ test('olx: svaka velika brojka u tekstu ima datum, i svaka brojka u brojkama', (
   for (const b of t.dobijate.brojke) assert.match(b.datum, /2026/, b.opis)
 })
 
-test('olx: bez cijena u KM osim cijene artikla sa snimka', () => {
-  const km = tekst.filter((s) => /\bKM\b/.test(s))
-  assert.deepEqual(km, [t.snimak.uvod])
+test('olx: bez cijena u KM', () => {
+  assert.deepEqual(tekst.filter((s) => /\bKM\b/.test(s)), [])
 })
 
 test('olx: meta naslov i opis u granicama', () => {

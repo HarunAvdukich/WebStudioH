@@ -14,7 +14,7 @@ const postSlugs = readdirSync('src/content/posts')
   .filter((f) => f.endsWith('.md'))
   .map((f) => f.replace(/\.md$/, ''))
 
-const POCETNA = ['src/components/pocetna', 'src/pocetna.js', 'src/pages/Home.jsx']
+const POCETNA = ['src/components/naslovna', 'src/recenzije.js', 'src/placanje.js']
 // Stranice u novom izgledu: stranica, njen tekst (bs ili en) i njeni dijelovi. Zajednički kod
 // (zaglavlje, podnožje, src/lib, statistika) se ne broji: izmjena u njemu ne mijenja sadržaj
 // stranice, a pomjerila bi datum svim stranicama odjednom, pa bi Google prestao vjerovati lastmod.
@@ -22,8 +22,8 @@ const nova = (stranica, tekst, dijelovi = []) => [`src/pages/${stranica}.jsx`, `
 
 // [adresa, izvori]
 const urls = [
-  ['/', POCETNA],
-  ['/en', ['src/components/pocetna', 'src/pocetna.en.js', 'src/pages/HomeEn.jsx']],
+  ['/', [...POCETNA, 'src/naslovna.js', 'src/pages/Home.jsx']],
+  ['/en', [...POCETNA, 'src/naslovna.en.js', 'src/pages/HomeEn.jsx']],
   ['/o-nama', nova('ONama', 'o-hunaru', ['src/components/onama'])],
   ['/en/about', nova('ONama', 'o-hunaru.en', ['src/components/onama'])],
   ['/usluge', nova('Usluge', 'usluge', ['src/components/usluge', 'src/components/igre'])],

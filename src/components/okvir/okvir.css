@@ -11,7 +11,7 @@
   --siva: #b5b0a4;
   --tekst2: #d8d3c7;
   --e: cubic-bezier(0.2, 0.7, 0.1, 1);
-  font-family: 'Urbanist Variable', 'Urbanist', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-family: 'Urbanist Variable', 'Urbanist zamjena', system-ui, -apple-system, 'Segoe UI', sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 .ok-zaglavlje a:focus-visible, .ok-zaglavlje button:focus-visible, .ok-meni a:focus-visible,

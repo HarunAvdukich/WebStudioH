@@ -1,9 +1,10 @@
 // Tekst stranice /skica: besplatna skica stranice za firmu. Spaja dvije stvari:
-// osnovnu skicu odmah (šablon public/demoskica.html sa ?ime=&grad=&vrsta=) i kratku formu
+// osnovnu skicu odmah (SkicaUzivo, a cijela je šablon public/demoskica.html sa ?ime=&vrsta=) i kratku formu
 // (Netlify Forms, ime "skica") za jaču skicu po mjeri, koju radi vlasnik. Na nju vode dugmad
 // "Besplatna skica" sa početne, meni i reklame. Samo na bosanskom, kao /olx. Bez cijena.
 
 import { skicaVrste } from '../skicaVrste.js'
+import { placanje } from '../placanje.js'
 
 export const jezik = 'bs'
 export const put = '/skica'
@@ -17,23 +18,12 @@ export const seo = {
 export const vrh = {
   nad: 'Besplatna skica',
   naslov: 'Pogledajte svoju stranicu prije nego što išta platite.',
-  uvod: 'Upišite naziv firme, grad i djelatnost, pa odmah dobijete osnovnu skicu. Ako Vam se smjer sviđa, pošaljite kratku formu i napravimo skicu po mjeri Vaše firme, besplatno i bez obaveze.',
-  probaj: 'Napravite skicu odmah',
-  trazi: 'Tražite skicu po mjeri',
+  uvod: 'Upišite naziv firme i izaberite djelatnost, pa odmah vidite osnovnu skicu. Ako Vam se smjer sviđa, napravimo skicu po mjeri Vaše firme, besplatno i bez obaveze.',
 }
+export const trazi = 'Tražite skicu po mjeri'
 
-export const odmah = {
-  nad: 'Odmah, iz šablona',
-  naslov: 'Osnovna skica za Vašu vrstu firme.',
-  uvod: 'Šablon dobije Vaše ime i grad. Tekst, usluge i cijene su primjer, a ništa se ne šalje. Pravu skicu radimo posebno za Vas.',
-  polja: { ime: 'Naziv firme', grad: 'Grad', vrsta: 'Djelatnost' },
-  vrste: skicaVrste.map((v) => ({ v: v.id, ime: v.izbor })),
-  dugme: 'Pokažite skicu',
-  oznaka: 'Osnovna skica iz šablona',
-  cijeli: 'Otvorite preko cijelog ekrana',
-  prazno: 'Ovdje se pojavi skica čim upišete naziv firme.',
-  dalje: 'Sviđa Vam se smjer? Tražite skicu po mjeri',
-}
+// Djelatnosti za koje šablon zna boje, usluge i tekst.
+export const odmah = { vrste: skicaVrste.map((v) => ({ v: v.id, ime: v.izbor })) }
 
 export const razlika = {
   nad: 'Dvije skice',
@@ -54,28 +44,12 @@ export const razlika = {
   },
 }
 
-export const koraci = {
-  nad: 'Kako ide',
-  naslov: 'Od forme do razgovora.',
-  lista: [
-    {
-      naslov: 'Pošaljete formu',
-      opis: 'Naziv firme, djelatnost i gdje Vas ljudi nađu: Instagram, Facebook ili stara stranica.',
-    },
-    {
-      naslov: 'Napravimo skicu',
-      opis: 'Pogledamo šta radite i složimo početnu stranicu sa Vašim uslugama i slikama.',
-    },
-    {
-      naslov: 'Pošaljemo link',
-      opis: 'Skicu otvorite na telefonu kao pravu stranicu i pokažete je kome hoćete.',
-    },
-    {
-      naslov: 'Razgovaramo',
-      opis: 'Ako Vam se sviđa, dogovorimo šta stranica treba imati. Ako ne, ništa ne dugujete.',
-    },
-  ],
-}
+// Šta bude poslije forme, uz samu formu.
+export const koraci = [
+  { naslov: 'Pogledamo šta radite.', opis: 'Usluge i slike uzmemo sa Instagrama, Facebooka ili stare stranice.' },
+  { naslov: 'Pošaljemo link.', opis: 'Skicu otvorite na telefonu kao pravu stranicu i pokažete je kome hoćete.' },
+  { naslov: 'Vi odlučite.', opis: 'Ako Vam se sviđa, dogovorimo šta stranica treba imati. Ako ne, ništa ne dugujete.' },
+]
 
 export const obrazac = {
   nad: 'Skica po mjeri',
@@ -86,7 +60,7 @@ export const obrazac = {
     djelatnost: 'Djelatnost',
     grad: 'Grad',
     kontakt: 'Telefon, Viber ili email',
-    link: 'Instagram, Facebook ili stara stranica (ako imate)',
+    link: 'Instagram ili stara stranica (ako imate)',
     napomena: 'Šta Vam je najvažnije na stranici? (nije obavezno)',
   },
   primjer: 'Na primjer: da mušterije vide cjenovnik i zakažu termin.',
@@ -127,20 +101,16 @@ export const pitanja = {
     },
     {
       p: 'Koliko košta stranica?',
-      o: 'Zavisi od toga šta stranica treba imati. Cijenu dogovorimo poslije skice, kad znamo šta Vam treba, i pošaljemo ponudu sa tačnim iznosima.',
+      o: `Početne cijene su na stranici Cijene, a tačan iznos dobijete u ponudi, kad kroz skicu vidimo šta Vam treba. ${placanje.bs.kratko}`,
     },
   ],
-}
-
-export const brzina = {
-  nad: 'Već imate stranicu?',
-  naslov: 'Izmjerite je za pola minute.',
-  uvod: 'Upišite adresu pa izmjerite brzinu stranice na telefonu. Ako rezultat nije dobar, pošaljite nam ga, a mi Vam kažemo šta stranicu koči i šta Vam odnosi upite.',
 }
 
 export const vise = {
   nad: 'Detaljnije',
   linkovi: [
+    { tekst: 'Cijene i paketi', put: '/cijene' },
+    { tekst: 'Već imate stranicu? Provjerite je besplatno', put: '/provjera' },
     { tekst: 'Radovi i studije slučaja', put: '/radovi' },
     { tekst: 'Šta sve radimo', put: '/usluge' },
   ],

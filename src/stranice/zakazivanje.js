@@ -16,9 +16,11 @@ export const vrh = {
   nad: 'Zakazivanje za berbernice i frizerske salone',
   naslov: 'Online zakazivanje za berbernice i salone.',
   uvod: 'Na Vašoj stranici mušterija izabere uslugu, berbera i slobodan termin, a Vi termin vidite na telefonu. Dan prije joj stigne podsjetnik. Isprobajte demo, pa nam recite kako radite.',
-  demo: 'Isprobajte demo',
-  pitaj: 'Pitajte za svoju berbernicu',
 }
+export const dugmad = { demo: 'Isprobajte cijeli demo', pitaj: 'Pitajte za svoju berbernicu' }
+
+// Mala proba na prvom ekranu (IgraTermin), prije cijelog dema.
+export const proba = { naslov: 'Kliknite slobodan termin.', usluga: 'Šišanje i brada', napomena: 'Tako termin bira Vaša mušterija. Ovdje se ništa ne šalje.' }
 
 export const probajte = {
   nad: 'Živi demo',

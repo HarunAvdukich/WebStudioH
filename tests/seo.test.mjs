@@ -101,7 +101,8 @@ test('nove usluge imaju sadržaj, stvaran rad i jasan put do upita u statičnom 
     const p = pages.find(p => p.path === path)
     const article = p.html.match(/<article\b[^>]*>([\s\S]*?)<\/article>/)?.[1] || ''
     assert.ok(article.replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length >= 500, path)
-    assert.match(article, /href="\/radovi\/(mrt|smarttime)"/)
+    // Radovi su u bloku iznad teksta (Dokaz), pa se u samom tekstu ne ponavljaju.
+    assert.match(p.html, /href="\/radovi\/(mrt|smarttime)"/)
     assert.match(article, /href="\/cijene"/)
     assert.match(article, /href="\/kontakt"/)
     assert.match(p.html, /href="https:\/\/wa\.me\/387603000751\?text=/)
@@ -119,7 +120,7 @@ test('stranice gradova imaju svoj tekst, stvaran rad, grad u JSON-LD i link sa h
     const article = p.html.match(/<article\b[^>]*>([\s\S]*?)<\/article>/)?.[1] || ''
     const rijeci = article.replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length
     assert.ok(rijeci >= 400, `${path}: ${rijeci} riječi`)
-    assert.match(article, /href="\/radovi\/(mrt|smarttime)"/, path)
+    assert.match(p.html, /href="\/radovi\/(mrt|smarttime)"/, path)
     assert.match(article, /href="\/cijene"/, path)
     assert.match(article, /href="\/kontakt"/, path)
     assert.match(p.html, /href="https:\/\/wa\.me\/387603000751\?text=/, path)

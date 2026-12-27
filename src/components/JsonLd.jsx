@@ -1,5 +1,5 @@
 import { Head } from 'vite-react-ssg'
-import { contact, profili, osnovano } from '../data.js'
+import { contact, profili, osnovano, vlasnik } from '../data.js'
 import { SITE_URL, SITE_NAME, ogImageFor } from './Seo.jsx'
 import { cijeneOd } from '../stranice/gradovi.js'
 
@@ -31,6 +31,7 @@ const organizacija = {
   // "hunar" je i riječ (vještina); ovo kaže da je ovdje riječ o firmi.
   disambiguatingDescription: 'Web studio iz Bosne i Hercegovine na adresi hunar.ba.',
   foundingDate: osnovano,
+  founder: { '@type': 'Person', name: vlasnik },
   email: contact.email,
   telephone: telefon,
   // Firma radi na terenu (Google profil bez adrese), pa je adresa samo država.

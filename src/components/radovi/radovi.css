@@ -4,7 +4,6 @@
 /* ---------- vrh sa dubinom ---------- */
 .rd-vrh { position: relative; overflow: hidden; }
 .rd-vrh .st-h1 { max-width: 760px; }
-.rd-vrh .st-vrh__dno > .st-uvod:only-child { grid-column: 1; }
 .rd-dubina { display: none; }
 @media (min-width: 1024px) {
   .rd-dubina { display: block; position: absolute; inset: 0; pointer-events: none; }
@@ -48,7 +47,6 @@
   padding: clamp(64px, 9vw, 120px) 0;
   border-top: 1px solid var(--linija);
 }
-.vg__br { font-size: 13px; font-weight: 800; letter-spacing: 0.14em; color: var(--svijetli); }
 .vg__tekst .st-nad { margin-top: 10px; }
 .vg__ime { margin: 8px 0 0; font-size: clamp(44px, 6vw, 88px); line-height: 0.95; font-weight: 800; letter-spacing: -0.045em; }
 .vg__opis { margin-top: 16px; max-width: 520px; font-size: 18px; line-height: 1.55; color: var(--tekst2); }
@@ -79,9 +77,7 @@
 }
 .vg__vizual.je-dodir .vg__tel--1 { rotate: -12deg; translate: -22% -4%; }
 .vg__vizual.je-dodir .vg__tel--2 { rotate: 13deg; translate: 14% 2%; }
-.vg__gravura { position: absolute; inset: 6% 0; display: flex; align-items: center; justify-content: center; border-radius: 22px; border: 1px dashed rgba(244, 241, 234, 0.25); background: repeating-linear-gradient(135deg, rgba(244, 241, 234, 0.03) 0 10px, transparent 10px 20px); }
-.vg__gravura span { font-size: clamp(56px, 8vw, 120px); font-weight: 800; letter-spacing: -0.04em; color: transparent; -webkit-text-stroke: 1.5px rgba(244, 241, 234, 0.45); }
-.vg__citat { margin: 0; padding: 22px 24px; border-left: 3px solid var(--svijetli); border-radius: 0 18px 18px 0; background: rgba(244, 241, 234, 0.05); }
+.vg__citat { margin: 0; padding: 22px 24px; border: 1px solid var(--linija); border-radius: 18px; background: rgba(244, 241, 234, 0.05); }
 .vg__citat p { font-size: 17px; line-height: 1.55; color: var(--krec); }
 .vg__citat cite { display: block; margin-top: 10px; font-size: 14px; font-style: normal; font-weight: 700; color: var(--svijetli); }
 .vg__napredak { display: none; }
@@ -128,6 +124,11 @@
 .vg.je-vodoravno .vg__vizual { grid-row: 1 / span 2; }
 .vg.je-vodoravno .vg__napredak { display: block; position: absolute; left: var(--rub); right: var(--rub); bottom: 22px; height: 2px; background: var(--linija); }
 .vg.je-vodoravno .vg__napredak span { display: block; height: 100%; background: var(--svijetli); transform-origin: 0 50%; transform: scaleX(var(--vg-p, 0)); }
+
+/* rad koji još nije objavljen stane u jedan red */
+.vg-uskoro { width: min(1200px, 100% - 2 * var(--rub)); margin: 0 auto !important; padding: 32px 0 clamp(56px, 6vw, 88px); border-top: 1px solid var(--linija); font-size: 18px; line-height: 1.6; color: var(--tekst2); }
+.vg-uskoro strong { color: var(--krec); }
+.vg-uskoro a { color: var(--krec); text-decoration: underline; text-underline-offset: 4px; }
 
 /* ---------- kartica koja se raširi u studiju (31) ---------- */
 .rasiri { position: fixed; inset: 0; z-index: 2147481000; background: #131312; pointer-events: none; }

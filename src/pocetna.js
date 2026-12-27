@@ -1,7 +1,7 @@
 // Tekst i podaci nove početne ("Kroz znak"). Brojke imaju izvor i datum u tekstu;
 // prije objave se mjere ponovo. Glas: studio (mi, Hunar), kupcu se obraća sa "Vi".
 // Bez dugih crta. Engleska verzija je u pocetna.en.js, istog oblika.
-import { contact } from './data.js'
+import { contact, vlasnik, radnoVrijeme } from './data.js'
 import { cijeneOd } from './stranice/gradovi.js'
 import { pitanja as pitanjaCijene } from './stranice/cijene.js'
 import { katalogMrt, oglasiMrt, satoviSmarttime } from './brojke.js'
@@ -9,7 +9,11 @@ import { radovi as radoviStranice, studija } from './stranice/radovi.js'
 
 // Isti tekst kao na Uslugama (vodič) i O Hunaru (iz jedne ruke, znak), da se ne razilazi.
 export { vodic, stepenice } from './stranice/usluge.js'
-export { ruka, znak } from './stranice/o-hunaru.js'
+export { ruka } from './stranice/o-hunaru.js'
+export const znak = {
+  nad: 'Znak',
+  recenica: 'Znak su dva ista slova, u i n, spojena u petlju. Tako i radimo: spajamo Vašu firmu sa kupcima, OLX-om, dobavljačima i terminima.',
+}
 
 // Brojke sa trgovina (P1): osvježe se pri gradnji, svaka sa datumom provjere.
 const kat = katalogMrt('bs')
@@ -253,7 +257,7 @@ export const finale = {
 }
 
 export const podnozje = {
-  opis: 'Hunar je web studio iz Bosne i Hercegovine. Pravimo web stranice, trgovine i sisteme za firme u BiH; dizajn, kod, hosting i održavanje iz jedne ruke.',
+  opis: `Hunar je web studio iz Bosne i Hercegovine. Pravimo web stranice, trgovine i sisteme za firme u BiH. Vodi ga ${vlasnik}. Radimo ${radnoVrijeme.bs}.`,
   znacenje: 'hunar: vještina, umijeće',
 }
 

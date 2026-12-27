@@ -2,6 +2,7 @@ import Seo from '../components/Seo.jsx'
 import { DioNaslov } from '../components/stranica/dijelovi.jsx'
 import PorukaSePise from '../components/kontakt/PorukaSePise.jsx'
 import Obrazac from '../components/kontakt/Obrazac.jsx'
+import { GoogleOcjena } from '../components/stranica/GoogleRecenzije.jsx'
 import BrojTelefona from '../components/okvir/BrojTelefona.jsx'
 import ViberLink from '../components/okvir/ViberLink.jsx'
 import { useOkvir } from '../lib/useOkvir.js'
@@ -82,6 +83,10 @@ export default function Kontakt({ t }) {
 
       <section className="kt-kanali">
         <div className="st-sirina">
+          <div className="kt-ko">
+            <p>{t.kanali.ko}</p>
+            <GoogleOcjena jezik={t.jezik} />
+          </div>
           <p className="st-nad">{t.kanali.naslov}</p>
           <div className="kt-kanali__red">
             {t.kanali.lista.map((k, i) => (

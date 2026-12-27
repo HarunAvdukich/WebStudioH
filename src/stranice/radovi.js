@@ -60,7 +60,6 @@ export const radovi = [
       { do: olx.o.vrijednost, opis: `${olx.imenica} koji se sami ažuriraju`, datum: `provjereno ${olx.o.datum}` },
       { do: 52, poslije: ' ms', opis: 'odziv servera', datum: 'mjereno 27. 9. 2026' },
     ],
-    mjerac: { vrijednost: 52, poslije: ' ms', udio: 0.9, opis: 'Odziv servera, mrt.ba (manje je bolje)', datum: 'mjereno 27. 9. 2026', izmjeri: 'https://mrt.ba/' },
     citat: {
       tekst: recenzije.mrt.bs,
       ko: 'mrt.ba',

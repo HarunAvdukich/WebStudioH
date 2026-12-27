@@ -51,7 +51,6 @@ export default function Vodic({ t, stepenice }) {
             <ol className="vd__stepenice" aria-hidden="true">
               {stepenice.map((s, i) => (
                 <li key={s.id} className={i + 1 === preporuka.stepenica ? 'je-ova' : undefined}>
-                  <b>{i + 1}</b>
                   {s.oznaka}
                 </li>
               ))}

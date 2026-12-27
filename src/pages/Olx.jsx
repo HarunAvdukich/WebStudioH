@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import Seo from '../components/Seo.jsx'
 import { mrvice, usluga } from '../components/JsonLd.jsx'
-import { Vrh, DioNaslov, Kvacice, CestaPitanja } from '../components/stranica/dijelovi.jsx'
+import { VrhDvoje, DioNaslov, Kvacice, CestaPitanja } from '../components/stranica/dijelovi.jsx'
 import ZavrsniPoziv from '../components/stranica/ZavrsniPoziv.jsx'
 import SnimakOlx from '../components/olx/SnimakOlx.jsx'
 import IgraOlx from '../components/igre/IgraOlx.jsx'
@@ -31,29 +31,13 @@ export default function Olx() {
         ]}
       />
 
-      <Vrh nad={t.vrh.nad} naslov={t.vrh.naslov}>
-        <div className="ox-vrh">
-          <p className="st-uvod">{t.vrh.uvod}</p>
-          <div className="ox-vrh__dugmad">
-            <a className="ok-dugme" href="#snimak">
-              {t.vrh.snimak}
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <path d="M12 5v14M6 13l6 6 6-6" />
-              </svg>
-            </a>
-            <a className="ox-link" href={waLink(t.poziv.poruka)} target="_blank" rel="noopener">
-              {t.vrh.pitaj}
-            </a>
-          </div>
+      <VrhDvoje {...t.vrh} id="snimak" desno={<SnimakOlx t={t.snimak} />}>
+        <div className="st-dvoje__akcije">
+          <a className="ok-dugme" href={waLink(t.poziv.poruka)} target="_blank" rel="noopener">
+            {t.pitaj}
+          </a>
         </div>
-      </Vrh>
-
-      <section className="st-dio ox-snimak-dio" id="snimak">
-        <div className="st-sirina ox-dva">
-          <DioNaslov nad={t.snimak.nad} naslov={t.snimak.naslov} uvod={t.snimak.uvod} />
-          <SnimakOlx t={t.snimak} />
-        </div>
-      </section>
+      </VrhDvoje>
 
       <section className="st-dio ox-koraci-dio">
         <div className="st-sirina">
@@ -61,9 +45,6 @@ export default function Olx() {
           <ol className="ox-koraci">
             {t.koraci.lista.map((k, i) => (
               <li key={k.naslov} data-pokret="pojavi" style={{ '--i': i }}>
-                <span className="ox-koraci__br" aria-hidden="true">
-                  {String(i + 1).padStart(2, '0')}
-                </span>
                 <h3>{k.naslov}</h3>
                 <p>{k.opis}</p>
               </li>

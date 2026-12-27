@@ -3,6 +3,7 @@
 // Stvaran rad navodimo samo gdje postoji: SmartTime (poslovnice u Kantonu Sarajevo, smarttime.ba/kontakt)
 // i mrt.ba (Brčko, mrt.ba/kontakt), provjereno 19. 11. 2026.
 
+import { placanje } from '../placanje.js'
 import { narudzba, plus } from './cijene.js'
 import { gradPrimjeri } from './gradPrimjeri.js'
 
@@ -324,13 +325,6 @@ const POTREBE = {
   gorazde: ['Jasnu stranicu o tome šta radite i gdje.', 'Uređen Google profil i link za recenzije kupaca.', 'Dugme za poziv i WhatsApp.', 'Osnovu za Google: naslove, opise i prijavu u Search Console.'],
 }
 
-const PRIMJERI = `## Primjeri našeg rada
-
-Najbliži javni primjeri su SmartTime, radnja satova sa poslovnicama u Kantonu Sarajevo, i mrt.ba, trgovina alata i mašina iz Brčkog, uz još dosta projekata. Oba sajta i danas održavamo, pa ih možete otvoriti i provjeriti sami.
-
-- [SmartTime: usluge i zakazivanje termina](/radovi/smarttime)
-- [mrt.ba: trgovina i veze sa dobavljačima](/radovi/mrt)`
-
 const POSEBNI_PRIMJERI = {
   sarajevo: `## Primjer iz Sarajeva: SmartTime
 
@@ -360,7 +354,7 @@ export const putGrada = (g) => `/izrada-web-stranica/${g.slug}`
 export const opisGrada = (g) => g.opis.replace('Ponuda po dogovoru.', `Web stranica ${cijeneOd.stranica}.`)
 
 // Odgovor na "koliko košta" za grad: prva rečenica je sama odgovor (AI pretraga i isječci).
-export const cijenaGrada = (g) => `Web stranica je ${cijeneOd.stranica}, web shop ${cijeneOd.shop}, a online zakazivanje ${cijeneOd.zakazivanje}. Cijena ne zavisi od grada, nego od posla: broja stranica, pripreme sadržaja, jezika i funkcija kao što su trgovina ili zakazivanje. U ponudi odvojimo izradu od domene, hostinga i održavanja.`
+export const cijenaGrada = (g) => `Web stranica je ${cijeneOd.stranica}, web shop ${cijeneOd.shop}, a online zakazivanje ${cijeneOd.zakazivanje}. Cijena ne zavisi od grada, nego od posla: broja stranica, pripreme sadržaja, jezika i funkcija kao što su trgovina ili zakazivanje. ${placanje.bs.kratko}`
 
 // Sva pitanja stranice grada, za tekst i za FAQPage JSON-LD.
 export function pitanjaGrada(g) {
@@ -390,9 +384,7 @@ ${g.lokalno.tekst}
 
 ${POTREBE[g.slug].map((p) => `- ${p}`).join('\n')}
 
-${g.dodatno ? `${g.dodatno}\n\n` : ''}${POSEBNI_PRIMJERI[g.slug] || PRIMJERI}
-
-## Primjer: ${gradPrimjeri[g.slug].firma}
+${g.dodatno ? `${g.dodatno}\n\n` : ''}${POSEBNI_PRIMJERI[g.slug] ? `${POSEBNI_PRIMJERI[g.slug]}\n\n` : ''}## Primjer: ${gradPrimjeri[g.slug].firma}
 
 Ovo je izmišljena firma, da vidite kako razmišljamo o stranici. Kupac u Google piše, na primjer, ${gradPrimjeri[g.slug].upiti.map((u) => `„${u}“`).join(' ili ')}. Stranica zato treba imati:
 

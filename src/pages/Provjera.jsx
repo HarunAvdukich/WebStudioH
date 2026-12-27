@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import Seo from '../components/Seo.jsx'
 import { mrvice, usluga } from '../components/JsonLd.jsx'
-import { Vrh, DioNaslov } from '../components/stranica/dijelovi.jsx'
+import { DioNaslov, CestaPitanja } from '../components/stranica/dijelovi.jsx'
 import ZavrsniPoziv from '../components/stranica/ZavrsniPoziv.jsx'
 import Povezano from '../components/stranica/Povezano.jsx'
 import ProvjeraAlat from '../components/provjera/ProvjeraAlat.jsx'
@@ -35,13 +35,7 @@ export default function Provjera() {
         ]}
       />
 
-      <Vrh nad={t.vrh.nad} naslov={t.vrh.naslov} uvod={t.vrh.uvod} />
-
-      <section className="st-dio sk-brzina-dio">
-        <div className="st-sirina">
-          <ProvjeraAlat t={t} />
-        </div>
-      </section>
+      <ProvjeraAlat t={t} />
 
       <section className="st-dio">
         <div className="st-sirina">
@@ -68,13 +62,9 @@ export default function Provjera() {
       </section>
 
       <section className="st-dio ox-pitanja-dio">
-        <div className="st-sirina">
+        <div className="st-sirina ox-dva">
           <DioNaslov nad={t.pitanja.nad} naslov={t.pitanja.naslov} />
-          <div className="st-tekst">
-            {t.pitanja.lista.map((x) => (
-              <div key={x.p}><h3>{x.p}</h3><p>{x.o}</p></div>
-            ))}
-          </div>
+          <CestaPitanja lista={t.pitanja.lista} />
         </div>
       </section>
 

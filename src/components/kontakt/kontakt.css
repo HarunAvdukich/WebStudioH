@@ -59,6 +59,7 @@
 .kt-tel__zag small { display: block; font-size: 12px; color: var(--svijetli); }
 .kt-tel__chat { position: absolute; left: 0; right: 0; top: 70px; bottom: 150px; display: flex; flex-direction: column; justify-content: flex-end; gap: 8px; padding: 14px; overflow: hidden; }
 .kt-tel__m { align-self: flex-end; max-width: 86%; padding: 10px 13px; border-radius: 18px 18px 4px 18px; background: var(--smaragd); color: #fff; font-size: 13.5px; line-height: 1.45; animation: kt-poslano 0.65s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.kt-tel__m--mi { align-self: flex-start; border-radius: 18px 18px 18px 4px; background: #2a2926; color: var(--krec); animation: none; }
 .kt-tel__m small { display: block; margin-top: 3px; text-align: right; font-size: 11px; color: var(--mint); animation: kt-isporuceno 0.4s 0.7s both; }
 @keyframes kt-poslano { from { opacity: 0; transform: translateY(80px) scale(0.86); } }
 @keyframes kt-isporuceno { from { opacity: 0; } }
@@ -74,6 +75,10 @@
 @keyframes kt-puls { 0% { box-shadow: 0 0 0 0 rgba(216, 195, 154, 0.55); } 100% { box-shadow: 0 0 0 16px rgba(216, 195, 154, 0); } }
 
 /* ---------- kanali ---------- */
+.kt-ko { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 48px; margin-bottom: 36px; padding-bottom: 28px; border-bottom: 1px solid var(--linija); }
+.kt-ko p { max-width: 62ch; font-size: 18px; line-height: 1.6; color: var(--tekst2); }
+.kt-ko .gr-oznaka { flex-direction: row; align-items: center; gap: 14px; font-size: 16px; color: var(--siva); }
+.kt-ko .gr-oznaka b { color: var(--krec); text-decoration: underline; text-underline-offset: 4px; text-decoration-color: rgba(216, 195, 154, 0.5); }
 .kt-kanali { padding: 0 0 clamp(40px, 6vw, 80px); }
 .kt-kanali__red { display: grid; gap: 12px; margin-top: 16px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
 .kt-kanal { display: grid; grid-template-columns: auto minmax(0, 1fr); align-content: center; align-items: center; gap: 2px 14px; height: 100%; padding: 18px 20px; border-radius: 22px; border: 1px solid var(--linija); background: rgba(244, 241, 234, 0.03); text-decoration: none; transition: border-color 0.25s, background-color 0.25s; }

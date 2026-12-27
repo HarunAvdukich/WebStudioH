@@ -1,27 +1,18 @@
-// Nova početna (Claude Design "Hunar landing", 19. 11. 2026). Stil je u naslovna.css, sve pod .h.
 import { useEffect, useState } from 'react'
-import './fontovi.css'
-import './naslovna.css'
-import './skice.css'
-import { SkicaStub, SkicaUsluga, SkicaKorak, SkicaBransa, Gradovi } from './Skice.jsx'
 import SkicaUzivo from './SkicaUzivo.jsx'
-import Registar from './Registar.jsx'
-import { oglasiMrt, satoviSmarttime, datum } from '../../brojke.js'
-import { POCETNA } from '../../mjerenja.js'
+import Gradovi from './Gradovi.jsx'
+import GoogleRecenzije, { GoogleOcjena } from '../stranica/GoogleRecenzije.jsx'
 import { recenzije } from '../../recenzije.js'
-import { cijeneOd } from '../../stranice/gradovi.js'
-import { WA, WA_PREGLED, WA_POSAO, VIBER, meni, stubovi, usluge, koraci, djelatnosti, gradovi, pitanja } from '../../naslovna.js'
+import { POCETNA } from '../../mjerenja.js'
+import { datum } from '../../brojke.js'
+import './naslovna.css'
 
+// Početna na oba jezika (/ i /en). Tekst je u src/naslovna.js i src/naslovna.en.js.
+// Redoslijed prati pitanja kupca: kako bi izgledala moja, šta ste već uradili, koliko košta,
+// kad plaćam, ko ste vi, imate li primjer za moj posao.
 const TEL = 'tel:+387603000751'
 const van = { target: '_blank', rel: 'noopener' }
-
-// Povjerenje bez lica i nagrada: samo ono što posjetilac može sam provjeriti.
-const POVJERENJE = [
-  ['Potpis na svakom sajtu', 'U podnožju mrt.ba, smarttime.ba i caneras.ba piše „Izradio hunar“. Otvorite i pogledajte.'],
-  ['Klijenti ostaju', 'Stranice koje smo napravili i danas održavamo, za iste firme.'],
-  ['Kad završimo, sve je Vaše', 'Stranica, sadržaj, slike i pristup prelaze na Vas. Ne vežemo Vas za sebe.'],
-  ['Brojke sa datumom', 'Svaka brojka na ovoj stranici ima datum i izvor, pa je možete provjeriti.'],
-]
+const PSI = 'https://pagespeed.web.dev/analysis?url=https://hunar.ba/&form_factor=desktop'
 
 const PETLJA = 'M0,0 V159 A149,149 0 0 0 298,159 V96.009 A57,57 0 0 0 220,149 V159 A71,71 0 0 1 78,159 V0 Z'
 const PETLJA_LOGO = 'M0.000,0 V159.000 A149.000,149.000 0 0 0 298.000,159.000 V96.009 A57.000,57.000 0 0 0 220.000,149.000 V159.000 A71.000,71.000 0 0 1 78.000,159.000 V0 Z'
@@ -52,6 +43,13 @@ const STRELICA = 'M5 12h14M13 6l6 6-6 6'
 const WA_IK = 'M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.4A8.4 8.4 0 1 1 21 11.5z'
 const TEL_IK = 'M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z'
 
+const KANAL_IK = {
+  skica: <Ik d={STRELICA} />,
+  whatsapp: <Ik d={WA_IK} />,
+  viber: <Ik d="M4 5h16v11H8l-4 4z" />,
+  mail: <Ik><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" /></Ik>,
+}
+
 function Petlja() {
   return (
     <svg className="petlja crta" viewBox="-10 -10 446 330" aria-hidden="true">
@@ -61,16 +59,22 @@ function Petlja() {
   )
 }
 
-function Jezik() {
+// Link: `van` otvara novu karticu, `direktno` preskače zavjesu (statični demo).
+const L = ({ l, children, ...r }) => (
+  <a href={l.link} {...(l.van ? van : {})} {...(l.direktno ? { 'data-bez-zavjese': '' } : {})} {...r}>{children}</a>
+)
+
+function Jezik({ jezik, oznaka }) {
+  const en = jezik === 'en'
   return (
-    <div className="jezik" role="group" aria-label="Jezik">
-      <a className="akt" href="/" aria-current="true">BS</a>
-      <a href="/en" hrefLang="en" lang="en">EN</a>
+    <div className="jezik" role="group" aria-label={oznaka}>
+      <a className={en ? undefined : 'akt'} href="/" hrefLang="bs" lang="bs" aria-current={en ? undefined : 'true'}>BS</a>
+      <a className={en ? 'akt' : undefined} href="/en" hrefLang="en" lang="en" aria-current={en ? 'true' : undefined}>EN</a>
     </div>
   )
 }
 
-function Zaglavlje() {
+function Zaglavlje({ t }) {
   const [otvoren, setOtvoren] = useState(false)
   useEffect(() => {
     if (!otvoren) return
@@ -81,329 +85,191 @@ function Zaglavlje() {
   return (
     <header className={'zag' + (otvoren ? ' otvoren' : '')}>
       <div className="okvir">
-        <a className="logo" href="/" aria-label="Hunar, početna"><Logo /></a>
-        <nav className="meni" aria-label="Glavni meni">
-          {meni.map((m) => <a key={m.link} href={m.link}>{m.ime}</a>)}
+        <a className="logo" href={t.put} aria-label={t.ui.pocetna}><Logo /></a>
+        <nav className="meni" aria-label={t.ui.glavniMeni}>
+          {t.meni.map((m) => <a key={m.link} href={m.link}>{m.ime}</a>)}
         </nav>
         <div className="zag-desno">
-          <Jezik />
-          <a className="tel" href={TEL}><Ik d={TEL_IK} />060 3000 751</a>
+          <Jezik jezik={t.jezik} oznaka={t.ui.jezik} />
+          <a className="tel" href={TEL}><Ik d={TEL_IK} />{t.telefon}</a>
           <button type="button" className="meni-dugme" aria-expanded={otvoren} aria-controls="meni-mob" onClick={() => setOtvoren((o) => !o)}>
-            <span className="sr-samo">{otvoren ? 'Zatvori meni' : 'Otvori meni'}</span>
+            <span className="sr-samo">{otvoren ? t.ui.zatvori : t.ui.otvori}</span>
             <i /><i /><i />
           </button>
         </div>
       </div>
-      <nav id="meni-mob" className="meni-mob" aria-label="Meni" hidden={!otvoren}>
-        {meni.filter((m) => m.link !== "/skica").map((m) => <a key={m.link} href={m.link} onClick={() => setOtvoren(false)}>{m.ime}</a>)}
-        <a className="dugme zlatno" href="/skica">Besplatna skica Vaše stranice</a>
+      <nav id="meni-mob" className="meni-mob" aria-label={t.ui.meni} hidden={!otvoren}>
+        {t.meni.filter((m) => m.link !== '/skica').map((m) => <a key={m.link} href={m.link} onClick={() => setOtvoren(false)}>{m.ime}</a>)}
+        <L l={t.ui.skica} className="dugme zlatno">{t.ui.skica.tekst}</L>
       </nav>
     </header>
   )
 }
 
-function Sek({ oznaka, naslov, tise, opis, prvi, children, ...rest }) {
+function Naslov({ t, opis }) {
   return (
-    <section className="sek" style={prvi ? undefined : { paddingTop: 0 }} {...rest}>
-      <div className="okvir">
-        <div className="sek-zag">
-          <div>
-            <span className="oznaka mono"><i className="tacka" />{oznaka}</span>
-            <h2 className="n2">{naslov} <span>{tise}</span></h2>
-          </div>
-          <p>{opis}</p>
-        </div>
-        {children}
+    <div className="sek-zag">
+      <h2 className="n2">{t[0]} <span>{t[1]}</span></h2>
+      {opis && <p>{opis}</p>}
+    </div>
+  )
+}
+
+function Rad({ r, t, jezik }) {
+  const k = recenzije[r.id]
+  const navod = jezik === 'en' ? ['“', '”'] : ['„', '“']
+  return (
+    <article className={'rad' + (r.siroko ? ' siroki' : '')}>
+      <div className="tekst">
+        <p className="nad">{r.nad}</p>
+        <h3>{r.ime}</h3>
+        <p>{r.opis}</p>
+        <p className="mjera"><b>{r.broj}</b> {r.uz} <span>({r.datum})</span></p>
+        <blockquote><p>{navod[0]}{k[jezik]}{navod[1]}</p></blockquote>
+        <p className="linkovi">
+          <a href={k.put} {...van}>{t.otvori} {r.ime}</a>
+          {r.put && <a href={r.put}>{t.studija}</a>}
+        </p>
       </div>
-    </section>
+      <div className="slika"><img src={r.slika.src} width={r.slika.w} height={r.slika.h} loading="lazy" decoding="async" alt={r.slika.alt} /></div>
+    </article>
   )
 }
 
-function SnimakTelefona({ ime, alt }) {
-  const put = `/kadrovi/${ime}-pocetna`
+export default function Naslovna({ t }) {
+  const { hero, radovi, usluge, koraci, ko, mjerenja, djelatnosti, pitanja, poziv, podnozje, ui } = t
   return (
-    <img
-      src={`${put}.webp`}
-      srcSet={`${put}-180.webp 180w, ${put}-360.webp 360w, ${put}-540.webp 540w, ${put}.webp 780w`}
-      sizes="(max-width: 720px) 174px, 15.125rem"
-      width="780"
-      height="1270"
-      alt={alt}
-      loading="lazy"
-      decoding="async"
-    />
-  )
-}
-
-const olx = oglasiMrt()
-const satovi = satoviSmarttime()
-
-export default function Naslovna() {
-  return (
-    <div className="h">
-      <Zaglavlje />
+    <div className="h" lang={t.jezik}>
+      <Zaglavlje t={t} />
 
       <section className="hero">
-        <div className="okvir">
-          <div className="hero-mreza">
-            <div>
-              <span className="znacka mono"><i className="tacka" />Web studio za firme iz <b>cijele BiH</b></span>
-              <h1 className="naslov"><span className="red"><span>Vidite svoju stranicu</span></span> <span className="red tise"><span>prije nego <em>išta platite</em>.</span></span></h1>
-              <p className="uvod"><b>Izrada web stranica i web shopova za firme iz cijele BiH.</b> Upišite naziv firme i odmah vidite kako bi izgledala Vaša stranica. Pravu skicu pošaljemo besplatno, a odlučite tek kad je vidite.</p>
-              <div className="akcije">
-                <a className="dugme zlatno" href="/skica">Besplatna skica Vaše stranice</a>
-                <a className="dugme drugo" href={WA} {...van}><Ik d={WA_IK} />Pišite na WhatsApp</a>
-              </div>
-              <ul className="kuke">
-                <li><i />Skica besplatno<span>bez obaveze</span></li>
-                <li><i />{cijeneOd.stranica[0].toUpperCase() + cijeneOd.stranica.slice(1)}<span>web stranica</span></li>
-                <li><i />Sve je Vaše<span>stranica i domena</span></li>
-              </ul>
+        <div className="okvir hero-mreza">
+          <div>
+            <p className="znacka">{hero.znacka}</p>
+            <h1 className="naslov"><span>{hero.naslov[0]}</span> <span className="tise">{hero.naslov[1]} <em>{hero.naslov[2]}</em>.</span></h1>
+            <p className="uvod"><b>{hero.uvod[0]}</b> {hero.uvod[1]}</p>
+            <div className="akcije">
+              <L l={ui.skica} className="dugme zlatno">{ui.skica.tekst}</L>
+              <a className="dugme drugo" href={t.WA} {...van}><Ik d={WA_IK} />{ui.whatsapp}</a>
             </div>
+            <ul className="kuke">
+              {hero.kuke.map((k) => <li key={k.b}><b>{k.b}</b>{k.s}</li>)}
+              <li><GoogleOcjena jezik={t.jezik} /></li>
+            </ul>
+          </div>
+          <div className="scena-skz"><SkicaUzivo jezik={t.jezik} /></div>
+        </div>
+      </section>
 
-            <div className="scena-skz"><SkicaUzivo /></div>
+      <section className="sek" id="radovi">
+        <div className="okvir">
+          <Naslov t={radovi.naslov} opis={radovi.opis} />
+          <div className="radovi">
+            {radovi.lista.map((r) => <Rad key={r.id} r={r} t={radovi} jezik={t.jezik} />)}
+          </div>
+          <div className="jos">
+            <p><b>{radovi.jos[0]}</b> {radovi.jos[1]}</p>
+            <a className="dugme drugo" href={radovi.svi.link}>{radovi.svi.tekst}</a>
           </div>
         </div>
       </section>
 
-      <Registar />
-
-      <section className="klijenti" aria-label="Firme koje rade sa nama">
-        <div className="okvir">
-          <p className="lbl">Firme koje rade{' '}<br />sa nama</p>
-          <ul className="logoi">
-            <li><a href="https://mrt.ba" {...van}><img src="/klijenti/mrt.webp" width="125" height="96" alt="Logo web shopa mrt.ba" loading="lazy" decoding="async" /><span>mrt.ba</span></a></li>
-            <li><a href="https://smarttime.ba" {...van}><img src="/klijenti/smarttime.webp" width="90" height="96" alt="Logo web shopa SmartTime" loading="lazy" decoding="async" /><span>SmartTime</span></a></li>
-            <li><a href="https://caneras.ba" {...van}><img className="rijec" src="/klijenti/caneras.webp" width="410" height="96" alt="Caneras" loading="lazy" decoding="async" /></a></li>
-            <li><span className="cip tih">i još dosta projekata</span></li>
+      <section className="sek bez-vrha" id="cijene">
+        <div className="okvir cjenik">
+          <div className="lijevo">
+            <h2 className="n2">{usluge.naslov[0]} <span>{usluge.naslov[1]}</span></h2>
+            <p>{usluge.opis}</p>
+            <a className="dugme drugo" href={usluge.sve.link}>{usluge.sve.tekst}</a>
+          </div>
+          <ul className="cj-lista">
+            {usluge.lista.map((u) => (
+              <li key={u.ime}>
+                <a href={u.link}>
+                  <b>{u.ime}</b>
+                  <span className="cj-opis">{u.opis}</span>
+                  <span className="cj-cijena">{u.cijena}</span>
+                  <Ik d={STRELICA} />
+                </a>
+              </li>
+            ))}
           </ul>
         </div>
       </section>
 
-      <Sek prvi className="sek rizik" id="skica" oznaka="Bez rizika za Vas" naslov="Prvo pogledate," tise="pa tek onda odlučite." opis="Prije nego išta platite, vidite kako bi Vaša stranica izgledala. Možete i probati gotov demo, ili poslati link svoje stranice za besplatan pregled.">
-        <article className="skica-kartica">
-          <div className="skica-tekst">
-            <span className="etiketa mono">Besplatno · bez obaveze</span>
-            <h3>Kako bi izgledala Vaša stranica</h3>
-            <p>Pošaljite naziv firme i čime se bavite. Mi napravimo skicu stranice sa Vašim imenom i uslugama i pošaljemo Vam link. Ako Vam se ne svidi, ne dugujete ništa.</p>
-            <ul className="kvacice">
-              <li>Sa Vašim imenom i uslugama, a ne prazan šablon</li>
-              <li>Link koji otvorite na telefonu i pokažete drugima</li>
-              <li>Bez plaćanja, bez ugovora, bez naknadnog zvanja</li>
-            </ul>
-            <a className="dugme zlatno" href="/skica">Napravite mi skicu<Ik d={STRELICA} /></a>
-          </div>
-          <div className="pretr">
-            <div className="pretr-traka"><i /><i /><i /><span className="mono">vasa-firma.ba</span></div>
-            <img src="/skica-primjer.webp" width="1200" height="800" loading="lazy" decoding="async" alt="Primjer skice: početna stranica firme sa imenom, gradom i radnim vremenom" />
-          </div>
-        </article>
-
-        <div className="ponude">
-          <a className="ponuda" href={WA_PREGLED} {...van}>
-            <span className="ik3"><Ik><circle cx="11" cy="11" r="6" /><path d="m20 20-4.5-4.5" /></Ik></span>
-            <h3>Besplatan pregled Vaše stranice</h3>
-            <p>Već imate stranicu? Pošaljite link, a mi Vam kažemo šta je usporava i šta Vam odnosi upite, sa izmjerenim brojkama.</p>
-            <span className="vise mono">Pošaljite link</span>
-          </a>
-          <a className="ponuda" href="/demo-termini" data-bez-zavjese="">
-            <span className="ik3"><Ik d="M8 5v14l11-7z" /></span>
-            <h3>Probajte demo</h3>
-            <p>Otvorite demo zakazivanja za salon ili kalkulator registracije. Rade odmah, na Vašem telefonu.</p>
-            <span className="vise mono">Otvorite demo</span>
-          </a>
-          <div className="ponuda">
-            <span className="ik3"><Ik d="M4 12a8 8 0 1 0 8-8v8z" /></span>
-            <h3>Kad završimo, sve je Vaše</h3>
-            <p>Stranica, sadržaj, slike i pristup prelaze na Vas. Ne vežemo Vas za sebe.</p>
-          </div>
-          <div className="ponuda">
-            <span className="ik3"><Ik d="M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h6" /></span>
-            <h3>Cijena napisana prije početka</h3>
-            <p>Iznos, rok i spisak onoga što dobijate stoje u ponudi. Birate osnovni paket ili jači, Plus.</p>
-          </div>
+      <section className="sek svijetla" id="placanje">
+        <div className="okvir">
+          <Naslov t={koraci.naslov} opis={koraci.opis} />
+          <ol className="koraci">
+            {koraci.lista.map((k) => (
+              <li className={k.puno ? 'puno' : undefined} key={k.ime}>
+                <p className="iznos"><span>{koraci.placate}</span> <b>{k.iznos}</b></p>
+                <h3>{k.ime}</h3>
+                <p>{k.opis}</p>
+              </li>
+            ))}
+          </ol>
+          <ul className="uz">
+            {koraci.uz.map((u) => (
+              <li key={u.naslov}>
+                <h3>{u.naslov}</h3>
+                <p>{u.tekst}</p>
+                <L l={u}>{u.dugme}<Ik d={STRELICA} /></L>
+              </li>
+            ))}
+          </ul>
         </div>
+      </section>
 
-        <div className="niste-sigurni">
+      <section className="sek" id="ko">
+        <div className="okvir ko">
           <div>
-            <h3>Niste sigurni šta Vam treba?</h3>
-            <p>Opišite čime se bavite u dvije rečenice. Mi predložimo rješenje i kažemo šta Vam ne treba. Besplatno je.</p>
+            <h2 className="n2">{ko.naslov[0]} <span>{ko.naslov[1]}</span></h2>
+            <p className="ko-ime"><b>{ko.ime}</b> {ko.uloga}</p>
+            <p>{ko.tekst}</p>
+            <p>{ko.vrijeme}</p>
+            <div className="akcije">
+              <a className="dugme zlatno" href={TEL}><Ik d={TEL_IK} />{t.telefon}</a>
+              <a className="dugme drugo" href={ko.vise.link}>{ko.vise.tekst}</a>
+            </div>
           </div>
-          <div className="ns-akcije">
-            <a className="dugme tamno" href={WA_POSAO} {...van}>Opišite posao na WhatsAppu</a>
-            <a className="dugme obrub" href={VIBER}>Viber</a>
-          </div>
+          <GoogleRecenzije jezik={t.jezik} />
         </div>
-
-        <ul className="obecanja">
-          <li><b className="mono">24 h</b><div><h3>Odgovor u roku od 24 sata</h3><p>Na svaku poruku odgovorimo najkasnije sutradan.</p></div></li>
-          <li><b className="mono">30</b><div><h3>30 dana podrške poslije predaje</h3><p>Sitne izmjene i odgovori na pitanja ulaze u cijenu u prvih mjesec dana poslije predaje.</p></div></li>
-          <li><b className="mono">0</b><div><h3>Bez skrivenih troškova</h3><p>U ponudi odvojeno stoji izrada, a odvojeno domena, hosting i održavanje.</p></div></li>
-        </ul>
-      </Sek>
-
-      <Sek prvi oznaka="Zašto Hunar" naslov="Jedan studio" tise="za cijelu stranicu." opis="Dizajn, izradu, hosting i održavanje vodimo mi. Zato imate jednog sagovornika, a ne četiri firme.">
-        <div className="stubovi">
-          {stubovi.map((s, i) => (
-            <div className="stub" key={s.naslov}>
-              <SkicaStub i={i} />
-              <h3>{s.naslov}</h3>
-              <p>{s.tekst}</p>
-            </div>
-          ))}
-        </div>
-      </Sek>
-
-      <Sek oznaka="Usluge" naslov="Šta radimo" tise="za Vašu firmu." opis="Od prve stranice do web shopa sa hiljadama artikala. Recite šta prodajete, a mi predložimo šta Vam stvarno treba.">
-        <div className="usluge">
-          {usluge.map((u, i) => (
-            <a className="usluga" href={u.link} key={u.br}>
-              <div className="gore">
-                <span className="ik2"><Ik d={u.ikona} sw={1.7} /></span>
-                <span className="mono">{u.br}</span>
-              </div>
-              <SkicaUsluga i={i} />
-              <h3>{u.naslov}</h3>
-              <p>{u.opis}</p>
-            </a>
-          ))}
-        </div>
-        <div className="usluge-jos">
-          <b>Radimo i:</b>
-          <a className="cip" href="/usluge">SEO optimizacija</a>
-          <a className="cip" href="/usluge">Mobilne aplikacije</a>
-          <a className="cip" href="/usluge">Redizajn stranica</a>
-          <a className="cip" href="/usluge">Održavanje i hosting</a>
-          <a className="sve" href="/usluge">Sve usluge <Ik d={STRELICA} /></a>
-        </div>
-      </Sek>
-
-      <Sek oznaka="Radovi" naslov="Pogledajte šta smo" tise="već napravili." opis="Otvorite ih na svom telefonu. Uz svaku brojku piše datum, pa je možete sami provjeriti.">
-        <div className="radovi">
-          <article className="rad">
-            <div className="tekst">
-              <span className="mono">Motorremont · web shop i B2B</span>
-              <h3>mrt.ba</h3>
-              <p>Web shop za alate i opremu. Gotovo cijeli katalog povezan je sa OLX-om, a veleprodajni kupci imaju svoj portal.</p>
-              <ul>
-                <li><b>{olx.o.broj}</b>{olx.aktivni} na OLX-u <span className="dat">({olx.o.datum})</span></li>
-                <li><b>B2B</b>portal b2b.mrt.ba sa cijenama za partnere</li>
-                <li><b>Kobi</b>AI asistent odgovara kupcima i noću</li>
-              </ul>
-              <a className="link" href="/radovi/mrt">Pročitajte kako smo ga napravili <Ik d={STRELICA} /></a>
-            </div>
-            <div className="slika"><img src="/radovi/mrt-pocetna-artikli.webp" width="780" height="1688" loading="lazy" decoding="async" alt="Motorne pile na početnoj mrt.ba: cijena, zaliha i garancija, snimak telefona" /></div>
-          </article>
-          <article className="rad">
-            <div className="tekst">
-              <span className="mono">SmartTime · web shop i termini</span>
-              <h3>smarttime.ba</h3>
-              <p>Web shop satova sa zakazivanjem termina. Kupac sam bira dan i sat, a radnja dobije sve na jednom mjestu.</p>
-              <ul>
-                <li><b>{satovi.s.broj}</b>{satovi.satovi} u katalogu <span className="dat">({satovi.s.datum})</span></li>
-                <li><b>Termin</b>kupac sam zakaže servis ili graviranje</li>
-                <li><b>Google</b>recenzije kupaca stoje na početnoj</li>
-              </ul>
-              <a className="link" href="/radovi/smarttime">Pročitajte kako smo ga napravili <Ik d={STRELICA} /></a>
-            </div>
-            <div className="slika"><img src="/radovi/smarttime-pocetna-satovi.webp" width="780" height="1688" loading="lazy" decoding="async" alt="Izdvojeni satovi na početnoj smarttime.ba, snimak telefona" /></div>
-          </article>
-          <article className="rad siroki">
-            <div className="tekst">
-              <span className="mono">Caneras · stranica brenda</span>
-              <h3>caneras.ba</h3>
-              <p>Stranica brenda za električne bicikle, skutere i tricikle. Kupac filtrira modele i uporedi ih u tabeli, a kupuje preko mrt.ba.</p>
-              <ul>
-                <li><b>4</b>modela u katalogu <span className="dat">(20. 11. 2026)</span></li>
-                <li><b>Tabela</b>modeli jedan pored drugog, bez listanja</li>
-                <li><b>Po mjeri</b>pisano od nule, bez šablona i baze</li>
-              </ul>
-              <a className="link" href="/radovi/caneras">Pogledajte rad <Ik d={STRELICA} /></a>
-            </div>
-            <div className="slika"><img src="/project-caneras.webp" width="1200" height="769" loading="lazy" decoding="async" alt="Početna stranica caneras.ba na računaru: električni bicikli i skuteri Caneras" /></div>
-          </article>
-        </div>
-        <div className="jos">
-          <span><b>I još dosta projekata.</b> Pitajte nas za primjer iz Vaše branše, pa Vam ga pokažemo u razgovoru.</span>
-          <a className="dugme drugo" href="/radovi" style={{ height: 46 }}>Svi radovi</a>
-        </div>
-      </Sek>
-
-      <Sek oznaka="Šta kažu klijenti" naslov="Šta kažu" tise="firme sa kojima radimo." opis="Ovo su firme čije ste radove vidjeli. I danas rade sa nama, a recenzije su potpisane njihovim nazivom.">
-        <div className="recenzije">
-          {Object.values(recenzije).map((r) => (
-            <figure className="recenzija otkrij" key={r.ime}>
-              <Ik className="navod" sw={1.6} d="M10 7H6a2 2 0 0 0-2 2v3h5v5H4M20 7h-4a2 2 0 0 0-2 2v3h5v5h-5" />
-              <blockquote><p>„{r.bs}“</p></blockquote>
-              <footer><div><b>{r.ime}</b><span>{r.cime}</span></div><a href={r.put} {...van}>Otvorite {r.put.replace('https://', '')}</a></footer>
-            </figure>
-          ))}
-        </div>
-        <ul className="povjerenje">
-          {POVJERENJE.map(([h, p]) => (
-            <li key={h}>
-              <Ik d="M5 12.5l4.5 4.5L19 7.5" />
-              <div><h3>{h}</h3><p>{p}</p></div>
-            </li>
-          ))}
-        </ul>
-      </Sek>
-
-      <Sek oznaka="Provjerite sami" naslov="Izmjerite" tise="ovu stranicu sami." opis={`Mjerili smo je javnim alatima ${datum(POCETNA.datum)}. Svaki link ispod pokrene isto mjerenje uživo, pa možete uporediti.`}>
-        <div className="provjere">
-          {[
-            ['Brzina · Lighthouse', POCETNA.brzina, 'Na računaru, tri mjerenja zaredom, svako isto. Glavni sadržaj se pojavi za manje od sekunde.'],
-            ['Pristupačnost · Lighthouse', POCETNA.pristupacnost, 'Čitljivo uz čitač ekrana, tastaturu i uvećanje.'],
-            ['SEO i dobre prakse', POCETNA.seo, 'Obje ocjene su 100, na računaru. Google stranicu lako pročita.'],
-          ].map(([o, b, t]) => (
-            <div className="provjera" key={o}>
-              <span className="mono">{o}</span>
-              <div className="ocjena">{b}<small>/100</small></div>
-              <p>{t}</p>
-              <a href="https://pagespeed.web.dev/analysis?url=https://hunar.ba/" {...van}>Izmjerite <Ik d={STRELICA} width="16" height="16" /></a>
-            </div>
-          ))}
-          <div className="provjera">
-            <span className="mono">Sigurna veza · SSL Labs</span>
-            <div className="ocjena">A+</div>
-            <p>Najviša ocjena za šifrovanu vezu (HTTPS). Qualys SSL Labs, 19. 11. 2026.</p>
-            <a href="https://www.ssllabs.com/ssltest/analyze.html?d=hunar.ba" {...van}>Provjerite <Ik d={STRELICA} width="16" height="16" /></a>
+        <div className="okvir">
+          <div className="mjerenja">
+            <p><b>{mjerenja.naslov}</b> {mjerenja.opis.replace('{datum}', datum(POCETNA.datum, t.jezik))}</p>
+            <dl>
+              {['brzina', 'pristupacnost', 'seo'].map((m) => <div key={m}><dt>{mjerenja.stavke[m]}</dt><dd>{POCETNA[m]}</dd></div>)}
+              <div><dt>{mjerenja.stavke.veza}</dt><dd>A+</dd></div>
+            </dl>
+            <a href={PSI} {...van}>{mjerenja.dugme}<Ik d={STRELICA} /></a>
           </div>
         </div>
-      </Sek>
+      </section>
 
-      <Sek oznaka="Kako radimo" naslov="Od prve poruke" tise="do prve narudžbe." opis="U svakom koraku znate šta slijedi i vidite šta je urađeno. Na kraju nema iznenađenja.">
-        <div className="koraci">
-          {koraci.map((k, i) => (
-            <div className="korak" key={k.br}>
-              <span className="mono">{k.br}</span>
-              <SkicaKorak i={i} />
-              <h3>{k.naslov}</h3>
-              <p>{k.tekst}</p>
+      {djelatnosti && (
+        <section className="sek bez-vrha" id="djelatnosti">
+          <div className="okvir djel">
+            <div>
+              <h2 className="n2">{djelatnosti.naslov[0]} <span>{djelatnosti.naslov[1]}</span></h2>
+              <p className="djel-opis">{djelatnosti.opis}</p>
+              <ul className="djel-lista">
+                {djelatnosti.lista.map((d) => <li key={d.link}><a href={d.link}>{d.ime}</a></li>)}
+              </ul>
             </div>
-          ))}
-        </div>
-      </Sek>
+            <Gradovi gradovi={t.gradovi} naslov={djelatnosti.gradovi} />
+          </div>
+        </section>
+      )}
 
-      <Sek oznaka="Djelatnosti" naslov="Svaka branša" tise="prodaje drugačije." opis="Radnja sa alatom treba katalog i OLX, salon treba termine, a restoran meni i rezervacije. Zato počinjemo od Vašeg posla, a ne od šablona.">
-        <div className="bransa">
-          {djelatnosti.map((d, i) => (
-            <a href={d.link} key={d.naslov}><SkicaBransa i={i} /><div className="red"><div><b className="bn">{d.naslov}</b><small className="bt">{d.tekst}</small></div><Ik d="M7 17 17 7M8 7h9v9" /></div></a>
-          ))}
-        </div>
-        <Gradovi gradovi={gradovi} />
-      </Sek>
-
-      <section className="sek" style={{ paddingTop: 0 }}>
+      <section className="sek bez-vrha" id="pitanja">
         <div className="okvir faq-mreza">
           <div className="lijevo">
-            <span className="oznaka mono"><i className="tacka" />Česta pitanja</span>
-            <h2 className="n2">Pitanja koja <span>često čujemo.</span></h2>
-            <p>Ako ovdje nema Vašeg pitanja, pošaljite ga na WhatsApp. Odgovaramo lično.</p>
-            <a className="dugme drugo" href={WA} {...van}>Postavite pitanje</a>
+            <h2 className="n2">{pitanja.naslov[0]} <span>{pitanja.naslov[1]}</span></h2>
+            <p>{pitanja.opis}</p>
+            <a className="dugme drugo" href={t.WA} {...van}>{pitanja.dugme}</a>
           </div>
           <div>
-            {pitanja.map((p) => (
+            {pitanja.lista.map((p) => (
               <details key={p.q}>
                 <summary>{p.q}<span className="plus"><Ik d="M12 5v14M5 12h14" sw={2.2} /></span></summary>
                 <p className="odg">{p.a}</p>
@@ -417,14 +283,15 @@ export default function Naslovna() {
         <div className="poziv-kutija">
           <Petlja />
           <div>
-            <h2>Recite šta Vam treba. Mi Vam kažemo koliko košta.</h2>
-            <p>Napišite čime se bavite. Poslije razgovora šaljemo plan i cijenu, bez obaveze.</p>
+            <h2>{poziv.naslov}</h2>
+            <p>{poziv.opis}</p>
           </div>
           <div className="kanali">
-            <a className="kanal zlatni" href="/skica"><Ik d={STRELICA} /><div>Pogledajte svoju skicu<span>Osnovnu vidite odmah</span></div><Ik className="str" d={STRELICA} /></a>
-            <a className="kanal bijeli" href={WA} {...van}><Ik d={WA_IK} /><div>WhatsApp<span>Najbrži put do nas</span></div><Ik className="str" d={STRELICA} /></a>
-            <a className="kanal" href={VIBER}><Ik d="M4 5h16v11H8l-4 4z" /><div>Viber<span>060 3000 751</span></div><Ik className="str" d={STRELICA} /></a>
-            <a className="kanal" href="mailto:info@hunar.ba"><Ik><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" /></Ik><div>Email<span>info@hunar.ba</span></div><Ik className="str" d={STRELICA} /></a>
+            {poziv.kanali.map((k) => (
+              <L l={k} className={'kanal' + (k.vrsta === 'skica' ? ' zlatni' : '')} key={k.vrsta}>
+                {KANAL_IK[k.vrsta]}<div>{k.ime}<span>{k.opis}</span></div><Ik className="str" d={STRELICA} />
+              </L>
+            ))}
           </div>
         </div>
       </section>
@@ -433,25 +300,28 @@ export default function Naslovna() {
         <div className="okvir">
           <div className="pod-mreza">
             <div>
-              <a className="logo" href="/" aria-label="Hunar, početna"><Logo skriven /></a>
-              <p>Web stranice, web shopovi i sistemi za firme iz cijele Bosne i Hercegovine.</p>
+              <a className="logo" href={t.put} aria-label={ui.pocetna}><Logo skriven /></a>
+              <p>{podnozje.opis} {podnozje.ko}</p>
             </div>
+            {podnozje.stupci.map((s) => (
+              <div key={s.ime}>
+                <h2>{s.ime}</h2>
+                <ul>{s.linkovi.map(([ime, l]) => <li key={l}><a href={l}>{ime}</a></li>)}</ul>
+              </div>
+            ))}
             <div>
-              <h2 className="mono">Usluge</h2>
-              <ul><li><a href="/izrada-web-stranica">Web stranice</a></li><li><a href="/izrada-web-shopa">Web shop</a></li><li><a href="/zakazivanje">Online rezervacije</a></li><li><a href="/olx">Veza sa OLX-om</a></li></ul>
-            </div>
-            <div>
-              <h2 className="mono">Hunar</h2>
-              <ul><li><a href="/radovi">Radovi</a></li><li><a href="/o-nama">O Hunaru</a></li><li><a href="/savjeti">Savjeti</a></li><li><a href="/cijene">Cijene</a></li></ul>
-            </div>
-            <div>
-              <h2 className="mono">Kontakt</h2>
-              <ul><li><a href={WA} {...van}>WhatsApp</a></li><li><a href={TEL}>060 3000 751</a></li><li><a href="mailto:info@hunar.ba">info@hunar.ba</a></li></ul>
+              <h2>{podnozje.kontakt}</h2>
+              <ul>
+                <li><a href={t.WA} {...van}>WhatsApp</a></li>
+                <li><a href={TEL}>{t.telefon}</a></li>
+                <li><a href="mailto:info@hunar.ba">info@hunar.ba</a></li>
+                <li>{podnozje.vrijeme}</li>
+              </ul>
             </div>
           </div>
           <div className="pod-dno">
-            <span>© 2026 Hunar · <a href="/politika-privatnosti">Privatnost</a></span>
-            <Jezik />
+            <span>© 2026 Hunar · <a href={podnozje.privatnost[1]}>{podnozje.privatnost[0]}</a></span>
+            <Jezik jezik={t.jezik} oznaka={ui.jezik} />
           </div>
         </div>
       </footer>

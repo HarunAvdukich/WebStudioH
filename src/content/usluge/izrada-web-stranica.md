@@ -1,4 +1,4 @@
-Izrada web stranice za firmu kod nas košta od 399 KM, a Plus paket sa više stranica, prevodom i jačim SEO-om od 799 KM (početne cijene, stanje 13. 12. 2026, vidi [Cijene](/cijene)). Stranicu dobijete gotovu za 2 dana od kad pošaljete tekst i slike, a prije nego išta platite dobijete [besplatnu skicu](/skica).
+Izrada web stranice za firmu kod nas košta od 399 KM, a Plus paket sa više stranica, prevodom i jačim SEO-om od 799 KM (početne cijene, stanje 27. 12. 2026, vidi [Cijene](/cijene)). Stranicu dobijete gotovu za 2 dana od kad pošaljete tekst i slike, a prije nego išta platite dobijete [besplatnu skicu](/skica).
 
 ## Web stranica prema Vašem poslu
 
@@ -23,18 +23,11 @@ Zatim pripremimo raspored sadržaja i izgled. Tekst treba objasniti Vašu ponudu
 
 WordPress ima smisla kada želite samostalno uređivati sadržaj i koristiti njegov ekosistem. Razvoj po mjeri biramo kada način rada traži posebnu logiku. Tehnologiju predlažemo prema zadatku i održavanju. Više o izboru je u vodiču [WordPress ili izrada po mjeri](/savjeti/wordpress-ili-custom).
 
-## Stvarne stranice koje možete provjeriti
-
-Za SmartTime smo, uz trgovinu satova, napravili stranice graviranja i servisa te zakazivanje termina. Za mrt.ba smo izradili trgovinu povezanu sa dobavljačima i OLX-om. To su javni primjeri našeg rada, sa stvarnim obimom i opisom kako sistemi funkcionišu.
-
-- [SmartTime: usluge i zakazivanje termina](/radovi/smarttime)
-- [mrt.ba: trgovina i veze sa dobavljačima](/radovi/mrt)
-
 ## Koliko košta izrada web stranice
 
 Cijenu dogovaramo prema broju i vrsti stranica, pripremi sadržaja, jezicima i potrebnim funkcijama. U ponudi odvojimo izradu od domene, hostinga i održavanja. Rok dogovaramo nakon što znamo obim i koji materijali su spremni.
 
-Početne cijene su na stranici [Cijene](/cijene): web stranica od 399 KM i Plus od 799 KM. Konačan iznos zavisi od obima, pa ga potvrđujemo u ponudi. Pogledajte [šta utiče na cijenu web stranice](/savjeti/koliko-kosta-web-stranica) ili nam [pošaljite šta Vam treba](/kontakt).
+Početne cijene su na stranici [Cijene](/cijene): web stranica od 399 KM i Plus od 799 KM. Konačan iznos zavisi od obima, pa ga potvrđujemo u ponudi. Prvih 30% plaćate tek kad vidite demo verziju svoje stranice, a ostalih 70% na kraju, prije objave. Pogledajte [šta utiče na cijenu web stranice](/savjeti/koliko-kosta-web-stranica) ili nam [pošaljite šta Vam treba](/kontakt).
 
 ## Izrada web stranica po gradovima
 
@@ -46,7 +39,7 @@ Radimo za firme iz cijele Bosne i Hercegovine, a dogovor ide preko WhatsAppa, te
 
 ### Koliko košta izrada web stranice?
 
-Web stranica za firmu je od 399 KM, a Plus paket od 799 KM (stanje 13. 12. 2026, izvor: [Cijene](/cijene)). Cijena zavisi od broja stranica, pripreme sadržaja, jezika i funkcija, a izradu u ponudi odvajamo od domene, hostinga i održavanja.
+Web stranica za firmu je od 399 KM, a Plus paket od 799 KM (stanje 27. 12. 2026, izvor: [Cijene](/cijene)). Cijena zavisi od broja stranica, pripreme sadržaja, jezika i funkcija, a izradu u ponudi odvajamo od domene, hostinga i održavanja.
 
 ### Koliko traje izrada web stranice?
 

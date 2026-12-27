@@ -27,6 +27,25 @@ export function Vrh({ nad, naslov, uvod, children, className = '' }) {
   )
 }
 
+// Prvi ekran u dvije kolone: naslov, uvod i dugmad (children) lijevo, a desno nešto što se vidi
+// ili proba (skica, snimak, igra). Na telefonu desna kolona ide ispod.
+export function VrhDvoje({ nad, naslov, uvod, desno, children, id }) {
+  return (
+    <header className="st-vrh st-dvoje" id={id}>
+      <div className="st-vrh__sjaj" aria-hidden="true" />
+      <div className="st-sirina st-vrh__in st-dvoje__in">
+        <div>
+          <p className="st-nad">{nad}</p>
+          <h1 className="st-h1">{naslov}</h1>
+          {uvod && <p className="st-uvod">{uvod}</p>}
+          {children}
+        </div>
+        <div className="st-dvoje__desno">{desno}</div>
+      </div>
+    </header>
+  )
+}
+
 // Naslov dijela: naslov izranja, uvod se pali dok čitate.
 export function DioNaslov({ nad, naslov, uvod, className = '' }) {
   return (

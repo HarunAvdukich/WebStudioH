@@ -75,39 +75,26 @@ test('ostale stranice imaju novo zaglavlje sa menijem, a ne staro', () => {
   }
 })
 
-test('engleska početna ima zaglavlje priče (računar) i zajednički okvir za tok (telefon)', () => {
-  const s = stranice.find((x) => x.put === 'en.html')
-  assert.ok(s)
-  assert.match(s.html, /class="kz-zaglavlje/)
-  assert.match(s.html, /class="page page--pocetna"/)
-  assert.match(s.html, /class="ok-zaglavlje/)
-  assert.match(s.html, /class="ok-podnozje/)
-  assert.match(s.html, /class="ok-traka/)
-  assert.doesNotMatch(s.html, /class="kz-podnozje/)
-  assert.equal((s.html.match(/<h1[\s>]/g) || []).length, 1)
-})
-
-test('bosanska početna ima svoje zaglavlje i podnožje iz dizajna (19. 11. 2026)', () => {
-  const s = stranice.find((x) => x.put === 'index.html')
-  assert.ok(s)
-  assert.match(s.html, /class="page page--naslovna"/)
-  assert.match(s.html, /<header class="zag/)
-  assert.match(s.html, /<footer class="pod/)
-  assert.match(s.html, /<h2 class="mono">Usluge<\/h2>/)
-  assert.match(s.html, /aria-controls="meni-mob"/)
-  assert.match(s.html, /class="ok-traka/)
-  assert.doesNotMatch(s.html, /class="ok-zaglavlje|class="ok-podnozje|kz-zaglavlje/)
-  assert.match(s.html, /href="\/politika-privatnosti"/)
-  assert.match(s.html, /href="tel:\+387603000751"/)
-  assert.match(s.html, /i još dosta projekata/i)
-  assert.equal((s.html.match(/<h1[\s>]/g) || []).length, 1)
+// Obje početne crta ista komponenta (naslovna/Naslovna.jsx), sa svojim zaglavljem i podnožjem.
+test('početna na oba jezika ima svoje zaglavlje i podnožje', () => {
+  const jezici = {
+    'index.html': [/<h2>Usluge<\/h2>/, /href="\/politika-privatnosti"/, /i još dosta projekata/i, /lang="bs"/],
+    'en.html': [/<h2>Contact<\/h2>/, /href="\/en\/privacy"/, /and quite a few more/i, /class="h" lang="en"/],
+  }
+  for (const [put, trazi] of Object.entries(jezici)) {
+    const s = stranice.find((x) => x.put === put)
+    assert.ok(s, put)
+    for (const r of [...trazi, /class="page page--naslovna"/, /<header class="zag/, /<footer class="pod/, /aria-controls="meni-mob"/, /class="ok-traka/, /href="tel:\+387603000751"/, /Harun Avdukić/]) assert.match(s.html, r, put)
+    assert.doesNotMatch(s.html, /class="ok-zaglavlje|class="ok-podnozje|kz-zaglavlje/, put)
+    assert.equal((s.html.match(/<h1[\s>]/g) || []).length, 1, put)
+  }
 })
 
 test('direktno otvaranje grada i studije dobije zajedničke stilove prije JavaScripta', () => {
   const grad = stranice.find((s) => s.put === 'izrada-web-stranica/sarajevo.html')
   const studija = stranice.find((s) => s.put === 'radovi/mrt.html')
-  assert.match(grad.html, /<link rel="stylesheet"[^>]+href="\/assets\/whatsapp-[^"]+\.css"/)
-  assert.match(studija.html, /<link rel="stylesheet"[^>]+href="\/assets\/GalerijaSnimaka-[^"]+\.css"/)
+  assert.match(grad.html, /<link rel="stylesheet"[^>]+href="\/assets\/stranica-[^"]+\.css"/)
+  assert.match(studija.html, /<link rel="stylesheet"[^>]+href="\/assets\/(Studija|GalerijaSnimaka)-[^"]+\.css"/)
 })
 
 test('engleska početna ne preloada animacijske pakete prije interakcije', () => {

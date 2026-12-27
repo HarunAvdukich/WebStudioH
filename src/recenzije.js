@@ -18,3 +18,16 @@ export const recenzije = {
     en: 'We needed a site where buyers compare our models and see right away which one suits them. Now they filter bikes, scooters and tricycles and see them side by side in a table. The site looks exactly the way we imagined the brand.',
   },
 }
+
+// Recenzije sa Google profila firme, od riječi do riječi (zato bez naših ispravki). Privatna osoba
+// stoji imenom i početnim slovom. Kad se pojavi nova: dopuniti listu, broj, ocjenu i datum.
+export const googleRecenzije = {
+  ocjena: 5,
+  broj: 3,
+  datum: '2026-12-27',
+  lista: [
+    { ko: 'sarenii', bs: 'Svaka cast, vrhunski odradjeno sve i prije nego sto je obecano', en: 'Well done, everything done superbly, and sooner than promised' },
+    { ko: 'Smart Time', bs: 'Pravi najbolje web stranice, svaka čast!', en: 'Makes the best websites, well done!' },
+    { ko: 'Rahmedin I.', bs: 'Najbolji', en: 'The best' },
+  ],
+}

@@ -142,6 +142,9 @@ export default function PorukaSePise({ t }) {
             </span>
           </div>
           <div className="kt-tel__chat" aria-hidden="true">
+            {t.pozdrav.map((p) => (
+              <div key={p} className="kt-tel__m kt-tel__m--mi">{p}</div>
+            ))}
             {poslane.map((p) => (
               <div key={p.id} className="kt-tel__m">
                 {p.tekst}
