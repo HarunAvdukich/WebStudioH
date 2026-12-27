@@ -1,9 +1,10 @@
 import { marked } from 'marked'
 import Seo from '../components/Seo.jsx'
-import { mrvice, usluga } from '../components/JsonLd.jsx'
+import { mrvice, pitanjaClanka, usluga } from '../components/JsonLd.jsx'
 import { Vrh } from '../components/stranica/dijelovi.jsx'
 import ZavrsniPoziv from '../components/stranica/ZavrsniPoziv.jsx'
 import Povezano from '../components/stranica/Povezano.jsx'
+import { pitanjaIz } from '../lib/pitanja.js'
 import { waLink } from '../lib/whatsapp.js'
 import '../components/stranica/stranica.css'
 
@@ -12,6 +13,7 @@ const tekstovi = import.meta.glob('../content/usluge/*.md', { eager: true, query
 const html = Object.fromEntries(Object.entries(tekstovi).map(([path, tekst]) => [path.split('/').pop().replace(/\.md$/, ''), marked.parse(tekst)]))
 
 export default function Izrada({ t }) {
+  const pitanja = pitanjaIz(html[t.put.slice(1)])
   return (
     <div className="st st-izrada">
       <Seo
@@ -21,6 +23,7 @@ export default function Izrada({ t }) {
         image={`/og${t.put}.png`}
         podaci={[
           usluga({ path: t.put, naziv: t.ime, opis: t.seo.opis }),
+          ...(pitanja.length ? [pitanjaClanka({ pitanja })] : []),
           mrvice([
             { ime: 'Početna', path: '/' },
             { ime: 'Usluge', path: '/usluge' },
