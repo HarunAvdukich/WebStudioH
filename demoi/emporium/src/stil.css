@@ -1,7 +1,7 @@
 @font-face{font-family:'Roboto Flex';font-weight:400 700;font-stretch:100% 116%;font-display:swap;src:url(../fontovi/roboto-flex.woff2) format('woff2')}
 /* Izgled "Soba" (24. 12. 2026): jedna velika fotografija na zidu ljubičaste sobe, ljubičasta i limeta iz znaka agencije.
    Mjere su u rem, a rem raste sa širinom ekrana, pa je laptop mjera, a veliki ekran isto to uvećano. Naslovi su isto slovo, šire. */
-:root{--ljub:#673e8f;--ljub2:#573279;--noc:#2b1442;--tamna:#3a1d57;--lila:#f5f2f9;--linija:#ddd3e8;--rubovi:#8d7ca0;--tekst:#2a1b3a;--siva:#5e5070;--lim:#aaca4e;--kut:.375rem;--rub:max(1.125rem,4.4vw,calc((100vw - 78.75rem)/2));--out:cubic-bezier(.23,1,.32,1);--io:cubic-bezier(.77,0,.175,1)}
+:root{--ljub:#673e8f;--ljub2:#573279;--noc:#2b1442;--tamna:#3a1d57;--lila:#f5f2f9;--linija:#ddd3e8;--rubovi:#8d7ca0;--tekst:#2a1b3a;--siva:#5e5070;--lim:#aaca4e;--kut:.375rem;--as-rub:.75rem;--rub:max(1.125rem,4.4vw,calc((100vw - 78.75rem)/2));--out:cubic-bezier(.23,1,.32,1);--io:cubic-bezier(.77,0,.175,1)}
 html{font-size:clamp(16px,calc(6.13px + .7224vw),24.8px);scroll-padding-top:4.5rem;-webkit-text-size-adjust:100%}
 *,*::before,*::after{box-sizing:border-box}*{min-width:0}
 body{margin:0;background:#fff;color:var(--tekst);font:400 1.125rem/1.55 'Roboto Flex',Roboto,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
@@ -130,7 +130,7 @@ html:has(.meni[open]){overflow:hidden}.meni nav{position:absolute;left:0;right:0
 .rec{gap:22px}.ocj .br{font-size:76px}.cit{columns:auto}.cit figure,.cit figure:first-child{flex:0 0 82vw;scroll-snap-align:start;display:flex;flex-direction:column;justify-content:space-between;padding:18px;border:0;border-radius:8px;background:#ffffff1f}.cit figure:first-child blockquote{font-size:18px;font-weight:400;font-stretch:100%;line-height:1.5}
 .pit2{grid-template-columns:minmax(0,1fr);gap:0;margin-top:14px}.pit2>div{padding:16px 0;border-top:1px solid var(--linija)}.pit2 dd b{font-size:26px}.pod h2{font-size:29px}
 .pod-g{grid-template-columns:minmax(0,1fr);gap:0}.pod-k{padding:46px 0 30px}.tel{font-size:46px}.pod dl{grid-template-columns:1fr;gap:4px}.pod dd{margin-bottom:14px}.kar2{margin-inline:calc(-1*var(--rub));min-height:280px}.stu{grid-template-columns:1fr 1fr;gap:20px}.stu li a{min-height:44px}.stu>nav:nth-of-type(-n+2){display:none}.stu>nav:last-child{grid-column:1/-1}.stu>nav:last-child ul{display:flex;gap:10px;margin-left:-4px}.stu>nav:last-child a{justify-content:center;width:48px;height:48px;border-radius:50%;background:#ffffff1a;font-size:0}.dno{padding-bottom:10px}
-.traka{position:sticky;bottom:0;z-index:15;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));color:#fff;background:var(--noc)}.traka .dugme{min-height:52px;padding:0 10px}}
+.traka{position:sticky;bottom:0;z-index:15;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px 78px calc(10px + env(safe-area-inset-bottom)) 12px;color:#fff;background:var(--noc)}.traka .dugme{min-height:52px;padding:0 10px}}
 /* Fotografija sa kartice naraste u fotografiju na stranici nekretnine (pokret.js). */
 ::view-transition-group(foto){animation-duration:.42s;animation-timing-function:var(--io)}::view-transition-old(foto),::view-transition-new(foto){height:100%;width:100%;object-fit:cover;animation-duration:.3s}::view-transition-old(root),::view-transition-new(root){animation-duration:.24s}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important}}

@@ -2,6 +2,10 @@
   command = "npm run build"
   publish = "dist"
 
+# AI asistent na skici Emporium traži po svim oglasima, pa oglasi idu u paket funkcije.
+[functions."emporium-pitanje"]
+  included_files = ["public/demo-emporium/podaci/**"]
+
 # Sigurnosna zaglavlja za sve; CSP po stranici piše scripts/zaglavlja.mjs u dist/_headers.
 [[headers]]
   for = "/*"

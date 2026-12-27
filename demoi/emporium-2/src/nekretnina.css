@@ -110,7 +110,7 @@
   .opis-n,.detalji-n,.karakteristike{margin-top:2.4rem}.opis-n p{font-size:1.2rem}.opis-n .uvod{font-size:1.3rem}
   .nek-strana{margin-top:2.6rem}.uz-stranu{position:static}
   .slicni{margin-top:3.4rem}
-  .traka-n{display:grid;grid-template-columns:1.7fr 1fr}.traka-n .dugme{font-size:1.15rem;padding:.2rem .6rem;line-height:1.1}
+  .traka-n{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(max-content,1fr)}.traka-n .dugme{font-size:1.15rem;padding:.2rem .3rem;line-height:1.1}
   .g-vrh{padding-block:.4rem}.galerija .g-str{width:3rem;height:3rem;margin-top:-1.5rem;background:#ffffffe6}.g-str.lijevo{left:.5rem}.g-str.desno{right:.5rem}.g-sitne img{width:5rem}
 }
 @media (max-width:699.98px){
