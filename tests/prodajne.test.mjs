@@ -88,3 +88,17 @@ test('Cazin: naslov, H1, uvod i podnaslovi govore i o stranicama i o web shopu',
   assert.match(cist(html), /izradu internet stranica i web shopova za firme iz Cazina/)
   for (const put of ['/izrada-web-shopa', '/izrada-web-stranica', '/izrada-web-stranica/bihac']) assert.ok(citaj(put).includes('href="/izrada-web-stranica/cazin"'), put)
 })
+
+test('usluge: na vrhu je popis sa cijenama, a svaka cjelina ima jedno WhatsApp dugme', { skip: !dist }, () => {
+  for (const put of ['/usluge', '/en/services']) {
+    const html = citaj(put)
+    const popis = html.match(/<nav class="us-popis"[\s\S]*?<\/nav>/)[0]
+    const idevi = [...popis.matchAll(/href="#([a-z]+)"/g)].map((m) => m[1])
+    assert.equal(idevi.length, 5, put)
+    assert.ok((cist(popis).match(/\d KM/g) || []).length >= 4, `${put}: cijene u popisu`)
+    const cjeline = [...html.matchAll(/<section class="us-korak[^"]*" id="([a-z]+)"[\s\S]*?<\/section>/g)]
+    assert.deepEqual(cjeline.map((m) => m[1]), idevi, put)
+    for (const m of cjeline) assert.equal(wa(m[0]).length, 1, `${put}#${m[1]}: jedno dugme`)
+    assert.doesNotMatch(cist(html), /Pitajte za ovo|Ask about this/, put)
+  }
+})

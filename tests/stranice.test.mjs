@@ -57,12 +57,20 @@ for (const ime of STRANICE) {
   })
 }
 
-test('usluge: osam usluga, svaka sa "Pitajte za ovo"', async () => {
+test('usluge: svaka cjelina ima jedan sljedeći korak, sa svojim dugmetom i porukom', async () => {
   for (const t of [await import('../src/stranice/usluge.js'), await import('../src/stranice/usluge.en.js')]) {
-    const usluge = [...t.stepenice, t.odrzavanje].flatMap((s) => s.usluge)
-    assert.equal(usluge.length, 8, t.put)
-    assert.ok(usluge.every((u) => u.ime && u.uPoruci))
-    assert.match(t.pitaj.poruka, /\{usluga\}/)
+    const cjeline = [...t.stepenice, t.odrzavanje]
+    assert.equal(cjeline.length, 5, t.put)
+    for (const polje of ['dugme', 'poruka', 'put', 'vise']) {
+      assert.equal(new Set(cjeline.map((s) => s.korak[polje])).size, 5, `${t.put}: ${polje} se ponavlja`)
+    }
+    assert.ok(cjeline.every((s) => s.od && s.cijena))
+    // Osam usluga koje nudimo (odluka vlasnika 2. 10. 2026) ostaje imenovano u tekstu.
+    const sve = JSON.stringify(cjeline)
+    const osam = t.jezik === 'bs'
+      ? ['web stranica', 'Redizajn', 'Web shop', 'SEO optimizacija', 'Online rezervacije', 'AI chatbot', 'Mobilna aplikacija', 'Održavanje i hosting']
+      : ['a website', 'Redesign', 'Online store', 'SEO:', 'Online booking', 'AI chatbot', 'mobile app', 'Hosting and maintenance']
+    for (const u of osam) assert.ok(sve.includes(u), `${t.put}: ${u}`)
   }
 })
 

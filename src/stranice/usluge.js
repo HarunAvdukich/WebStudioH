@@ -22,12 +22,8 @@ export const vrh = {
   uvod: 'Počnite od onoga što Vam treba danas, a sljedeće dodajte kad posao poraste. Uz svaku uslugu piše od koliko kreće.',
 }
 
-// "Pitajte za ovo": WhatsApp poruka sa imenom usluge.
-export const pitaj = {
-  dugme: 'Pitajte za ovo',
-  poruka: 'Zdravo, zanima me {usluga}. Možemo li se čuti?',
-}
-
+// Svaka cjelina ima jedan sljedeći korak (`korak`): dugme sa svojom porukom i stranicu na kojoj
+// piše više. `od` je cijena za popis na vrhu.
 export const stepenice = [
   {
     id: 'stranica',
@@ -35,18 +31,14 @@ export const stepenice = [
     ime: 'Web stranica i redizajn',
     cijena: 'one page od 399 KM, više stranica od 799 KM',
     naslov: 'Stranica na kojoj kupac za pola minute shvati šta radite.',
-    opis: 'Za firme, radnje i udruženja kojima treba uredna i brza stranica, ili nova umjesto stare.',
     stavke: [
       'Dizajn po mjeri Vaše firme, ne iz šablona',
-      'Usluge, kontakt, mapa i dugme za WhatsApp',
-      'Brza na telefonu, gdje Vas kupci najčešće gledaju',
+      'Brza na telefonu, sa mapom i dugmetom za poziv i WhatsApp',
       'Tekst i slike mijenjate sami',
       'Redizajn: pošaljite link stare stranice, a mi kažemo šta bismo promijenili i zašto',
     ],
-    usluge: [
-      { ime: 'Web stranice', uPoruci: 'web stranica' },
-      { ime: 'Redizajn stranica', uPoruci: 'redizajn stranice' },
-    ],
+    od: 'od 399 KM',
+    korak: { dugme: 'Tražim web stranicu', poruka: 'Zdravo, zanima me web stranica. Bavim se: ', put: '/izrada-web-stranica', vise: 'Šta dobijate' },
     slike: {
       vrsta: 'racunar',
       opis: 'caneras.ba, stranica brenda električnih bicikala',
@@ -59,16 +51,14 @@ export const stepenice = [
     ime: 'Web shop',
     cijena: 'od 899 KM',
     naslov: 'Prodajete i kad je radnja zatvorena.',
-    opis: 'Za prodavnice koje hoće prodavati i preko interneta, bez komplikacija.',
     stavke: [
-      'Katalog sa kategorijama, filterima i pretragom',
-      'Korpa koja radi na telefonu',
+      'Katalog sa filterima i pretragom, i korpa koja radi na telefonu',
       'Pouzeće i uplata na račun, kartice uz ugovor sa procesorom plaćanja',
       'Stranice za dostavu, povrat i reklamacije',
-      'OLX veza: oglasi se sami ažuriraju kad promijenite cijenu ili zalihu',
     ],
     uzivo: { tekst: 'Kako to izgleda uživo:', linkovi: [{ ime: 'mrt.ba', url: 'https://mrt.ba' }, { ime: 'smarttime.ba', url: 'https://smarttime.ba' }] },
-    usluge: [{ ime: 'Web shop', uPoruci: 'web shop' }],
+    od: 'od 899 KM',
+    korak: { dugme: 'Pitajte za shop', poruka: 'Zdravo, zanima me web shop. Prodajem: ', put: '/izrada-web-shopa', vise: 'Paketi i primjeri' },
     slike: {
       vrsta: 'telefon',
       opis: 'Artikal na mrt.ba i na smarttime.ba, snimljeno na telefonu',
@@ -84,14 +74,13 @@ export const stepenice = [
     ime: 'SEO i veze sa bh. tržištem',
     cijena: 'uključeno u Web shop Plus, od 1.799 KM',
     naslov: 'Artikal unesete jednom, a pojavi se svugdje.',
-    opis: 'Da Vas kupci nađu na Googleu, a da artikli sami stignu na OLX i Ananas. Sve je prilagođeno bh. tržištu.',
     stavke: [
-      'SEO optimizacija: brzina, naslovi i opisi, strukturirani podaci i Google Search Console',
-      'Artikli se sami objavljuju i ažuriraju na OLX-u kad promijenite cijenu ili zalihu',
-      'Katalog ide u feed za Ananas',
-      'Cijene i zalihe se preuzimaju od dobavljača, bez prepisivanja',
+      'Oglasi na OLX-u se sami objave i prate cijenu i zalihu iz shopa',
+      'Katalog ide i u feed za Ananas, a cijene i zalihe stižu od dobavljača',
+      'SEO optimizacija: brzina, naslovi i opisi, strukturirani podaci i Search Console',
     ],
-    usluge: [{ ime: 'SEO optimizacija', uPoruci: 'SEO optimizacija' }],
+    od: 'uz Web shop Plus',
+    korak: { dugme: 'Povežite svoj shop', poruka: 'Zdravo, zanima me OLX veza i SEO. Moja stranica ili OLX profil: ', put: '/olx', vise: 'Snimak veze' },
     igra: 'olx',
   },
   {
@@ -100,18 +89,14 @@ export const stepenice = [
     ime: 'Sistemi i aplikacije',
     cijena: 'zakazivanje od 499 KM, ostalo po dogovoru',
     naslov: 'Kad Vam treba više od web shopa.',
-    opis: 'Za firme koje hoće da im internet radi dio posla umjesto njih.',
     stavke: [
       'Online rezervacije: kupac sam bira uslugu i vrijeme (primjer: smarttime.ba)',
       'AI chatbot na stranici (primjer: asistent Kobi na mrt.ba)',
       'Mobilna aplikacija za Android i iPhone, za Vaše kupce ili za Vaš tim',
       'B2B portal za veleprodajne kupce (primjer: b2b.mrt.ba)',
     ],
-    usluge: [
-      { ime: 'Online rezervacije', uPoruci: 'online rezervacije' },
-      { ime: 'AI chatbot', uPoruci: 'AI chatbot' },
-      { ime: 'Mobilne aplikacije', uPoruci: 'mobilna aplikacija' },
-    ],
+    od: 'od 499 KM',
+    korak: { dugme: 'Opišite svoj posao', poruka: 'Zdravo, zanima me sistem za firmu. Treba nam: ', put: '/zakazivanje', vise: 'Probni termin' },
     igra: 'termin',
   },
 ]
@@ -125,11 +110,11 @@ export const odrzavanje = {
   stavke: [
     'Hosting, domena i poslovni mail',
     'Ažuriranja i redovne sigurnosne kopije',
-    'Nadzor maila i narudžbi',
-    'Manje izmjene sadržaja',
+    'Nadzor maila i narudžbi, i manje izmjene sadržaja',
     'Pomoć kad nešto zapne, od studija koji je stranicu i pravio',
   ],
-  usluge: [{ ime: 'Održavanje i hosting', uPoruci: 'održavanje i hosting' }],
+  od: odrzavanjeCijena.bs.mjesecno,
+  korak: { dugme: 'Želim održavanje', poruka: 'Zdravo, zanima me održavanje i hosting. Moja stranica: ', put: '/savjeti/domena-i-hosting-sta-kupiti', vise: 'Domena i hosting' },
 }
 
 export const igre = {
