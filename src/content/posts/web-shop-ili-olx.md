@@ -3,6 +3,9 @@ title: "Web shop ili samo OLX: šta se isplati trgovcu u BiH"
 seoTitle: "Web shop ili OLX: šta se više isplati"
 date: "2026-12-13"
 excerpt: "OLX daje kupce brzo, a vlastiti web shop daje kontrolu. Kada je dovoljan OLX, kada treba shop i kako ih povezati da ne unosite isto dvaput."
+pitanje: "Web shop ili samo OLX?"
+odgovor: "OLX za početak, web shop kad katalog naraste. Najbolje oboje."
+ukratko: "OLX daje kupce odmah, a web shop daje Vaš prostor, cijeli katalog i korpu. | Samo OLX je dovoljan dok imate nekoliko desetina artikala koji se rijetko mijenjaju. | Web shop treba kad katalog ima stotine artikala ili isti artikal unosite na više mjesta. | Najbolje rade zajedno: cijenu promijenite u shopu, a OLX oglas se promijeni za njom."
 ---
 
 Mnoge trgovine u BiH počinju na OLX-u, i to je razumljivo: kupci su već tamo, a oglas se postavi za nekoliko minuta. Pitanje je šta se desi kad katalog naraste na stotine ili hiljade artikala, a kupci počnu tražiti isti artikal na više mjesta.
@@ -51,6 +54,6 @@ Najčešće najbolje radi kombinacija: shop je izvor podataka, a OLX je dodatni 
 
 Kad artikle uzimate od dobavljača, ručni unos je najskuplja stavka. Uvoz kataloga, cijena i zalihe može se automatizovati, uz pravila šta se smije prepisati. Pročitajte [uvoz artikala od dobavljača](/savjeti/uvoz-artikala-od-dobavljaca). Za trgovine autodijelovima pogledajte i [web stranicu za trgovine autodijelovima](/web-stranice-za/autodijelove).
 
-## Kratko
+## Kojim redom
 
 OLX je dobar start, a web shop je ono što gradite za sebe. Kad zatreba, povežite ih, pa shop vodi, a OLX prati. Prije odluke možete [pogledati besplatnu skicu](/skica) svog shopa.

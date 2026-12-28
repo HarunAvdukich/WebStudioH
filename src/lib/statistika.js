@@ -37,6 +37,21 @@ export function prati(ime, podaci) {
   else red.push([ime, podaci])
 }
 
+// Tačno jednom po posjeti (dok je kartica otvorena). Bez sessionStorage-a, jednom po stranici.
+const vidjeno = new Set()
+export function jednomPoPosjeti(kljuc, spremnik) {
+  if (vidjeno.has(kljuc)) return false
+  vidjeno.add(kljuc)
+  try {
+    const s = spremnik || window.sessionStorage
+    if (s.getItem(kljuc)) return false
+    s.setItem(kljuc, '1')
+  } catch {
+    // privatni prozor ili zabranjen spremnik: vrijedi samo ova stranica
+  }
+  return true
+}
+
 let pokrenuto = false
 export function pokreniStatistiku({ id = UMAMI_ID, domen = DOMEN } = {}) {
   if (pokrenuto || !id || typeof window === 'undefined' || window.location.hostname !== domen) return false

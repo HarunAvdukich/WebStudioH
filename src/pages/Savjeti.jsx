@@ -3,16 +3,16 @@ import Seo from '../components/Seo.jsx'
 import { Vrh } from '../components/stranica/dijelovi.jsx'
 import ZavrsniPoziv from '../components/stranica/ZavrsniPoziv.jsx'
 import { posts } from '../posts.js'
-import { popuni } from '../lib/whatsapp.js'
 import { narudzba } from '../stranice/cijene.js'
-import { seo, vrh, kartica, izdvojeno, teme, poziv } from '../stranice/savjeti.js'
+import { seo, vrh, izdvojeno, teme, poziv } from '../stranice/savjeti.js'
 import '../components/stranica/stranica.css'
 import '../components/savjeti/savjeti.css'
 
 const clanak = (slug) => posts.find((p) => p.slug === slug)
 
-// Savjeti (/savjeti): prvo pitanje koje svi postave, sa cijenama na kartici, pa ostali vodiči
-// složeni po temama. Dugmad na vrhu vode na temu.
+// Savjeti (/savjeti): prvo pitanje koje svi postave, sa cijenama na kartici, pa ostali vodiči po
+// temama. U svakom redu je pitanje i odmah kratak odgovor (`pitanje` i `odgovor` u članku), pa
+// spisak vrijedi i onome ko ništa ne otvori. Dugmad na vrhu vode na temu.
 export default function Savjeti() {
   const prvi = clanak(izdvojeno.slug)
   return (
@@ -21,7 +21,7 @@ export default function Savjeti() {
       <Vrh nad={vrh.nad} naslov={vrh.naslov} uvod={vrh.uvod}>
         <nav className="st-skok" aria-label="Teme">
           {teme.map((t) => (
-            <a key={t.id} href={`#${t.id}`}>{t.naslov}</a>
+            <a key={t.id} href={`#${t.id}`}>{t.skok}</a>
           ))}
         </nav>
       </Vrh>
@@ -30,8 +30,7 @@ export default function Savjeti() {
           <Link to={`/savjeti/${prvi.slug}`} className="sv-prvi">
             <span className="sv-prvi__tekst">
               <small>{izdvojeno.nad}</small>
-              <strong>{prvi.title}</strong>
-              <span>{prvi.excerpt}</span>
+              <strong>{prvi.pitanje}</strong>
               <em>{izdvojeno.dugme}</em>
             </span>
             <span className="sv-prvi__cijene">
@@ -43,19 +42,16 @@ export default function Savjeti() {
           {teme.map((t) => (
             <section key={t.id} id={t.id} className="sv-tema" aria-labelledby={`${t.id}-n`}>
               <div className="sv-tema__n">
-                <div>
-                  <h2 id={`${t.id}-n`}>{t.naslov}</h2>
-                  <p>{t.opis}</p>
-                </div>
-                <img src={t.slika.src} width={t.slika.w} height={t.slika.h} alt="" loading="lazy" decoding="async" />
+                <h2 id={`${t.id}-n`}>{t.naslov}</h2>
+                <p>{t.opis}</p>
               </div>
               <ul className="sv-lista">
                 {t.clanci.map(clanak).map((p) => (
                   <li key={p.slug}>
                     <Link to={`/savjeti/${p.slug}`}>
-                      <h3>{p.title}</h3>
-                      <p>{p.excerpt}</p>
-                      <span>{popuni(kartica.citanja, { n: p.read })}</span>
+                      <h3>{p.pitanje}</h3>
+                      <p>{p.odgovor}</p>
+                      <span>{p.read}</span>
                     </Link>
                   </li>
                 ))}

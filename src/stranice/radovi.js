@@ -39,6 +39,8 @@ export const radovi = [
     ime: 'mrt.ba',
     oznaka: 'Alati, mašine i oprema',
     opis: 'Katalog od više dobavljača, OLX koji se sam ažurira, feed za Ananas, B2B portal i asistent Kobi.',
+    // Riješen problem u jednoj rečenici (kartica na Radovima i O Hunaru), iz riječi klijenta i priče rada.
+    rijeseno: 'Artikal unesu jednom, pa cijene i stanje više ne prepisuju ručno na OLX.',
     url: 'https://mrt.ba',
     seo: {
       naslov: 'mrt.ba: web trgovina alata povezana sa OLX-om · Hunar',
@@ -79,6 +81,7 @@ export const radovi = [
     ime: 'SmartTime',
     oznaka: 'Satovi, graviranje i servis',
     opis: 'Kupci biraju sat na telefonu i sami zakazuju termin za graviranje ili popravku.',
+    rijeseno: 'Kupac sa telefona naruči sat, a servis ili graviranje zakaže bez poziva.',
     url: 'https://smarttime.ba',
     seo: {
       naslov: 'SmartTime: trgovina satova sa zakazivanjem termina · Hunar',
@@ -118,6 +121,7 @@ export const radovi = [
     ime: 'caneras.ba',
     oznaka: 'Električni bicikli i skuteri',
     opis: 'Stranica brenda sa filterima modela, prikazom svakog modela i tabelom poređenja. Kupovina ide preko mrt.ba.',
+    rijeseno: 'Kupac uporedi modele u tabeli i odmah vidi koji mu odgovara.',
     url: 'https://caneras.ba',
     seo: {
       naslov: 'caneras.ba: stranica brenda električnih bicikala · Hunar',
@@ -156,6 +160,7 @@ export const radovi = [
     koga: 'Pizzeriju Toto', // za dugme "Otvorite ..."
     oznaka: 'Restoran u Beču',
     opis: 'Postojeću stranicu restorana smo preuredili: jelovnik koji se čita na telefonu, dostava preko tri servisa i rezervacija jednim pozivom.',
+    rijeseno: 'Jelovnik sa papira se sada čita na telefonu, sa cijenama i alergenima.',
     url: 'https://pizzeria-toto-wien.com',
     seo: {
       naslov: 'Pizzeria Toto: stranica restorana sa jelovnikom · Hunar',

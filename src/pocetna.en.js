@@ -8,7 +8,22 @@ import { radovi as radoviStranice, studija } from './stranice/radovi.en.js'
 
 // Same text as Services (guide) and About (one point of contact, the mark).
 export { vodic, stepenice } from './stranice/usluge.en.js'
-export { ruka } from './stranice/o-hunaru.en.js'
+export const ruka = {
+  obicno: { nad: 'Usually', naslov: 'Four companies, four phone numbers.' },
+  kodNas: { nad: 'With us', naslov: 'One number, from the first sketch to maintenance.' },
+  kartice: [
+    { ime: 'Designer', opis: 'sketch and look', ikona: 'dizajn' },
+    { ime: 'Developer', opis: 'code and store', ikona: 'kod' },
+    { ime: 'Hosting company', opis: 'server and domain', ikona: 'server' },
+    { ime: 'Maintenance', opis: 'when something breaks', ikona: 'alat' },
+  ],
+  izmedju: ['hand-offs', 'waiting', 'a new number'],
+  jedna: {
+    naslov: 'Everything from one place.',
+    opis: 'When you call us, you reach the one who built your website.',
+    stavke: ['Design', 'Code', 'Hosting', 'Maintenance'],
+  },
+}
 export const znak = {
   nad: 'The mark',
   recenica: 'Our mark is two identical letters, u and n, joined in a loop. That is how we work: we connect your company with customers, marketplaces, suppliers and appointments.',
@@ -22,8 +37,7 @@ const st = satoviSmarttime('en')
 export const jezik = 'en'
 export const put = '/en'
 
-export const whatsappPoruka = 'Hi, I run a company and I am interested in a website. Can we talk?'
-export const whatsappLink = `${contact.whatsapp}?text=${encodeURIComponent(whatsappPoruka)}`
+export { whatsappPoruka, whatsappLink } from './okvir.en.js'
 
 // English pages that exist so far; the rest get English when they get the new design.
 export const meni = [

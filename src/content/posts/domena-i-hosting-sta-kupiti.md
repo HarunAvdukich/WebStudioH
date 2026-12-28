@@ -2,10 +2,16 @@
 title: "Domena i hosting: šta kupiti i kome treba da pripadaju"
 seoTitle: "Domena i hosting: šta kupiti za firmu"
 date: "2026-12-13"
+updated: "2026-12-28"
 excerpt: "Šta su domena i hosting, koliko često se plaćaju i zašto domena treba da bude na Vaše ime. Kratak vodič za firme koje prvi put naručuju web stranicu."
+pitanje: "Šta su domena i hosting?"
+odgovor: "Adresa i prostor. Domena mora glasiti na Vas."
+ukratko: "Domena je adresa stranice, na primjer vasafirma.ba, a hosting je prostor na kojem ona stoji. | Oboje se obnavlja, pa u ponudi treba da piše iznos i rok obnove. | Domena mora biti upisana na Vas ili Vašu firmu, a ne na studio. | Ako domenu već imate, ne treba Vam nova. Samo se poveže sa stranicom."
 ---
 
 Domena i hosting su dva pojma koja se najčešće miješaju, a oba se obnavljaju svake godine. Ako ih ne razumijete na početku, dešava se da stranica jedan dan prestane raditi jer je neko zaboravio uplatu, ili da ne možete preuzeti vlastitu adresu kad promijenite firmu koja Vam je pravila stranicu.
+
+[[crtez:domena]]
 
 ## Domena je adresa
 
@@ -33,6 +39,6 @@ U ponudi treba odvojeno pisati izrada, domena i hosting, svako sa iznosom i roko
 
 Ako već imate domenu, ne treba Vam nova. Samo javite ko je upravlja, pa se stranica poveže. Ako je domena na ime nekog drugog, pokušajte je prvo prebaciti na sebe, a tek onda graditi stranicu na njoj.
 
-## Kratko
+## Provjerite prije izrade
 
 Domena je adresa, hosting je prostor, i obje stvari treba da pripadaju Vama. Provjerite to prije izrade, a ne kad nešto pukne. Ako imate već stranicu pa niste sigurni da li je u redu sa postavkama, [besplatna provjera sajta](/provjera) pokaže sigurnu vezu, brzinu odgovora i mapu sajta.

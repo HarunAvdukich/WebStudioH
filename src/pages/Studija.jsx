@@ -9,8 +9,7 @@ import GalerijaSnimaka from '../components/radovi/GalerijaSnimaka.jsx'
 import IgraOlx from '../components/igre/IgraOlx.jsx'
 import IgraTermin from '../components/igre/IgraTermin.jsx'
 import NotFound from './NotFound.jsx'
-import { pricaRada } from '../radovi.js'
-import { formatBroj } from '../lib/pokreti/racun.js'
+import { pricaRada, vrhRada } from '../radovi.js'
 import { popuni } from '../lib/whatsapp.js'
 import * as uslugeBs from '../stranice/usluge.js'
 import * as uslugeEn from '../stranice/usluge.en.js'
@@ -18,10 +17,15 @@ import '../components/stranica/stranica.css'
 import '../components/igre/igre.css'
 import '../components/radovi/radovi.css'
 import '../components/radovi/studija.css'
+import '../components/izrada/studija-vrh.css'
 
-// Studija slučaja (/radovi/<slug> i /en/work/<slug>): vrh sa snimkom, šta smo napravili i brojke sa
-// datumom, snimci u galeriji, riječi klijenta, igra (OLX veza ili termin), pa priča: šta je trebalo
-// i dijelovi koji se otvaraju na dodir. Ko hoće detalje, otvori ih; ostali vide rad u par ekrana.
+const Strelica = () => (
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" /></svg>
+)
+
+// Studija slučaja (/radovi/<slug> i /en/work/<slug>): na prvom ekranu najjača brojka sa datumom
+// (vrhRada), pa šta smo napravili uz riječi klijenta, snimci u galeriji, igra (OLX veza ili termin)
+// i priča: šta je trebalo i dijelovi koji se otvaraju na dodir. Ko hoće detalje, otvori ih.
 export default function Studija({ t }) {
   const { slug } = useParams()
   const r = t.radovi.find((x) => x.slug === slug)
@@ -32,6 +36,7 @@ export default function Studija({ t }) {
   const svi = en ? '/en/work' : '/radovi'
   const igre = (en ? uslugeEn : uslugeBs).igre
   const s = t.studija
+  const vrh = vrhRada(r, t.jezik)
 
   return (
     <div className="st st-studija">
@@ -54,20 +59,39 @@ export default function Studija({ t }) {
           ]),
         ]}
       />
-      <header className="sd-vrh">
+      <header className="sr-vrh">
         <div className="st-vrh__sjaj" aria-hidden="true" />
-        <div className="st-sirina sd-vrh__in">
-          <nav className="sd-mrvice" aria-label={s.mrvice.radovi}>
-            <Link to={svi}>← {s.svi}</Link>
+        <div className="st-sirina sr-vrh__in">
+          <nav className="sr-mrvice" aria-label={s.mrvice.radovi}>
+            <Link to={svi}>
+              <Strelica />
+              {s.svi}
+            </Link>
+            <span>{r.oznaka}</span>
           </nav>
-          <p className="st-nad">{r.oznaka}</p>
-          <h1 className="st-h1 sd-vrh__h1">{r.naslov}</h1>
-          <div className="st-vrh__dno">
-            <p className="st-uvod">{r.uvod}</p>
+          <h1 className="sr-vrh__h1">{r.naslov}</h1>
+          {vrh.brojke.length > 0 && (
+            <dl className="sr-brojke" aria-label={s.brojke}>
+              {vrh.brojke.map((b) => (
+                <div key={b.opis}>
+                  <dt>{b.broj}</dt>
+                  <dd>
+                    {b.opis}
+                    <small>
+                      {b.datum}
+                      {b.put && (b.put[0] === '/' ? <Link to={b.put}>{b.tekst}</Link> : <a href={b.put} target="_blank" rel="noopener">{b.tekst}</a>)}
+                    </small>
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          )}
+          <div className="sr-vrh__tekst">
+            <p className="st-uvod">{vrh.uvod}</p>
             {r.url && (
-              <p className="sd-vrh__linkovi">
-                <a className="ok-dugme ok-dugme--malo" href={r.url} target="_blank" rel="noopener">
-                  {popuni(s.otvori, { ime: r.koga || r.ime })} ↗
+              <p className="sr-vrh__linkovi">
+                <a className="ok-dugme" href={r.url} target="_blank" rel="noopener">
+                  {popuni(s.otvori, { ime: r.koga || r.ime })}
                 </a>
                 <StatusUzivo url={r.url} />
               </p>
@@ -75,36 +99,27 @@ export default function Studija({ t }) {
             {r.uIzradi && <span className="vg__izrada">{r.uIzradi}</span>}
           </div>
           {r.slika && (
-            <div className="sd-vrh__slika" data-pokret="otkrij">
-              <img src={r.slika.src} width={r.slika.width} height={r.slika.height} alt={r.slika.alt} loading="lazy" decoding="async" />
-            </div>
+            <img className="sr-vrh__slika" src={r.slika.src} width={r.slika.width} height={r.slika.height} alt={r.slika.alt} decoding="async" />
           )}
         </div>
       </header>
 
-      <section className="st-dio sd-napravili">
-        <div className="st-sirina sd-napravili__in">
+      <section className="st-dio st-krem sr-napravili">
+        <div className="st-sirina sr-napravili__in">
           <div>
-            <DioNaslov nad={s.napravili} naslov={r.ime} />
+            <h2 className="st-h2">{s.napravili}</h2>
             <Kvacice stavke={r.napravili} />
           </div>
-          {r.brojke && (
-            <div className="sd-brojke">
-              <p className="st-nad">{s.brojke}</p>
-              <dl className="vg__brojke">
-                {r.brojke.map((b) => (
-                  <div key={b.opis}>
-                    <dt data-pokret="broji" data-do={b.do} data-poslije={b.poslije || undefined}>
-                      {formatBroj(b.do, t.jezik)}
-                      {b.poslije}
-                    </dt>
-                    <dd>
-                      {b.opis}
-                      <small>{b.datum}</small>
-                    </dd>
-                  </div>
-                ))}
-              </dl>
+          {(r.citat || r.mjerac) && (
+            <div>
+              {r.citat && (
+                <figure className="sr-citat" aria-label={s.klijent}>
+                  <blockquote>
+                    <p>{en ? '“' : '„'}{r.citat.tekst}{en ? '”' : '“'}</p>
+                  </blockquote>
+                  <figcaption>{r.citat.ko}</figcaption>
+                </figure>
+              )}
               {r.mjerac && <Mjerac {...r.mjerac} mali />}
             </div>
           )}
@@ -112,24 +127,12 @@ export default function Studija({ t }) {
       </section>
 
       {r.snimci && (
-        <section className="st-dio sd-snimci">
+        <section className="st-dio sd-snimci sr-snimci">
           <div className="st-sirina">
-            <DioNaslov nad={s.snimci} naslov={r.snimciNaslov} />
+            <DioNaslov naslov={r.snimciNaslov} />
           </div>
           <div className="sd-snimci__traka">
-            <GalerijaSnimaka snimci={[{ ...r.slika, siroka: true, opis: r.ime }, ...r.snimci]} opis={r.snimciOpis} t={s} />
-          </div>
-        </section>
-      )}
-
-      {r.citat && (
-        <section className="st-dio sd-citat">
-          <div className="st-sirina">
-            <p className="st-nad">{s.klijent}</p>
-            <blockquote>
-              <p data-pokret="pali">{en ? '“' : '„'}{r.citat.tekst}{en ? '”' : '“'}</p>
-              <cite>{r.citat.ko}</cite>
-            </blockquote>
+            <GalerijaSnimaka snimci={[...r.snimci, { ...r.slika, siroka: true, opis: r.ime }]} opis={r.snimciOpis} t={s} />
           </div>
         </section>
       )}
@@ -137,7 +140,7 @@ export default function Studija({ t }) {
       {r.igra && (
         <section className="st-dio sd-igra">
           <div className="st-sirina sd-igra__in">
-            <DioNaslov nad={s.probajte} naslov={igre[r.igra].naslov} />
+            <DioNaslov naslov={igre[r.igra].naslov} />
             <div className="us-igra">
               {r.igra === 'olx' ? <IgraOlx t={igre.olx} /> : <IgraTermin t={igre.termin} />}
               <p className="us-igra__napomena">{igre[r.igra].napomena}</p>

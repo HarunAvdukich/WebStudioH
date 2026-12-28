@@ -23,7 +23,7 @@ function Ploca({ r, t, prefiks, navigate }) {
       <div className="vg__tekst">
         <p className="st-nad">{r.oznaka}</p>
         <h2 className="vg__ime">{r.ime}</h2>
-        <p className="vg__opis">{r.opis}</p>
+        <p className="vg__opis">{r.rijeseno}</p>
         {r.brojke && (
           <dl className="vg__brojke">
             {r.brojke.map((b) => (

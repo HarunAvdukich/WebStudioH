@@ -1,10 +1,10 @@
 // English text of the shared frame (header, menu, footer, phone bar, back to top).
 // Same shape as okvir.js. The menu lists only pages that exist in English; the rest
 // get English when they get the new design.
-import { contact } from './data.js'
-import { whatsappLink, podnozje } from './pocetna.en.js'
+import { contact, dostupnost, vlasnik } from './data.js'
 
-export { whatsappLink }
+export const whatsappPoruka = 'Hi, I run a company and I am interested in a website. Can we talk?'
+export const whatsappLink = `${contact.whatsapp}?text=${encodeURIComponent(whatsappPoruka)}`
 
 export const meni = [
   { naziv: 'Services', put: '/en/services' },
@@ -15,19 +15,48 @@ export const meni = [
 ]
 
 export const okvir = {
-  dugme: 'Message us on WhatsApp',
-  dugmeKratko: 'Message us',
   glavniMeni: 'Main menu',
   otvoriMeni: 'Open menu',
   zatvoriMeni: 'Close menu',
   meniTelefon: 'Menu',
   podnozjeMeni: 'Footer',
-  privatnost: { naziv: 'Privacy policy', put: '/en/privacy' },
-  kontakt: { whatsapp: 'WhatsApp', viber: 'Viber', veznik: 'and', telefon: 'phone' },
-  podnozje,
+  privatnost: { naziv: 'Privacy', put: '/en/privacy' },
+  // There is no /skica page in English, so the button opens a chat with the message ready.
+  skica: {
+    tekst: 'Get a free sketch of your website',
+    link: `${contact.whatsapp}?text=${encodeURIComponent('Hi, I would like a free sketch of a website for my company.')}`,
+    van: true,
+  },
+  podnozje: {
+    opis: 'Websites, online stores and custom systems, from Bosnia and Herzegovina.',
+    ko: `Hunar is run by ${vlasnik}.`,
+    vrijeme: `We are available ${dostupnost.en}.`,
+    kontakt: 'Contact',
+    stupci: [
+      {
+        ime: 'Hunar',
+        linkovi: [
+          { naziv: 'Services', put: '/en/services' },
+          { naziv: 'Work', put: '/en/work' },
+          { naziv: 'Pricing', put: '/en/pricing' },
+          { naziv: 'About', put: '/en/about' },
+        ],
+      },
+      {
+        ime: 'Work',
+        linkovi: [
+          { naziv: 'mrt.ba', put: '/en/work/mrt' },
+          { naziv: 'SmartTime', put: '/en/work/smarttime' },
+          { naziv: 'Caneras', put: '/en/work/caneras' },
+          { naziv: 'Pizzeria Toto', put: '/en/work/pizzeria-toto' },
+        ],
+      },
+    ],
+  },
   logo: 'Hunar, home',
   pocetna: '/en',
-  jezik: { oznaka: 'BS', naziv: 'Bosanski', kod: 'bs' },
+  jezik: 'Language',
+  jezici: { bs: 'BS bosanski', en: 'EN English' },
   telefon: '+387 60 3000 751',
   email: contact.email,
   znakTekst: 'skill · craft · hunar · ',

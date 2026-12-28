@@ -2,8 +2,11 @@
 title: "Održavanje web stranice: cijena, šta je uključeno i da li Vam treba"
 seoTitle: "Održavanje web stranice: cijena i šta uključuje"
 date: "2026-12-13"
-updated: "2026-12-27"
+updated: "2026-12-28"
 excerpt: "Održavanje web stranice kod nas košta 50 KM mjesečno, sa hostingom i domenom. Šta ulazi u cijenu, kome treba, a kome ne, i šta pitati prije ugovaranja."
+pitanje: "Koliko košta održavanje stranice?"
+odgovor: "50 KM mjesečno, sa hostingom i domenom."
+ukratko: "Održavanje web stranice kod nas je 50 KM mjesečno, sa hostingom i domenom. | U cijeni su ažuriranja, sigurnosne kopije, praćenje brzine, manje izmjene i pomoć. | Nije obavezno. Za stranicu koju rijetko mijenjate često je dovoljno da znate kome se javiti. | Uz paket Plus prva 3 mjeseca su uključena, zavisno od usluge."
 ---
 
 Održavanje web stranice kod nas košta 50 KM mjesečno i uključuje hosting, domenu, ažuriranja, sigurnosne kopije, praćenje brzine, manje izmjene i pomoć (stanje 27. 12. 2026, izvor: [Cijene](/cijene)). Nije obavezno: izradu plaćate jednom, a održavanje ugovarate samo ako Vam treba.
@@ -25,6 +28,8 @@ Ako imate običnu stranicu sa uslugama koju rijetko mijenjate, često je dovoljn
 ## Kod nas
 
 Jedna mjesečna cijena, 50 KM, pokriva hosting i domenu, ažuriranja i kopije, praćenje brzine, nadzor maila, manje izmjene sadržaja i pomoć kad nešto zapne. Kod paketa Plus je uključeno prva 3 mjeseca, zavisno od usluge. Domena, sadržaj i stranica pripadaju Vama, pa niste vezani za našu platformu. Stavke i iznose pogledajte na stranici [Cijene](/cijene).
+
+[[crtez:odrzavanje]]
 
 ## Šta pitati prije ugovaranja
 
@@ -52,6 +57,6 @@ Nije. Stranica je Vaša i radi i bez ugovora o održavanju, ali tada sami plaća
 
 Pišite nam šta treba promijeniti, pa kažemo iznos prije nego što počnemo. Mnoge izmjene, kao tekst i slike, možete uraditi i sami, jer uz predaju dobijete kratku obuku.
 
-## Kratko
+## Kako odlučiti
 
 Održavanje nije obavezno, ali nije ni luksuz ako stranica donosi upite ili narudžbe. Važno je da znate šta ulazi u njega i kome se javljate. Ako razmišljate o novoj stranici, prvo [pogledajte besplatnu skicu](/skica).

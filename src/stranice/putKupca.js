@@ -1,7 +1,6 @@
 // "Prođite kao Vaš kupac": tri koraka kroz skicu djelatnosti, od prvog ekrana do potvrde.
 // Snimke pravi scripts/snimci-djelatnosti.py iz public/demoskica.html (public/djelatnosti/<slug>-1..3.webp).
 // Firme na snimcima su izmišljene i tako piše ispod slika.
-import { djelatnosti } from './djelatnosti.js'
 
 const PO_AKCIJI = {
   zakazivanje: {
@@ -53,5 +52,3 @@ export function putKupca(djelatnost, akcija) {
     })),
   }
 }
-
-export const djelatnostVrste = (vrsta) => djelatnosti.find((d) => d.vrsta === vrsta)

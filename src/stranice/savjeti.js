@@ -10,11 +10,7 @@ export const seo = {
 export const vrh = {
   nad: 'Savjeti',
   naslov: 'Savjeti za firme koje idu online.',
-  uvod: 'Kratko i bez žargona: koliko košta stranica, WordPress ili po mjeri, kako prodavati uz OLX. Pišemo iz posla koji radimo, sa primjerima i datumima.',
-}
-
-export const kartica = {
-  citanja: '{n} čitanja',
+  uvod: 'Pitanja koja nam firme najčešće postave, sa odgovorom odmah. Pišemo iz posla koji radimo, sa primjerima i datumima.',
 }
 
 // Ono što nas najčešće pitaju stoji prvo, sa cijenama odmah na kartici.
@@ -25,22 +21,22 @@ export const izdvojeno = {
 }
 
 // Članci po temama, istim redom kojim se čitaju na stranici. Svaki članak je u tačno jednoj temi
-// (tests/uskladjeno.test.mjs), pa nov članak ne može ostati van liste. `slika` je ukras uz naslov teme.
+// (tests/uskladjeno.test.mjs), pa nov članak ne može ostati van liste. Pitanje i kratak odgovor u listi su u samom članku.
 export const teme = [
   {
-    id: 'cijene', slika: { src: '/djelatnosti/majstore-2.webp', w: 480, h: 960 }, naslov: 'Cijene i rok', opis: 'Koliko košta, šta je u cijeni i koliko se čeka.',
+    id: 'cijene', naslov: 'Cijene i rok', skok: 'Cijene i rok', opis: 'Koliko košta, šta je u cijeni i koliko se čeka.',
     clanci: ['koliko-kosta-web-stranica', 'koliko-kosta-web-shop', 'sta-ulazi-u-cijenu-web-stranice', 'koliko-traje-izrada-web-stranice', 'odrzavanje-web-stranice', 'odrzavanje-web-shopa'],
   },
   {
-    id: 'prije-izrade', slika: { src: '/djelatnosti/restorane-1.webp', w: 480, h: 960 }, naslov: 'Prije izrade', opis: 'Šta odlučiti i pripremiti prije nego što naručite.',
+    id: 'prije-izrade', naslov: 'Prije izrade', skok: 'Prije izrade', opis: 'Šta odlučiti i pripremiti prije nego što naručite.',
     clanci: ['besplatna-skica-web-stranice', 'sta-pripremiti-za-izradu-web-stranice', 'sta-mora-imati-web-stranica-firme', 'domena-i-hosting-sta-kupiti', 'wordpress-ili-custom'],
   },
   {
-    id: 'web-shop', slika: { src: '/radovi/mrt-olx.webp', w: 780, h: 1688 }, naslov: 'Web shop i OLX', opis: 'Prodaja na dva mjesta, a unos na jednom.',
+    id: 'web-shop', naslov: 'Web shop i OLX', skok: 'Web shop i OLX', opis: 'Prodaja na dva mjesta, a unos na jednom.',
     clanci: ['web-shop-ili-olx', 'povezivanje-web-shopa-sa-olx-om', 'uvoz-artikala-od-dobavljaca', 'web-shop-sa-vise-dobavljaca'],
   },
   {
-    id: 'kupci', slika: { src: '/radovi/smarttime-termin.webp', w: 780, h: 1688 }, naslov: 'Da Vas kupci nađu i jave se', opis: 'Google, brzina, provjera stranice i termini.',
+    id: 'kupci', naslov: 'Da Vas kupci nađu i jave se', skok: 'Google i upiti', opis: 'Google, brzina, provjera stranice i termini.',
     clanci: ['google-profil-firme', 'provjera-web-stranice-10-stvari', 'brzina-web-stranice', 'online-zakazivanje-termina'],
   },
 ]
@@ -48,11 +44,13 @@ export const teme = [
 export const clanak = {
   mrvice: { pocetna: 'Početna', savjeti: 'Savjeti' },
   svi: 'Svi savjeti',
+  ukratko: 'Ukratko',
+  sadrzaj: 'Sadržaj',
+  dijelova: 'dijelova: {n}',
   objavljeno: 'Objavljeno',
   dopunjeno: 'dopunjeno',
   citanja: '{n} čitanja',
   citanje: 'još {n} min',
-  procitano: 'pročitano',
 }
 
 export const poziv = {

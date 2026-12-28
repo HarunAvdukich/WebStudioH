@@ -4,5 +4,7 @@
 .snimci figcaption { margin-top: 12px; font-size: 16px; line-height: 1.5; color: var(--siva); }
 .snimci img { display: block; width: 100%; height: auto; }
 .snimci--telefon > div { display: flex; justify-content: center; gap: clamp(14px, 3vw, 28px); height: 460px; padding: 34px 20px 0; }
+/* Na telefonu su snimci uži, pa okvir prati njihovu širinu i nema prazno ispod. */
+@media (max-width: 760px) { .snimci--telefon > div { height: 78vw; max-height: 460px; padding: 22px 20px 0; } }
 .snimci--telefon span { flex: 0 1 240px; }
 .snimci--telefon img { border: 6px solid #0b0b0a; border-radius: 26px; }

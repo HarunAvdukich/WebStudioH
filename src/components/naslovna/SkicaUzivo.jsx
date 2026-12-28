@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { skicaVrsta, skicaVrste, NA_POCETNOJ, slug } from '../../skicaVrste.js'
 import { skicaVrsteEn } from '../../skicaVrste.en.js'
-import { prati } from '../../lib/statistika.js'
+import { jednomPoPosjeti, prati } from '../../lib/statistika.js'
 import './skica-uzivo.css'
 
 // Skica koja se slaže dok kucate: naziv firme i djelatnost daju stranicu u bojama te djelatnosti.
@@ -10,6 +10,8 @@ import './skica-uzivo.css'
 // `vrsta` zaključava djelatnost (stranice po djelatnosti), a bez nje se bira.
 // `pocetna` samo bira prvu, `sve` nudi cijeli spisak (stranica /skica): tada je to forma, pa bez
 // JavaScripta otvori isti šablon, a `naTrazi` prenese naziv i djelatnost u formu za skicu po mjeri.
+// Mjeri se da li je neko probao (jednom po posjeti), otvorio cijelu skicu i tražio svoju. Upisani
+// naziv firme se nikad ne šalje, samo djelatnost.
 // Na engleskom nema pune skice (šablon je na bosanskom), pa dugme vodi na poruku.
 const TEKST = {
   bs: {
@@ -34,6 +36,9 @@ export default function SkicaUzivo({ vrsta, pocetna, sve = false, jezik = 'bs', 
   const [id, setId] = useState(vrsta || pocetna || 'frizer')
   const [naziv, setNaziv] = useState(ime || t.ime)
   const v = vrstaNa(jezik, id)
+  const probao = (sta, djelatnost) => { if (jednomPoPosjeti('skica-proba')) prati('Skica proba', { sta, djelatnost }) }
+  const upisi = (e) => { setNaziv(e.target.value.slice(0, 40)); probao('naziv', id) }
+  const izaberi = (x) => { setId(x); probao('djelatnost', x) }
   const prikaz = naziv.trim() || t.prazno
   const adresa = `${slug(prikaz)}.${t.domena}`
   const poruka = encodeURIComponent(t.poruka(prikaz, v.ime.toLowerCase()))
@@ -41,7 +46,7 @@ export default function SkicaUzivo({ vrsta, pocetna, sve = false, jezik = 'bs', 
   // Statični fajl, da naziv ne pogodi stvarnu skicu neke firme (ona je na /demoskica/<slug>).
   const cijela = `/demoskica.html?${new URLSearchParams({ ime: prikaz, vrsta: id, sablon: '1' })}`
   const Okvir = sve ? 'form' : 'div'
-  const forma = sve ? { action: '/demoskica.html', method: 'get', target: '_blank', onSubmit: () => prati('skica-odmah', { vrsta: id }) } : {}
+  const forma = sve ? { action: '/demoskica.html', method: 'get', target: '_blank', onSubmit: () => prati('Skica otvorena', { djelatnost: id }) } : {}
   return (
     <Okvir className="skz" {...forma}>
       {sve && <input type="hidden" name="sablon" value="1" />}
@@ -49,12 +54,12 @@ export default function SkicaUzivo({ vrsta, pocetna, sve = false, jezik = 'bs', 
         <div className="skz-forma">
           <label className="skz-polje">
             <span>{t.polje}</span>
-            <input name={sve ? 'ime' : undefined} value={naziv} onChange={(e) => setNaziv(e.target.value.slice(0, 40))} maxLength={40} autoComplete="off" />
+            <input name={sve ? 'ime' : undefined} value={naziv} onChange={upisi} maxLength={40} autoComplete="off" />
           </label>
           {sve && (
             <label className="skz-polje">
               <span>{t.izbor}</span>
-              <select name="vrsta" value={id} onChange={(e) => setId(e.target.value)}>
+              <select name="vrsta" value={id} onChange={(e) => izaberi(e.target.value)}>
                 {skicaVrste.map((x) => <option key={x.id} value={x.id}>{x.izbor}</option>)}
               </select>
             </label>
@@ -62,7 +67,7 @@ export default function SkicaUzivo({ vrsta, pocetna, sve = false, jezik = 'bs', 
           {!vrsta && !sve && (
             <div className="skz-vrste" role="group" aria-label={t.izbor}>
               {NA_POCETNOJ.map((i) => vrstaNa(jezik, i)).map((x) => (
-                <button type="button" key={x.id} className={x.id === id ? 'je-izabran' : ''} aria-pressed={x.id === id} onClick={() => setId(x.id)}>{x.kratko || x.ime}</button>
+                <button type="button" key={x.id} className={x.id === id ? 'je-izabran' : ''} aria-pressed={x.id === id} onClick={() => izaberi(x.id)}>{x.kratko || x.ime}</button>
               ))}
             </div>
           )}
@@ -79,11 +84,11 @@ export default function SkicaUzivo({ vrsta, pocetna, sve = false, jezik = 'bs', 
       </div>
       {dugme && <p className="skz-nap">{t.napomena}</p>}
       {sve && <button className="skz-poziv" type="submit">{t.cijela}</button>}
-      {dugme && !sve && t.cijela && <a className="skz-poziv" href={cijela} target="_blank" rel="noopener" data-bez-zavjese>{t.cijela}</a>}
+      {dugme && !sve && t.cijela && <a className="skz-poziv" href={cijela} target="_blank" rel="noopener" data-bez-zavjese onClick={() => prati('Skica otvorena', { djelatnost: id })}>{t.cijela}</a>}
       {naTrazi ? (
-        <a className="skz-wa" href="#forma" onClick={() => naTrazi({ ime: naziv.trim(), djelatnost: v.izbor })}>{t.trazim}</a>
+        <a className="skz-wa" href="#forma" onClick={() => { prati('Skica tražena', { djelatnost: id }); naTrazi({ ime: naziv.trim(), djelatnost: v.izbor }) }}>{t.trazim}</a>
       ) : (
-      <a className={t.cijela ? 'skz-wa' : 'skz-poziv'} href={`https://wa.me/387603000751?text=${poruka}`} target="_blank" rel="noopener">{t.trazim}</a>
+        <a className={t.cijela ? 'skz-wa' : 'skz-poziv'} href={`https://wa.me/387603000751?text=${poruka}`} target="_blank" rel="noopener" onClick={() => prati('Skica tražena', { djelatnost: id })}>{t.trazim}</a>
       )}
     </Okvir>
   )

@@ -4,14 +4,15 @@ import { useOkvir } from '../../lib/useOkvir.js'
 import { vidljivaTraka } from '../../lib/pokreti/racun.js'
 
 // Traka na dnu telefona: "Pišite nam" i poziv. Izađe poslije prvog ekrana i stoji stalno,
-// samo se pri dnu stranice skloni (tamo je podnožje sa kontaktom). Na računaru je nema (CSS).
+// a skloni se čim se vidi podnožje, jer je tamo isti kontakt. Na računaru je nema (CSS).
 export default function TrakaTelefon() {
   const { whatsappLink, okvir } = useOkvir()
   const [vidljiva, setVidljiva] = useState(false)
 
   useEffect(() => {
     const naSkrol = () => {
-      setVidljiva(vidljivaTraka({ y: window.scrollY, ekran: window.innerHeight, visina: document.documentElement.scrollHeight }))
+      const podnozje = document.querySelector('.ok-podnozje')?.offsetHeight ?? 240
+      setVidljiva(vidljivaTraka({ y: window.scrollY, ekran: window.innerHeight, visina: document.documentElement.scrollHeight, podnozje }))
     }
     naSkrol()
     window.addEventListener('scroll', naSkrol, { passive: true })

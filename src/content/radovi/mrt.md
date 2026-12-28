@@ -1,14 +1,12 @@
 ## Šta je trebalo
 
-Motor Remont Trade je trgovina iz Brčkog: alati, mašine, vrtna i poljoprivredna oprema i rezervni dijelovi. Robu nabavljaju od više dobavljača, a dobar dio prodaje ide preko OLX-a.
-
-Od nove web trgovine tražili su tri stvari:
+Motor Remont Trade robu nabavlja od više dobavljača, a dobar dio prodaje ide preko OLX-a. Od nove web trgovine tražili su tri stvari:
 
 - da nosi hiljade artikala, sa slikama, karakteristikama i filterima koji rade,
-- da se OLX oglasi drže ažurnim sami, bez ručnog prepisivanja cijena i zaliha,
-- da vlasnik sam mijenja sadržaj, bez zvanja programera za svaku sitnicu.
+- da OLX oglasi sami prate cijene i zalihe,
+- da vlasnik sam mijenja sadržaj, bez zvanja programera.
 
-Prvi katalog smo uvezli 10. 8. 2026, a trgovina je javna na mrt.ba od 6. 9. 2026. Trgovinu smo napravili na WordPressu i WooCommerceu, sa temom pisanom samo za mrt.ba.
+Prvi katalog smo uvezli 10. 8. 2026, a trgovina je javna od 6. 9. 2026. Radi na WordPressu i WooCommerceu, sa temom pisanom samo za mrt.ba.
 
 ## Katalog od više dobavljača
 

@@ -3,6 +3,9 @@ title: "Šta mora imati web stranica firme da bi donosila upite"
 seoTitle: "Šta mora imati web stranica firme"
 date: "2026-12-13"
 excerpt: "Šta kupac traži na web stranici firme: ko ste, šta nudite, koliko košta i kako da Vas pozove. Bez toga stranica izgleda lijepo, a ne donosi upite."
+pitanje: "Šta stranica mora imati?"
+odgovor: "Šta radite, gdje, koliko košta i kako da Vas pozovu."
+ukratko: "Na prvom ekranu mora pisati šta radite, u kom gradu i kako da Vas pozovu. | Kupac zatim traži usluge, okvirnu cijenu i dokaz da ste pouzdani. | Dajte mu jedan jasan sljedeći korak: poziv, upit, termin ili narudžbu. | Sve to mora brzo raditi na telefonu, jer tako dolazi većina kupaca."
 ---
 
 Većina firmi ima isti problem: stranica postoji, ali kupci ne zovu. Razlog rijetko leži u dizajnu. Obično nedostaje nešto što kupac traži u prvih nekoliko sekundi, a najčešće to gleda na telefonu.
@@ -45,6 +48,6 @@ Stranica je jedan dio, a Google profil firme drugi: radno vrijeme, adresa, slike
 
 Naslov i opis koji se pokažu u rezultatima, jedan glavni naslov, dovoljno teksta i mapa sajta. Dio toga možete odmah provjeriti na stranici [besplatna provjera sajta](/provjera).
 
-## Kratko
+## Ako nešto nedostaje
 
 Ako stranica ima ovih osam stvari, već je ispred većine. Ako joj nešto nedostaje, često je dovoljno popraviti nekoliko tekstova i jedno dugme. Ako ne znate odakle početi, [provjerite stranicu](/provjera) ili [pogledajte besplatnu skicu](/skica) nove. Cijene su na stranici [Cijene](/cijene).

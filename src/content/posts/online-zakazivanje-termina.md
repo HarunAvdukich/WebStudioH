@@ -4,6 +4,9 @@ seoTitle: "Online zakazivanje termina na web stranici"
 date: "2026-10-01"
 updated: "2026-11-05"
 excerpt: "Kako postaviti zakazivanje termina na stranici, da kupac ne mora zvati, a Vi ne dobijete dva kupca u isto vrijeme. Iz prakse sa SmartTimeom."
+pitanje: "Kako radi online zakazivanje?"
+odgovor: "Kupac sam bira slobodan termin, i kad ste zatvoreni."
+ukratko: "Kupac sam bira uslugu, dan i sat, a nude mu se samo slobodni termini. | Prije početka trebaju spisak usluga, trajanje svake, radno vrijeme i neradni dani. | Obrazac stavite uz samu uslugu, a ne samo u meni. | Termine dogovorene telefonom upisujte u isti kalendar, da ne dođu dva kupca u isto vrijeme."
 ---
 
 Ako radite usluge, dobar dio telefonskih poziva su ista pitanja: imate li danas slobodno, koliko košta, koliko traje. Zakazivanje na web stranici odgovara na njih bez poziva, i u devet uveče kad je radnja zatvorena.

@@ -1,19 +1,16 @@
 import { Link } from 'react-router-dom'
 import Seo from '../components/Seo.jsx'
-import { Vrh, DioNaslov, Kvacice, PitajteZaOvo } from '../components/stranica/dijelovi.jsx'
+import { VrhDvoje, DioNaslov, Kvacice } from '../components/stranica/dijelovi.jsx'
 import Snimci from '../components/stranica/Snimci.jsx'
 import ZavrsniPoziv from '../components/stranica/ZavrsniPoziv.jsx'
 import IgraOlx from '../components/igre/IgraOlx.jsx'
 import IgraTermin from '../components/igre/IgraTermin.jsx'
 import Vodic from '../components/igre/Vodic.jsx'
 import { PAROVI } from '../lib/jezik.js'
-import { uslugeLinkovi } from '../uslugeLinkovi.js'
+import { waLink } from '../lib/whatsapp.js'
 import '../components/stranica/stranica.css'
 import '../components/igre/igre.css'
 import '../components/usluge/usluge.css'
-
-// Stranice koje detaljno opisuju uslugu (samo na bosanskom).
-const linkoviZa = (id) => uslugeLinkovi.filter((l) => l.id === id || (id === 'seo' && l.id === 'olx') || (id === 'sistemi' && l.id === 'termin'))
 
 // Stavka sa linkovima (npr. "Kako to izgleda uživo: mrt.ba i smarttime.ba").
 function Uzivo({ uzivo }) {
@@ -32,7 +29,8 @@ function Uzivo({ uzivo }) {
   )
 }
 
-// Pravi snimci urađenih stranica uz uslugu (računar ili telefoni).
+// Popis usluga sa cijenom na vrhu, pa po jedna cjelina: šta dobijate, pravi snimak ili proba i jedan
+// sljedeći korak sa svojom porukom.
 export default function Usluge({ t }) {
   const igra = (s) => {
     if (!s.igra) return null
@@ -46,6 +44,8 @@ export default function Usluge({ t }) {
     )
   }
 
+  const cjeline = [...t.stepenice, t.odrzavanje]
+
   return (
     <div className="st st-usluge">
       <Seo
@@ -58,34 +58,38 @@ export default function Usluge({ t }) {
           { jezik: 'en', path: PAROVI['/usluge'] },
         ]}
       />
-      <Vrh nad={t.vrh.nad} naslov={t.vrh.naslov} uvod={t.vrh.uvod}>
-        <nav className="st-skok" aria-label={t.vrh.nad}>
-          {[...t.stepenice, t.odrzavanje].map((s) => <a key={s.id} href={`#${s.id}`}>{s.oznaka}</a>)}
-        </nav>
-      </Vrh>
+      <VrhDvoje
+        nad={t.vrh.nad}
+        naslov={t.vrh.naslov}
+        uvod={t.vrh.uvod}
+        desno={(
+          <nav className="us-popis" aria-label={t.vrh.nad}>
+            {cjeline.map((s) => (
+              <a key={s.id} href={`#${s.id}`}>
+                <b>{s.oznaka}</b>
+                <span>{s.od}</span>
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6" /></svg>
+              </a>
+            ))}
+          </nav>
+        )}
+      />
 
-      {[...t.stepenice, t.odrzavanje].map((s) => (
-        <section className="us-korak" id={s.id} key={s.id}>
+      {cjeline.map((s) => (
+        <section className={`us-korak${s.id === 'shop' ? ' st-krem' : ''}`} id={s.id} key={s.id}>
           <div className={`st-sirina us-korak__in${s.slike || s.igra ? '' : ' us-korak__in--tekst'}`}>
-            <div>
+            <div className="us-korak__glava">
               <h2 className="us-korak__ime">{s.ime}</h2>
               <p className="us-korak__cijena">{s.cijena}</p>
               <p className="us-korak__naslov">{s.naslov}</p>
-              {s.opis && <p className="us-korak__opis">{s.opis}</p>}
-              <div className="us-pitaj">
-                {s.usluge.map((u) => (
-                  <PitajteZaOvo key={u.ime} usluga={u} pitaj={t.pitaj} />
-                ))}
-              </div>
-              {t.jezik === 'bs' && linkoviZa(s.id).length > 0 && (
-                <ul className="us-detalji">
-                  {linkoviZa(s.id).map((l) => (
-                    <li key={l.put}><Link to={l.put}>{l.naziv}</Link></li>
-                  ))}
-                </ul>
-              )}
             </div>
-            <Kvacice stavke={s.uzivo ? [...s.stavke, <Uzivo key="uzivo" uzivo={s.uzivo} />] : s.stavke} />
+            <div className="us-korak__dno">
+              <Kvacice stavke={s.uzivo ? [...s.stavke, <Uzivo key="uzivo" uzivo={s.uzivo} />] : s.stavke} />
+              <p className="us-korak__dalje">
+                <a className="ok-dugme" href={waLink(s.korak.poruka)} target="_blank" rel="noopener">{s.korak.dugme}</a>
+                <Link to={s.korak.put}>{s.korak.vise}</Link>
+              </p>
+            </div>
             {s.slike && <Snimci s={s.slike} />}
             {igra(s)}
           </div>
@@ -99,7 +103,7 @@ export default function Usluge({ t }) {
         </div>
       </section>
 
-      <ZavrsniPoziv {...t.poziv} />
+      <ZavrsniPoziv {...t.poziv} className="us-kraj" />
     </div>
   )
 }

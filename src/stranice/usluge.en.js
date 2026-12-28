@@ -22,11 +22,6 @@ export const vrh = {
   uvod: 'Start with what you need today and add the rest when the business grows. Each service says what it starts from.',
 }
 
-export const pitaj = {
-  dugme: 'Ask about this',
-  poruka: 'Hi, I am interested in {usluga}. Can we talk?',
-}
-
 export const stepenice = [
   {
     id: 'stranica',
@@ -34,18 +29,14 @@ export const stepenice = [
     ime: 'Website and redesign',
     cijena: 'one page from 399 KM (about €204), more pages from 799 KM (about €409)',
     naslov: 'So customers find you and get it in thirty seconds.',
-    opis: 'For companies, shops and associations that need a clean, fast website, or a new one in place of the old.',
     stavke: [
       'Design made for your company, not a template',
-      'Services, contact, map and a WhatsApp button',
-      'Fast on phones, where most customers look at you',
+      'Fast on phones, with a map and call and WhatsApp buttons',
       'You edit the text and images yourself',
       'Redesign: send us the link to your current site and we tell you what we would change and why',
     ],
-    usluge: [
-      { ime: 'Websites', uPoruci: 'a website' },
-      { ime: 'Website redesign', uPoruci: 'a website redesign' },
-    ],
+    od: 'from 399 KM',
+    korak: { dugme: 'I need a website', poruka: 'Hi, I am interested in a website. My business: ', put: '/en/work', vise: 'Our work' },
     slike: {
       vrsta: 'racunar',
       opis: 'caneras.ba, a brand website for electric bikes',
@@ -58,16 +49,14 @@ export const stepenice = [
     ime: 'Online store',
     cijena: 'from 899 KM (about €460)',
     naslov: 'A shop that stays open after you close.',
-    opis: 'For retailers who want to sell online too, properly and without complications.',
     stavke: [
-      'Catalogue with categories, filters and search',
-      'A cart that works on phones',
+      'Catalogue with filters and search, and a cart that works on phones',
       'Cash on delivery and bank transfer, cards with a payment processor contract',
       'Pages for delivery, returns and complaints',
-      'OLX link: listings on OLX, the largest classifieds site in Bosnia, update themselves when you change a price or stock',
     ],
     uzivo: { tekst: 'See it live:', linkovi: [{ ime: 'mrt.ba', url: 'https://mrt.ba' }, { ime: 'smarttime.ba', url: 'https://smarttime.ba' }] },
-    usluge: [{ ime: 'Online store', uPoruci: 'an online store' }],
+    od: 'from 899 KM',
+    korak: { dugme: 'Ask about your store', poruka: 'Hi, I am interested in an online store. I sell: ', put: '/en/pricing', vise: 'Packages' },
     slike: {
       vrsta: 'telefon',
       opis: 'A product on mrt.ba and on smarttime.ba, captured on a phone',
@@ -80,17 +69,16 @@ export const stepenice = [
   {
     id: 'seo',
     oznaka: 'SEO and links',
-    ime: 'SEO and local marketplaces',
+    ime: 'SEO and marketplace links',
     cijena: 'included in Online store Plus, from 1,799 KM (about €920)',
     naslov: 'Less typing, more time for customers.',
-    opis: 'So people find you on Google, and products reach marketplaces on their own. Links built for the Bosnian market, and adaptable to yours.',
     stavke: [
-      'SEO: speed, titles and descriptions, structured data and Google Search Console',
-      'Products are posted and updated on OLX by themselves when you change a price or stock',
-      'The catalogue feeds Ananas, a large online marketplace in the region',
-      'Prices and stock are imported from suppliers, no retyping',
+      "Listings on OLX, Bosnia's largest classifieds site, update from your store",
+      'A product feed for Ananas, a regional marketplace, and stock from suppliers',
+      'SEO: speed, titles and descriptions, structured data and Search Console',
     ],
-    usluge: [{ ime: 'SEO', uPoruci: 'SEO' }],
+    od: 'with Store Plus',
+    korak: { dugme: 'Connect your store', poruka: 'Hi, I am interested in marketplace links and SEO. My site: ', put: '/en/work/mrt', vise: 'mrt.ba story' },
     igra: 'olx',
   },
   {
@@ -99,18 +87,14 @@ export const stepenice = [
     ime: 'Systems and apps',
     cijena: 'booking from 499 KM (about €255), the rest is quoted',
     naslov: 'When you need more than a store.',
-    opis: 'For companies that want the web to do part of the work.',
     stavke: [
-      'Online booking: customers pick the service and time themselves (example: smarttime.ba)',
+      'Online booking: customers pick a service and time (example: smarttime.ba)',
       'An AI chatbot on your site (example: the Kobi assistant on mrt.ba)',
       'A mobile app for Android and iPhone, for your customers or your team',
       'A B2B portal for wholesale customers (example: b2b.mrt.ba)',
     ],
-    usluge: [
-      { ime: 'Online booking', uPoruci: 'online booking' },
-      { ime: 'AI chatbot', uPoruci: 'an AI chatbot' },
-      { ime: 'Mobile apps', uPoruci: 'a mobile app' },
-    ],
+    od: 'from 499 KM',
+    korak: { dugme: 'Describe your need', poruka: 'Hi, I am interested in a system for my company. We need: ', put: '/en/work/smarttime', vise: 'SmartTime' },
     igra: 'termin',
   },
 ]
@@ -124,11 +108,11 @@ export const odrzavanje = {
   stavke: [
     'Hosting, domain and business email',
     'Updates and regular backups',
-    'Monitoring of email and orders',
-    'Small content changes',
+    'Monitoring of email and orders, and small content changes',
     'Help when something gets stuck, from the studio that built the site',
   ],
-  usluge: [{ ime: 'Hosting and maintenance', uPoruci: 'hosting and maintenance' }],
+  od: odrzavanjeCijena.en.mjesecno,
+  korak: { dugme: 'Ask about maintenance', poruka: 'Hi, I am interested in hosting and maintenance. My site: ', put: '/en/contact', vise: 'Contact us' },
 }
 
 export const igre = {

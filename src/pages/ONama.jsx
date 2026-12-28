@@ -1,19 +1,19 @@
 import { Link } from 'react-router-dom'
 import Seo from '../components/Seo.jsx'
 import { oFirmi } from '../components/JsonLd.jsx'
-import { DioNaslov } from '../components/stranica/dijelovi.jsx'
+import { DioNaslov, VrhDvoje } from '../components/stranica/dijelovi.jsx'
 import ZavrsniPoziv from '../components/stranica/ZavrsniPoziv.jsx'
 import GoogleRecenzije from '../components/stranica/GoogleRecenzije.jsx'
 import BrojTelefona from '../components/okvir/BrojTelefona.jsx'
 import { useOkvir } from '../lib/useOkvir.js'
-import PodebljanaSlova from '../components/onama/PodebljanaSlova.jsx'
-import IzJedneRuke from '../components/onama/IzJedneRuke.jsx'
+import { vlasnik, vlasnikSlika } from '../data.js'
 import { PAROVI } from '../lib/jezik.js'
 import '../components/stranica/stranica.css'
 import '../components/onama/onama.css'
 
-// O Hunaru (/o-nama i /en/about): naslov, ko vodi Hunar uz Google recenzije, "Iz jedne ruke",
-// četiri pravila rada, činjenice o firmi ("Ukratko") i završni poziv. Bez broja ljudi (PRODUCT.md).
+// O Hunaru (/o-nama i /en/about): ko vodi Hunar i kako mu se javiti, uz Google recenzije, pa kako
+// radimo, radovi koji rade i kratki podaci. Bez broja ljudi (PRODUCT.md). Fotografija vlasnika se
+// crta samo kad je upisana u src/data.js (vlasnikSlika).
 export default function ONama({ t }) {
   const { whatsappLink } = useOkvir()
   return (
@@ -29,72 +29,72 @@ export default function ONama({ t }) {
         ]}
         podaci={[oFirmi({ path: t.put, naslov: t.seo.naslov, opis: t.seo.opis, jezik: t.jezik })]}
       />
-      <header className="st-vrh on-vrh">
-        <div className="st-vrh__sjaj" aria-hidden="true" />
-        <div className="st-sirina st-vrh__in">
-          <p className="st-nad">{t.vrh.nad}</p>
-          <PodebljanaSlova tekst={t.vrh.naslov} className="st-h1 on-h1" />
-          <div className="st-vrh__dno">
-            <p className="st-uvod">{t.vrh.uvod}</p>
-            <p className="st-uvod">{t.vrh.uvod2}</p>
-          </div>
+      <VrhDvoje
+        nad={
+          <>
+            {vlasnikSlika && <img className="on-lice" src={vlasnikSlika.src} width={vlasnikSlika.w} height={vlasnikSlika.h} alt={vlasnik} />}
+            {t.vrh.nad}
+          </>
+        }
+        naslov={t.vrh.naslov}
+        uvod={t.vrh.uvod}
+        desno={<GoogleRecenzije jezik={t.jezik} />}
+      >
+        <p className="on-dostupni">{t.vrh.uvod2}</p>
+        <div className="st-dvoje__akcije">
+          <a className="ok-dugme" href={whatsappLink} target="_blank" rel="noopener">{t.vrh.whatsapp}</a>
+          <BrojTelefona className="ok-broj st-veza on-broj" />
         </div>
-      </header>
+      </VrhDvoje>
 
-      <section className="on-ko">
-        <div className="st-sirina on-ko__in">
-          <div>
-            <h2>{t.ko.naslov}</h2>
-            {t.ko.opis.map((o) => <p key={o}>{o}</p>)}
-            <p className="on-ko__veze">
-              <a className="on-ko__wa" href={whatsappLink} target="_blank" rel="noopener">{t.ko.whatsapp}</a>
-              <BrojTelefona />
-            </p>
-          </div>
-          <GoogleRecenzije jezik={t.jezik} />
+      <section className="st-dio on-kako st-krem">
+        <div className="st-sirina on-dva">
+          <DioNaslov naslov={t.kako.naslov} uvod={t.kako.uvod} />
+          <ol className="on-pravila">
+            {t.kako.pravila.map((p) => (
+              <li key={p.naslov}>
+                <h3>{p.naslov}</h3>
+                <p>
+                  {p.opis}
+                  {p.put && <> <Link to={p.put}>{p.veza}</Link></>}
+                </p>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
 
-      <IzJedneRuke t={t.ruka} />
-
-      <section className="st-dio on-kako">
+      <section className="st-dio on-rade">
         <div className="st-sirina">
-          <DioNaslov nad={t.kako.nad} naslov={t.kako.naslov} />
-          <div className="on-kako__mreza">
-            {t.kako.pravila.map((p, i) => (
-              <div key={p.naslov} data-pokret="pojavi" style={{ '--i': i }}>
-                <div className="on-k" data-nagib="5">
-                  <h3>{p.naslov}</h3>
-                  <p>{p.opis}</p>
-                </div>
-              </div>
+          <DioNaslov naslov={t.rade.naslov} />
+          <ul className="on-lista">
+            {t.rade.lista.map((r) => (
+              <li key={r.slug}>
+                <Link to={r.put}>
+                  <img src={`/radovi/${r.slug}-mini.webp`} width="270" height="173" loading="lazy" decoding="async" alt="" />
+                  <span className="on-lista__ime">
+                    <b>{r.ime}</b>
+                    <small>{r.oznaka}</small>
+                  </span>
+                  <span className="on-lista__opis">{r.opis}</span>
+                </Link>
+              </li>
             ))}
-          </div>
+          </ul>
+          <p className="on-jos">
+            {t.rade.jos} <Link to={t.rade.sviPut}>{t.rade.svi}</Link>
+          </p>
         </div>
       </section>
 
       <section className="st-dio on-ukratko">
-        <div className="st-sirina">
-          <DioNaslov nad={t.ukratko.nad} naslov={t.ukratko.naslov} />
+        <div className="st-sirina on-dva">
+          <DioNaslov naslov={t.ukratko.naslov} />
           <dl className="on-u">
-            {t.ukratko.stavke.map((s, i) => (
-              <div key={s.pojam} className="on-u__red" data-pokret="pojavi" style={{ '--i': i }}>
+            {t.ukratko.stavke.map((s) => (
+              <div key={s.pojam} className="on-u__red">
                 <dt>{s.pojam}</dt>
-                <dd>
-                  {s.opis.map((d, j) =>
-                    typeof d === 'string' ? (
-                      d
-                    ) : d.put ? (
-                      <Link key={j} to={d.put}>
-                        {d.tekst}
-                      </Link>
-                    ) : (
-                      <a key={j} href={d.href}>
-                        {d.tekst}
-                      </a>
-                    ),
-                  )}
-                </dd>
+                <dd>{s.opis.map((d) => (typeof d === 'string' ? d : <a key={d.href} href={d.href}>{d.tekst}</a>))}</dd>
               </div>
             ))}
           </dl>

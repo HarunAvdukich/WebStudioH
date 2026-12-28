@@ -11,11 +11,11 @@
 .skz-okvir { border-radius: 14px; background: #1b1b19; border: 1px solid rgba(244, 241, 234, 0.14); padding: 10px; }
 .skz-traka { display: flex; align-items: center; gap: 5px; padding: 2px 6px 9px; }
 .skz-traka i { width: 8px; height: 8px; border-radius: 50%; background: #4a4943; }
-.skz-traka span { margin-left: 8px; font-size: 13px; color: #938e82; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.skz-traka span { margin-left: 8px; font-size: 14px; color: #938e82; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .skz-stranica { border-radius: 8px; padding: 22px 22px 24px; min-height: 250px; transition: background 0.3s, color 0.3s; }
 .skz-red { display: flex; justify-content: space-between; align-items: center; font-size: 15px; }
 .skz-red b { font-weight: 600; }
-.skz-red span { font-size: 12px; padding: 3px 9px; border-radius: 999px; border: 1px solid currentColor; opacity: 0.75; }
+.skz-red span { font-size: 14px; padding: 3px 9px; border-radius: 999px; border: 1px solid currentColor; opacity: 0.75; }
 .skz-naslov { margin: 34px 0 0; max-width: 18ch; font-size: clamp(26px, 3vw, 34px); line-height: 1.12; font-weight: 600; letter-spacing: -0.02em; text-wrap: balance; }
 /* Pismo kao u punoj skici: serif za salone i restorane, široki sans za ostale. */
 .skz-stranica.je-serif .skz-naslov, .skz-stranica.je-serif .skz-red b { font-family: Georgia, 'Noto Serif', 'Times New Roman', serif; }
@@ -23,9 +23,9 @@
 .skz-stranica ul { display: flex; flex-wrap: wrap; gap: 7px; margin: 16px 0 0; padding: 0; list-style: none; }
 .skz-stranica li { font-size: 14px; padding: 5px 11px; border-radius: 999px; border: 1px solid color-mix(in srgb, currentColor 30%, transparent); }
 .skz-akcija { display: inline-block; margin-top: 20px; padding: 10px 18px; border-radius: 9px; background: var(--ak); color: var(--ak-tekst, #fff); font-size: 15px; font-weight: 600; }
-.skz-poziv { display: inline-flex; justify-content: center; align-items: center; height: 50px; padding: 0 22px; border-radius: 12px; background: #efe9dc; color: #161513; font-size: 17px; font-weight: 600; text-decoration: none; border: 0; font-family: inherit; cursor: pointer; }
+.skz-poziv { display: inline-flex; justify-content: center; align-items: center; height: 54px; padding: 0 24px; border-radius: 10px; background: #efe9dc; color: #161513; font-size: 16.5px; font-weight: 600; text-decoration: none; border: 0; font-family: inherit; cursor: pointer; }
 .skz-poziv:hover { background: #fff; }
-.skz-wa { justify-self: center; font-size: 15px; color: #d8c39a; text-decoration: underline; text-underline-offset: 3px; }
+.skz-wa { justify-self: center; display: inline-flex; align-items: center; min-height: 44px; font-size: 16px; color: #d8c39a; text-decoration: underline; text-underline-offset: 3px; }
 .skz a.skz-poziv { color: #161513; }
 .skz a.skz-poziv:hover { color: #161513; }
 .skz a.skz-wa { color: #d8c39a; font-weight: 400; }
@@ -34,7 +34,7 @@
 /* Na prvom ekranu skica mora stati na laptop (1366x657): sve je gušće, a manje bitno se skriva. */
 :is(.hero, .st-dvoje) .skz { gap: 10px; }
 :is(.hero, .st-dvoje) .skz-forma { gap: 8px; }
-:is(.hero, .st-dvoje) .skz-polje { gap: 4px; font-size: 13px; }
+:is(.hero, .st-dvoje) .skz-polje { gap: 4px; }
 :is(.hero, .st-dvoje) .skz-polje :is(input, select) { height: 42px; font-size: 16px; }
 :is(.hero, .st-dvoje) .skz-vrste { gap: 6px; }
 :is(.hero, .st-dvoje) .skz-vrste button { height: 34px; padding: 0 11px; font-size: 14px; }
@@ -43,5 +43,14 @@
 :is(.hero, .st-dvoje) .skz-stranica ul { margin-top: 12px; }
 :is(.hero, .st-dvoje) .skz-akcija { margin-top: 14px; padding: 9px 16px; }
 :is(.hero, .st-dvoje) .skz-nap { font-size: 14px; }
-:is(.hero, .st-dvoje) .skz-poziv { height: 48px; }
+:is(.hero, .st-dvoje) .skz-poziv { height: 50px; }
 @media (max-height: 760px) { :is(.hero, .st-dvoje) .skz-nap, .hero .skz-wa, .hero .skz-stranica ul { display: none; } }
+/* Telefon i tablet: polja i dugmad po mjeri prsta. Napomenu na početnoj zamjenjuje oznaka "Šablon"
+   u samoj skici i link ispod nje. */
+@media (max-width: 1100px) {
+  :is(.hero, .st-dvoje) .skz-polje :is(input, select) { height: 48px; }
+  :is(.hero, .st-dvoje) .skz-vrste button { height: 44px; padding: 0 13px; font-size: 15px; }
+  :is(.hero, .st-dvoje) .skz-poziv { height: 54px; }
+  .hero .skz-nap { display: none; }
+  .hero .skz-wa { margin: -6px 0; }
+}

@@ -1,31 +1,34 @@
-import { marked } from 'marked'
 import { Link } from 'react-router-dom'
 import Seo from '../components/Seo.jsx'
 import { mrvice, pitanjaClanka, usluga } from '../components/JsonLd.jsx'
-import { VrhDvoje } from '../components/stranica/dijelovi.jsx'
+import { VrhDvoje, CestaPitanja } from '../components/stranica/dijelovi.jsx'
 import ZavrsniPoziv from '../components/stranica/ZavrsniPoziv.jsx'
-import Dokaz from '../components/stranica/Dokaz.jsx'
-import Snimci from '../components/stranica/Snimci.jsx'
+import { GoogleOcjena } from '../components/stranica/GoogleRecenzije.jsx'
 import SkicaUzivo from '../components/naslovna/SkicaUzivo.jsx'
+import Paketi from '../components/cijene/Paketi.jsx'
 import Povezano from '../components/stranica/Povezano.jsx'
+import VezaSaOlxom from '../components/izrada/VezaSaOlxom.jsx'
+import DokazRada from '../components/izrada/DokazRada.jsx'
+import Koraci from '../components/izrada/Koraci.jsx'
+import Vise from '../components/izrada/Vise.jsx'
+import { tekstUsluge } from '../components/izrada/tekst.js'
 import { pitanjaIz } from '../lib/pitanja.js'
-import { formatDate } from '../data.js'
-import { cijeneOd, pregledano } from '../stranice/gradovi.js'
-import { stepenice } from '../stranice/usluge.js'
+import { cijeneOd } from '../stranice/gradovi.js'
+import { narudzba, plus } from '../stranice/cijene.js'
 import { waLink } from '../lib/whatsapp.js'
 import '../components/stranica/stranica.css'
+import '../components/cijene/cijene.css'
+import '../components/izrada/izrada.css'
 
-// Samo vlastiti markdown iz repozitorija; sadržaj je u HTML-u već pri gradnji.
-const tekstovi = import.meta.glob('../content/usluge/*.md', { eager: true, query: '?raw', import: 'default' })
-const html = Object.fromEntries(Object.entries(tekstovi).map(([path, tekst]) => [path.split('/').pop().replace(/\.md$/, ''), marked.parse(tekst)]))
-
-const slikeShopa = stepenice.find((d) => d.id === 'shop').slike
-
+// Prodajna stranica usluge: šta dobijate, cijena, dokaz, detalji na dodir, tok i plaćanje, pitanja.
 export default function Izrada({ t }) {
-  const pitanja = pitanjaIz(html[t.put.slice(1)])
+  const tekst = tekstUsluge(t.put)
+  const pitanja = pitanjaIz(tekst.html)
   const shop = t.put === '/izrada-web-shopa'
+  // Kad stranica nema dio "Vise", pitanja su njen glavni tekst.
+  const Pitanja = t.vise ? 'div' : 'article'
   return (
-    <div className="st st-izrada">
+    <div className={`st st-izrada${shop ? '' : ' st-izrada--stranica'}`}>
       <Seo
         punNaslov={t.seo.naslov}
         description={t.seo.opis}
@@ -41,26 +44,30 @@ export default function Izrada({ t }) {
           ]),
         ]}
       />
-      <VrhDvoje
-        nad="Hunar · za firme u Bosni i Hercegovini"
-        naslov={t.naslov}
-        uvod={t.uvod}
-        desno={shop ? <Snimci s={slikeShopa} /> : <SkicaUzivo dugme={false} />}
-      >
+      <VrhDvoje naslov={t.naslov} uvod={t.uvod} desno={shop ? <VezaSaOlxom /> : <SkicaUzivo dugme={false} />}>
         <div className="st-dvoje__akcije">
-          <a className="ok-dugme" href={waLink(t.poruka)} target="_blank" rel="noopener">Zatražite ponudu</a>
-          <Link className="st-veza" to="/cijene">{shop ? `Web shop ${cijeneOd.shop}` : `Web stranica ${cijeneOd.stranica}`}</Link>
+          <a className="ok-dugme" href={waLink(t.poruka)} target="_blank" rel="noopener">{t.dugme}</a>
+          <Link className="st-veza" to="/skica">Besplatna skica</Link>
         </div>
+        <GoogleOcjena className="iz-ocjena" />
       </VrhDvoje>
-      <Dokaz />
-      <section className="st-tekst-dio">
-        <div className="st-sirina">
-          <p className="st-pregledano">Cijene i podaci pregledani <time dateTime={pregledano}>{formatDate(pregledano)}</time></p>
-          <article className="st-tekst" dangerouslySetInnerHTML={{ __html: html[t.put.slice(1)] }} />
-        </div>
+      <div id="paketi" className="iz-paketi">
+        <Paketi n={{ ...narudzba, naslov: t.paketi.naslov, akcija: t.paketi.akcija, vece: t.paketi.vece, kartice: [t.kartica] }} plus={{ ...plus, dokaz: t.paketi.dokaz }} />
+      </div>
+      <DokazRada t={t.dokaz} />
+      {t.vise && <Vise {...t.vise} dijelovi={tekst.dijelovi} />}
+      <Koraci t={t.koraci} />
+      <section className="st-dio iz-pitanja" aria-labelledby="pitanja">
+        <Pitanja className="st-sirina iz-dvije">
+          <div>
+            <h2 className="st-h2" id="pitanja">{t.pitanja.naslov[0]} <span>{t.pitanja.naslov[1]}</span></h2>
+            <p className="st-uvod">{t.pitanja.opis} <a className="iz-veza-tekst" href={waLink(t.pitanja.poruka)} target="_blank" rel="noopener">{t.pitanja.dugme}</a></p>
+          </div>
+          <CestaPitanja lista={tekst.pitanja} />
+        </Pitanja>
       </section>
-      <Povezano kontekst={{ tip: 'izrada' }} />
-      <ZavrsniPoziv nad="Razgovarajmo o Vašem poslu" naslov="Šta treba Vašoj firmi?" opis="Pošaljite šta nudite i šta Vam treba. Odgovaramo lično i pripremamo ponudu prema obimu." dugme="Pišite nam na WhatsApp" ili="ili nazovite" poruka={t.poruka} />
+      <Povezano kontekst={{ tip: 'izrada', shop }} />
+      <ZavrsniPoziv {...t.poziv} ili="ili nazovite" className="iz-kraj" />
     </div>
   )
 }

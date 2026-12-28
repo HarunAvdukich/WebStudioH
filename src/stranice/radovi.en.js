@@ -38,6 +38,8 @@ export const radovi = [
     ime: 'mrt.ba',
     oznaka: 'Tools, machines and equipment',
     opis: 'A catalogue from several suppliers, OLX listings that update themselves, a feed for Ananas, a B2B portal and the Kobi assistant.',
+    // The problem solved, in one sentence (Work and About), from the client quote and the case text.
+    rijeseno: 'They enter a product once, so prices and stock are no longer copied to OLX by hand.',
     url: 'https://mrt.ba',
     seo: {
       naslov: 'mrt.ba: a tool store linked to OLX · Hunar',
@@ -78,6 +80,7 @@ export const radovi = [
     ime: 'SmartTime',
     oznaka: 'Watches, engraving and repairs',
     opis: 'Customers pick a watch on their phone and book an engraving or repair slot themselves.',
+    rijeseno: 'Customers order a watch on their phone and book a service or engraving without calling.',
     url: 'https://smarttime.ba',
     seo: {
       naslov: 'SmartTime: a watch store with online booking · Hunar',
@@ -117,6 +120,7 @@ export const radovi = [
     ime: 'caneras.ba',
     oznaka: 'Electric bikes and scooters',
     opis: 'A brand site with model filters, a page for each model and a comparison table. Buying happens on mrt.ba.',
+    rijeseno: 'Buyers compare the models in a table and see right away which one suits them.',
     url: 'https://caneras.ba',
     seo: {
       naslov: 'caneras.ba: a brand site for electric bikes · Hunar',
@@ -155,6 +159,7 @@ export const radovi = [
     koga: 'Pizzeria Toto',
     oznaka: 'Restaurant in Vienna',
     opis: 'We reworked an existing restaurant site: a menu you can read on a phone, delivery through three services and booking with one call.',
+    rijeseno: 'The printed menu now reads well on a phone, with prices and allergens.',
     url: 'https://pizzeria-toto-wien.com',
     seo: {
       naslov: 'Pizzeria Toto: a restaurant site with its menu · Hunar',

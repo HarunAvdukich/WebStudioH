@@ -2,12 +2,18 @@
 title: "Šta pripremiti prije izrade web stranice: spisak za firme"
 seoTitle: "Šta pripremiti prije izrade web stranice"
 date: "2026-11-20"
+updated: "2026-12-28"
 excerpt: "Tekst, slike, logo, domena i pristupi: šta skupiti prije nego što krene izrada web stranice, da posao ide brže i da stranica ne čeka na Vas."
+pitanje: "Šta pripremiti prije izrade?"
+odgovor: "Tekst, usluge, slike, logo i podatke o domeni."
+ukratko: "Prvo odlučite šta posjetilac treba da uradi: da pozove, pošalje upit, zakaže ili naruči. | Zatim skupite tekst o firmi, spisak usluga, slike, logo i podatke o domeni. | Slike sa novijeg telefona su dovoljne, ako su Vaše i snimljene danju. | Ne mora sve biti spremno. Slike i detalji mogu stići dok se stranica pravi."
 ---
 
 Izrada web stranice rijetko zapne zbog programiranja. Najčešće zapne jer čeka tekst o firmi, slike radnje ili šifru starog hostinga koju niko ne zna gdje je.
 
 Ovo je spisak koji dajemo firmama prije početka. Ne mora sve biti savršeno, ali što više imate spremno, to brže stranica bude gotova.
+
+[[crtez:folder]]
 
 ## 1. Šta stranica treba da uradi
 

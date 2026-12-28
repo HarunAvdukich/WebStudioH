@@ -2,8 +2,11 @@
 title: "Kako provjeriti svoju web stranicu: 10 stvari koje kupac i Google vide prvo"
 seoTitle: "Provjera web stranice: 10 stvari koje provjerite"
 date: "2026-12-13"
-updated: "2026-12-27"
+updated: "2026-12-28"
 excerpt: "Deset provjera koje možete uraditi za pet minuta: naslov, opis, telefon, kontakt, brzina i druge. Šta je u redu, a šta treba popraviti."
+pitanje: "Kako provjeriti svoju stranicu?"
+odgovor: "Deset provjera koje možete uraditi za pet minuta."
+ukratko: "Prvo pogledajte otvara li se stranica sigurno i brzo na telefonu. | Naslov treba da kaže čime se bavite i gdje, u oko 60 znakova, a opis do oko 160. | Kupac mora moći nazvati jednim dodirom ili poslati upit van radnog vremena. | Ako nađete više od tri problema, često je brže napraviti novu stranicu nego krpiti staru."
 ---
 
 Provjera web stranice počinje sa tri pitanja: da li se otvara sigurno i brzo na telefonu, da li naslov kaže čime se bavite i da li kupac može nazvati jednim dodirom. Za to ne morate biti programer. Većina problema koji odnose upite vidljiva je za nekoliko minuta. Ako želite odgovor odmah, upišite adresu u alat za [besplatnu provjeru web stranice](/provjera). Ispod je deset stvari koje možete proći i sami.
@@ -23,6 +26,8 @@ Naslov je ono što se pokaže u rezultatima i na kartici pregledača. Treba da k
 ## 4. Opis u pretrazi
 
 Jedna do dvije rečenice, do oko 160 znakova, o tome šta nudite. Ako ga nema, Google bira tekst sam, i to često neprikladan.
+
+[[crtez:rezultat]]
 
 ## 5. Jedan glavni naslov
 
@@ -77,6 +82,6 @@ Jednom mjesečno je za većinu firmi dovoljno, i poslije svake veće izmjene. Po
 
 U Google upišite site: i adresu bez razmaka, na primjer site:vasafirma.ba. Ako nema nijednog rezultata, stranica nije u indeksu i treba je prijaviti kroz Google Search Console.
 
-## Kratko
+## Šta sa rezultatom
 
 Ako ste prošli većinu, stranica je u redu. Ako ste našli više od tri problema, često je brže napraviti novu nego krpiti staru. [Skicu nove stranice](/skica) pravimo besplatno, bez obaveze. Ako Vas zanima koliko to košta, vodič [koliko košta web stranica](/savjeti/koliko-kosta-web-stranica) ima okvir.

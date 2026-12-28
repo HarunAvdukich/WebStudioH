@@ -5,7 +5,6 @@
 
 import { placanje } from '../placanje.js'
 import { narudzba, plus } from './cijene.js'
-import { gradPrimjeri } from './gradPrimjeri.js'
 
 // Početne cijene se čitaju sa stranice Cijene, da gradske stranice ne zastare kad se cijena promijeni.
 const odCijena = (ime) => narudzba.kartice.find((k) => k.ime === ime).cijena.od
@@ -14,15 +13,13 @@ export const cijeneOd = { stranica: odCijena('Web stranica'), shop: odCijena('We
 // Kad su cijene i tekst usluga i gradova zadnji put pregledani (vidljivo na stranici).
 export const pregledano = '2026-12-27'
 
-// Tabela osnovnih i Plus paketa; iznosi su sa stranice Cijene.
+// Osnovni i Plus paketi za tabelu na stranici grada; iznosi su sa stranice Cijene.
 const plusCijena = (ime) => plus.paketi.find((p) => p.ime === `${ime} Plus`).cijena
-// Iznosi se ne lome u dva reda (tvrdi razmak), jer su kolone na telefonu uske.
-const ujedno = (s) => s.replace(/ /g, '\u00a0')
-export const tabelaCijena = `| Usluga | Osnovno | Plus |
-|---|---|---|
-| Web stranica | ${ujedno(cijeneOd.stranica)} | ${ujedno(plusCijena('Web stranica'))} |
-| Web shop | ${ujedno(cijeneOd.shop)} | ${ujedno(plusCijena('Web shop'))} |
-| Online zakazivanje | ${ujedno(cijeneOd.zakazivanje)} | ${ujedno(plusCijena('Online zakazivanje'))} |`
+export const cjenovnikGrada = [
+  { ime: 'Web stranica', put: '/izrada-web-stranica' },
+  { ime: 'Web shop', put: '/izrada-web-shopa' },
+  { ime: 'Online zakazivanje', put: '/zakazivanje' },
+].map((u) => ({ ...u, osnovno: odCijena(u.ime), plus: plusCijena(u.ime) }))
 
 export const gradovi = [
   {
@@ -111,10 +108,10 @@ export const gradovi = [
     slug: 'bijeljina', ime: 'Bijeljina', gen: 'Bijeljine', iz: 'iz Bijeljine', u: 'u Bijeljini',
     podrucje: 'Republika Srpska', susjedi: ['brcko', 'tuzla', 'banja-luka'],
     opis: 'Izrada web stranica i web shopa za firme iz Bijeljine: OLX veza, katalog, dostava, dizajn za telefon i SEO osnova. Ponuda po dogovoru.',
-    uvod: 'Pravimo web stranice i web trgovine za firme iz Bijeljine i Semberije, od Janje do Ugljevika i Lopara. Naš najbliži primjer je mrt.ba iz susjednog Brčkog.',
+    uvod: 'Pravimo web stranice i web trgovine za firme iz Bijeljine i Semberije, od Janje do Ugljevika i Lopara.',
     lokalno: {
       naslov: 'Trgovine opreme koje već prodaju preko OLX-a',
-      tekst: 'U Semberiji mnogo trgovina prodaje poljoprivrednu i vrtnu opremu, alat i rezervne dijelove, a velik dio prodaje ide preko OLX-a. Takvoj trgovini ne treba stranica koja se vodi odvojeno od oglasa. Bolje je da web shop bude izvor podataka, a da se OLX oglasi drže ažurnim sami. Upravo to smo napravili za mrt.ba u Brčkom: promjena cijene ili zalihe na stranici ode i na oglas.',
+      tekst: 'U Semberiji mnogo trgovina prodaje poljoprivrednu i vrtnu opremu, alat i rezervne dijelove, a velik dio prodaje ide preko OLX-a. Takvoj trgovini ne treba stranica koja se vodi odvojeno od oglasa. Bolje je da web shop bude izvor podataka, a da se OLX oglasi drže ažurnim sami.',
     },
     pitanje: {
       q: 'Možemo li zadržati OLX i imati web shop?',
@@ -167,7 +164,10 @@ export const gradovi = [
     slug: 'cazin', ime: 'Cazin', gen: 'Cazina', iz: 'iz Cazina', u: 'u Cazinu',
     podrucje: 'Unsko-sanski kanton', susjedi: ['bihac', 'prijedor', 'banja-luka'],
     opis: 'Izrada web stranica i web shopa u Cazinu: web dizajn, SEO, njemački jezik i kupci iz dijaspore. Gotovo za 2 dana. Ponuda po dogovoru.',
-    uvod: 'Pravimo internet stranice, web shopove i web trgovine za firme iz Cazina i okoline, od Bužima do Velike Kladuše i Bosanske Krupe. I za one čiji su kupci u dijaspori.',
+    // Cazin se traži i kao "web shop" i kao "internet stranica", pa naslovi pokrivaju oboje.
+    h1: 'Izrada web stranica i web shopa u Cazinu.',
+    seoNaslov: `Izrada web stranica Cazin ${cijeneOd.stranica}, web shop ${cijeneOd.shop}`,
+    uvod: 'Radimo izradu internet stranica i web shopova za firme iz Cazina, Bužima, Velike Kladuše i Bosanske Krupe. I na njemačkom, kad su Vam kupci u dijaspori.',
     lokalno: {
       naslov: 'Kupci iz dijaspore',
       tekst: 'Krajina ima veliku dijasporu, pa dobar dio kupaca firmi iz Cazina živi u Njemačkoj, Austriji ili Sloveniji. Takav kupac naručuje za porodicu, rezerviše termin za ljeto ili traži majstora za kuću na koju dolazi jednom godišnje. Njemu treba stranica na njegovom jeziku, plaćanje karticom ili uplatom iz inostranstva i brz odgovor na WhatsApp, bez obzira na vremensku razliku.',
@@ -176,13 +176,13 @@ export const gradovi = [
       q: 'Može li kupac iz inostranstva platiti karticom?',
       a: 'Da, uz dogovor sa Vašom bankom o naplati karticom. Za usluge kojima ne treba naplata unaprijed dovoljni su rezervacija ili upit, a plaćanje ide na licu mjesta.',
     },
-    dodatno: `## Izrada web shopa u Cazinu
-
-Web shop za firmu iz Cazina počinje ${cijeneOd.shop}: katalog, korpa, pouzeće i uplata na račun, prilagođeno telefonu. Kupac iz Bihaća ili Velike Kladuše naruči pouzećem, a kupac iz Njemačke ili Austrije može platiti karticom kad imate ugovor sa bankom, i poslati paket porodici u Krajini. Ako već prodajete na OLX-u, artikle i cijene možemo povezati, da ih ne upisujete dva puta. Šta ulazi u koji paket piše na stranici [izrada web shopa](/izrada-web-shopa).
-
-## Web dizajn i SEO za firme iz Cazina
-
-Web dizajn krećemo od besplatne skice sa nazivom i uslugama Vaše firme, pa vidite kako bi stranica izgledala prije nego što išta platite. Uz izradu ide i SEO osnova: svaka usluga ima svoj naslov i opis, a u tekstu piše gdje radite, na primjer Cazin, Bužim, Velika Kladuša i Bosanska Krupa. Za pretragu „usluga + Cazin“ jednako je važan [Google profil firme](/savjeti/google-profil-firme) sa tačnom adresom, radnim vremenom i svježim recenzijama.`,
+    dodatno: [{
+      naslov: 'Izrada web shopa u Cazinu',
+      tekst: `Web shop za firmu iz Cazina počinje ${cijeneOd.shop}: katalog, korpa, pouzeće i uplata na račun, prilagođeno telefonu. Kupac iz Bihaća ili Velike Kladuše naruči pouzećem, a kupac iz Njemačke ili Austrije može platiti karticom kad imate ugovor sa bankom, i poslati paket porodici u Krajini. Ako već prodajete na OLX-u, artikle i cijene možemo povezati, da ih ne upisujete dva puta. Šta ulazi u koji paket piše na stranici [izrada web shopa](/izrada-web-shopa).`,
+    }, {
+      naslov: 'Web dizajn i SEO za firme iz Cazina',
+      tekst: `Web dizajn krećemo od besplatne skice sa nazivom i uslugama Vaše firme, pa vidite kako bi stranica izgledala prije nego što išta platite. Uz izradu ide i SEO osnova: svaka usluga ima svoj naslov i opis, a u tekstu piše gdje radite, na primjer Cazin, Bužim, Velika Kladuša i Bosanska Krupa. Za pretragu „usluga + Cazin“ jednako je važan [Google profil firme](/savjeti/google-profil-firme) sa tačnom adresom, radnim vremenom i svježim recenzijama.`,
+    }],
     jos: [{
       q: 'Koliko traje izrada internet stranice?',
       a: 'Osnovna stranica ili web shop su gotovi za 2 dana od kad pošaljete tekst i slike. Verzija na njemačkom, veza sa OLX-om ili uvoz od dobavljača traju duže, a rok stoji u ponudi.',
@@ -226,7 +226,7 @@ Web dizajn krećemo od besplatne skice sa nazivom i uslugama Vaše firme, pa vid
     uvod: 'Pravimo web stranice i web trgovine za firme iz Gračanice i okoline, od Doboj Istoka do Petrova. I za proizvođače koji prodaju i veleprodaji i krajnjem kupcu.',
     lokalno: {
       naslov: 'Veleprodaja i maloprodaja na jednoj stranici',
-      tekst: 'Firma koja prodaje i trgovinama i krajnjem kupcu ima dvije vrste cijena i dvije vrste kupaca. Krajnji kupac vidi maloprodajnu cijenu i naručuje kao u svakoj trgovini. Poslovni kupac se prijavi i vidi svoje cijene, minimalne količine i istoriju narudžbi. Takav B2B portal smo napravili za mrt.ba, pa znamo šta treba dogovoriti prije početka.',
+      tekst: 'Firma koja prodaje i trgovinama i krajnjem kupcu ima dvije vrste cijena i dvije vrste kupaca. Krajnji kupac vidi maloprodajnu cijenu i naručuje kao u svakoj trgovini. Poslovni kupac se prijavi i vidi svoje cijene, minimalne količine i istoriju narudžbi. Prije početka dogovorimo ko odobrava prijavu, kako se računa rabat i šta se vidi bez prijave.',
     },
     pitanje: {
       q: 'Mogu li poslovni kupci vidjeti svoje cijene?',
@@ -306,7 +306,7 @@ Web dizajn krećemo od besplatne skice sa nazivom i uslugama Vaše firme, pa vid
 ]
 
 // Šta firmama iz tog grada najčešće treba na stranici; svaki grad svoj spisak.
-const POTREBE = {
+export const POTREBE = {
   sarajevo: ['Stranicu za svaku uslugu, sa okvirom cijene i odgovorima na česta pitanja.', 'Poslovnice sa adresom, radnim vremenom i telefonom, iste kao na Google profilu.', 'Englesku verziju za goste i kupce iz dijaspore.', 'Zakazivanje termina za salone, servise i ordinacije.'],
   'banja-luka': ['Stranicu na ćirilici, latinici ili oba pisma, sa posebnim adresama.', 'Jasne usluge i cjenovnik za firme sa mnogo konkurencije u gradu.', 'Kontakt obrazac i WhatsApp koji prate pismo kupca.', 'Web shop sa dostavom po Republici Srpskoj i cijeloj BiH.'],
   tuzla: ['Prikaz zalihe ili narudžbu, da kupac iz okoline ne putuje uzalud.', 'Zakazivanje termina za servise, salone i ordinacije.', 'Jasno napisano područje dostave po kantonu.', 'Kontakt sa mapom i radnim vremenom za svaku radnju.'],
@@ -327,36 +327,15 @@ const POTREBE = {
   gorazde: ['Jasnu stranicu o tome šta radite i gdje.', 'Uređen Google profil i link za recenzije kupaca.', 'Dugme za poziv i WhatsApp.', 'Osnovu za Google: naslove, opise i prijavu u Search Console.'],
 }
 
-const POSEBNI_PRIMJERI = {
-  sarajevo: `## Primjer iz Sarajeva: SmartTime
-
-SmartTime je radnja satova sa poslovnicama na Ilidži (KSC), u Vogošći i Ilijašu. Za njih smo napravili web trgovinu na WordPressu i WooCommerceu i održavamo je.
-
-- Katalog satova u kojem kupac na telefonu filtrira po brendu, cijeni i spolu. Na dan 1. 10. 2026. imao je 538 artikala.
-- Posebne stranice za graviranje i servis, sa cjenovnikom i opisom postupka.
-- Zakazivanje termina na stranici, da kupac za zamjenu baterije ili graviranje ne mora zvati.
-- Recenzije radnje sa Googlea prikazane na početnoj.
-
-Cijelu priču, sa brojkama i datumima, pročitajte u studiji [SmartTime: usluge i zakazivanje termina](/radovi/smarttime). Uz SmartTime imamo još dosta projekata, a drugi javni primjer je [mrt.ba](/radovi/mrt).`,
-  brcko: `## Primjer iz Brčkog: mrt.ba
-
-Motor Remont Trade je trgovina iz Brčkog: alati, mašine, vrtna i poljoprivredna oprema i rezervni dijelovi. Napravili smo im web trgovinu na WordPressu i WooCommerceu, sa temom pisanom samo za mrt.ba. Javna je od 6. 9. 2026.
-
-- Katalog od više dobavljača, sveden na isti oblik: naziv, cijena, zaliha, slike, karakteristike i EAN barkod.
-- OLX oglasi koji se drže ažurnim sami: promjena cijene ili zalihe na stranici ode i na oglas.
-- Vlastite šifre i opisi artikala, da se ne vidi dobavljač i da Google razlikuje trgovinu od preprodavača sa istim tekstom.
-- Pretraga po nazivu, šifri i EAN barkodu, sa filterima po karakteristikama.
-
-Cijelu priču pročitajte u studiji [mrt.ba: trgovina i veze sa dobavljačima](/radovi/mrt). Uz mrt.ba imamo još dosta projekata, a drugi javni primjer je [SmartTime](/radovi/smarttime). Kako OLX veza radi u praksi pogledajte na stranici [za OLX trgovine](/olx).`,
-}
-
 export const putGrada = (g) => `/izrada-web-stranica/${g.slug}`
 
 // Meta opis grada: kupac u rezultatima pretrage odmah vidi početnu cijenu (konkurencija je ima u opisu).
 export const opisGrada = (g) => g.opis.replace('Ponuda po dogovoru.', `Web stranica ${cijeneOd.stranica}.`)
 
 // Odgovor na "koliko košta" za grad: prva rečenica je sama odgovor (AI pretraga i isječci).
-export const cijenaGrada = (g) => `Web stranica je ${cijeneOd.stranica}, web shop ${cijeneOd.shop}, a online zakazivanje ${cijeneOd.zakazivanje}. Cijena ne zavisi od grada, nego od posla: broja stranica, pripreme sadržaja, jezika i funkcija kao što su trgovina ili zakazivanje. ${placanje.bs.kratko}`
+// Na stranici iznose nosi tabela, pa se u tekstu ne ponavljaju.
+export const cijenaObjasnjenje = `Cijena ne zavisi od grada, nego od posla: broja stranica, pripreme sadržaja, jezika i funkcija kao što su trgovina ili zakazivanje. ${placanje.bs.kratko}`
+export const cijenaGrada = () => `Web stranica je ${cijeneOd.stranica}, web shop ${cijeneOd.shop}, a online zakazivanje ${cijeneOd.zakazivanje}. ${cijenaObjasnjenje}`
 
 // Sva pitanja stranice grada, za tekst i za FAQPage JSON-LD.
 export function pitanjaGrada(g) {
@@ -375,32 +354,3 @@ export function pitanjaGrada(g) {
   ]
 }
 const poSlugu = Object.fromEntries(gradovi.map((g) => [g.slug, g]))
-
-// Markdown stranice grada: samo ono što je za taj grad različito, pa cijena. Šta svaka stranica dobije
-// piše na Uslugama i Cijenama. Pitanja su u Grad.jsx kao lista koja se otvara.
-export function tekstGrada(g) {
-  return `## ${g.lokalno.naslov}
-
-${g.lokalno.tekst}
-
-## Šta firmama ${g.iz} najčešće treba
-
-${POTREBE[g.slug].map((p) => `- ${p}`).join('\n')}
-
-${g.dodatno ? `${g.dodatno}\n\n` : ''}${POSEBNI_PRIMJERI[g.slug] ? `${POSEBNI_PRIMJERI[g.slug]}\n\n` : ''}## Primjer: ${gradPrimjeri[g.slug].firma}
-
-Ovo je izmišljena firma, da vidite kako razmišljamo o stranici. Kupac u Google piše, na primjer, ${gradPrimjeri[g.slug].upiti.map((u) => `„${u}“`).join(' ili ')}. Stranica zato treba imati:
-
-${gradPrimjeri[g.slug].plan.map((p) => `- ${p}`).join('\n')}
-
-Kako bi to izgledalo sa imenom Vaše firme vidite na [besplatnoj skici](/skica), prije nego što išta platite.
-
-## Koliko košta izrada web stranice ${g.u}
-
-${cijenaGrada(g)}
-
-${tabelaCijena}
-
-Sve dogovaramo preko WhatsAppa, telefona i maila, pa za izradu ne morate dolaziti na sastanke. Pogledajte [šta ulazi u svaki paket](/cijene) ili nam [pošaljite šta Vam treba](/kontakt).
-`
-}

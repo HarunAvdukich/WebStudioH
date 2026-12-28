@@ -12,7 +12,7 @@ export const vrh = {
   nad: 'Legal',
   naslov: 'Privacy policy',
   uvod: 'How we collect, use and protect your personal data.',
-  azurirano: 'Last updated: 5 Dec 2026.',
+  azurirano: 'Last updated: 28 Dec 2026.',
 }
 
 export const dijelovi = [
@@ -43,7 +43,7 @@ export const dijelovi = [
   {
     naslov: 'Visit statistics',
     p: [
-      'To know which pages and services interest visitors, we count visits with Umami. It records which page was opened, where you came from (a link or a search), the country, the type of device and browser, and clicks on buttons such as WhatsApp, call and “Ask about this”.',
+      'To know which pages and services interest visitors, we count visits with Umami. It records which page was opened, where you came from (a link or a search), the country, the type of device and browser, and clicks on buttons such as WhatsApp, call and “Ask about this”. For the website sketch we only count whether someone tried it and for which line of business. The company name you type is not sent.',
       'Umami uses no cookies, does not store your IP address and does not follow you to other websites, so this data cannot tell us who you are. We keep it for at most six months.',
     ],
   },

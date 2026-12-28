@@ -62,6 +62,7 @@ const stranice = existsSync(DIST)
 const BEZ_OKVIRA = ['sati.html', 'demo-kamen-kevric.html', 'demo-unibuild.html', 'demo-unibuild-2.html', 'demo-tb-cars.html', 'kalkulator-registracije.html', 'demo-termini.html', 'demo-prevoz.html', 'demo-viena.html', 'demo-saskas.html', 'demo-saskas-kurs.html', 'demoskica.html', 'demo-dalila.html', 'demo-mart.html', 'demo-beauty-nails.html', 'demo-beauty-salon-zana.html', 'demo-mej.html', 'demo-cirkus-zubek.html', 'demo-drvoart.html', 'demo-fazila.html', 'demo-moj-osmijeh.html', 'demo-manocnc.html', 'demo-laganin.html', 'demo-konoba-jelen.html', 'demo-faah.html', 'demo-the-nest.html', 'demo-metal-gradnja-ado.html', 'demo-autoskola-golf.html', 'demo-autoskola-subasic.html', 'demo-dellshop/index.html', 'demo-zakimobil/index.html', 'demo-autobecarevic/index.html', 'demo-mafashion/index.html', 'demo-abrol/index.html', 'demo-vetanova/index.html', 'demo-taxi-crnalic/index.html', 'demo-autodom/index.html', 'demo-yoshan/index.html', 'demo-emporium/index.html', 'demo-emporium-2/index.html', 'demo-motoshop/index.html', 'demo-nino1805/index.html', 'demo-dzan/index.html', 'demo-masterfitness/index.html', 'demo-pet-vet/index.html', 'demo-bravarija-maric/index.html', 'demo-vortex/index.html', 'demo-ars-group.html', 'demo-konatar.html', 'demo-techzone/index.html', 'demo-cottages-relax.html', 'demo-green-river-rafting.html', 'demo-apartments-ajla.html', 'demo-royal-apartmani.html', 'demo-camping-999.html', 'demo-ab-mont.html', 'demo-rd-madraci.html', 'demo-dzenan-elektricar.html']
 const saOkvirom = stranice.filter((s) => !BEZ_OKVIRA.includes(s.put))
 const ostale = saOkvirom.filter((s) => s.put !== 'index.html' && s.put !== 'en.html')
+const pocetne = saOkvirom.filter((s) => s.put === 'index.html' || s.put === 'en.html')
 
 test('dist postoji za provjere okvira', () => {
   assert.ok(ostale.length > 5, 'prvo pokreni npm run build')
@@ -75,8 +76,9 @@ test('ostale stranice imaju novo zaglavlje sa menijem, a ne staro', () => {
   }
 })
 
-// Obje početne crta ista komponenta (naslovna/Naslovna.jsx), sa svojim zaglavljem i podnožjem.
-test('početna na oba jezika ima svoje zaglavlje i podnožje', () => {
+// Obje početne crta ista komponenta (naslovna/Naslovna.jsx), a okvir je zajednički od 28. 12. 2026
+// (da je isti kao na ostalim stranicama, provjerava dosljedno.test.mjs).
+test('početna na oba jezika ima zajednički okvir i svoj sadržaj', () => {
   const jezici = {
     'index.html': [/<h2>Usluge<\/h2>/, /href="\/politika-privatnosti"/, /i još dosta projekata/i, /lang="bs"/],
     'en.html': [/<h2>Contact<\/h2>/, /href="\/en\/privacy"/, /and quite a few more/i, /class="h" lang="en"/],
@@ -84,8 +86,8 @@ test('početna na oba jezika ima svoje zaglavlje i podnožje', () => {
   for (const [put, trazi] of Object.entries(jezici)) {
     const s = stranice.find((x) => x.put === put)
     assert.ok(s, put)
-    for (const r of [...trazi, /class="page page--naslovna"/, /<header class="zag/, /<footer class="pod/, /aria-controls="meni-mob"/, /class="ok-traka/, /href="tel:\+387603000751"/, /Harun Avdukić/]) assert.match(s.html, r, put)
-    assert.doesNotMatch(s.html, /class="ok-zaglavlje|class="ok-podnozje|kz-zaglavlje/, put)
+    for (const r of [...trazi, /class="page page--naslovna"/, /<header class="ok-zaglavlje/, /<footer class="ok-podnozje/, /aria-controls="ok-meni"/, /class="ok-traka/, /href="tel:\+387603000751"/, /Harun Avdukić/]) assert.match(s.html, r, put)
+    assert.doesNotMatch(s.html, /<header class="zag|<footer class="pod|kz-zaglavlje/, put)
     assert.equal((s.html.match(/<h1[\s>]/g) || []).length, 1, put)
   }
 })
@@ -116,8 +118,8 @@ test('svaka stranica ima zavjesu za prelaz', () => {
   for (const s of saOkvirom) assert.match(s.html, /class="ok-zavjesa"/, s.put)
 })
 
-test('ostale stranice imaju traku za telefon i dugme za vrh', () => {
-  for (const s of ostale) {
+test('sve stranice imaju traku za telefon i dugme za vrh', () => {
+  for (const s of [...pocetne, ...ostale]) {
     assert.match(s.html, /class="ok-traka/, s.put)
     assert.match(s.html, /class="ok-vrh/, s.put)
   }
@@ -128,7 +130,8 @@ test('404: tekst sa platna, put nazad i WhatsApp', () => {
   assert.ok(s, 'nema dist/404.html')
   assert.match(s.html, /Ova stranica ne postoji\./)
   assert.match(s.html, /Ali Vaša može\./)
-  assert.match(s.html, /data-pokret="slozi"/)
+  assert.doesNotMatch(s.html, /<h1[^>]*>[^]*?data-pokret="slozi"[^]*?<\/h1>/)
+  assert.match(s.html, /class="ok-404__znak"[^>]*data-pokret="crtaj"/)
   assert.match(s.html, /href="\/"/)
   assert.match(s.html, /wa\.me\/387603000751/)
 })

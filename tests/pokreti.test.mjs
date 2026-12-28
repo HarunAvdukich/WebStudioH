@@ -41,6 +41,9 @@ test('traka na telefonu: poslije prvog ekrana, stalno dok se skrola, ne pri dnu'
   assert.equal(vidljivaTraka({ ...o, y: 1200 }), true)
   assert.equal(vidljivaTraka({ ...o, y: 1200, smjer: 'skrij' }), true)
   assert.equal(vidljivaTraka({ ...o, y: 4100 }), false)
+  // čim se vidi podnožje, traka se skloni, da ne prekrije njegove linkove
+  assert.equal(vidljivaTraka({ ...o, y: o.visina - o.ekran - 600, podnozje: 650 }), false)
+  assert.equal(vidljivaTraka({ ...o, y: o.visina - o.ekran - 700, podnozje: 650 }), true)
 })
 
 test('procitano i dugme za vrh', () => {
@@ -51,6 +54,8 @@ test('procitano i dugme za vrh', () => {
   assert.equal(vidljivVrh(1300, 3000, 800), true)
   assert.equal(vidljivVrh(1300, 2000, 800), false)
   assert.equal(vidljivVrh(500, 5000, 800), false)
+  assert.equal(vidljivVrh(3700, 5000, 800, 650), false)
+  assert.equal(vidljivVrh(3400, 5000, 800, 650), true)
 })
 
 test('magnet: daleko miruje, blizu se privuče', () => {

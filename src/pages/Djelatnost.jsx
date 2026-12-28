@@ -3,7 +3,7 @@ import Seo from '../components/Seo.jsx'
 import { mrvice, usluga } from '../components/JsonLd.jsx'
 import { CestaPitanja, Kvacice, VrhDvoje } from '../components/stranica/dijelovi.jsx'
 import ZavrsniPoziv from '../components/stranica/ZavrsniPoziv.jsx'
-import Dokaz from '../components/stranica/Dokaz.jsx'
+import RadZaDjelatnost from '../components/izrada/RadZaDjelatnost.jsx'
 import PutKupca from '../components/stranica/PutKupca.jsx'
 import Povezano from '../components/stranica/Povezano.jsx'
 import SkicaUzivo from '../components/naslovna/SkicaUzivo.jsx'
@@ -11,16 +11,14 @@ import { placanje } from '../placanje.js'
 import { waLink } from '../lib/whatsapp.js'
 import { cijeneOd } from '../stranice/gradovi.js'
 import { putDjelatnosti, opisDjelatnosti, naslovDjelatnosti } from '../stranice/djelatnosti.js'
+import { djelatnostRadovi } from '../stranice/djelatnostRadovi.js'
 import '../components/stranica/stranica.css'
-
-// Rad koji je najbliži djelatnosti stoji prvi; bez svog primjera prvi je SmartTime.
-const radoviZa = (rad) => {
-  const prvi = rad?.put === '/olx' ? 'mrt' : rad?.put.split('/radovi/')[1] || 'smarttime'
-  return [prvi, ...['mrt', 'smarttime', 'caneras'].filter((s) => s !== prvi)].slice(0, 3)
-}
+import '../components/izrada/izrada.css'
+import '../components/izrada/grad.css'
+import '../components/izrada/djelatnost.css'
 
 // Web stranica za jednu djelatnost (/web-stranice-za/<slug>): skica u bojama te djelatnosti,
-// put kupca kroz nju, šta stranica ima, stvarni radovi i pitanja. Tekst je različit za svaku djelatnost.
+// put kupca kroz nju, šta stranica ima, stvaran rad i pitanja. Tekst je različit za svaku djelatnost.
 export default function Djelatnost({ d }) {
   const put = putDjelatnosti(d)
   const poruka = `Dobar dan, zanima me besplatna skica web stranice za ${d.ime}.`
@@ -35,7 +33,7 @@ export default function Djelatnost({ d }) {
     ].map((x) => ({ '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: x.a } })),
   }
   return (
-    <div className="st st-izrada">
+    <div className="st st-izrada st-djelatnost">
       <Seo
         punNaslov={naslovDjelatnosti(d)}
         description={opis}
@@ -63,7 +61,7 @@ export default function Djelatnost({ d }) {
         </div>
       </VrhDvoje>
       <PutKupca d={d} />
-      <section className="st-dio dj-tekst">
+      <section className="st-dio st-krem dj-tekst">
         <div className="st-sirina dj-tekst__in">
           <div>
             <h2 className="st-h2">Šta traže Vaši kupci</h2>
@@ -75,7 +73,7 @@ export default function Djelatnost({ d }) {
           </div>
         </div>
       </section>
-      <Dokaz redoslijed={radoviZa(d.rad)} uvod={d.rad && <>{d.rad.tekst} <Link to={d.rad.put}>{d.rad.ime}</Link>.</>} />
+      <RadZaDjelatnost t={djelatnostRadovi[d.slug]} />
       <section className="st-dio dj-pitanja">
         <div className="st-sirina dj-pitanja__in">
           <div>
