@@ -4,17 +4,16 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { AGENTICE, TEL, TEL_T, wa } from './firma'
 import { kratko, mjere } from './rijeci'
+import { PREDLOSCI, NA_OGLASU } from '../asistent/predlosci.mjs'
 import './asistent.css'
 
 const telefon = () => matchMedia('(max-width:699.98px)').matches
-const PRIMJERI = ['Dvosoban stan do 150.000 KM u centru', 'Kuća sa dvorištem do 200.000 KM', 'Stan za najam do 600 KM', 'Kako ide prodaja preko agencije?']
-const NA_OGLASU = ['Šta je važno u ovom oglasu?', 'Ima li nešto slično, a jeftinije?', 'Kako da zakažem obilazak?']
 const NAJDUZE = 300
 const Znak = ({ d }) => <svg viewBox="0 0 24 24" aria-hidden="true"><path d={d} /></svg>
-const OBLAK = 'M4 5h16v11h-8.5L7 20v-4H4zM8 9.2h8M8 12.2h5', IKS = 'M6 6l12 12M18 6L6 18', GORE = 'M12 19V5M6 11l6-6 6 6', DESNO = 'M9 5l7 7-7 7'
+const OBLAK = 'M3 10 12 3l9 7v9H10l-5 3v-3H3zM8 12h8M8 15h5', IKS = 'M6 6l12 12M18 6L6 18', GORE = 'M12 19V5M6 11l6-6 6 6', UREDI = 'M5 14 16 3l5 5-11 11-6 1zM13 6l5 5'
 
 const recenica = (t) => (t ? `${t[0].toUpperCase()}${t.slice(1)}${/[.!?]$/.test(t) ? '' : /(^| )(li|jel|koliko|kolik[ao]|kada?|gdje|kako|kak[av]\S*|[sš]ta|ko|koj[aei]|za[sš]to|ima)( |$)/i.test(t) ? '?' : '.'}` : '')
-const citaj = (k) => { try { const l = JSON.parse(sessionStorage.getItem(k)); return Array.isArray(l) ? l : [] } catch { return [] } }
+const citaj = (k) => { try { const l = JSON.parse(sessionStorage.getItem(k)); return Array.isArray(l) ? l.slice(0, l.length - Number(!!l.at(-1)?.ja)) : [] } catch { return [] } }
 
 // p: pitanje posjetioca, da ga agentica odmah vidi u poruci. nema: traženog nema u ponudi, pa se ostavlja želja.
 function Kontakt({ k, x, p, nema }) {
@@ -58,8 +57,8 @@ export default function Asistent({ a, oglas, v }) {
     prosla.current = a
     if (telefon()) setO(!!history.state?.asistent)
   }, [a])
-  useEffect(() => { if (p.length) v.ucitajKatalog().then(setKat, () => {}) }, [])   // razgovor iz ove kartice preglednika
-  useEffect(() => { try { sessionStorage.setItem(KLJUC, JSON.stringify(p.slice(-20))) } catch { /* bez spremišta traje do osvježavanja */ } }, [p])
+  useEffect(() => { if (p.length || o) v.ucitajKatalog().then(setKat, () => {}) }, [])   // razgovor iz ove kartice preglednika
+  useEffect(() => { try { sessionStorage.setItem(KLJUC, JSON.stringify((p.at(-1)?.ja ? p.slice(0, -1) : p).slice(-20))) } catch { /* bez spremišta traje do osvježavanja */ } }, [p])
 
   useLayoutEffect(() => {
     const e = d.current
@@ -82,18 +81,22 @@ export default function Asistent({ a, oglas, v }) {
   // Poslije odgovora pitanje stoji na vrhu, da se odgovor čita od početka.
   useLayoutEffect(() => {
     const l = log.current, z = [...l.querySelectorAll('.as-ja')].pop()
-    if (z) l.scrollTop = z.offsetTop - 14
-  }, [p, radi, o, kat])
+    const pocetak = l.querySelector('.as-poc') || z
+    if (pocetak) l.scrollTop = pocetak.offsetTop - 14
+  }, [p, radi, o, kat, oglas])
 
   const pitaj = async (tekst, ponovo) => {
     const t = tekst.trim().slice(0, NAJDUZE)
     if (!t || radi) return
+    if (telefon()) polje.current.blur()
     const prije = (ponovo ? p.slice(0, -2) : p).filter((q, i, l) => !q.greska && !l[i + 1]?.greska)
+    // Na novom oglasu „jeftinije” se odnosi na taj oglas, a ne na prethodnu listu.
+    const kontekst = prije.slice(prije.findLastIndex((q) => !q.ja && q.na !== (oglas || null)) + 1)
     setP([...prije, { ja: true, t }]); setUnos(''); setRadi(true)
     let n
     try {
       const [r, k] = await Promise.all([
-        fetch('/api/emporium-pitanje', { method: 'POST', headers: { 'content-type': 'application/json' }, signal: AbortSignal.timeout(35000), body: JSON.stringify({ pitanje: t, oglas: oglas || null, ranije: prije.slice(-6).map((q) => ({ ja: !!q.ja, t: q.t, o: q.o })) }) }),
+        fetch('/api/emporium-pitanje', { method: 'POST', headers: { 'content-type': 'application/json' }, signal: AbortSignal.timeout(35000), body: JSON.stringify({ pitanje: t, oglas: oglas || null, ranije: kontekst.slice(-6).map((q) => ({ ja: !!q.ja, t: q.t, o: q.o })) }) }),
         v.ucitajKatalog(),
       ])
       setKat(k)
@@ -107,24 +110,34 @@ export default function Asistent({ a, oglas, v }) {
     if (!telefon()) polje.current?.focus({ preventScroll: true })
   }
   const po = (id) => kat?.find((x) => x.id === id)
-  const primjeri = oglas ? NA_OGLASU : PRIMJERI
+  const [tema, setTema] = useState('Kupovina')
+  const predlozak = (tekst) => {
+    polje.current.focus()
+    setUnos(tekst)
+    requestAnimationFrame(() => {
+      if (polje.current?.value !== tekst) return
+      // Posjetilac može odmah upisati svoj budžet.
+      const iznos = tekst.match(/[\d.]+(?= KM)/)
+      if (iznos) polje.current.setSelectionRange(iznos.index, iznos.index + iznos[0].length)
+      else polje.current.setSelectionRange(tekst.length, tekst.length)
+    })
+  }
+  const x = oglas && po(oglas)
+  const zadnji = p.at(-1)
+  const noviOglas = oglas && zadnji?.na !== oglas && !radi && !zadnji?.greska
+  const primjeri = oglas ? NA_OGLASU : PREDLOSCI[tema]
 
   return (
     <>
-      <button ref={dugme} className="as-otvori" type="button" hidden={o} aria-haspopup="dialog" onClick={otvori}><Znak d={OBLAK} />Pitajte<span className="skriven"> asistenta</span></button>
+      <button ref={dugme} className="as-otvori" type="button" hidden={o} aria-haspopup="dialog" onClick={otvori}><Znak d={OBLAK} />Pitajte<span className="skriven"> · Emporium asistent</span></button>
       <dialog ref={d} className="asistent" aria-labelledby="as-n" onCancel={(e) => { e.preventDefault(); zatvori() }} onKeyDown={(e) => { if (e.key === 'Escape' && !e.currentTarget.matches(':modal')) zatvori() }}>
         <header className="as-gl">
-          <h2 id="as-n" ref={naslov} tabIndex={-1}>Pitajte o ponudi</h2>
-          {p.length > 0 && !radi && <button className="as-novi" type="button" onClick={() => { setP([]); if (!telefon()) polje.current.focus() }}>Novi razgovor</button>}
+          <span className="as-znak"><Znak d={OBLAK} /></span>
+          <h2 id="as-n" ref={naslov} tabIndex={-1}>Emporium asistent <small>AI</small></h2>
+          {p.length > 0 && !radi && <button className="as-novi" type="button" onClick={() => { setP([]); setUnos(''); setTema('Kupovina'); (telefon() ? naslov : polje).current.focus() }}>Novi<span className="skriven"> razgovor</span></button>}
           <button className="as-x" type="button" aria-label="Zatvorite asistenta" onClick={zatvori}><Znak d={IKS} /></button>
         </header>
         <div className="as-log" ref={log} role="log" aria-label="Razgovor" tabIndex={0}>
-          {!p.length && (
-            <div className="as-poc">
-              <p>{oglas ? 'Pitajte šta Vas zanima o ovoj nekretnini ili tražite dalje po ponudi.' : 'Napišite šta tražite svojim riječima. AI asistent pretraži cijelu ponudu i pokaže prave oglase.'}</p>
-              <ul>{primjeri.map((q) => <li key={q}><button type="button" onClick={() => pitaj(q)}>{q}<Znak d={DESNO} /></button></li>)}</ul>
-            </div>
-          )}
           {p.map((q, i) => {
             if (q.ja) return <p key={i} className="as-ja"><span className="skriven">Vaše pitanje: </span>{q.t}</p>
             const l = (q.o || []).map(po).filter(Boolean)
@@ -140,7 +153,34 @@ export default function Asistent({ a, oglas, v }) {
               </div>
             )
           })}
-          {radi && <p className="as-radi" role="status">Tražim po ponudi<i /><i /><i /></p>}
+          {!radi && (!p.length || noviOglas) && (
+            <div className="as-poc">
+              {oglas ? (
+                <>
+                  <h3>O ovoj nekretnini</h3>
+                  {x && <div className="as-kontekst"><img src={v.slika(x)} alt="" /><span><b>{v.cijena(x)}</b>{kratko(x)}</span></div>}
+                </>
+              ) : (
+                <>
+                  <h3>Kako Vam mogu pomoći?</h3>
+                  <p>Pretražujem ponudu Emporiuma i odgovaram na pitanja o nekretninama.</p>
+                  <div className="as-teme" role="group" aria-label="Tema pitanja">
+                    {Object.keys(PREDLOSCI).map((t) => <button key={t} type="button" aria-pressed={tema === t} onClick={() => setTema(t)}>{t}</button>)}
+                  </div>
+                </>
+              )}
+              <p className="as-savjet">Odaberite pitanje pa ga prilagodite.</p>
+              <ul>{primjeri.map((q) => <li key={q}><button type="button" onClick={() => predlozak(q)}>{q}<Znak d={UREDI} /></button></li>)}</ul>
+            </div>
+          )}
+          {!radi && !noviOglas && zadnji && !zadnji.greska && !zadnji.ja && (
+            <div className="as-dalje">
+              <button type="button" onClick={() => predlozak(p.at(-2).t)}>Uredite pitanje</button>
+              {zadnji.o?.length > 0 && !zadnji.nema && !oglas && !/jeftinij/i.test(p.at(-2).t) && <button type="button" onClick={() => pitaj('A jeftinije od toga?')}>Ima li jeftinije?</button>}
+              {oglas && !zadnji.kon && <button type="button" onClick={() => pitaj('Kako da zakažem obilazak?')}>Dogovorite obilazak</button>}
+            </div>
+          )}
+          {radi && <p className="as-radi" role="status">Provjeravam<i /><i /><i /></p>}
         </div>
         <form className="as-pi" onSubmit={(e) => { e.preventDefault(); pitaj(unos) }}>
           <label className="skriven" htmlFor="as-u">Vaše pitanje</label>
@@ -148,7 +188,7 @@ export default function Asistent({ a, oglas, v }) {
             onChange={(e) => setUnos(e.target.value)}
             onKeyDown={(e) => { if (e.key !== 'Enter' || e.shiftKey || e.nativeEvent.isComposing) return; e.preventDefault(); if (!e.repeat) pitaj(unos) }} />
           <button type="submit" aria-label="Pošaljite pitanje" disabled={!unos.trim() || radi}><Znak d={GORE} /></button>
-          <small>{p.length ? 'AI može pogriješiti, provjerite sa agencijom.' : 'Pitanja obrađuje Google i čuvaju se 90 dana, pa ne upisujte lične podatke. AI može pogriješiti, važno potvrdite sa agencijom.'}</small>
+          <small>{p.length ? 'AI može pogriješiti, provjerite sa agencijom.' : 'Bez ličnih podataka. Google obrađuje pitanja, a agencija ih čuva 90 dana. AI može pogriješiti.'}</small>
         </form>
       </dialog>
     </>

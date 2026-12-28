@@ -26,3 +26,5 @@
 @media (hover:hover){.zna .dugme.pun:not(:disabled):hover{background:var(--ljub2)}.zna .dugme.obris:hover,.zna-di .cip[aria-pressed=false]:hover{background:var(--lila)}.zna-t:hover{text-decoration-thickness:2px}}
 @media (max-width:599.98px){.zna-di{display:grid;grid-template-columns:1fr 1fr}.zna-di .cip{padding:0 .5rem}.zna main{padding-top:1.4rem}.zna h1{font-size:1.75rem}.zna-obr{margin-inline:-.5rem;padding:1.1rem .9rem}.zna-dug .dugme{flex:1 1 100%}.zna-uv label{width:100%}.zna-uv select{flex:1}}
 @media (prefers-reduced-motion:reduce){.zna-po2 p{transition:none}}
+
+.zna-uzorci p{margin:.25rem 0 .7rem;color:var(--siva)}.zna-uzorci .cip{margin:0 .45rem .45rem 0;background:white;min-height:2.75rem}

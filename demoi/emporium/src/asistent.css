@@ -2,18 +2,18 @@
 .as-otvori{position:fixed;z-index:16;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--ljub);color:#fff;font-weight:640;font-size:.875rem;line-height:1.2;transition:background-color .2s}.as-otvori[hidden]{display:none}
 /* Na laptopu stoji uz desnu ivicu, u praznom rubu stranice, pa ne pokriva pretragu ni dugmad uz nju. */
 @media (min-width:1000px){.as-otvori{right:0;bottom:1.25rem;gap:.25rem;width:max(3.2rem,min(3.75rem,var(--rub) - .2rem));min-height:4.1rem;padding:.4rem 0;border-radius:calc(var(--kut)*2) 0 0 calc(var(--kut)*2);box-shadow:0 .4rem 1.2rem -.3rem #26123a8c,inset 0 0 0 1px #ffffff2e}}
-.asistent{position:fixed;z-index:24;inset:auto 1.25rem 1.25rem auto;width:25.5rem;max-width:none;height:min(43rem,calc(100dvh - 7.25rem));max-height:none;margin:0;padding:0;border:0;border-radius:calc(var(--kut)*2);overflow:hidden;background:#fff;color:var(--noc);font-size:1.0625rem;line-height:1.5;box-shadow:0 1.5rem 4rem -1rem #1a0d2799,0 0 0 1px var(--linija)}
+.asistent{position:fixed;z-index:24;inset:auto 1.25rem 1.25rem auto;width:27rem;max-width:none;height:min(45rem,calc(100dvh - 2.5rem));max-height:none;margin:0;padding:0;border:0;border-radius:calc(var(--kut)*2);overflow:hidden;background:#fff;color:var(--noc);font-size:1.0625rem;line-height:1.5;box-shadow:0 1.5rem 4rem -1rem #1a0d2799,0 0 0 1px var(--linija)}
 .asistent[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto;transition:opacity .2s var(--out),transform .26s var(--out)}
 @starting-style{.asistent[open]{opacity:0;transform:translateY(.75rem)}}
 .asistent:modal{inset:var(--od,0) 0 auto;width:100%;height:var(--vis,100dvh);border-radius:0;box-shadow:none}.asistent::backdrop{background:none}
 .asistent :focus-visible{outline:.16rem solid var(--ljub);outline-offset:.12rem}.as-gl :focus-visible{outline-color:var(--lim)}.asistent h2:focus{outline:0}
-.as-gl{display:flex;align-items:center;gap:.25rem;min-height:3.9rem;padding:.35rem .5rem .35rem 1.25rem;background:var(--tamna);color:#fff}
+.as-gl{display:flex;align-items:center;gap:.25rem;min-height:3.9rem;padding:.45rem .45rem .45rem 1rem;background:var(--tamna);color:#fff}
 .as-gl h2{margin:0 auto 0 0;font:var(--as-naslov,640 1.2rem/1.2 'Roboto Flex',sans-serif);letter-spacing:0}
 .as-novi{min-height:3rem;padding:0 .7rem;font-size:1rem;color:#fff;text-decoration:underline;text-decoration-color:#ffffff80;text-underline-offset:.25em;border-radius:var(--kut)}
 .as-x{display:grid;place-items:center;width:3rem;height:3rem;border-radius:var(--kut)}
 .as-log{position:relative;overflow-y:auto;overscroll-behavior:contain;padding:1.15rem 1.25rem 1.5rem;scrollbar-width:thin;scrollbar-color:var(--rubovi) transparent}.as-log:focus-visible{outline-offset:-.2rem}
 .as-poc p{text-wrap:pretty}.as-poc ul{margin:1rem 0 0;padding:0;list-style:none;border-top:1px solid var(--linija)}.as-poc li{border-bottom:1px solid var(--linija)}
-.as-poc button{display:flex;align-items:center;justify-content:space-between;gap:1rem;width:100%;min-height:3.25rem;padding:.5rem 0;text-align:left;font-weight:600;line-height:1.3;color:var(--ljub)}.as-poc svg{width:1.05rem;height:1.05rem}
+.as-poc li button{display:flex;align-items:center;justify-content:space-between;gap:1rem;width:100%;min-height:3.25rem;padding:.5rem 0;text-align:left;font-weight:600;line-height:1.3;color:var(--ljub)}.as-poc li svg{width:1.05rem;height:1.05rem}
 .as-ja{width:fit-content;max-width:86%;margin:0 0 .9rem auto;padding:.55rem .95rem;border-radius:calc(var(--kut)*2);background:var(--lila);overflow-wrap:anywhere}.as-on+.as-ja{margin-top:1.9rem}
 .as-on>p{white-space:pre-line;overflow-wrap:anywhere}
 .as-ogl{margin:.85rem 0 0;padding:0;list-style:none;border-top:1px solid var(--linija)}.as-ogl li{border-bottom:1px solid var(--linija)}
@@ -29,9 +29,31 @@
 .as-pi textarea:focus-visible{outline-offset:-.1rem;border-color:transparent}
 .as-pi button{display:grid;place-items:center;width:3rem;height:3rem;border-radius:var(--kut);background:var(--ljub);color:#fff;transition:background-color .2s}.as-pi button:disabled{background:var(--lila);color:var(--rubovi)}
 .as-pi small{grid-column:1/-1;font-size:.875rem;line-height:1.35;color:var(--siva)}
-@media (hover:hover){.as-otvori:hover,.as-d.pun:hover,.as-pi button:not(:disabled):hover{background:var(--as-tamnije,var(--noc))}.as-novi:hover,.as-x:hover{background:#ffffff1f}.as-poc button:hover,.as-ogl a:hover span>span,.as-jos:hover{text-decoration:underline;text-underline-offset:.22em}.as-d:not(.pun):hover{background:var(--lila)}.as-kon .as-d:not(.pun):hover{background:#fff;box-shadow:inset 0 0 0 1.5px var(--noc);color:var(--noc)}}
+@media (hover:hover){.as-otvori:hover,.as-d.pun:hover,.as-pi button:not(:disabled):hover{background:var(--as-tamnije,var(--noc))}.as-novi:hover,.as-x:hover{background:#ffffff1f}.as-poc li button:hover,.as-ogl a:hover span>span,.as-jos:hover{text-decoration:underline;text-underline-offset:.22em}.as-d:not(.pun):hover{background:var(--lila)}.as-kon .as-d:not(.pun):hover{background:#fff;box-shadow:inset 0 0 0 1.5px var(--noc);color:var(--noc)}}
 /* Na telefonu je dugme treće u donjoj traci, desno od Nazovite i WhatsApp (mjesto za njega je u padding-right trake). */
 @media (max-width:999.98px){.as-otvori{right:var(--as-rub,var(--rub));bottom:calc(.6rem + env(safe-area-inset-bottom));gap:.1rem;width:3.6rem;min-height:3.2rem;border-radius:var(--kut);box-shadow:inset 0 0 0 1px #ffffff3d}}
 @media (max-width:699.98px){.asistent{font-size:1.125rem}.as-log{padding-inline:1.1rem}.as-pi{padding-inline:1.1rem}.as-kon{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.asistent[open]{transition:none}.as-radi i{animation:none;opacity:.6}}
 @media print{.as-otvori,.asistent{display:none!important}}
+
+.as-gl .as-znak{display:grid;place-items:center;width:2.25rem;height:2.25rem;margin-right:.4rem;background:var(--lim);color:var(--tamna);border-radius:50%;flex:none}
+.as-znak svg{width:1.45rem;height:1.45rem}
+.as-gl h2 small{display:inline-block;padding:.18rem .32rem;margin-left:.12rem;vertical-align:middle;border:1px solid #ffffff70;border-radius:.3rem;color:white;font:650 .75rem/1 sans-serif;letter-spacing:.03em}
+.as-novi{padding:0 .45rem}.as-x{flex:none}
+.as-poc h3{margin:0 0 .45rem;font:inherit;font-size:1.4rem;letter-spacing:-.02em;font-weight:680;line-height:1.18}
+.as-poc p{color:var(--siva);line-height:1.45;margin:0}
+.as-teme{display:flex;margin:1.15rem 0 .9rem;background:var(--lila);border-radius:calc(var(--kut) * 1.5);padding:.25rem}
+.as-teme button{flex:1;min-height:2.75rem;font-size:1rem;font-weight:640;border-radius:var(--kut);color:var(--ljub)}
+.as-teme button[aria-pressed=true]{background:var(--ljub);color:white}
+.as-poc .as-savjet{margin-top:1rem;font-size:.9375rem}
+.as-poc ul{margin-top:.5rem}
+.as-poc li button{gap:.75rem;padding:.75rem 0;font-weight:560;min-height:3.5rem}
+.as-poc li svg{flex:none}
+.as-kontekst{display:flex;align-items:center;gap:.75rem;font-size:1rem;line-height:1.3}
+.as-kontekst b{display:block;margin-bottom:.25rem}
+.as-kontekst img{width:5rem;aspect-ratio:1;object-fit:cover;border-radius:var(--kut)}
+.as-dalje{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
+.as-dalje button{padding:.5rem .75rem;min-height:2.75rem;font-size:.9375rem;font-weight:600;border-radius:var(--kut);background:var(--lila);color:var(--ljub)}
+.as-dalje button:hover,.as-teme button[aria-pressed=false]:hover{box-shadow:inset 0 0 0 1px var(--ljub)}
+@media(max-width:374px){.as-gl .as-znak{display:none}.as-gl h2{font-size:1.05rem}.as-teme button{font-size:.9375rem}}
+@media(max-height:700px){.as-log{padding-block:.85rem}.as-teme{margin:.75rem 0}.as-poc .as-savjet{margin-top:.65rem}.as-poc li button{padding:.5rem 0;min-height:2.85rem}.as-pi{padding-top:.55rem}}

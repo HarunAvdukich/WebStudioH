@@ -190,6 +190,17 @@ export function slicnoKao(z, pitanje) {
 // Pitanje o oglasu na čijoj je stranici posjetilac, bez modela. null: ne pita o njemu, nego traži po ponudi.
 export function oOglasu(z, pitanje, u) {
   const t = bez(pitanje), { x } = z, ime = `U oglasu „${x.n}”`
+  if (/^(sta je vazno u ovom oglasu|sazmi (mi )?(ovaj )?oglas)[?.!]*$/.test(t)) {
+    const r = sazmi(z)
+    return [
+      r.naslov, 'Cijena: ' + r.cijena,
+      r.povrsina && 'Površina: ' + r.povrsina,
+      r.sprat && 'Sprat: ' + r.sprat,
+      r.spavacih_soba && 'Spavaće sobe: ' + r.spavacih_soba,
+      r.kupatila && 'Kupatila: ' + r.kupatila,
+      z.kar.length && 'Izdvojeno: ' + z.kar.slice(0, 4).join(', '),
+    ].filter(Boolean).join('\n')
+  }
   if (/\beur|€/.test(t) && x.c) return `Cijena je ${cijenaT(x)}, to je oko ${broj(x.c / 1.95583)} €.`
   if (/\b(kolik\w* (kosta|je cijena|je\b.*cijen)|koja je cijena|cijena\?*$)/.test(t)) return `Cijena je ${cijenaT(x)}.`
   if (/\b(kolik\w* (ima )?(kvadrat|je velik)|kvadratur|povrsin)/.test(t) && x.m) return `Površina je ${broj(x.m)} m².`

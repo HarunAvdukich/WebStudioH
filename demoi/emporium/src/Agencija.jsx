@@ -35,6 +35,14 @@ function spoji(l) {
 const VRSTE = { stan: 'stan', kuca: 'kuća', zemljiste: 'zemljište', poslovni: 'poslovni prostor', garaza: 'garaža' }
 const najcesce = (l, f, n) => Object.entries(l.reduce((z, q) => { const k = f(q); if (k) z[k] = (z[k] || 0) + 1; return z }, {})).sort((a, b) => b[1] - a[1]).slice(0, n).map(([k, b]) => `${k} (${b})`).join(', ')
 
+// Ponuđeni su samo oblici pitanja. Odgovor uvijek upisuje i odobrava agencija.
+const UZORCI = {
+  Obilazak: ['Mogu li pogledati nekretninu vikendom?', 'Organizujete li obilaske vikendom?'],
+  Dokumentacija: ['Šta trebam pripremiti za prodaju stana?', 'Koji dokumenti mi trebaju za prodaju stana?'],
+  Najam: ['Koliki je depozit za ovaj stan?', 'Koliko treba ostaviti za polog?'],
+  Ljubimci: ['Jesu li dozvoljeni kućni ljubimci?', 'Mogu li useliti sa psom ili mačkom?'],
+}
+
 function Obrazac({ pocetno, kat, savjet, na, zatvori }) {
   const [p, setP] = useState(pocetno.pitanja.join('\n')), [o, setO] = useState(pocetno.odgovor || '')
   const [jedan, setJedan] = useState(!!pocetno.oglas), [broj, setBroj] = useState(pocetno.oglas ? String(pocetno.oglas) : '')
@@ -53,6 +61,20 @@ function Obrazac({ pocetno, kat, savjet, na, zatvori }) {
   const opis = (k) => (g[k] ? { 'aria-invalid': true, 'aria-describedby': `g${k}-${id}` } : {}), Gr = ({ k }) => (g[k] ? <span className="zna-gr" id={`g${k}-${id}`}>{g[k]}</span> : null)
   return (
     <form className="zna-obr" onSubmit={posalji} noValidate onKeyDown={(e) => { if (e.key === 'Escape') zatvori() }}>
+      {id === 'novo' && !p && !o && (
+        <div className="zna-uzorci">
+          <b>Predlošci pitanja</b>
+          <p>Odaberite temu, prilagodite pitanja i upišite tačan odgovor. Za najam i ljubimce izaberite oglas.</p>
+          {Object.entries(UZORCI).map(([tema, pitanja]) => (
+            <button key={tema} type="button" className="cip" onClick={() => {
+              setP(pitanja.join('\n'))
+              setJedan(tema === 'Najam' || tema === 'Ljubimci')
+              setG({})
+              prvo.current?.focus()
+            }}>{tema}</button>
+          ))}
+        </div>
+      )}
       {savjet && <p className="zna-sav">{savjet}</p>}
       <div className="zna-po"><label htmlFor={`p-${id}`}>Pitanje</label><textarea id={`p-${id}`} ref={pocetno.pitanja.length ? null : prvo} rows={Math.max(2, Math.min(5, pocetno.pitanja.length))} value={p} onChange={(e) => setP(e.target.value)} {...opis('p')} /><Gr k="p" /><small>Ako se isto pita na više načina, svaki način upišite u novi red.</small></div>
       <div className="zna-po"><label htmlFor={`o-${id}`}>Vaš odgovor</label><textarea id={`o-${id}`} ref={pocetno.pitanja.length ? prvo : null} rows={4} maxLength={800} value={o} onChange={(e) => setO(e.target.value)} {...opis('o')} /><Gr k="o" /><small>Posjetilac dobije tačno ovo, od riječi do riječi.</small></div>
