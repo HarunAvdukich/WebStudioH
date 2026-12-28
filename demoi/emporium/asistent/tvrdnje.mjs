@@ -21,6 +21,7 @@ export function tacneTvrdnje(odgovor, { nadjeni, jedan, poznati = '', okolo = ''
   const t = bez(odgovor), sve = bez(okolo) + nadjeni.map((z) => ` ${z.n} ${z.o} ${z.karB.join(' ')}`).join(' ')
   for (const o of OSOBINE_IMENA) { const r = new RegExp(OSOBINE_RE[o]); if (r.test(t) && !r.test(sve)) return `osobina ${o}` }
   if (agencija && NE_RADI.test(t)) return 'šta agencija ne radi'
+  if (agencija && /\b(nije|nisu) (neophod|potreb|obavez)|\bne (treba|morate)\b/.test(t)) return 'pravni savjet'
   if (/\b(sve|svi|samo|iskljucivo|jedino)\b[^.]*\b(u|na)( podrucju)? brck/.test(t)) return 'nije samo Brčko'
   for (const [i, [r]] of SPRATOVI.entries()) if (new RegExp(`\\b${r}\\w* (sprat|kat)`).test(t) && !nadjeni.some((z) => naSpratu(z, i))) return `sprat ${i + 1}`
   const zna = new Set(brojevi(poznati)), oglasi = nadjeni.map((z) => new Set(brojevi(JSON.stringify(sazmi(z, { cijeli: true })))))

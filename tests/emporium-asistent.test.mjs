@@ -335,3 +335,10 @@ test('asistent: uslov iz pretrage nađe odgovor agencije i kad je napisan drugom
   assert.equal(pokriva([o('Koliko košta parking mjesto?')], 'parking mjesto', null), null)
   assert.equal(pokriva([o('Ima li zgrada lift?', 48020)], 'lift', 45982), null)
 })
+
+test('asistent: porez, notar i advokat idu agentici, osim ako je agencija upisala odgovor', async () => {
+  const m = () => laznModel({ ...USLOVI, namjera: 'agencija' }, { odgovor: 'Advokat nije neophodan.', oglasi: [], ne_znam: false, obilazak: false })
+  const m1 = m(), r = await odgovori(obrada(m1), { pitanje: 'Trebam li advokata za kupovinu?' })
+  assert.match(r.odgovor, /ne znam sa sigurnošću/); assert.ok(r.kontakt); assert.equal(m1.poziv.length, 1)
+  assert.match(tacneTvrdnje('Angažovanje advokata nije neophodno.', { nadjeni: [], agencija: true }), /savjet/)
+})

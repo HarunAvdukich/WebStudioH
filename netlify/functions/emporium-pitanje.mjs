@@ -184,6 +184,8 @@ export async function saModelom(model, z, { katalog, l }, sad = new Date(), znan
   // Uslov na koji je agencija već odgovorila ("primate li pse") nije više nepoznat.
   const zna = neznano.map((t) => nadjiNauceno(znanje, t, z.oglas, 0.5) || pokriva(znanje, t, z.oglas)); neznano = neznano.filter((_, i) => !zna[i])
   const receno = [...new Set(zna.filter(Boolean))], blizu = [...new Set([...receno, ...nauci.filter((o) => (!o.oglas || o.oglas === z.oglas) && slicnost(o.pitanja[0], pitanje) >= 0.15)])].slice(0, 5)
+  // Porez, notar, advokat, kompenzacija: ako agencija nije upisala odgovor, model bi nagađao, pa to ide pravo agentici.
+  if (u.namjera === 'agencija' && !blizu.length && NEPOZNATO.test(bez(pitanje)) && !oAgenciji(pitanje, sad)) return null
   const zbir = r ? { trazeno: opisi(r.u), nadjeno: sastavi(r), ...cijene(r.tacno), broj_tacnih: r.tacno.length, ...(neznano.length ? { ne_zna_se: neznano } : {}) } : {}
   const trazene = u.namjera === 'o_oglasu' ? [...new Set([...sredi(u).osobine, ...procitaj(pitanje).u.osobine])] : []
   const podaci = JSON.stringify({
@@ -204,7 +206,7 @@ export async function saModelom(model, z, { katalog, l }, sad = new Date(), znan
   if (r && !oglasi.length) oglasi = nadjeni.slice(0, 4).map((q) => q.x.id)
   const glavni = po(oglasi[0]) || nadjeni[0] || na, tema = u.namjera !== 'van_teme' && u.namjera !== 'pozdrav', neznam = tema && (o.ne_znam === true || neZna(odgovor) || !!neznano.length)
   // Uz tražene su i slični oglasi, a model to ponekad prećuti: tada to kaže naša rečenica.
-  const jos = r?.razlika && r.slicno.some((q) => oglasi.includes(q.x.id)) && !/slič[an]|drugi(m|h) lokacij|Tu su i /i.test(odgovor) ? ` ${RAZLIKA[r.razlika]}` : ''
+  const jos = r?.razlika && r.slicno.some((q) => oglasi.includes(q.x.id)) && !/slič[an]|drugi(m|h) lokacij|Tu su i |toj cijeni|iznad|skuplj/i.test(odgovor) ? ` ${RAZLIKA[r.razlika]}` : ''
   return { odgovor: odgovor + jos, oglasi, jos: r ? josPonude() : null, agentica: glavni?.x.g || null, kontakt: neznam || o.obilazak === true || u.namjera === 'agencija' || (!!r && !r.tacno.length), stanje: neznam ? 'ne_zna' : !tema ? u.namjera : r && !r.tacno.length ? 'nema' : 'ok', ...(r ? { u: opisi(r.u) } : {}) }
 }
 const cijene = (t) => { const c = t.map((z) => z.x.c).filter(Boolean); const od = Math.min(...c), max = Math.max(...c); return c.length > 1 ? { cijene_tacnih: od === max ? `svi po ${km(od)}` : `od ${km(od)} do ${km(max)}` } : {} }
