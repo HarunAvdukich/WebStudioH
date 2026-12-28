@@ -12,7 +12,7 @@ import { fileURLToPath } from 'node:url'
 import { RAZLIKA, slicnoKao, posebne, suzi, bez, pripremi, procitaj, trazi, sastavi, sazmi, uPonudu, oOglasu, sredi, pominju, ima, STRUKTURE, OSOBINE_IMENA } from '../../demoi/emporium/asistent/pretraga.mjs'
 import { cinjenice, oAgenciji, NEPOZNATO } from '../../demoi/emporium/asistent/cinjenice.mjs'
 import { tacneTvrdnje, bezObjasnjenja, neZna } from '../../demoi/emporium/asistent/tvrdnje.mjs'
-import { citajZnanje, dan, imeStorea, nadjiNauceno, slicnost, upisiPitanje, zaModel } from '../../demoi/emporium/asistent/znanje.mjs'
+import { citajZnanje, dan, imeStorea, nadjiNauceno, pokriva, slicnost, upisiPitanje, zaModel } from '../../demoi/emporium/asistent/znanje.mjs'
 import { AGENTICE } from '../../demoi/emporium/src/firma.js'
 import { broj, km } from '../../demoi/emporium/src/rijeci.js'
 
@@ -182,7 +182,7 @@ export async function saModelom(model, z, { katalog, l }, sad = new Date(), znan
     nadjeni = [...r.tacno.slice(0, 8), ...r.slicno].slice(0, 9)
   }
   // Uslov na koji je agencija već odgovorila ("primate li pse") nije više nepoznat.
-  const zna = neznano.map((t) => nadjiNauceno(znanje, t, z.oglas, 0.5)); neznano = neznano.filter((_, i) => !zna[i])
+  const zna = neznano.map((t) => nadjiNauceno(znanje, t, z.oglas, 0.5) || pokriva(znanje, t, z.oglas)); neznano = neznano.filter((_, i) => !zna[i])
   const receno = [...new Set(zna.filter(Boolean))], blizu = [...new Set([...receno, ...nauci.filter((o) => (!o.oglas || o.oglas === z.oglas) && slicnost(o.pitanja[0], pitanje) >= 0.15)])].slice(0, 5)
   const zbir = r ? { trazeno: opisi(r.u), nadjeno: sastavi(r), ...cijene(r.tacno), broj_tacnih: r.tacno.length, ...(neznano.length ? { ne_zna_se: neznano } : {}) } : {}
   const trazene = u.namjera === 'o_oglasu' ? [...new Set([...sredi(u).osobine, ...procitaj(pitanje).u.osobine])] : []

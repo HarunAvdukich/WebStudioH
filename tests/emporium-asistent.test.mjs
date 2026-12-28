@@ -6,7 +6,7 @@ import { readFileSync, readdirSync, existsSync } from 'node:fs'
 import { pripremi, procitaj, trazi, sastavi, uMjestu, uPonudu, jeCentar, pominju, slicnoKao } from '../demoi/emporium/asistent/pretraga.mjs'
 import { USLUGE, oAgenciji } from '../demoi/emporium/asistent/cinjenice.mjs'
 import { createHash } from 'node:crypto'
-import { citajPitanja, nadjiNauceno, slicnost, upisiPitanje } from '../demoi/emporium/asistent/znanje.mjs'
+import { citajPitanja, nadjiNauceno, pokriva, slicnost, upisiPitanje } from '../demoi/emporium/asistent/znanje.mjs'
 import { bezObjasnjenja, tacneTvrdnje } from '../demoi/emporium/asistent/tvrdnje.mjs'
 import { napraviObradu as obradaZnanja } from '../netlify/functions/emporium-znanje.mjs'
 import { filtriraj, izUrla } from '../demoi/emporium/src/filter.js'
@@ -326,4 +326,12 @@ test('asistent: usluge su od riječi do riječi sa sajta i nikad ne kaže da age
   assert.match(oAgenciji('koliko vrijedi moja kuća'), /procjenjujemo/); assert.match(oAgenciji('Mogu li kupiti stan na kredit?'), /bankama/); assert.equal(oAgenciji('Primate li kreditne kartice?'), null)
   const m = laznModel({ ...USLOVI, namjera: 'agencija' }, { odgovor: 'Ne procjenjujemo vrijednost nekretnina.', oglasi: [], ne_znam: false, obilazak: false })
   assert.match((await odgovori(obrada(m), { pitanje: 'koliko vrijedi moja kuća' })).odgovor, /^Vrijednost procjenjujemo prema tržištu/)
+})
+
+test('asistent: uslov iz pretrage nađe odgovor agencije i kad je napisan drugom riječju', () => {
+  const o = (p, oglas = null) => ({ id: 'x', pitanja: [p], odgovor: 'Tako je.', oglas }), lj = o('Primate li kućne ljubimce u stanove za najam?')
+  for (const t of ['pas', 'psa', 'može pas', 'mačka', 'kućni ljubimci']) assert.equal(pokriva([lj], t, null), lj, t)
+  for (const t of ['pa', 'pasoš', 'pogled na rijeku', 'terasa']) assert.equal(pokriva([lj], t, null), null, t)
+  assert.equal(pokriva([o('Koliko košta parking mjesto?')], 'parking mjesto', null), null)
+  assert.equal(pokriva([o('Ima li zgrada lift?', 48020)], 'lift', 45982), null)
 })

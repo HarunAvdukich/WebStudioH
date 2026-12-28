@@ -12,7 +12,7 @@ const SUVISNE = new Set('je li da a i u na za se su sam ima imate imam imaju mi 
 const UPITNE = ['kad', 'gdje', 'koliko', 'zasto']
 const korijen = (r) => (/\d/.test(r) ? r : r.length < 4 ? r : r.replace(/(ovima|evima|ama|ima|om|em|oj|og|im|ih|[aeiou])$/, '').slice(0, 6))
 const rijeci = (t) => bez(t).replace(/(\d)[.\s](?=\d{3}\b)/g, '$1').match(/[a-z0-9]+/g) || []
-export const korijeni = (t) => new Set(rijeci(t).map((r) => (/^kolik/.test(r) ? 'koliko' : r === 'kada' ? 'kad' : r)).filter((r) => !SUVISNE.has(r)).map((r) => (UPITNE.includes(r) ? r : korijen(r))))
+export const korijeni = (t) => new Set(rijeci(t).map((r) => (/^kolik/.test(r) ? 'koliko' : r === 'kada' ? 'kad' : /^(pas|ps[aieu]|psom|psima|mack\w*|mac[ae]k|ljubimc\w*|ljubimac)$/.test(r) ? 'ljubimac' : r)).filter((r) => !SUVISNE.has(r)).map((r) => (UPITNE.includes(r) ? r : korijen(r))))
 
 // 1: iste riječi bez obzira na padež i red, 0: ništa zajedničko. Različita upitna riječ (kad, gdje) znači drugo pitanje.
 export function slicnost(p, q) {
@@ -23,6 +23,10 @@ export function slicnost(p, q) {
   const zajedno = [...a].filter((r) => b.has(r)).length
   return zajedno / (a.size + b.size - zajedno)
 }
+// Uslov iz pretrage ("pas") na koji je agencija već odgovorila cijelim pitanjem ("Primate li kućne ljubimce?"). Pitanja sa
+// koliko, kad i slično ne važe: cijena parkinga ne kaže da parking ima.
+export const pokriva = (znanje, uslov, oglas) => { const u = [...korijeni(uslov)]
+  return (u.length && znanje.find((o) => (!o.oglas || o.oglas === oglas) && o.pitanja.some((p) => { const k = korijeni(p); return !UPITNE.some((r) => k.has(r)) && u.every((r) => k.has(r)) }))) || null }
 const najbolja = (o, pitanje) => Math.max(...o.pitanja.map((p) => slicnost(p, pitanje)))
 
 // Odgovor vezan za oglas vrijedi samo na tom oglasu, a prednost ima nad opštim.
