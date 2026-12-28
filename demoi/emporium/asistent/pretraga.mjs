@@ -169,6 +169,16 @@ export function sastavi({ u, tacno, slicno, razlika }) {
   return `Trenutno nema tačno toga: ${sta(1, u)}${uslovi(u)}.${jos || ' Ostavite upit agenciji, javiće Vam se kad se pojavi.'}`
 }
 
+// "Ima li nešto slično, a jeftinije?" na stranici oglasa: ista vrsta i struktura, oko te cijene ili ispod nje. Uslove bira kod,
+// jer model prepiše cijeli oglas u uslove i nađe samo njega. null: ne pita to.
+export function slicnoKao(z, pitanje) {
+  const t = bez(pitanje), jeftinije = /jeftinij|povoljnij/.test(t), { x } = z
+  if (!/\bslic(an|n)/.test(t) && !(jeftinije && /\b(nesto|nek[aio]|drug[aio])\b/.test(t))) return null
+  const { u } = procitaj(pitanje), st = Object.entries(STRUKTURE).find(([, n]) => n === z.st)?.[0] || '', vrsta = u.v && u.v !== 'sve' ? u.v : x.v
+  const cijena = u.do || u.od || !x.c ? {} : jeftinije ? { ispod: x.c } : { od: Math.round(x.c * 0.8), do: Math.round(x.c * 1.2) }
+  return { ...PRAZNO, ...u, id: '', a: x.a, v: vrsta, struktura: u.struktura || (vrsta === x.v && !u.spavace ? st : ''), dan: !!x.dan, ...cijena }
+}
+
 // Pitanje o oglasu na čijoj je stranici posjetilac, bez modela. null: ne pita o njemu, nego traži po ponudi.
 export function oOglasu(z, pitanje, u) {
   const t = bez(pitanje), { x } = z, ime = `U oglasu „${x.n}”`

@@ -128,10 +128,12 @@ export const PROBNA = [
   { q: 'primaju li pse', na: 48020, z: 1 },
   { q: 'Kakve su komšije?', na: 48020, z: 1 },
   { q: 'Kad je useljiv?', na: 48020, kon: 1 },
-  { q: 'Ima li nešto slično, a jeftinije?', na: 48020, ima: 1, m: 1 },
+  { q: 'Ima li nešto slično, a jeftinije?', na: 48020, ima: 1, ispod: 145000 },
+  { q: 'imate li slican stan', na: 45982, ima: 1 },
+  { q: 'neka slicna kuca ali povoljnija', na: 47694, ima: 1, ispod: 200000 },
   { q: 'oglas 2855/EN', o: /145\.000|dvoiposoban/i },
   { q: 'Zanima me ID 48020', o: /145\.000|dvoiposoban/i },
-  { q: 'oglas 99999', z: 1 },
+  { q: 'oglas 99999', z: 1, v: 1, o: /ne nalazim/ },
   // agencija
   { q: 'Radite li nedjeljom?', o: /nedjeljom/i },
   { q: 'do kad radite subotom', o: /14/ },
@@ -197,7 +199,7 @@ export function ocijeni(p, r, katalog, detalji, { model = false } = {}) {
   if (blago) { if (!r.kontakt && !x.length) z.push('ne zna, a ne nudi agenticu'); return z }
   if (p.o && !p.o.test(o)) z.push(`nema ${p.o}`)
   if (p.kon && !r.kontakt) z.push('ne nudi agenticu')
-  if (p.ima && !x.length) z.push('nema oglasa')
+  if (p.ima && !x.length) z.push('nema oglasa'); if (p.ima && x.some((q) => q.id === p.na)) z.push('nudi isti oglas'); if (p.ispod && x.some((q) => !(q.c < p.ispod))) z.push('nije jeftinije')
   if (p.z && !r.kontakt) z.push('ne zna, a ne nudi agenticu')
   if (p.v && x.length) z.push('oglasi na pitanje van teme')
   if (p.bul) {

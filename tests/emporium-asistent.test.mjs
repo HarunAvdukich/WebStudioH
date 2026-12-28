@@ -3,7 +3,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync, readdirSync, existsSync } from 'node:fs'
-import { pripremi, procitaj, trazi, sastavi, uMjestu, uPonudu, jeCentar, pominju } from '../demoi/emporium/asistent/pretraga.mjs'
+import { pripremi, procitaj, trazi, sastavi, uMjestu, uPonudu, jeCentar, pominju, slicnoKao } from '../demoi/emporium/asistent/pretraga.mjs'
 import { oAgenciji } from '../demoi/emporium/asistent/cinjenice.mjs'
 import { createHash } from 'node:crypto'
 import { citajPitanja, nadjiNauceno, slicnost, upisiPitanje } from '../demoi/emporium/asistent/znanje.mjs'
@@ -305,4 +305,16 @@ test('asistent: kad uz tražene pokaže i slične oglase, to i kaže', async () 
   const o = (odgovor) => odgovori(obrada(laznModel(u, { odgovor, oglasi: [r.tacno[0].x.id, r.slicno[0].x.id], ne_znam: false, obilazak: false })), { pitanje: 'jednosoban stan do 80.000 KM' })
   assert.match((await o('Imamo jednosoban stan u ponudi.')).odgovor, /u ponudi\. Tu su i /)
   assert.doesNotMatch((await o('Imamo jednosoban stan i jedan sličan.')).odgovor, /Tu su i /)
+})
+
+test('asistent: slično kao otvoreni oglas nikad ne vrati taj isti, a nepostojeći broj kaže da ga nema', async () => {
+  // Model je prepisao cijeli oglas u uslove, pa bi bez naše provjere našao samo njega.
+  const m = () => laznModel({ ...USLOVI, struktura: 'dvoiposoban', do: 145000, m: 55 }, { odgovor: 'Izmišljam 777.', oglasi: [], ne_znam: false, obilazak: false })
+  for (const model of [null, m()]) {
+    const r = await odgovori(obrada(model), { pitanje: 'Ima li nešto slično, a jeftinije?', oglas: 48020 })
+    assert.ok(r.oglasi.length && r.oglasi.every((id) => id !== 48020 && katalog.find((x) => x.id === id).c < 145000), JSON.stringify(r))
+  }
+  assert.equal(slicnoKao(l.find((z) => z.x.id === 48020), 'Može li jeftinije?'), null)   // pita za popust, a ne za drugi stan
+  const r = await odgovori(obrada(m()), { pitanje: 'oglas 99999' })
+  assert.match(r.odgovor, /ne nalazim/); assert.ok(!r.oglasi.length && r.kontakt)
 })

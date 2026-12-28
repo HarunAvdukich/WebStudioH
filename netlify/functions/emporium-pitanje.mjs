@@ -9,7 +9,7 @@ import { createHmac } from 'node:crypto'
 import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { RAZLIKA, bez, pripremi, procitaj, trazi, sastavi, sazmi, uPonudu, oOglasu, sredi, pominju, ima, STRUKTURE, OSOBINE_IMENA } from '../../demoi/emporium/asistent/pretraga.mjs'
+import { RAZLIKA, slicnoKao, bez, pripremi, procitaj, trazi, sastavi, sazmi, uPonudu, oOglasu, sredi, pominju, ima, STRUKTURE, OSOBINE_IMENA } from '../../demoi/emporium/asistent/pretraga.mjs'
 import { cinjenice, oAgenciji, NEPOZNATO } from '../../demoi/emporium/asistent/cinjenice.mjs'
 import { tacneTvrdnje, bezObjasnjenja, neZna } from '../../demoi/emporium/asistent/tvrdnje.mjs'
 import { citajZnanje, dan, imeStorea, nadjiNauceno, slicnost, upisiPitanje, zaModel } from '../../demoi/emporium/asistent/znanje.mjs'
@@ -140,7 +140,9 @@ export function bezModela({ pitanje, oglas, ranije = [] }, { katalog, l }, sad =
   let { u, imaUslov } = procitaj(pitanje)
   const granica = !imaUslov && /jeftinij/i.test(pitanje) && najnizaPokazana(ranije, l)
   if (granica) { u = { ...procitaj(ranije.filter((p) => p.ja).at(-1)?.t || '').u, do: null, id: '', ispod: granica }; imaUslov = true }
-  const ag = oAgenciji(pitanje, sad), samo = (odgovor, stanje = 'ok') => ({ odgovor, oglasi: [], jos: null, agentica: na?.x.g || null, kontakt: true, stanje })
+  const slicno = na && !ranije.some((p) => p.o?.length) && slicnoKao(na, pitanje)
+  if (slicno) { u = slicno; imaUslov = true }
+  const ag = !slicno && oAgenciji(pitanje, sad), samo = (odgovor, stanje = 'ok') => ({ odgovor, oglasi: [], jos: null, agentica: na?.x.g || null, kontakt: true, stanje })
   if (na && /\b(ov(aj|a|o|og|oj|om|u)|njega|njemu|nje(mu)?) (stan|kuc|oglas|nekretnin|zemljist|prostor|garaz)/i.test(cist(pitanje))) imaUslov = false
   if (na && /^(a |da li |je li |jel |li )*(ima|imal|imaju|posjeduje|sadrzi)\b/i.test(cist(pitanje)) && !(u.do || u.od || u.struktura || u.mjesto || u.id || /\b(neki|neka|nesto|jos|drug|slic)/i.test(cist(pitanje)))) { imaUslov = false; if (u.v === 'garaza') u.osobine = ['garaza', ...u.osobine] }
   if (ag && !(u.do || u.struktura || u.id)) return samo(ag)
@@ -150,7 +152,7 @@ export function bezModela({ pitanje, oglas, ranije = [] }, { katalog, l }, sad =
   const o = na && !imaUslov && oOglasu(na, pitanje, u)
   if (o) return samo(o, neZna(o) ? 'ne_zna' : 'ok')
   if (!imaUslov && !u.osobine.length) return /^(dobar|zdravo|hej|cao|selam|pozdrav)/i.test(cist(pitanje)) ? samo('Dobar dan. Napišite šta tražite, na primjer: dvosoban stan do 150.000 KM u centru.', 'pozdrav') : neZnam()
-  const r = trazi(l, u), p = [...r.tacno.slice(0, 4), ...r.slicno].slice(0, 4)
+  const r = trazi(slicno ? l.filter((z) => z !== na) : l, u), p = [...r.tacno.slice(0, 4), ...r.slicno].slice(0, 4)
   return { odgovor: sastavi(r), oglasi: p.map((z) => z.x.id), jos: uPonudu(katalog, r.u, r.tacno.length), agentica: p[0]?.x.g || null, kontakt: !r.tacno.length || !!r.u.id, stanje: r.tacno.length ? 'ok' : 'nema', u: opisi(r.u) }
 }
 
@@ -164,12 +166,15 @@ export async function saModelom(model, z, { katalog, l }, sad = new Date(), znan
   const lekcija = nauci[(u.nauceno || 0) - 1]
   if (lekcija && (!lekcija.oglas || lekcija.oglas === z.oglas || izOglasa.some((q) => q.x.id === lekcija.oglas))) return izNaucenog(lekcija, l, na)
   if (u.jeftinije && (u.ispod = najnizaPokazana(z.ranije, l))) u.namjera = 'trazi'
+  const broj = procitaj(pitanje).u.id, slicno = na && !z.ranije.some((p) => p.o.length) && slicnoKao(na, pitanje)
+  if (broj && (broj.length > 3 || /\b(oglas|id)\b/i.test(pitanje)) && !trazi(l, { id: broj }).tacno.length) return { odgovor: sastavi(trazi(l, { id: broj })), oglasi: [], jos: null, agentica: na?.x.g || null, kontakt: true, stanje: 'nema' }
+  if (slicno) Object.assign(u, slicno, { namjera: 'trazi', ostalo: [], oglasi: [] })
   let r = null, nadjeni = []; const josPonude = () => uPonudu(katalog, r.u, r.tacno.length, 4, !!r.u.rijeci)
   if (u.namjera === 'o_oglasu') nadjeni = izOglasa.length ? izOglasa : na ? [na] : []
   // Uslovi za koje nema polja: oglasi koji ih pominju idu naprijed, a ono što ne pominje nijedan asistent ne zna.
   const ostalo = (Array.isArray(u.ostalo) ? u.ostalo : []).filter((t) => typeof t === 'string' && t.trim()).slice(0, 4).map((t) => t.trim().slice(0, 60)); let neznano = [], pominje = []
   if (u.namjera === 'trazi' || (u.namjera === 'o_oglasu' && !nadjeni.length)) {
-    r = trazi(l, u)
+    r = trazi(slicno ? l.filter((q) => q !== na) : l, u)
     const sa = ostalo.map((t) => [t, pominju(r.tacno, t)])
     neznano = sa.filter(([, m]) => !m.length).map(([t]) => t); pominje = sa.filter(([, m]) => m.length)
     if (pominje.length) { const uze = r.tacno.filter((q) => pominje.every(([, m]) => m.includes(q))); if (uze.length) r = { ...r, tacno: uze, slicno: [], razlika: '', u: { ...r.u, rijeci: pominje.map(([t]) => t) } }; else neznano = [...neznano, ...pominje.map(([t]) => t)] }

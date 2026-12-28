@@ -4,10 +4,11 @@ import { readFileSync, writeFileSync } from 'node:fs'
 import { PROBNA, ocijeni } from './probna-pitanja.mjs'
 
 const [, , adresa, od = 0, doo = PROBNA.length, izlaz] = process.argv, RAZMAK = 8600
+const samo = String(od).includes(',') && od.split(',').map(Number)   // "3,35," pušta samo ta pitanja
 const D = 'public/demo-emporium/podaci/', katalog = JSON.parse(readFileSync(`${D}katalog.json`, 'utf8')), det = (id) => JSON.parse(readFileSync(`${D}nekretnine/${id}.json`, 'utf8'))
 const R = new Map(), svi = []; let dobro = 0
 for (const [i, p] of PROBNA.entries()) {
-  if (i < +od || i >= +doo) continue
+  if (samo ? !samo.includes(i) : i < +od || i >= +doo) continue
   const o = p.poslije && R.get(p.poslije), ranije = o ? [{ ja: true, t: p.poslije }, { ja: false, t: o.odgovor, o: o.oglasi }] : [], t0 = Date.now()
   let r = {}; try { r = await (await fetch(`${adresa}/api/emporium-pitanje`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ pitanje: p.q, ranije, oglas: p.na || null }) })).json() } catch (e) { r = { odgovor: '', greska: e.message } }
   const ms = Date.now() - t0, z = ocijeni({ ...p, granica: o && Math.min(...o.oglasi.map((id) => katalog.find((x) => x.id === id).c)) }, r, katalog, det, { model: r.nacin === 'ai' })
