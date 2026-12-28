@@ -37,6 +37,9 @@ export const osnovano = '2026-06-01'
 // Ko vodi Hunar i kad smo dostupni: uvijek, i vikendom (odluka vlasnika 27. 12. 2026). Ime je
 // na sajtu od istog dana, odluka vlasnika. Broj ljudi, slika i pravni podaci se ne izmišljaju.
 export const vlasnik = 'Harun Avdukić'
+// Fotografija vlasnika na stranici O Hunaru. Dok je null, mjesto za nju se ne crta. Kad stigne:
+// slika uspravno 4:5 u public/, npr. { src: '/harun.webp', w: 480, h: 600 }.
+export const vlasnikSlika = null
 export const dostupnost = { bs: 'svaki dan, 0 do 24', en: 'every day, 24/7' }
 
 // Radovi koji imaju svoju stranicu (/radovi/<slug>). urez.ba je u izradi: bez linka i slike.

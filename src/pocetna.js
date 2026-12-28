@@ -9,7 +9,22 @@ import { radovi as radoviStranice, studija } from './stranice/radovi.js'
 
 // Isti tekst kao na Uslugama (vodič) i O Hunaru (iz jedne ruke, znak), da se ne razilazi.
 export { vodic, stepenice } from './stranice/usluge.js'
-export { ruka } from './stranice/o-hunaru.js'
+export const ruka = {
+  obicno: { nad: 'Obično', naslov: 'Četiri firme, četiri broja telefona.' },
+  kodNas: { nad: 'Kod nas', naslov: 'Jedan broj, od prve skice do održavanja.' },
+  kartice: [
+    { ime: 'Dizajner', opis: 'skica i izgled', ikona: 'dizajn' },
+    { ime: 'Programer', opis: 'kod i trgovina', ikona: 'kod' },
+    { ime: 'Hosting firma', opis: 'server i domena', ikona: 'server' },
+    { ime: 'Održavanje', opis: 'kad nešto zapne', ikona: 'alat' },
+  ],
+  izmedju: ['prebacivanje', 'čekanje', 'novi broj'],
+  jedna: {
+    naslov: 'Sve iz jedne ruke.',
+    opis: 'Kad nas zovete, javlja se onaj ko je pravio Vašu stranicu.',
+    stavke: ['Dizajn', 'Kod', 'Hosting', 'Održavanje'],
+  },
+}
 export const znak = {
   nad: 'Znak',
   recenica: 'Znak su dva ista slova, u i n, spojena u petlju. Tako i radimo: spajamo Vašu firmu sa kupcima, OLX-om, dobavljačima i terminima.',

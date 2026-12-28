@@ -65,3 +65,13 @@ test('Pizzeria Toto je među radovima na obje početne, bez recenzije koju klije
     assert.match(html, /pizzeria-toto-mini\.webp/, `${put}: sličica na prvom ekranu telefona`)
   }
 })
+
+test('O Hunaru počinje od toga ko vodi Hunar, a mjesto za fotografiju se crta samo kad slika postoji', async () => {
+  const { vlasnik, vlasnikSlika } = await import('../src/data.js')
+  for (const put of ['o-nama.html', 'en/about.html']) {
+    const html = citaj(put)
+    assert.ok(html.match(/<h1[^>]*>(.*?)<\/h1>/s)[1].includes(vlasnik), put)
+    assert.equal(html.includes('on-lice'), Boolean(vlasnikSlika), put)
+    for (const slug of ['mrt', 'smarttime', 'caneras', 'pizzeria-toto']) assert.match(html, new RegExp(`/${slug}-mini\\.webp`), put)
+  }
+})
