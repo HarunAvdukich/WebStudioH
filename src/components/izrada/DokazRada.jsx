@@ -10,7 +10,7 @@ function Citat({ slug }) {
   return k ? (
     <blockquote>
       <p>{k.bs}</p>
-      <cite>{k.cime}</cite>
+      <cite>{k.ime}</cite>
     </blockquote>
   ) : null
 }

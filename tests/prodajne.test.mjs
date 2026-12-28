@@ -58,3 +58,33 @@ test('prodajne stranice: svako pitanje je u <details> i u FAQPage, sa istim odgo
     }
   }
 })
+
+test('gradovi: na vrhu je stvaran rad, a izmišljena firma je tek ispod i tako označena', { skip: !dist }, async () => {
+  const { gradovi, putGrada } = await import('../src/stranice/gradovi.js')
+  const { gradRadovi } = await import('../src/stranice/gradRadovi.js')
+  assert.equal(new Set(Object.values(gradRadovi).map((r) => r.tekst)).size, gradovi.length, 'svaki grad ima svoj tekst o radu')
+  for (const g of gradovi) {
+    const html = citaj(putGrada(g))
+    const r = gradRadovi[g.slug]
+    const vrh = html.slice(html.indexOf('<h1'), html.indexOf('id="cijena"'))
+    assert.match(vrh, new RegExp(`src="/radovi/${r.rad}-`), `${g.slug}: snimak rada na vrhu`)
+    const [rad, primjer] = [html.indexOf('id="rad"'), html.indexOf('id="primjer"')]
+    assert.ok(rad > 0 && rad < primjer, `${g.slug}: rad prije primjera`)
+    assert.ok(html.slice(rad, primjer).includes(`href="/radovi/${r.rad}"`), g.slug)
+    assert.match(cist(html.slice(primjer)), /Izmišljen primjer: /, g.slug)
+    // SmartTime je iz Kantona Sarajevo, mrt.ba iz Brčkog, Toto iz Beča: drugdje piše odakle je klijent.
+    if (r.rad === 'pizzeria-toto') assert.match(r.tekst, /Beč/, g.slug)
+    if (r.rad === 'smarttime' && g.slug !== 'sarajevo') assert.match(r.tekst, /Kantona Sarajevo/, g.slug)
+  }
+})
+
+test('Cazin: naslov, H1, uvod i podnaslovi govore i o stranicama i o web shopu', { skip: !dist }, () => {
+  const html = citaj('/izrada-web-stranica/cazin')
+  assert.match(html, /<title[^>]*>Izrada web stranica Cazin od \d+ KM, web shop od \d+ KM<\/title>/)
+  assert.match(cist(html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)[1]), /Izrada web stranica i web shopa u Cazinu/)
+  const naslovi = [...html.matchAll(/<h2[^>]*>([\s\S]*?)<\/h2>/g)].map((m) => cist(m[1]))
+  assert.ok(naslovi.includes('Koliko košta izrada web stranice u Cazinu ?') || naslovi.includes('Koliko košta izrada web stranice u Cazinu?'), naslovi.join(' | '))
+  assert.ok(naslovi.includes('Izrada web shopa u Cazinu'))
+  assert.match(cist(html), /izradu internet stranica i web shopova za firme iz Cazina/)
+  for (const put of ['/izrada-web-shopa', '/izrada-web-stranica', '/izrada-web-stranica/bihac']) assert.ok(citaj(put).includes('href="/izrada-web-stranica/cazin"'), put)
+})

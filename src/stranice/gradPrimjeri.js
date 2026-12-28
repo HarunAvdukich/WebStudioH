@@ -1,5 +1,6 @@
-// Primjer stranice za jednu firmu iz svakog grada. Firme su izmišljene i tako su označene u tekstu
-// stranice (tekstGrada u gradovi.js). `skica` je djelatnost sa kojom se otvori skica na vrhu i po kojoj ide put kupca (tri telefona). Upiti su primjeri kako kupac piše, bez podataka o broju pretraga.
+// Primjer stranice za jednu firmu iz svakog grada. Firme su izmišljene i tako su označene na
+// stranici (Grad.jsx). `skica` je djelatnost sa kojom se otvori skica ispod primjera; nju kupac mijenja
+// sam. Upiti su primjeri kako kupac piše, bez podataka o broju pretraga.
 export const gradPrimjeri = {
   sarajevo: { skica: 'usluge', firma: 'servis bijele tehnike sa Ilidže', upiti: ['servis veš mašina Sarajevo', 'popravka frižidera Ilidža'], plan: ['Posebna stranica za svaki uređaj, sa čestim kvarovima i cijenom izlaska.', 'Spisak općina u kojima servis izlazi na teren.', 'Dugme za poziv koje je vidljivo i dok kupac čita.'] },
   'banja-luka': { skica: 'stomatolog', firma: 'računovodstvena agencija iz Banje Luke', upiti: ['knjigovodstvo Banja Luka', 'knjigovođa za preduzetnike'], plan: ['Usluge odvojene za preduzetnike i za firme, na oba pisma.', 'Spisak dokumenata koje klijent treba donijeti na prvi sastanak.', 'Upit u kojem klijent odmah napiše djelatnost i broj zaposlenih.'] },

@@ -83,6 +83,7 @@ export function povezano(k) {
     case 'grad': {
       const i = iGrad(k.g)
       return {
+        bezSkice: true, // skica je već na stranici grada
         clanci: rotiraj(bezDuplih([...TEME.cijena.slice(0, 2), ...TEME.pretraga.slice(0, 1), ...TEME.priprema]), i, 3),
         djelatnosti: rotiraj(djelatnosti, i, 3),
         gradovi: [],
