@@ -1,0 +1,16 @@
+/* Stranice djelatnosti (Djelatnost.jsx). Dijelovi iz-* i gr-* su isti kao na prodajnim stranicama i gradovima. */
+.dj-rad__in { display: grid; gap: 28px; }
+.dj-rad__nemamo { margin-top: 16px; font-size: 19px; line-height: 1.5; font-weight: 600; color: var(--krec); text-wrap: pretty; }
+.dj-rad .dj-rad__nemamo + .gr-tekst { margin-top: 8px; }
+.dj-rad .iz-veza__scena.je-bez-spoja { margin-inline: 0; }
+.dj-rad .iz-veza figcaption { margin-inline: 0; }
+.st-djelatnost .dj-tekst__p { margin-top: 16px; }
+.st-djelatnost .dj-tekst__p a { display: inline-block; padding: 9px 0; font-weight: 600; text-decoration-line: underline; }
+@media (min-width: 960px) {
+  .dj-rad__in { grid-template-columns: minmax(0, 1.1fr) minmax(0, 440px); grid-template-rows: auto 1fr; justify-content: space-between; gap: 36px clamp(56px, 8vw, 120px); }
+  .dj-rad .iz-veza { grid-column: 2; grid-row: 1 / span 2; }
+}
+@media (max-width: 899px) {
+  .st-djelatnost .dj-tekst__p { font-size: 17px; line-height: 1.6; }
+  .st-djelatnost .dj-tekst__in { gap: 28px; }
+}

@@ -14,7 +14,6 @@ import { clanak as t, poziv } from '../stranice/savjeti.js'
 import '../components/stranica/stranica.css'
 import '../components/savjeti/savjeti.css'
 import '../components/savjeti/crtezi.css'
-import '../components/stranica/dokaz.css'
 
 // Članak (/savjeti/<slug>): naslov i "Ukratko" (3 do 4 reda, polje `ukratko`), sadržaj koji prati
 // čitanje, pa tekst iz src/content/posts/<slug>.md sa crtežima iz components/savjeti/crtezi.js.

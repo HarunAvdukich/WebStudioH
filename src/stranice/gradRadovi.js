@@ -8,11 +8,20 @@ const kat = katalogMrt()
 const olx = oglasiMrt()
 const st = satoviSmarttime()
 
-const OLX = { broj: olx.o.broj, uz: `${olx.aktivni} na OLX-u (${olx.o.datum})` }
-const KATALOG = { broj: kat.a.broj, uz: `${kat.imenica} (${kat.a.datum})` }
-const SATOVI = { broj: st.s.broj, uz: `${st.satovi} u katalogu (${st.s.datum})` }
-const JELOVNIK = { broj: '90', uz: 'stavki u jelovniku (27. 12. 2026)' }
-const RECENZIJE = { broj: '35', uz: 'recenzija sa Googlea na početnoj (1. 10. 2026)' }
+// Datum u zagradi se ne lomi u dva reda.
+const sa = (o) => ({ ...o, uz: o.uz.replace(/\([^)]*\)$/, (m) => m.replace(/ /g, '\u00a0')) })
+
+const OLX = sa({ broj: olx.o.broj, uz: `${olx.aktivni} na OLX-u (${olx.o.datum})` })
+const KATALOG = sa({ broj: kat.a.broj, uz: `${kat.imenica} (${kat.a.datum})` })
+const SATOVI = sa({ broj: st.s.broj, uz: `${st.satovi} u katalogu (${st.s.datum})` })
+const JELOVNIK = sa({ broj: '90', uz: 'stavki u jelovniku (27. 12. 2026)' })
+const RECENZIJE = sa({ broj: '35', uz: 'recenzija sa Googlea na početnoj (1. 10. 2026)' })
+
+// Iste brojke stoje i na stranicama djelatnosti (djelatnostRadovi.js).
+export const BROJEVI = {
+  satovi: SATOVI, olx: OLX, jelovnik: JELOVNIK, recenzije: RECENZIJE,
+  modeli: sa({ broj: '4', uz: 'modela u jednoj tabeli poređenja (20. 11. 2026)' }),
+}
 
 // Snimci i potpis po radu. `olx` crta VezaSaOlxom (isti artikal u shopu i na OLX-u).
 export const SNIMCI = {

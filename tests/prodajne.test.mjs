@@ -139,3 +139,24 @@ test('/savjeti: svaki vodič je u spisku sa pitanjem i odgovorom', { skip: !dist
     assert.match(red[0], /<h3>[^<]+\?<\/h3><p>[^<]+<\/p>/, slug)
   }
 })
+
+test('djelatnosti: rad odgovara poslu, a gdje ga nema to piše na stranici', { skip: !dist }, async () => {
+  const { djelatnosti } = await import('../src/stranice/djelatnosti.js')
+  const { djelatnostRadovi } = await import('../src/stranice/djelatnostRadovi.js')
+  // Radovi koje stvarno imamo iz te djelatnosti. Nov rad se dodaje i ovdje.
+  const imamo = { restorane: 'pizzeria-toto', trgovine: 'mrt' }
+  for (const d of djelatnosti) {
+    const r = djelatnostRadovi[d.slug]
+    assert.ok(r, d.slug)
+    const html = cist(citaj(`/web-stranice-za/${d.slug}`).match(/<section[^>]*id="rad"[\s\S]*?<\/section>/)[0])
+    if (imamo[d.slug]) {
+      assert.equal(r.rad, imamo[d.slug], d.slug)
+      assert.equal(r.nemamo, undefined, d.slug)
+    } else {
+      assert.match(r.nemamo || '', /još nemamo među objavljenim radovima/, d.slug)
+      assert.ok(html.includes(r.nemamo), `${d.slug}: na stranici ne piše da rad nije iz te djelatnosti`)
+    }
+    assert.match(html, /još dosta projekata/, d.slug)
+  }
+  assert.equal(new Set(Object.values(djelatnostRadovi).map((r) => r.tekst)).size, djelatnosti.length)
+})

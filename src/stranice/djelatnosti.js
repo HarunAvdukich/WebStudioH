@@ -1,8 +1,8 @@
 // Stranice "Web stranica za <djelatnost>" (/web-stranice-za/<slug>), 11. 12. 2026.
 // Svaka djelatnost ima svoj tekst, svoje pitanje i svoju skicu (boje i usluge iz skicaVrste.js),
-// da stranice ne budu kopije sa drugim imenom. Stvaran rad navodimo samo gdje postoji
-// (SmartTime za zakazivanje, mrt.ba za web shop, Pizzeria Toto za restorane): polje `rad`. Ostale djelatnosti ga nemaju i na njima
-// stoji samo put kupca kroz skicu (putKupca.js), označen kao izmišljen primjer.
+// da stranice ne budu kopije sa drugim imenom. Stvaran rad je u djelatnostRadovi.js: gdje ga među
+// objavljenim radovima nema, na stranici to piše. Put kupca kroz skicu (putKupca.js) je označen
+// kao izmišljen primjer.
 
 import { cijeneOd } from './gradovi.js'
 
@@ -14,7 +14,6 @@ export const djelatnosti = [
     uvod: 'Stranica na kojoj mušterija vidi usluge i cijene, izabere frizera i sama zakaže termin, a Vi ne morate dizati slušalicu usred šišanja.',
     kupci: 'Mušterija prvo traži „frizer u mom gradu“, otvori dvije ili tri stranice i ostaje na onoj na kojoj odmah vidi cijenu šišanja i slobodan termin. Ako mora zvati i čekati odgovor, često se javi drugom salonu. Zato je zakazivanje na samoj stranici važnije od lijepe naslovne slike.',
     ima: ['Cjenovnik usluga sa trajanjem, da mušterija zna koliko termin traje', 'Izbor frizera ili „prvi slobodan“', 'Zakazivanje termina bez poziva, i kad je salon zatvoren', 'Raspored na Vašem telefonu, bez dva termina u isto vrijeme', 'Galerija radova i recenzije sa Googlea'],
-    rad: { tekst: 'Zakazivanje termina radimo i za druge: kupci SmartTimea sami biraju uslugu, dan i sat, a nudi im se samo slobodan termin. Isti princip prenosimo na salon.', put: '/radovi/smarttime', ime: 'Pogledajte SmartTime' },
     pitanja: [
       { q: 'Može li mušterija otkazati termin sama?', a: 'Može. U poruci sa potvrdom stoji link za otkazivanje, a kad otkaže, termin je opet slobodan na stranici.' },
       { q: 'Imam samo Instagram. Treba li mi stranica?', a: 'Instagram pokazuje radove, ali ne zakazuje termine i slabo se nalazi na Googleu. Stranica dodaje ono što nedostaje: cijene, termine i mjesto na mapi.' },
@@ -25,7 +24,6 @@ export const djelatnosti = [
     uvod: 'Stranica koja pokazuje usluge, cijene i radove, a mušterija može zakazati manikir, njegu lica ili masažu u bilo koje doba dana.',
     kupci: 'U salonu ljepote odluku često donosi povjerenje: kako izgleda prostor, ko radi i koliko košta. Mušterija koja ne nađe cijenu obično ne zove, nego nastavi tražiti. Dobra stranica odgovara na ta pitanja prije nego što ih mušterija postavi.',
     ima: ['Cjenovnik po uslugama, sa kratkim opisom šta je uključeno', 'Fotografije prostora i radova, optimizovane za telefon', 'Zakazivanje termina po usluzi i radnici', 'Poklon bonovi i paketi usluga, ako ih nudite', 'Mapa, radno vrijeme i Google recenzije na jednom mjestu'],
-    rad: { tekst: 'Za radnje sa uslugama pravimo zakazivanje koje potvrdi termin i pošalje podsjetnik, pa je manje praznih termina i manje poziva.', put: '/zakazivanje', ime: 'Pogledajte zakazivanje' },
     pitanja: [
       { q: 'Mogu li sama mijenjati cijene i slike?', a: 'Možete. Tekst, cijene i slike mijenjate sami, a ako Vam to nije želja, javite nam i mi to odradimo.' },
       { q: 'Koliko slika treba da stranica izgleda dobro?', a: 'Dovoljno je desetak dobrih fotografija prostora i radova. Ako ih nemate, dogovorimo šta da snimite telefonom.' },
@@ -36,7 +34,6 @@ export const djelatnosti = [
     uvod: 'Stranica koja smiruje pacijenta: jasno šta radite, koliko otprilike košta i kako zakazati pregled bez čekanja na telefonu.',
     kupci: 'Pacijent koji traži stomatologa često je u neprilici ili ga je strah, pa traži mir i jasnoću. Gleda ko je doktor, šta se radi u ordinaciji, da li ima hitnih termina i šta se plaća. Stranica koja to kaže jasno štedi i Vama i pacijentu vrijeme.',
     ima: ['Spisak usluga sa kratkim objašnjenjem, bez medicinskog žargona', 'Predstavljanje doktora i tima, sa fotografijom', 'Zakazivanje pregleda i posebno hitnih slučajeva', 'Okviri cijena za česte usluge, ako ih želite objaviti', 'Lokacija, parking i radno vrijeme na vidnom mjestu'],
-    rad: { tekst: 'Pacijent bira uslugu i slobodan termin, a Vi dobijete obavijest. Isti način koristimo na SmartTimeu.', put: '/radovi/smarttime', ime: 'Pogledajte SmartTime' },
     pitanja: [
       { q: 'Smijemo li objaviti cijene usluga?', a: 'Smijete i često se isplati, makar kao okvir („od“ cijena). Pacijent koji unaprijed zna red veličine rjeđe odustaje nakon prvog poziva.' },
       { q: 'Kako se vode podaci pacijenata?', a: 'Na stranici prikupljamo samo ime i kontakt potreban za termin. Zdravstvene podatke ne tražimo kroz formu.' },
@@ -47,7 +44,6 @@ export const djelatnosti = [
     uvod: 'Stranica sa menijem, radnim vremenom i rezervacijom stola, da gost odluči još prije nego što dođe.',
     kupci: 'Gost najčešće traži „restoran blizu mene“ sa telefona, i to usput. Zanima ga meni, otvoreno li je sada i može li rezervisati. PDF meni koji se teško otvara na telefonu i fotografija bez radnog vremena šalju ga dalje, na prvi restoran koji je jasniji.',
     ima: ['Meni koji se čita na telefonu, a ne PDF slika', 'Meni dana koji mijenjate za minut', 'Rezervacija stola ili upit za veće grupe i proslave', 'Radno vrijeme, mapa i dugme za poziv', 'Fotografije jela i prostora, brze za učitavanje'],
-    rad: { tekst: 'Za restoran u Beču smo jelovnik od 90 stavki prebacili sa papira na stranicu, sa cijenama, alergenima i dostavom preko tri servisa.', put: '/radovi/pizzeria-toto', ime: 'Pogledajte Pizzeriju Toto' },
     pitanja: [
       { q: 'Mogu li sam mijenjati meni dana?', a: 'Možete, kroz jednostavno uređivanje bez programiranja. Promjena traje koliko i objava na društvenoj mreži.' },
       { q: 'Treba li mi stranica ako imam Facebook stranicu?', a: 'Facebook je dobar za obavijesti, ali se loše pretražuje i ne daje meni, rezervaciju i mapu na jednom mjestu. Stranica popunjava tu prazninu.' },
@@ -58,7 +54,6 @@ export const djelatnosti = [
     uvod: 'Web shop u kojem kupac nađe artikal, stavi ga u korpu i naruči, uz vezu sa OLX-om ako već prodajete tamo.',
     kupci: 'Kupac traži tačan artikal ili dio, a ne „trgovinu“. Ako stranica nema pretragu, filtere i cijenu, otvara sljedeću. Trgovinama koje već prodaju na OLX-u najveća muka je ista stvar unijeti na dva mjesta, pa veza između shopa i oglasa štedi sate rada.',
     ima: ['Katalog sa kategorijama, filterima i pretragom', 'Korpa koja radi na telefonu, sa pouzećem i uplatom na račun', 'Stranice za dostavu, povrat i reklamacije', 'OLX veza: promjena cijene u shopu ide na oglas', 'Uvoz kataloga od dobavljača, bez prepisivanja'],
-    rad: { tekst: 'mrt.ba je web shop sa gotovo cijelim katalogom povezanim sa OLX-om, uvozom od dobavljača i B2B portalom. Svaka brojka na stranici studije ima datum.', put: '/radovi/mrt', ime: 'Pogledajte mrt.ba' },
     pitanja: [
       { q: 'Moram li ostaviti OLX da bih imao web shop?', a: 'Ne. Web shop i OLX rade zajedno: shop je izvor, a OLX oglasi se prate iz njega.' },
       { q: 'Koliko artikala shop može imati?', a: 'Od nekoliko desetina do više hiljada. Na mrt.ba je preko osam hiljada artikala, a uvozimo ih od dobavljača, ne unosimo ručno.' },
@@ -89,7 +84,6 @@ export const djelatnosti = [
     uvod: 'Stranica sa uslugama, radnim vremenom i hitnim brojem, na kojoj vlasnik ljubimca zakaže pregled ili pronađe hranu koju traži.',
     kupci: 'Vlasnik ljubimca traži veterinara kad mu je životinja bolesna ili kad treba vakcinu, pa mu je najvažnije da odmah vidi radno vrijeme, hitni broj i da li prima nove pacijente. Pet shop gleda drugo: ima li hrane koju njegov ljubimac jede. Stranica odgovori na oba pitanja prije nego što neko stigne zvati.',
     ima: ['Usluge ambulante (pregled, vakcinacija, hirurgija) i okvirne cijene', 'Zakazivanje pregleda i posebno istaknut hitni broj', 'Katalog hrane i opreme, ako imate pet shop', 'Savjeti za vlasnike (vakcinacije, paraziti), koji dovode ljude sa Googlea', 'Radno vrijeme, lokacija i dežurstva na vidnom mjestu'],
-    rad: { tekst: 'Web shop sa velikim katalogom radimo na mrt.ba, a termine po satima na SmartTimeu. Oba rješenja se mogu spojiti u jednu stranicu.', put: '/radovi/mrt', ime: 'Pogledajte mrt.ba' },
     pitanja: [
       { q: 'Može li pet shop imati web shop?', a: 'Može. Katalog sa filterima po životinji i vrsti hrane, korpa i plaćanje pouzećem. Artikle možemo uvesti iz Vašeg popisa.' },
       { q: 'Kako istaknuti hitne slučajeve?', a: 'Broj za hitne slučajeve i dežurstva stoji na vrhu svake stranice, uz dugme za poziv. Vlasnik u panici ne treba tražiti.' },
@@ -100,7 +94,6 @@ export const djelatnosti = [
     uvod: 'Stranica na kojoj vlasnik vozila vidi šta radite, otprilike koliko košta i kako da zakaže servis ili promjenu guma, bez čekanja na telefonu.',
     kupci: 'Vozač traži „servis blizu mene“ obično kad je nešto puklo ili kad je sezona guma, pa mu treba odgovor odmah: radite li njegovu marku, kad ima termin i gdje ste. Servis koji nema stranicu ili ima samo broj telefona gubi te vozače jer ih prije nazove neko ko je jasniji. Termin za promjenu guma zna biti pun za par dana, pa zakazivanje na stranici rasterećuje telefon baš kad je najgušće.',
     ima: ['Spisak usluga (veliki i mali servis, dijagnostika, gume, klima) sa okvirom cijene', 'Zakazivanje termina za servis i promjenu guma, uz podsjetnik vozaču', 'Marke i vrste vozila koje radite, da pozivi budu pravi', 'Slike radionice i urađenih poslova', 'Mapa, radno vrijeme i dugme za poziv na svakom ekranu'],
-    rad: { tekst: 'Zakazivanje radimo za SmartTime: kupac bira uslugu, dan i sat, a nudi mu se samo slobodan termin. Isti princip radi za servisne i vulkanizerske termine.', put: '/zakazivanje', ime: 'Pogledajte zakazivanje' },
     pitanja: [
       { q: 'Može li vozač zakazati i prije sezone guma?', a: 'Može. Termini se otvore unaprijed za onoliko dana koliko Vi odredite, pa se najveća gužva rasporedi, umjesto da stigne u jednoj sedmici.' },
       { q: 'Moram li objaviti cijene?', a: 'Ne moraju sve. Okvirna cijena za česte usluge, na primjer promjenu guma i mali servis, smanji broj pozivâ koji završe samo pitanjem „koliko košta“.' },
@@ -111,7 +104,6 @@ export const djelatnosti = [
     uvod: 'Web shop u kojem kupac nađe dio po marki, modelu i šifri, naruči ga i vidi da li je na stanju, uz vezu sa OLX-om ako već tamo prodajete.',
     kupci: 'Kupac autodijela ne traži „trgovinu“, nego tačan dio za svoje vozilo, često po šifri ili broju šasije. Ako stranica nema pretragu po marki, modelu i broju, a cijena i stanje ne stoje uz dio, nastavlja do sljedeće. Trgovcima koji prodaju na OLX-u najveća muka je isti dio unijeti na više mjesta i paziti da se ne proda dvaput.',
     ima: ['Pretraga po marki, modelu, godištu i kataloškom broju', 'Stranica dijela sa slikom, cijenom, stanjem i za koja vozila odgovara', 'Upit po broju šasije za dijelove koji nisu na stanju', 'OLX veza: cijena i stanje se prate iz shopa', 'Korpa sa pouzećem i uplatom na račun, prilagođena telefonu'],
-    rad: { tekst: 'mrt.ba je web shop sa više hiljada artikala i vezom sa OLX-om, pa promjena cijene u shopu ode na oglas. Isto vrijedi za trgovinu dijelovima.', put: '/olx', ime: 'Pogledajte snimak OLX veze' },
     pitanja: [
       { q: 'Mogu li u shop prenijeti artikle koje već imam na OLX-u?', a: 'U mnogim slučajevima mogu, ako se oglasi mogu pročitati sa Vašeg naloga. Prvo provjerimo koliko podataka (naslov, cijena, slike, atributi) možemo preuzeti, pa dogovorimo šta ide automatski.' },
       { q: 'Kako rješavate dijelove koje nemam na stanju?', a: 'Dio ostaje u katalogu sa dugmetom „pošaljite upit“, a kupac upiše marku, model i broj šasije. Upit stiže Vama na poruku, pa odgovorite sa cijenom i rokom.' },
@@ -132,7 +124,6 @@ export const djelatnosti = [
     uvod: 'Web shop u kojem kupac vidi veličine na stanju, izabere boju, stavi u korpu i naruči s telefona, bez dopisivanja o svakom komadu.',
     kupci: 'Kupac odjeće i obuće odlučuje očima i veličinom. Ako ne vidi dobre slike i da li ima njegov broj, ne kupuje, a ako mora pitati u poruci, često odustane. Trgovinama koje danas prodaju preko Instagrama i Vibera najviše vremena odlazi na odgovaranje na isto pitanje o veličini i cijeni.',
     ima: ['Katalog sa filterima po veličini, boji, marki i cijeni', 'Stranica artikla sa više slika i stanjem po veličini', 'Korpa i narudžba sa pouzećem, prilagođena telefonu', 'Obavijest o narudžbi na Vaš telefon', 'Stranice za dostavu, zamjenu i povrat sa Vašim uslovima'],
-    rad: { tekst: 'mrt.ba je web shop sa korpom, pouzećem i narudžbama na telefonu. Za odjeću dodajemo veličine i boje, a ostalo je isti tok.', put: '/radovi/mrt', ime: 'Pogledajte mrt.ba' },
     pitanja: [
       { q: 'Mogu li pratiti zalihu po veličinama?', a: 'Možete. Svaka veličina ima svoje stanje, pa kupac vidi samo ono što zaista imate, a prodan komad nestaje iz ponude.' },
       { q: 'Treba li mi shop ako već prodajem preko Instagrama?', a: 'Instagram je dobar za pokazati kolekciju, ali slabo prima narudžbe i ne pamti ko je šta pitao. Shop uzima narudžbu, a Instagram ostaje izlog koji vodi na njega.' },
