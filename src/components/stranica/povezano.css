@@ -1,0 +1,28 @@
+/* Povezano: besplatna skica i provjera u dva reda, pa vodiči i veze na djelatnosti i gradove. */
+.uzt { padding: clamp(28px, 4.4vw, 64px) 0 clamp(40px, 5vw, 72px); border-top: 1px solid var(--linija); }
+.uzt h2 { margin: 0; font-size: 17px; line-height: 1.4; font-weight: 600; letter-spacing: 0; color: var(--siva); }
+.uzt ul { margin: 0; padding: 0; list-style: none; }
+.uzt a { text-decoration: none; }
+.uzt-besplatno a { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 14px 0; font-size: 16px; line-height: 1.5; color: var(--tekst2); transition: color 0.2s; }
+.uzt-besplatno strong { display: block; font-size: 20px; line-height: 1.3; font-weight: 600; color: var(--krec); }
+.uzt-besplatno svg { flex: none; color: var(--svijetli); transition: transform 0.25s var(--e); }
+.uzt-besplatno a:hover svg { transform: translateX(4px); }
+.uzt-liste { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; margin-top: 28px; }
+.uzt-clanci ul { margin-top: 6px; }
+.uzt-clanci a { display: block; padding: 11px 0; border-bottom: 1px solid var(--linija); font-size: 17px; line-height: 1.4; font-weight: 600; transition: color 0.2s; }
+.uzt-clanci a:hover { color: var(--svijetli); }
+.uzt-red + .uzt-red { margin-top: 24px; }
+.uzt-red ul { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.uzt-red a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1px solid var(--linija); border-radius: 10px; font-size: 16px; font-weight: 600; white-space: nowrap; transition: border-color 0.2s, background-color 0.2s; }
+.uzt-red a:hover { border-color: var(--svijetli); background: rgba(216, 195, 154, 0.08); }
+@media (min-width: 900px) {
+  .uzt-besplatno { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 0 64px; }
+  .uzt-liste { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 64px; margin-top: 36px; }
+}
+@media (max-width: 899px) {
+  .uzt-besplatno a + a { border-top: 1px solid var(--linija); }
+  .uzt-red ul { flex-wrap: nowrap; margin-inline: calc(-1 * var(--rub)); padding: 0 var(--rub); overflow-x: auto; scrollbar-width: none; }
+  .uzt-red ul::-webkit-scrollbar { display: none; }
+  .uzt-red li { flex: none; }
+}
+@media (prefers-reduced-motion: reduce) { .uzt a, .uzt svg { transition: none; } }

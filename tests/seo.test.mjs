@@ -99,7 +99,8 @@ test('ključne usluge imaju interne linkove sa početne i iz ponude', () => {
 test('nove usluge imaju sadržaj, stvaran rad i jasan put do upita u statičnom HTML-u', () => {
   for (const path of ['/izrada-web-stranica', '/izrada-web-shopa']) {
     const p = pages.find(p => p.path === path)
-    const article = p.html.match(/<article\b[^>]*>([\s\S]*?)<\/article>/)?.[1] || ''
+    // Paketi i radovi su isto <article>, pa je tekst usluge najduži od njih.
+    const article = [...p.html.matchAll(/<article\b[^>]*>([\s\S]*?)<\/article>/g)].map((m) => m[1]).sort((a, b) => b.length - a.length)[0] || ''
     assert.ok(article.replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length >= 500, path)
     // Radovi su u bloku iznad teksta (Dokaz), pa se u samom tekstu ne ponavljaju.
     assert.match(p.html, /href="\/radovi\/(mrt|smarttime)"/)

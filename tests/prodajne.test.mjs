@@ -1,0 +1,60 @@
+// Prodajne stranice, usluge i članci: ono što kupac mora naći bez traženja. Čita gotov dist.
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { existsSync, readFileSync } from 'node:fs'
+
+const dist = existsSync('dist')
+const citaj = (put) => readFileSync(`dist${put}.html`, 'utf8')
+const cist = (h) => h.replace(/<!--[\s\S]*?-->/g, '').replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/&#x27;|&#39;/g, "'").replace(/&quot;/g, '"').replace(/\s+/g, ' ').trim()
+const jsonLd = (html) => [...html.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].flatMap((m) => JSON.parse(m[1]))
+const wa = (html) => [...html.matchAll(/href="https:\/\/wa\.me\/387603000751\?text=([^"]+)"/g)].map((m) => decodeURIComponent(m[1].replace(/&amp;/g, '&')))
+
+const PRODAJNE = [
+  { put: '/izrada-web-shopa', osnovno: 'od 899 KM', plus: 'od 1.799 KM', usluga: 'web shop' },
+  { put: '/izrada-web-stranica', osnovno: 'od 399 KM', plus: 'od 799 KM', usluga: 'web stranica' },
+]
+
+test('prodajne stranice: Osnovno i Plus su odmah poslije prvog ekrana, prije dokaza', { skip: !dist }, () => {
+  for (const s of PRODAJNE) {
+    const html = citaj(s.put)
+    const paketi = html.indexOf('id="paketi"')
+    const dokaz = html.indexOf('id="dokaz"')
+    const koraci = html.indexOf('id="koraci"')
+    const pitanja = html.indexOf('id="pitanja"')
+    assert.ok(html.indexOf('<h1') < paketi && paketi < dokaz && dokaz < koraci && koraci < pitanja, `${s.put}: redoslijed`)
+    const dio = cist(html.slice(paketi, dokaz))
+    assert.ok(dio.includes(s.osnovno) && dio.includes(s.plus), `${s.put}: cijene paketa`)
+    // Između vrha i paketa nema drugog dijela.
+    assert.equal((html.slice(html.indexOf('<h1'), paketi).match(/<section/g) || []).length, 0, `${s.put}: dio ispred paketa`)
+  }
+})
+
+test('prodajne stranice: poziv poslije cijene i poslije dokaza, svaki sa svojom porukom', { skip: !dist }, () => {
+  for (const s of PRODAJNE) {
+    const html = citaj(s.put)
+    const [paketi, dokaz, koraci] = ['id="paketi"', 'id="dokaz"', 'id="koraci"'].map((x) => html.indexOf(x))
+    const uzCijenu = wa(html.slice(paketi, dokaz))
+    const uzDokaz = wa(html.slice(dokaz, koraci))
+    assert.ok(uzCijenu.some((p) => p.includes(`zanima me ${s.usluga}, paket Osnovno`)), `${s.put}: Osnovno`)
+    assert.ok(uzCijenu.some((p) => p.includes(`zanima me ${s.usluga}, paket Plus`)), `${s.put}: Plus`)
+    assert.equal(uzDokaz.length, 1, `${s.put}: poziv uz dokaz`)
+    assert.match(uzDokaz[0], new RegExp(`zanima me ${s.usluga}`), s.put)
+    const sve = wa(html.slice(html.indexOf('<h1'), html.indexOf('</main>')))
+    assert.equal(new Set(sve).size, sve.length, `${s.put}: ista poruka na dva dugmeta`)
+  }
+})
+
+test('prodajne stranice: svako pitanje je u <details> i u FAQPage, sa istim odgovorom', { skip: !dist }, () => {
+  for (const s of PRODAJNE) {
+    const html = citaj(s.put)
+    const faq = jsonLd(html).find((d) => d['@type'] === 'FAQPage')
+    const uHtmlu = [...html.slice(html.indexOf('id="pitanja"')).matchAll(/<details[^>]*>([\s\S]*?)<\/details>/g)].map((m) => cist(m[1]))
+    assert.ok(faq.mainEntity.length >= 6, s.put)
+    assert.equal(uHtmlu.length, faq.mainEntity.length, s.put)
+    for (const q of faq.mainEntity) {
+      const red = uHtmlu.find((h) => h.startsWith(q.name))
+      assert.ok(red, `${s.put}: ${q.name}`)
+      assert.ok(red.includes(q.acceptedAnswer.text.split('. ')[0].slice(0, 40)), `${s.put}: odgovor na ${q.name}`)
+    }
+  }
+})
