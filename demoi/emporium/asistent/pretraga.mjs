@@ -39,17 +39,18 @@ export function uMjestu(z, mjesto) {
 }
 
 // Šta kupac kaže i kako to piše u oglasu. Prvo karakteristike, pa opis; "nema lifta" u opisu se ne računa.
-const OSOBINE = { lift: 'lift', parking: 'parking', garaza: 'garaz', balkon: 'balkon|lodj', terasa: 'teras', dvoriste: 'dvorist', podrum: 'podrum', namjesten: 'namjesten', klima: 'klim', uknjizeno: 'uknjizen', novogradnja: 'novogradnj|novoj gradnj|nova gradnj|novoizgradjen', renoviran: 'renovir|adaptir', bazen: 'bazen', internet: 'internet', podno: 'podno grijanj', etazno: 'etazno grijanj', centralno: 'centralno grijanj', kamin: 'kamin', gradjevinsko: 'gradjevinsk|za gradnju', prizemlje: 'u prizemlju|prizemlje' }
+const OSOBINE = { lift: 'lift', parking: 'parking', garaza: 'garaz', balkon: 'balkon|lodj', terasa: 'teras', dvoriste: 'dvorist', podrum: 'podrum', namjesten: 'namjesten', klima: 'klim', uknjizeno: 'uknjizen', novogradnja: 'novogradnj|novoj gradnj|nova gradnj|novoizgradjen', renoviran: 'renovir|adaptir', bazen: 'bazen', internet: 'internet', podno: 'podn\\w* grijanj', etazno: 'etazn\\w* grijanj', centralno: 'centraln\\w* grijanj', kamin: 'kamin', gradjevinsko: 'gradjevinsk|za gradnju', prizemlje: 'u prizemlju|prizemlje' }
 export const OSOBINE_IMENA = Object.keys(OSOBINE)
-const ima = (z, o) => { const r = OSOBINE[o]; if (!r) return true; const q = new RegExp(`(?<!polu)(${r})`); return z.karB.some((k) => q.test(k)) || q.test(z.n) || (q.test(z.o) && !new RegExp(`(bez|nema) \\w*\\s?(${r})`).test(z.o)) }
+export const OSOBINE_RE = OSOBINE
+export const ima = (z, o) => { const r = OSOBINE[o]; if (!r) return true; const q = new RegExp(`(?<!polu)(${r})`); return z.karB.some((k) => q.test(k)) || q.test(z.n) || (q.test(z.o) && !new RegExp(`(bez|nema) \\w*\\s?(${r})`).test(z.o)) }
 
 // ispod: "jeftinije od toga", pa cijena mora biti strogo manja.
-const PRAZNO = { a: '', v: 'sve', do: null, ispod: null, od: null, m: null, mdo: null, struktura: '', spavace: null, mjesto: '', osobine: [], id: '', red: '', dan: false }
+const PRAZNO = { a: '', v: 'sve', do: null, ispod: null, od: null, m: null, mdo: null, struktura: '', spavace: null, mjesto: '', pri: '', osobine: [], id: '', red: '', dan: false }
 const cio = (n) => (Number.isFinite(+n) && +n > 0 ? Math.round(+n) : null)
 // Uslovi iz modela ili iz pravila uvijek prolaze ovuda: nepoznato se odbaci, a ne pogađa.
 export function sredi(u = {}) {
   const v = ['stan', 'kuca', 'zemljiste', 'poslovni', 'garaza'].includes(u.v) ? u.v : 'sve', st = bez(u.struktura)
-  const s = { ...PRAZNO, a: ['prodaja', 'najam'].includes(u.a) ? u.a : '', v, do: cio(u.do), ispod: cio(u.ispod), od: cio(u.od), m: cio(u.m), mdo: cio(u.mdo), spavace: cio(u.spavace), struktura: st in STRUKTURE ? st : '', mjesto: String(u.mjesto || '').slice(0, 40).trim(), osobine: (Array.isArray(u.osobine) ? u.osobine : []).map(bez).filter((o) => o in OSOBINE).slice(0, 5), id: cistId(String(u.id || '')).slice(0, 12), red: ['jeftino', 'skupo', 'novo', 'veliko'].includes(u.red) ? u.red : '', dan: u.dan === true }
+  const s = { ...PRAZNO, a: ['prodaja', 'najam'].includes(u.a) ? u.a : '', v, do: cio(u.do), ispod: cio(u.ispod), od: cio(u.od), m: cio(u.m), mdo: cio(u.mdo), spavace: cio(u.spavace), struktura: st in STRUKTURE ? st : '', mjesto: String(u.mjesto || '').slice(0, 40).trim(), osobine: (Array.isArray(u.osobine) ? u.osobine : []).map(bez).filter((o) => o in OSOBINE).slice(0, 5), id: cistId(String(u.id || '')).slice(0, 12), pri: ['u', 'na'].includes(u.pri) ? u.pri : '', red: ['jeftino', 'skupo', 'novo', 'veliko'].includes(u.red) ? u.red : '', dan: u.dan === true }
   if (s.ispod) s.do = s.ispod - 1
   if (s.struktura && s.v === 'sve') s.v = 'stan'
   if (s.dan) s.a = 'najam'
@@ -66,6 +67,13 @@ const prolazi = (z, u) => { const { x } = z
 }
 const nadji = (l, u) => { const r = l.filter((z) => prolazi(z, u)), po = RED[u.red || (u.do ? 'skupo' : 'novo')]
   return r.sort((p, q) => uMjestu(q, u.mjesto) - uMjestu(p, u.mjesto) || po(p, q)) }
+
+// Uslov za koji nema polja ("primaju psa", "blizu škole"): traže se te riječi u oglasima. Što se ne nađe, to asistent ne zna.
+const SITNE = /^(ima|imati|biti|bude|moze|mogu|sa|bez|uz|na|za|do|od|kod|pri|iz|blizu|blizini|dobar|dobra|dobro|lijep\w*|mora|treba|dozvoljen\w*|kuce|stan|stana|kuca)$/
+export function pominju(l, uslov) {
+  const r = (bez(uslov).match(/[a-z0-9]+/g) || []).filter((q) => q.length > 2 && !SITNE.test(q)).map((q) => q.replace(/(ovima|ama|ima|om|em|oj|og|im|ih|[aeiou])$/, '')).filter((q) => q.length > 2)
+  return r.length ? l.filter((z) => { const t = `${z.n} ${z.o} ${z.karB.join(' ')}`; return r.every((q) => new RegExp(`\\b${q}`).test(t)) }) : []
+}
 
 // Tačni rezultati i, kad ih nema ili ih je malo, najbliže što postoji, uz to po čemu se razlikuje.
 export function trazi(l, ulaz) {
@@ -124,7 +132,7 @@ export function procitaj(pitanje) {
   if (/najjeftin/.test(t)) u.red = 'jeftino'; else if (/najskuplj/.test(t)) u.red = 'skupo'; else if (/najvec/.test(t)) u.red = 'veliko'; else if (/najnovij|nova ponuda|novo u ponudi/.test(t)) u.red = 'novo'
   const id = t.match(/\b(?:id|oglas|broj)\s*[:#]?\s*(\d{2,5}(?:\/\w{2})?)\b/) || t.match(/\b(\d{3,4}\/\w{2})\b/); if (id) u.id = id[1]
   if (/\bcent(ar|ru|ra)\b/.test(t) && !/od centra/.test(t)) u.mjesto = 'centar'
-  else { const m = String(pitanje).match(/(?:^|\s)(?:u|na|kod|naselj\S+|mjest\S+)\s+(?:naselj\S+\s+|mjest\S+\s+)?([A-ZČĆŽŠĐ][\p{L}]+(?:\s+[A-ZČĆŽŠĐ][\p{L}]+)?)/u); if (m && !jeBrcko(m[1])) u.mjesto = m[1] }
+  else { const m = String(pitanje).match(/(?:^|\s)(?:u|na|kod|naselj\S+|mjest\S+)\s+(?:naselj\S+\s+|mjest\S+\s+)?([A-ZČĆŽŠĐ][\p{L}]+(?:\s+[A-ZČĆŽŠĐ][\p{L}]+)?)/u); if (m && !jeBrcko(m[1])) { u.mjesto = m[1]; const pr = m[0].trim().match(/^(u|na)\s+(?!naselj|mjest)/); if (pr) u.pri = pr[1] } }
   const imaUslov = !!(u.v || u.do || u.od || u.m || u.mdo || u.struktura || u.spavace || u.id || u.mjesto || u.red || u.dan)
   return { u, imaUslov }
 }
@@ -140,8 +148,8 @@ export const sazmi = (z, { cijeli = false } = {}) => ({
 // Rečenica bez modela: broj, vrsta i uslovi, tačno kako su pretraženi.
 const PRIDJEV = { jednosoban: ['jednosoban', 'jednosobna', 'jednosobnih'], jednoiposoban: ['jednoiposoban', 'jednoiposobna', 'jednoiposobnih'], dvosoban: ['dvosoban', 'dvosobna', 'dvosobnih'], dvoiposoban: ['dvoiposoban', 'dvoiposobna', 'dvoiposobnih'], trosoban: ['trosoban', 'trosobna', 'trosobnih'], troiposoban: ['troiposoban', 'troiposobna', 'troiposobnih'], cetverosoban: ['četverosoban', 'četverosobna', 'četverosobnih'], petosoban: ['petosoban', 'petosobna', 'petosobnih'] }
 const sta = (n, u) => (u.struktura === 'garsonjera' ? mn(n, 'garsonjera', 'garsonjere', 'garsonjera') : `${u.struktura ? `${mn(n, ...PRIDJEV[u.struktura])} ` : ''}${rijec(n, u.v)}`)
-const gdje = (m) => (!m ? '' : jeCentar(m) ? ' u centru' : jeBrcko(m) ? ' u Brčkom' : `, lokacija ${m}`)
-const uslovi = (u) => `${u.dan ? ' na dan' : u.a === 'najam' ? ' u najmu' : ' u prodaji'}${gdje(u.mjesto)}${u.ispod ? ` jeftinije od ${km(u.ispod)}` : u.od && u.do ? ` od ${km(u.od)} do ${km(u.do)}` : u.do ? ` do ${km(u.do)}` : u.od ? ` preko ${km(u.od)}` : ''}${u.m && u.mdo ? `, od ${broj(u.m)} do ${broj(u.mdo)} m²` : u.m ? `, od ${broj(u.m)} m² naviše` : u.mdo ? `, do ${broj(u.mdo)} m²` : ''}${u.spavace ? `, spavaćih soba ${u.spavace} ili više` : ''}${saOsobinama(u.osobine)}`
+const gdje = (m, pri) => (!m ? '' : jeCentar(m) ? ' u centru' : jeBrcko(m) ? ' u Brčkom' : pri ? ` ${pri} ${m}` : `, lokacija ${m}`)
+const uslovi = (u) => `${u.dan ? ' na dan' : u.a === 'najam' ? ' u najmu' : ' u prodaji'}${gdje(u.mjesto, u.pri)}${u.ispod ? ` jeftinije od ${km(u.ispod)}` : u.od && u.do ? ` od ${km(u.od)} do ${km(u.do)}` : u.do ? ` do ${km(u.do)}` : u.od ? ` preko ${km(u.od)}` : ''}${u.m && u.mdo ? `, od ${broj(u.m)} do ${broj(u.mdo)} m²` : u.m ? `, od ${broj(u.m)} m² naviše` : u.mdo ? `, do ${broj(u.mdo)} m²` : ''}${u.spavace ? `, spavaćih soba ${u.spavace} ili više` : ''}${saOsobinama(u.osobine)}`
 // "sa bazenom i dvorištem, namješteno"
 const SA = { lift: 'liftom', parking: 'parkingom', garaza: 'garažom', balkon: 'balkonom', terasa: 'terasom', dvoriste: 'dvorištem', podrum: 'podrumom', klima: 'klimom', bazen: 'bazenom', internet: 'internetom', podno: 'podnim grijanjem', etazno: 'etažnim grijanjem', centralno: 'centralnim grijanjem', kamin: 'kaminom' }
 const saOsobinama = (l) => { const sa = l.filter((o) => SA[o]).map((o) => SA[o]), ost = l.filter((o) => !SA[o]).map((o) => OSOBINE_NATPIS[o] || o)
@@ -151,6 +159,7 @@ const RAZLIKA = { struktura: 'Tu su i slični, malo veći ili manji.', osobine: 
 export function sastavi({ u, tacno, slicno, razlika }) {
   const n = tacno.length
   if (u.id) return n ? `To je ${tacno[0].x.n}. Cijena: ${cijenaT(tacno[0].x)}.` : 'Taj broj oglasa ne nalazim u ponudi. Provjerite broj ili nazovite agenciju.'
+  if (n > 1 && ['jeftino', 'skupo'].includes(u.red) && tacno[0].x.c) return `${u.red === 'jeftino' ? 'Najniža' : 'Najviša'} cijena je ${cijenaT(tacno[0].x)}. Ukupno ${mn(n, 'je', 'su', 'je')} ${n} ${sta(n, u)}${uslovi(u)}.`
   const jos = slicno.length ? ` ${RAZLIKA[razlika]}` : ''
   if (n) return `U ponudi ${mn(n, 'je', 'su', 'je')} ${n} ${sta(n, u)}${uslovi(u)}.${jos}`
   return `Trenutno nema tačno toga: ${sta(1, u)}${uslovi(u)}.${jos || ' Ostavite upit agenciji, javiće Vam se kad se pojavi.'}`

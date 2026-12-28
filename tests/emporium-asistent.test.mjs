@@ -3,8 +3,12 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync, readdirSync, existsSync } from 'node:fs'
-import { pripremi, procitaj, trazi, sastavi, uMjestu, uPonudu, jeCentar } from '../demoi/emporium/asistent/pretraga.mjs'
+import { pripremi, procitaj, trazi, sastavi, uMjestu, uPonudu, jeCentar, pominju } from '../demoi/emporium/asistent/pretraga.mjs'
 import { oAgenciji } from '../demoi/emporium/asistent/cinjenice.mjs'
+import { createHash } from 'node:crypto'
+import { citajPitanja, nadjiNauceno, slicnost, upisiPitanje } from '../demoi/emporium/asistent/znanje.mjs'
+import { tacneTvrdnje } from '../demoi/emporium/asistent/tvrdnje.mjs'
+import { napraviObradu as obradaZnanja } from '../netlify/functions/emporium-znanje.mjs'
 import { filtriraj, izUrla } from '../demoi/emporium/src/filter.js'
 import { MODEL, REZERVNI, napraviObradu, napraviModel, provjeri, bezKontakta, bezLicnog, smijeModel, prebroj, config, PO_POSJETIOCU, UKUPNO, NAJDUZE } from '../netlify/functions/emporium-pitanje.mjs'
 
@@ -145,7 +149,7 @@ test('asistent: kad model padne ili se potroši dan, pretraga i dalje radi', asy
   const n = m.poziv.length, r = await odgovori(o, { pitanje: 'kuća do 200.000 KM' })
   assert.ok(r.nacin === 'potroseno' && r.oglasi.length === 4 && m.poziv.length === n)
   assert.equal((await odgovori(o, { pitanje: 'stan' }, { ...BIH, ip: '5.6.7.8' })).nacin, 'ai')
-  assert.doesNotMatch(JSON.stringify([...s.m]), /1\.2\.3\.4|kuća|stan/)   // ni adresa ni pitanje se ne čuvaju
+  assert.ok(!JSON.stringify([...s.m]).includes('1.2.3.4'), 'adresa posjetioca se ne čuva')
 })
 
 test('asistent: ukupan dnevni broj, i stari dani se brišu', async () => {
@@ -201,6 +205,79 @@ test('asistent: bez modela razumije i "ovaj stan", eure, "imamo oko" i isplativo
   assert.match((await q('Koliko je to u eurima?', 48020)).odgovor, /74\.137 €/)
   assert.match((await q('Tražimo kuću sa dvorištem, imamo oko 180 hiljada')).odgovor, /do 180\.000\sKM sa dvorištem/)
   assert.match((await q('Isplati li se kupiti stan za izdavanje?')).odgovor, /isplativosti ne mogu/)
+})
+
+// Učenje i dnevnik (zahtjev klijenta 28. 12. 2026).
+const ODG = { id: 'lekcija-1', pitanja: ['Primate li kućne ljubimce?', 'Može li pas u stan'], odgovor: 'To zavisi od vlasnika stana. Pitajte nas za konkretan stan, odmah provjerimo.', oglas: null }
+const saZnanjem = async (l) => { const s = lazniStore(); await s.setJSON('znanje', l); return s }
+
+test('asistent: na naučeno pitanje daje odgovor agencije od riječi do riječi, bez modela', async () => {
+  const s = await saZnanjem([ODG]), m = laznModel(USLOVI, {})
+  for (const q of ['Primate li kućne ljubimce?', 'primate li KUCNE LJUBIMCE', 'Može li pas u stan?']) {
+    const r = await odgovori(obrada(m, s), { pitanje: q })
+    assert.ok(r.nacin === 'nauceno' && r.odgovor === ODG.odgovor && r.kontakt, q)
+  }
+  assert.equal(m.poziv.length, 0)
+  const r = await odgovori(obrada(laznModel({ ...USLOVI, namjera: 'agencija', nauceno: 1 }, {}), s), { pitanje: 'imam mačku, je li to problem' })
+  assert.ok(r.nacin === 'nauceno' && r.odgovor === ODG.odgovor)
+  assert.equal(nadjiNauceno([ODG], 'dvosoban stan do 150.000 KM', null, 0.6), null)
+  assert.ok(slicnost('Kad radite?', 'Gdje radite?') === 0 && slicnost('stan do 100.000 KM', 'stan do 200.000 KM') < 0.99)
+})
+
+test('asistent: odgovor za jedan oglas ne vrijedi na drugom', async () => {
+  const s = await saZnanjem([{ ...ODG, pitanja: ['Ima li lift?'], odgovor: 'Lift se ugrađuje u martu.', oglas: 48020 }]), o = obrada(null, s)
+  assert.equal((await odgovori(o, { pitanje: 'ima li lift', oglas: 48020 })).odgovor, 'Lift se ugrađuje u martu.')
+  assert.notEqual((await odgovori(o, { pitanje: 'ima li lift', oglas: 45982 })).nacin, 'nauceno')
+  const m = laznModel({ ...USLOVI, namjera: 'o_oglasu', nauceno: 1, osobine: ['lift'] }, { odgovor: 'U oglasu ne piše lift.', oglasi: [], ne_znam: true, obilazak: false })
+  assert.notEqual((await odgovori(obrada(m, s), { pitanje: 'kako je sa liftom', oglas: 45982 })).nacin, 'nauceno')
+})
+
+test('asistent: dnevnik pamti pitanje i ishod, a telefon, email i adresu ne', async () => {
+  const s = lazniStore(), o = obrada(null, s)
+  await odgovori(o, { pitanje: 'kakvo je vrijeme, zovite 066 123 456 ili ja@primjer.ba' }); await odgovori(o, { pitanje: 'kuća do 200.000 KM' }); await odgovori(o, { pitanje: 'trosoban stan do 1.000 KM' })
+  const l = await citajPitanja(s, 30, SAD)
+  assert.deepEqual(l.map((z) => z.s), ['nema', 'ok', 'ne_zna'])
+  assert.ok(l[1].u.v === 'kuca' && l[1].u.do === 200000 && l[1].ol.length === 4 && l[1].dan === '2026-12-28')
+  assert.doesNotMatch(JSON.stringify([...s.m]), /066 123|ja@primjer|1\.2\.3\.4/)
+  await s.setJSON('log/2026-08-01', [{}]); await upisiPitanje(s, { id: 'x' }, new Date('2026-12-29T10:00:00+01:00'))
+  assert.ok(!s.m.has('log/2026-08-01') && s.m.has('log/2026-12-28'), 'poslije 90 dana se briše')
+})
+
+test('asistent: stranica za agenciju radi samo sa ključem i sprema, mijenja i briše odgovore', async () => {
+  const s = lazniStore(), hash = createHash('sha256').update('dobar').digest('hex'), o = obradaZnanja(() => s, hash, () => SAD)
+  const zovi = async (metoda, tijelo, k = 'dobar') => { const r = await o(new Request('https://hunar.ba/api/emporium-znanje', { method: metoda, headers: k ? { authorization: `Bearer ${k}` } : {}, body: tijelo && JSON.stringify(tijelo) })); return { s: r.status, d: await r.json() } }
+  for (const k of ['', 'los']) for (const m of ['GET', 'POST']) assert.equal((await zovi(m, m === 'POST' ? { radnja: 'sacuvaj' } : undefined, k)).s, 401)
+  await odgovori(obrada(null, s), { pitanje: 'primate li pse' })
+  const g = await zovi('GET'); assert.ok(g.d.pitanja.length === 1 && g.d.znanje.length === 0)
+  assert.equal((await zovi('POST', { radnja: 'sacuvaj', pitanja: [' '], odgovor: 'x' })).s, 400)
+  const n = (await zovi('POST', { radnja: 'sacuvaj', pitanja: ['Primate li pse?', 'Primate li pse?'], odgovor: 'Zavisi od vlasnika.' })).d.znanje
+  assert.ok(n.length === 1 && n[0].pitanja.length === 1 && n[0].oglas === null)
+  assert.equal((await odgovori(obrada(null, s), { pitanje: 'Primate li pse?' })).odgovor, 'Zavisi od vlasnika.')
+  assert.equal((await zovi('POST', { radnja: 'sacuvaj', ...n[0], odgovor: 'Novo.' })).d.znanje[0].odgovor, 'Novo.')
+  assert.equal((await zovi('POST', { radnja: 'obrisi', id: n[0].id })).d.znanje.length, 0)
+  await zovi('POST', { radnja: 'ukloni', zapisi: g.d.pitanja }); assert.equal((await zovi('GET')).d.pitanja.length, 1)
+  assert.match(readFileSync('netlify/functions/emporium-znanje.mjs', 'utf8'), /OTISAK = '[0-9a-f]{64}'/)
+})
+
+test('asistent: uslov koji ne može provjeriti kaže otvoreno i šalje agentici', async () => {
+  const m = laznModel({ ...USLOVI, a: 'najam', do: null, struktura: 'nije_navedena', mjesto: '', ostalo: ['kućni ljubimci'] }, { odgovor: 'Proizvoljno 777.', oglasi: [], ne_znam: false, obilazak: false }), s = lazniStore()
+  const r = await odgovori(obrada(m, s), { pitanje: 'stan za najam gdje može pas' })
+  assert.match(r.odgovor, /„kućni ljubimci” u oglasima ne piše/); assert.ok(r.kontakt && r.agentica)
+  assert.match(m.poziv[1].u, /"ne_zna_se":\["kućni ljubimci"\]/)
+  assert.equal((await citajPitanja(s, 1, SAD))[0].s, 'ne_zna')
+  assert.ok(pominju(l, 'pogled na park').length < l.length && pominju(l, 'blizu škole').every((z) => /skol/.test(z.o + z.n + z.karB)))
+})
+
+test('asistent: tvrdnja koja nije u oglasu ne prolazi', () => {
+  const z = (id) => l.find((q) => q.x.id === id), t = (o, d) => tacneTvrdnje(o, { nadjeni: [z(45982), z(33888)], ...d })
+  assert.equal(t('Izdvajamo stan od 60 m² na četvrtom spratu za 120.000 KM.'), '')
+  assert.match(t('Stan od 60 m² je na drugom spratu.'), /sprat/)
+  assert.match(t('Izdvajamo stan od 60 m² za 65.000 KM.'), /brojevi|par/)
+  assert.match(t('Stan ima bazen.'), /osobina/)
+  const j = { nadjeni: [z(48020)], jedan: true, trazene: ['lift'], poznati: '', okolo: 'ima li lift' }
+  assert.match(tacneTvrdnje('Da, zgrada ima lift.', j), /ne piše/)
+  assert.equal(tacneTvrdnje('U oglasu ne piše da zgrada ima lift.', j), '')
+  assert.match(tacneTvrdnje('U oglasu ne piše da ima klimu.', { ...j, trazene: ['klima'] }), /a piše/)
 })
 
 test('asistent: na oba izgleda, bez ključa u kodu i bez zabranjenih riječi na sajtu', () => {

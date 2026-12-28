@@ -13,14 +13,16 @@ const NAJDUZE = 300
 const Znak = ({ d }) => <svg viewBox="0 0 24 24" aria-hidden="true"><path d={d} /></svg>
 const OBLAK = 'M4 5h16v11h-8.5L7 20v-4H4zM8 9.2h8M8 12.2h5', IKS = 'M6 6l12 12M18 6L6 18', GORE = 'M12 19V5M6 11l6-6 6 6', DESNO = 'M9 5l7 7-7 7'
 
+const recenica = (t) => (t ? `${t[0].toUpperCase()}${t.slice(1)}${/[.!?]$/.test(t) ? '' : '.'}` : '')
 const citaj = (k) => { try { const l = JSON.parse(sessionStorage.getItem(k)); return Array.isArray(l) ? l : [] } catch { return [] } }
 
-function Kontakt({ k, x }) {
+// p: pitanje posjetioca, da ga agentica odmah vidi u poruci. nema: traženog nema u ponudi, pa se ostavlja želja.
+function Kontakt({ k, x, p, nema }) {
   const a = AGENTICE.find((q) => q.k === k), tel = a?.tel || TEL
-  const t = `Dobar dan${a ? ` ${a.k}` : ''}, ${x ? `zanima me: ${kratko(x)}${x.e ? ` (ID ${x.e})` : ''}.` : 'imam pitanje u vezi nekretnine.'}`
+  const t = `Dobar dan${a ? ` ${a.k}` : ''}, ${nema && p ? `tražim: ${p} Javite mi ako imate ili dobijete nešto takvo.` : `${x ? `zanima me: ${kratko(x)}${x.e ? ` (ID ${x.e})` : ''}.` : 'imam pitanje.'}${p ? ` ${p}` : ''}`}`
   return (
     <div className="as-kon">
-      <p>{a ? <>{a.ime}<span>{x ? 'vodi ovu nekretninu' : 'agentica'}</span></> : <>Emporium Nekretnine<span>Brčko</span></>}</p>
+      <p>{a ? <>{a.ime}<span>{x && !nema ? 'vodi ovu nekretninu' : 'agentica'}</span></> : <>Emporium Nekretnine<span>Brčko</span></>}</p>
       <a className="as-d pun" href={`tel:${tel}`}>Nazovite {a?.telT || TEL_T}</a>
       <a className="as-d" href={wa(t, tel)} target="_blank" rel="noopener">WhatsApp</a>
     </div>
@@ -97,7 +99,7 @@ export default function Asistent({ a, oglas, v }) {
       setKat(k)
       if (!r.ok) throw new Error(String(r.status))
       const g = await r.json()
-      n = { t: g.odgovor, o: g.oglasi, jos: g.jos, ag: g.agentica, kon: g.kontakt, nacin: g.nacin, na: oglas || null }
+      n = { t: g.odgovor, o: g.oglasi, jos: g.jos, ag: g.agentica, kon: g.kontakt, nacin: g.nacin, nema: g.nema, na: oglas || null }
     } catch (e) {
       n = { greska: true, t: e.message === '429' ? 'Previše pitanja odjednom. Sačekajte minut, pa pokušajte ponovo.' : 'Odgovor nije stigao. Provjerite internet, pa pokušajte ponovo.' }
     }
@@ -134,7 +136,7 @@ export default function Asistent({ a, oglas, v }) {
                   <li key={x.id}><a href={v.linkNekretnine(x)}><img src={v.slika(x)} alt="" width="640" height="427" loading="lazy" /><span><b>{v.cijena(x)}</b><span>{kratko(x)}</span>{mjere(x, kratko(x)) && <small>{mjere(x, kratko(x))}</small>}</span></a></li>
                 ))}</ul>}
                 {q.jos && <a className="as-jos" href={`${v.OSNOVA}/nekretnine${q.jos.u === '?' ? '' : q.jos.u}`}>Pogledajte svih {q.jos.n}</a>}
-                {(q.kon || q.greska) && <Kontakt k={q.ag} x={l[0] || (q.na && po(q.na))} />}
+                {(q.kon || q.greska) && <Kontakt k={q.ag} x={l[0] || (q.na && po(q.na))} p={recenica(p[i - 1]?.t)} nema={q.nema} />}
               </div>
             )
           })}
@@ -146,7 +148,7 @@ export default function Asistent({ a, oglas, v }) {
             onChange={(e) => setUnos(e.target.value)}
             onKeyDown={(e) => { if (e.key !== 'Enter' || e.shiftKey || e.nativeEvent.isComposing) return; e.preventDefault(); if (!e.repeat) pitaj(unos) }} />
           <button type="submit" aria-label="Pošaljite pitanje" disabled={!unos.trim() || radi}><Znak d={GORE} /></button>
-          <small>{p.length ? 'AI može pogriješiti, provjerite sa agencijom.' : 'Pitanje može obraditi Google, pa ne upisujte lične podatke. AI može pogriješiti, važne podatke potvrdite sa agencijom.'}</small>
+          <small>{p.length ? 'AI može pogriješiti, provjerite sa agencijom.' : 'Pitanja obrađuje Google i čuvaju se 90 dana, pa ne upisujte lične podatke. AI može pogriješiti, važno potvrdite sa agencijom.'}</small>
         </form>
       </dialog>
     </>

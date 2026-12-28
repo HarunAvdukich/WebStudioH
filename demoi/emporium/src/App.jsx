@@ -18,6 +18,7 @@ const LijenaNekretnina = lazy(ucitajStranu)
 naPripremu((id) => Promise.all([ucitajStranu(), ucitajKatalog(), ucitajNekretninu(id)]))
 const StranaONama = lazy(() => import('./StranaONama'))
 const StranaSacuvane = lazy(() => import('./StranaSacuvane'))
+const Agencija = lazy(() => import('./Agencija'))   // pitanja posjetilaca i upis odgovora, samo za agenciju
 // AI asistent stigne kad se stranica smiri, pa početna ostaje lagana. Ako njegov kod ne stigne, sajt radi i bez njega.
 const Asistent = lazy(() => import('./Asistent').catch(() => ({ default: () => null })))
 const ZA_ASISTENTA = { OSNOVA, linkNekretnine, slika, cijena, ucitajKatalog }
@@ -113,6 +114,7 @@ export function App() {
     else if (n === 'novo') scrollTo(0, 0)
   }, [a])
 
+  if (p.s === 'asistent') return <Suspense fallback={<div className="cekaj" />}><Agencija /></Suspense>
   return (
     <>
       <Znakovi />

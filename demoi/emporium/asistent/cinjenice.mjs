@@ -12,15 +12,19 @@ export const cinjenice = (sad = new Date()) => [
   'Kad neko prodaje preko agencije: naprave fotografije i video, oglase i pregovaraju umjesto prodavca, skupe papire i zakažu notara, organizuju isplatu.',
 ].join('\n')
 
+// Teme koje pravila prepoznaju, a u podacima nema odgovora: bez modela idu pravo agentici, a ne u pretragu.
+export const NEPOZNATO = /hipotek|kredit|\bbank|\bbanc|\brat[ea]\b|vrijed(i|e|nost)\b|procjen|porez|notar|advokat|rezij|racun|kompenzacij|zamjen|komsij|\bps[ai]\b|\bmack|ljubimc|drzavljan|dijaspor|inostran|u stranoj|bez dolask|cijen\w* .*\b(rast|pas[ct]|pad)|lic\w* podat|vlasnik\w* (broj|telefon)|(podat\w*|broj|telefon) vlasnik/
+
 // Odgovor na pitanja o agenciji kad nema modela. null: nije takvo pitanje.
 export function oAgenciji(pitanje, sad = new Date()) {
   const t = bez(pitanje), [kupci, fiksna, , papiri, preko] = PITANJA
-  if (/radno vrijeme|do kad\w* radi|kad\w* radi|otvoren|radite li|nedjelj|subot/.test(t)) return `Radno vrijeme je ${RADNO}. ${radi(sad).t}.`
+  if (/radno vrijeme|do kad\w* radi|kad\w* radi|otvoren|radite li( danas| sutra| vikend\w*| praznik\w*| nedjelj\w*| subot\w*)?\s*\?*$|nedjelj|subot|vikendom|praznik/.test(t)) return `Radno vrijeme je ${RADNO}. ${radi(sad).t}.`
   if (/adres|gdje (se nalaz|ste)|kancelarij\w* (je|se)|kako doci/.test(t)) return `Kancelarija je na adresi ${ADRESA}.`
   if (/obilazak|obilaz|pogleda(ti|m) (stan|kuc|uzivo)|zakaz|termin/.test(t)) return 'Za obilazak nazovite ili pišite agentici koja vodi nekretninu. Termin se prilagodi Vašem rasporedu.'
   if (/proviz|naknad|kolik\w* (kost\w*|naplac\w*) (uslug|posred)|uslug\w* za kupc/.test(t)) return `${kupci[2]} Ako prodajete, uslove Vam najbolje kaže agencija.`
+  if (/ugovor/.test(t)) return kupci[2]
   if (/isplati\b|isplativ|zarad|investici|ulaga/.test(t)) return 'O isplativosti ne mogu savjetovati. To je najbolje pitati agenciju.'
-  if (/(cijena|cijene).*(fiksn|dogovor|spust)|dogovor.*cijen|popust/.test(t)) return `${fiksna[2]}`
+  if (/(cijena|cijene|cijenu).*(fiksn|dogovor|spust|niz[ae]|manj|poprav)|(dogovor|spust|niz[ae]\b).*cijen|popust|cjenk|pogodb/.test(t)) return `${fiksna[2]}`
   if (/papir|dokumentacij|uknjiz.*(sve|svi)|vlasnick/.test(t)) return papiri[2]
   if (/(prodajem|prodati|prodao|prodala|prodaj\w* (svoj|moj))/.test(t)) return /drug\w* agencij|preko drugih/.test(t) ? `${preko[1]} ${preko[2]}` : 'Agencija napravi fotografije i video, oglasi nekretninu i pregovara umjesto Vas, skupi papire, zakaže notara i organizuje isplatu. Nazovite ili pišite, pa dođu pogledati.'
   if (/telefon|broj telefona|kontakt|nazv|nazov|email|mejl|whatsapp|viber/.test(t)) return `Telefon agencije je ${TEL_T}, a email ${MAIL}.`
