@@ -160,3 +160,15 @@ test('djelatnosti: rad odgovara poslu, a gdje ga nema to piše na stranici', { s
   }
   assert.equal(new Set(Object.values(djelatnostRadovi).map((r) => r.tekst)).size, djelatnosti.length)
 })
+
+test('studije: na prvom ekranu brojke sa datumom, kod mrt.ba OLX sa vezom na izvor', { skip: !dist }, () => {
+  for (const put of ['/radovi/mrt', '/en/work/mrt', '/radovi/smarttime', '/radovi/caneras', '/radovi/pizzeria-toto']) {
+    const vrh = citaj(put).match(/<header class="sr-vrh">[\s\S]*?<\/header>/)[0]
+    const stavke = vrh.match(/<dt>[\s\S]*?<\/dd>/g)
+    assert.ok(stavke.length >= 2, put)
+    for (const s of stavke) assert.match(cist(s), /\d{1,2}\.? (\d{1,2}\.|[A-Z][a-z]{2}) 2026/, `${put}: brojka bez datuma`)
+  }
+  const mrt = citaj('/radovi/mrt').match(/<dl class="sr-brojke"[\s\S]*?<\/dl>/)[0]
+  assert.match(mrt.match(/<div>[\s\S]*?<\/div>/)[0], /OLX oglas[\s\S]*olx\.ba\/shops\/MotorRemont/)
+  assert.match(mrt, /href="\/olx"/)
+})

@@ -1,0 +1,57 @@
+/* Prvi ekran studije i dio "Šta smo napravili" (Studija.jsx). Ostatak studije je u radovi/studija.css. */
+.sr-vrh { position: relative; padding: 28px 0 clamp(40px, 5vw, 64px); overflow: hidden; }
+.sr-vrh__in { position: relative; display: grid; gap: 24px; }
+.sr-mrvice { display: flex; flex-wrap: wrap; align-items: center; gap: 0 18px; font-size: 16px; color: var(--siva); }
+.sr-mrvice a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 600; color: var(--krec); }
+.sr-mrvice a:hover { color: var(--svijetli); }
+.sr-vrh__h1 { margin: 0; max-width: 17ch; font-size: clamp(36px, 3.7vw, 60px); line-height: 1.04; font-weight: 600; letter-spacing: -0.035em; text-wrap: balance; }
+.sr-vrh .st-uvod { max-width: 56ch; margin: 0; }
+.sr-vrh__linkovi { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px; margin-top: 24px; }
+.sr-vrh__slika { display: block; width: 100%; height: auto; border-radius: 14px; box-shadow: 0 30px 70px rgba(0, 0, 0, 0.45); }
+
+/* brojke: prva je velika, ostale mirne, svaka sa datumom i izvorom */
+.sr-brojke { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 24px; margin: 0; }
+.sr-brojke div { padding: 16px 0; border-top: 1px solid var(--linija); }
+.sr-brojke div:first-child { grid-column: 1 / -1; }
+.sr-brojke div:nth-child(2):last-child { grid-column: 1 / -1; }
+.sr-brojke dt { font-size: 32px; line-height: 1; font-weight: 600; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; color: var(--krec); }
+.sr-brojke div:first-child dt { font-size: 64px; letter-spacing: -0.045em; color: var(--svijetli); }
+.sr-brojke dd { margin: 8px 0 0; font-size: 16px; line-height: 1.4; color: var(--tekst2); }
+.sr-brojke div:first-child dd { font-size: 18px; }
+.sr-brojke small { display: flex; flex-wrap: wrap; gap: 0 14px; margin-top: 2px; font-size: 14px; line-height: 1.5; color: var(--siva); }
+.sr-brojke small a { padding: 12px 0; margin: -12px 0; font-weight: 600; color: var(--krec); text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--svijetli); }
+
+.sr-napravili__in { display: grid; gap: 40px; }
+.sr-napravili .kv { margin-top: 24px; }
+.sr-napravili .kv li { font-size: 18px; }
+.sr-citat { margin: 0; }
+.sr-citat blockquote { margin: 0; }
+.sr-citat blockquote p { font-size: clamp(21px, 1.9vw, 27px); line-height: 1.42; font-weight: 500; letter-spacing: -0.012em; color: var(--krec); text-wrap: pretty; }
+.sr-citat figcaption { margin-top: 16px; font-size: 16px; font-weight: 600; color: var(--siva); }
+.sr-citat + .mj { margin-top: 32px; }
+
+@media (min-width: 960px) {
+  .sr-vrh { padding-top: 24px; }
+  .sr-vrh__in { grid-template: "mrvice mrvice" auto "naslov slika" auto "tekst slika" 1fr "brojke brojke" auto / minmax(0, 1.08fr) minmax(0, 1fr); gap: 0 clamp(48px, 5vw, 80px); }
+  .sr-mrvice { grid-area: mrvice; margin-bottom: 14px; }
+  .sr-vrh__h1 { grid-area: naslov; }
+  .sr-vrh__tekst { grid-area: tekst; margin-top: 20px; }
+  .sr-vrh__slika { grid-area: slika; align-self: center; }
+  .sr-brojke { grid-area: brojke; grid-template-columns: 1.35fr 1fr 1fr; gap: 0 clamp(32px, 4vw, 64px); margin-top: 28px; border-top: 1px solid var(--linija); }
+  .sr-brojke div { padding: 18px 0 0; border-top: 0; }
+  .sr-brojke div:nth-child(2):last-child { grid-column: auto; }
+  .sr-brojke div:first-child { grid-column: auto; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 0 22px; }
+  .sr-brojke div:first-child dd { margin: 0; font-size: 17px; }
+  .sr-napravili__in { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: clamp(56px, 7vw, 104px); }
+}
+@media (max-width: 899px) {
+  .sr-vrh { padding-top: 14px; }
+  .sr-vrh__in { gap: 18px; }
+  .sr-vrh .st-uvod { font-size: 17px; line-height: 1.55; }
+  .sr-vrh__linkovi { margin-top: 18px; }
+  .sr-brojke div { padding: 14px 0; }
+  .sr-brojke dd { font-size: 15px; }
+  .sr-napravili .kv { gap: 12px; margin-top: 18px; }
+  .sr-napravili .kv li { font-size: 17px; line-height: 1.5; }
+  .st-studija .sd-prica .st-tekst { font-size: 17px; line-height: 1.6; }
+}

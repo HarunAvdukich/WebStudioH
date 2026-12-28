@@ -1,14 +1,12 @@
 ## What they needed
 
-Motor Remont Trade is a store from Brčko, Bosnia and Herzegovina: tools, machines, garden and farm equipment and spare parts. They buy from several suppliers, and a good share of their sales goes through OLX, the largest classifieds site in the country.
-
-They asked three things of the new online store:
+Motor Remont Trade buys from several suppliers, and a good share of its sales goes through OLX, the largest classifieds site in Bosnia and Herzegovina. They asked three things of the new online store:
 
 - that it carries thousands of products, with images, specifications and filters that work,
-- that the OLX listings stay up to date by themselves, without retyping prices and stock by hand,
-- that the owner can change the content directly, without calling a developer for every small thing.
+- that the OLX listings follow prices and stock by themselves,
+- that the owner can change the content without calling a developer.
 
-We imported the first catalogue on 10 Aug 2026, and the store has been live on mrt.ba since 6 Sep 2026. We built it on WordPress and WooCommerce, with a theme written only for mrt.ba.
+We imported the first catalogue on 10 Aug 2026, and the store has been live since 6 Sep 2026. It runs on WordPress and WooCommerce, with a theme written only for mrt.ba.
 
 ## A catalogue from several suppliers
 
