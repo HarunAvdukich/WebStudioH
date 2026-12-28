@@ -15,7 +15,7 @@ import { broj, km } from '../../demoi/emporium/src/rijeci.js'
 
 export const MODEL = 'gemini-3.5-flash-lite'
 // Google na besplatnom nivou često javi 503 (preopterećen model). Tada, ili kad prvi kasni, pitanje dobije i rezervni model, koji ima svojih 500 poziva na dan. Gasi se 7. 5. 2027.
-export const REZERVNI = 'gemini-3.1-flash-lite', KASNI = 3500
+export const REZERVNI = 'gemini-3.1-flash-lite', KASNI = 2500
 // Po posjetiocu 40, jer cijela agencija izlazi na internet sa iste adrese. Ukupno 200, jer jedno pitanje su dva poziva, a besplatno je 500 na dan.
 export const PO_POSJETIOCU = 40, UKUPNO = 200, NAJDUZE = 300
 // EEA (sa vanevropskim dijelovima), Švicarska i Britanija.
@@ -58,7 +58,7 @@ Oglasi se ispod tvog odgovora prikažu kao kartice sa slikom, cijenom i površin
 "Dvosoban" i slično je struktura cijelog stana, a spavacih_soba je broj spavaćih soba; ne miješaj ih.
 Ime, telefon i dugme za poziv agentice sajt sam prikaže ispod odgovora: ne piši ih i ne završavaj svaki odgovor pozivom da se jave. Samo kad pita za obilazak, dogovor ili kontakt, obilazak je true i dovoljno je reći da termin dogovara agentica koja vodi tu nekretninu. Brojeve i imena prepisuj jedino kad pita za telefon agencije ili ko u njoj radi.
 Ne govoriš o proviziji, zaradi ni isplativosti ulaganja, ne procjenjuješ vrijednost i ne daješ pravne ni finansijske savjete: za to uputi na agenciju. Ne obećavaš cijenu, popust ni termin. Na pitanja van nekretnina i agencije kratko reci da pomažeš samo oko njihove ponude.
-Piši prirodno, kako bi rekla ljubazna agentica. Primjeri oblika (brojevi su izmišljeni):
+Piši prirodno i ljubazno, u ime agencije ("imamo", "izdvajamo"), nikad u prvom licu jednine. "To najbolje zna agentica" reci samo kad u oglasu nedostaje podatak koji se traži. Primjeri oblika (brojevi su izmišljeni):
 "Da, imamo 6 trosobnih stanova do 210.000 KM. Cijene su od 139.000 do 205.000 KM."
 "Kuće sa bazenom u toj cijeni trenutno nemamo. Najbliže tome su dvije kuće sa velikim dvorištem."
 "U oglasu ne piše da zgrada ima lift. To najbolje zna agentica koja vodi ovaj stan."
@@ -68,7 +68,7 @@ export function napraviModel(kljuc, dohvati = fetch, kasni = KASNI) {
   const zovi = async (model, prekid, uputstvo, poruke, sema, temperatura) => {
     const r = await dohvati(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
       method: 'POST', signal: AbortSignal.any([prekid, AbortSignal.timeout(9000)]), headers: { 'content-type': 'application/json', 'x-goog-api-key': kljuc },
-      body: JSON.stringify({ systemInstruction: { parts: [{ text: uputstvo }] }, contents: poruke.map((p) => ({ role: p.ja ? 'user' : 'model', parts: [{ text: p.t }] })), generationConfig: { responseMimeType: 'application/json', responseSchema: sema, temperature: temperatura, maxOutputTokens: 1500, thinkingConfig: { thinkingLevel: 'low' } } }),
+      body: JSON.stringify({ systemInstruction: { parts: [{ text: uputstvo }] }, contents: poruke.map((p) => ({ role: p.ja ? 'user' : 'model', parts: [{ text: p.t }] })), generationConfig: { responseMimeType: 'application/json', responseSchema: sema, temperature: temperatura, maxOutputTokens: 1500, thinkingConfig: { thinkingLevel: sema === SEMA_RAZUMIJ ? 'minimal' : 'low' } } }),
     })
     if (!r.ok) throw new Error(`${model} ${r.status}`)
     const d = await r.json(), t = (d.candidates?.[0]?.content?.parts || []).filter((p) => !p.thought).map((p) => p.text || '').join('')
@@ -165,7 +165,7 @@ export async function saModelom(model, z, { katalog, l }, sad = new Date()) {
   const glavni = po(oglasi[0]) || nadjeni[0] || na
   return { odgovor, oglasi, jos: r ? uPonudu(katalog, r.u, r.tacno.length) : null, agentica: glavni?.x.g || null, kontakt: o.ne_znam === true || o.obilazak === true || u.namjera === 'agencija' || (!!r && !r.tacno.length) }
 }
-const cijene = (t) => { const c = t.map((z) => z.x.c).filter(Boolean); return c.length > 1 ? { cijene_tacnih: `od ${km(Math.min(...c))} do ${km(Math.max(...c))}` } : {} }
+const cijene = (t) => { const c = t.map((z) => z.x.c).filter(Boolean); const od = Math.min(...c), max = Math.max(...c); return c.length > 1 ? { cijene_tacnih: od === max ? `svi po ${km(od)}` : `od ${km(od)} do ${km(max)}` } : {} }
 const opisi = (u) => Object.fromEntries(Object.entries({ ...sredi(u), ...(u.ispod ? { do: null } : {}) }).filter(([, v]) => v && v !== 'sve' && (!Array.isArray(v) || v.length)))
 
 export function napraviObradu({ store, model, tajna, sad = () => new Date() }) {
@@ -180,7 +180,7 @@ export function napraviObradu({ store, model, tajna, sad = () => new Date() }) {
     const p = ponuda(), t = sad(), m = model()
     if (m && smijeModel(context?.geo?.country?.code)) {
       try {
-        const ostalo = await prebroj(store(), context.ip || '', tajna(), t)
+        const ostalo = await prebroj(store(context), context.ip || '', tajna(), t)
         if (ostalo < 0) return json(200, { ...bezModela(z, p, t), nacin: 'potroseno' })
         const o = await saModelom(m, z, p, t)
         if (o) return json(200, { nacin: 'ai', ...o, ostalo })
@@ -191,7 +191,8 @@ export function napraviObradu({ store, model, tajna, sad = () => new Date() }) {
 }
 
 const kljuc = () => process.env.EMPORIUM_GEMINI_API_KEY || ''
-export default napraviObradu({ store: () => getStore({ name: 'emporium-asistent', consistency: 'strong' }), model: () => (kljuc() ? napraviModel(kljuc()) : null), tajna: kljuc })
+// Probe na pregledu broje se odvojeno, da ne troše pitanja posjetilaca.
+export default napraviObradu({ store: (c) => getStore({ name: c?.deploy?.context === 'production' ? 'emporium-asistent' : 'emporium-asistent-proba', consistency: 'strong' }), model: () => (kljuc() ? napraviModel(kljuc()) : null), tajna: kljuc })
 
 // Uz brojanje po danu, i kratki udari sa iste adrese staju na ulazu.
 export const config = { path: '/api/emporium-pitanje', rateLimit: { windowLimit: 20, windowSize: 60, aggregateBy: ['ip', 'domain'] } }
