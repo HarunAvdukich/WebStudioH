@@ -2,9 +2,9 @@
 // Same shape as okvir.js. The menu lists only pages that exist in English; the rest
 // get English when they get the new design.
 import { contact, dostupnost, vlasnik } from './data.js'
-import { whatsappLink } from './pocetna.en.js'
 
-export { whatsappLink }
+export const whatsappPoruka = 'Hi, I run a company and I am interested in a website. Can we talk?'
+export const whatsappLink = `${contact.whatsapp}?text=${encodeURIComponent(whatsappPoruka)}`
 
 export const meni = [
   { naziv: 'Services', put: '/en/services' },

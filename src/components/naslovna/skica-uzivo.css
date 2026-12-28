@@ -11,11 +11,11 @@
 .skz-okvir { border-radius: 14px; background: #1b1b19; border: 1px solid rgba(244, 241, 234, 0.14); padding: 10px; }
 .skz-traka { display: flex; align-items: center; gap: 5px; padding: 2px 6px 9px; }
 .skz-traka i { width: 8px; height: 8px; border-radius: 50%; background: #4a4943; }
-.skz-traka span { margin-left: 8px; font-size: 13px; color: #938e82; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.skz-traka span { margin-left: 8px; font-size: 14px; color: #938e82; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .skz-stranica { border-radius: 8px; padding: 22px 22px 24px; min-height: 250px; transition: background 0.3s, color 0.3s; }
 .skz-red { display: flex; justify-content: space-between; align-items: center; font-size: 15px; }
 .skz-red b { font-weight: 600; }
-.skz-red span { font-size: 13px; padding: 3px 9px; border-radius: 999px; border: 1px solid currentColor; opacity: 0.75; }
+.skz-red span { font-size: 14px; padding: 3px 9px; border-radius: 999px; border: 1px solid currentColor; opacity: 0.75; }
 .skz-naslov { margin: 34px 0 0; max-width: 18ch; font-size: clamp(26px, 3vw, 34px); line-height: 1.12; font-weight: 600; letter-spacing: -0.02em; text-wrap: balance; }
 /* Pismo kao u punoj skici: serif za salone i restorane, široki sans za ostale. */
 .skz-stranica.je-serif .skz-naslov, .skz-stranica.je-serif .skz-red b { font-family: Georgia, 'Noto Serif', 'Times New Roman', serif; }

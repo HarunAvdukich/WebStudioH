@@ -3,7 +3,7 @@ import Seo from '../components/Seo.jsx'
 import { ZnakPetlja } from '../components/pocetna/Znak.jsx'
 import { nePostoji, whatsappLink } from '../okvir.js'
 
-// 404: znak se iscrta, a slova se izmiješaju pa slože u "Ova stranica ne postoji. Ali vaša može."
+// 404: znak se iscrta, a poruka ostaje čitljiva od prvog prikaza.
 export default function NotFound() {
   return (
     <section className="ok-404">
@@ -12,8 +12,8 @@ export default function NotFound() {
         <ZnakPetlja crtaj />
       </svg>
       <h1>
-        <span data-pokret="slozi">{nePostoji.naslov}</span>
-        <span className="ok-404__vasa" data-pokret="slozi">{nePostoji.podnaslov}</span>
+        <span>{nePostoji.naslov}</span>
+        <span className="ok-404__vasa">{nePostoji.podnaslov}</span>
       </h1>
       <div className="ok-404__dugmad">
         <Link className="ok-dugme" to="/">

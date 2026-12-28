@@ -15,7 +15,7 @@ function Paket({ ime, cijena, bilo, rok, sve, stavke, link, n, usluga, plus = fa
       {rok && <p className="pk__rok">{rok}</p>}
       {sve && <p className="pk__rok">{sve}</p>}
       <ul className="ci-kv">{stavke.map((s) => <li key={s}>{s}</li>)}</ul>
-      <a className="pk__dugme" href={link} target="_blank" rel="noopener">{n.dugme}<span className="sr-only">: {usluga}, {ime}</span></a>
+      <a className={`ok-dugme pk__dugme${plus ? ' pk__dugme--obrub' : ''}`} href={link} target="_blank" rel="noopener">{n.dugme}<span className="sr-only">: {usluga}, {ime}</span></a>
     </div>
   )
 }
@@ -28,7 +28,7 @@ export default function Paketi({ n, plus }) {
       <div className="st-sirina">
         <h2 className="st-h2">{n.naslov}</h2>
         <div className="ci-vrh">
-          <p className="ci-akcija"><b>{n.akcija.oznaka}</b><span>{n.akcija.tekst}</span></p>
+          {n.akcija && <p className="ci-akcija"><b>{n.akcija.oznaka}</b> {n.akcija.tekst}</p>}
           <label className="ci-odr">
             <input type="checkbox" checked={odr} onChange={(e) => setOdr(e.target.checked)} />
             <span>{n.odrzavanje.ime}</span>
@@ -37,7 +37,7 @@ export default function Paketi({ n, plus }) {
         {n.kartice.map((k, i) => {
           const p = plus.paketi.find((x) => x.ime === `${k.ime} ${plus.oznaka}`)
           return (
-            <article key={k.ime} className="pk">
+            <article key={k.ime} className="pk" id={`paket-${i + 1}`}>
               <div className="pk__usluga">
                 <h3>{k.ime}</h3>
                 <p>{k.opis}</p>
@@ -61,7 +61,7 @@ export default function Paketi({ n, plus }) {
             <h3>{n.vece.ime}</h3>
             <p>{n.vece.opis}</p>
           </div>
-          <a className="pk__dugme" href={waLink(n.vece.poruka)} target="_blank" rel="noopener">{n.vece.dugme}</a>
+          <a className="ok-dugme pk__dugme pk__dugme--obrub" href={waLink(n.vece.poruka)} target="_blank" rel="noopener">{n.vece.dugme}</a>
         </div>
       </div>
     </section>

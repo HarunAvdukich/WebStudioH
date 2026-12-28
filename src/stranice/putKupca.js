@@ -52,4 +52,3 @@ export function putKupca(djelatnost, akcija) {
     })),
   }
 }
-

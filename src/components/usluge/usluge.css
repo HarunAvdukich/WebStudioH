@@ -17,7 +17,7 @@
 .us-korak .kv li { font-size: 18px; line-height: 1.5; }
 .us-korak .kv__tx a { text-decoration-color: var(--svijetli); }
 .us-korak__dalje { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 26px; margin-top: 28px; }
-.us-korak__dalje a:not(.ok-dugme) { padding: 11px 0; font-size: 17px; font-weight: 600; text-decoration: underline; text-underline-offset: 5px; text-decoration-color: var(--svijetli); }
+.us-korak__dalje a:not(.ok-dugme) { display: inline-flex; align-items: center; min-height: 44px; padding: 11px 0; font-size: 17px; font-weight: 600; text-decoration: underline; text-underline-offset: 5px; text-decoration-color: var(--svijetli); }
 
 .us-igra { padding: clamp(20px, 3vw, 32px); border-radius: 16px; background: var(--zelena-svjetlija); border: 1px solid var(--linija); }
 .us-igra__naslov { margin: 0 0 18px; font-size: clamp(21px, 2.2vw, 28px); line-height: 1.2; font-weight: 600; }

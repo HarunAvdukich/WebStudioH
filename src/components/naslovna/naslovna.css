@@ -201,7 +201,7 @@ body:has(.h){background:#131312}
   .h .hero .akcije .drugo{padding:0}
   .h .hero .akcije .drugo svg{width:23px;height:23px}
   .h .hero .akcije .drugo span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-  .h .rade{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:24px;font-size:13px;letter-spacing:-.01em;line-height:1.3;color:var(--tiho)}
+  .h .rade{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:24px;font-size:14px;letter-spacing:-.01em;line-height:1.3;color:var(--tiho)}
   .h .rade span{grid-column:1/-1;font-size:15px}
   .h .rade a{font-weight:600;color:var(--tekst)}
   .h .rade img{display:block;width:100%;height:auto;margin-bottom:7px;border-radius:8px}

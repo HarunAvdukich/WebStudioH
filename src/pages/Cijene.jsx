@@ -1,15 +1,19 @@
 import Seo from '../components/Seo.jsx'
-import { Vrh, DioNaslov, CestaPitanja } from '../components/stranica/dijelovi.jsx'
+import { DioNaslov, VrhDvoje, CestaPitanja } from '../components/stranica/dijelovi.jsx'
 import ZavrsniPoziv from '../components/stranica/ZavrsniPoziv.jsx'
 import Povezano from '../components/stranica/Povezano.jsx'
 import Paketi from '../components/cijene/Paketi.jsx'
+import Cjenik from '../components/cijene/Cjenik.jsx'
+import SkicaLink from '../components/okvir/SkicaLink.jsx'
+import { useOkvir } from '../lib/useOkvir.js'
 import { PAROVI } from '../lib/jezik.js'
 import '../components/stranica/stranica.css'
 import '../components/cijene/cijene.css'
 
-// Cijene (/cijene i /en/pricing): paketi, pa kako posao ide i šta se još plaća, pa pitanja.
-// Svaki iznos stoji jednom u kartici usluge; kalkulator i poseban dio za Plus su spojeni u nju.
+// Cijene (/cijene i /en/pricing): početne cijene na prvom ekranu, pa paketi, pa kako posao ide i
+// šta se još plaća, pa pitanja.
 export default function Cijene({ t }) {
+  const { whatsappLink } = useOkvir()
   const faq = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
@@ -29,11 +33,16 @@ export default function Cijene({ t }) {
         ]}
         podaci={[faq]}
       />
-      <Vrh nad={t.vrh.nad} naslov={t.vrh.naslov} uvod={t.vrh.uvod} />
+      <VrhDvoje nad={t.vrh.nad} naslov={t.vrh.naslov} uvod={t.vrh.uvod} desno={<Cjenik t={t.cjenik} n={t.narudzba} />}>
+        <div className="st-dvoje__akcije">
+          <a className="ok-dugme" href={whatsappLink} target="_blank" rel="noopener">{t.vrh.dugme}</a>
+          <SkicaLink className="ci-skica" />
+        </div>
+      </VrhDvoje>
 
-      <Paketi n={t.narudzba} plus={t.plus} />
+      <Paketi n={{ ...t.narudzba, akcija: null }} plus={t.plus} />
 
-      <section className="st-dio ci-tok">
+      <section className="st-dio ci-tok st-krem">
         <div className="st-sirina ci-tok__in">
           <div>
             <h2 className="st-h2">{t.koraci.naslov}</h2>

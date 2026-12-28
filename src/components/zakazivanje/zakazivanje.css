@@ -17,6 +17,9 @@
 .zk-izgledi .st-nad { margin: 0; }
 .zk-izgledi div { display: flex; flex-wrap: wrap; gap: 10px; }
 .zk-izgledi a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   padding: 10px 18px;
   border-radius: 999px;
   border: 1px solid var(--linija);

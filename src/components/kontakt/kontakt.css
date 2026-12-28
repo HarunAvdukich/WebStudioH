@@ -87,7 +87,7 @@ a.kt-kanal:hover { border-color: var(--mint); background: rgba(244, 241, 234, 0.
 .kt-kanal__ime { font-size: 14px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--siva); }
 .kt-kanal__vr, .kt-kanal .ok-broj { justify-self: start; white-space: nowrap; font-size: 17px; font-weight: 700; color: var(--krec); }
 .kt-recenzija { margin: 18px 0 0; font-size: 15px; color: var(--siva); }
-.kt-recenzija a { color: var(--svijetli); font-weight: 700; text-underline-offset: 3px; }
+.kt-recenzija a { display: inline-flex; align-items: center; min-height: 44px; color: var(--svijetli); font-weight: 700; text-underline-offset: 3px; }
 .kt-recenzija a:hover { color: var(--mint); }
 
 /* ---------- obrazac ---------- */

@@ -28,6 +28,7 @@ for (const [jezik, stranice, okvir, meni] of [['bs', BS, bs, meniBs], ['en', EN,
     const uzor = citaj(stranice[0])
     for (const put of stranice) {
       const html = citaj(put)
+      assert.doesNotMatch(html, /\uFFFD/, put)
       for (const oznaka of ['header', 'footer']) {
         assert.equal(bezMjesta(dio(html, oznaka, put)), bezMjesta(dio(uzor, oznaka, stranice[0])), `${put}: <${oznaka}>`)
         assert.equal(html.match(new RegExp(`<${oznaka} class="ok-`, 'g')).length, 1, `${put}: <${oznaka}> više puta`)
@@ -50,7 +51,7 @@ test('dugmad imaju isti oblik: jedno zaobljenje u okviru i na početnoj', () => 
   const oblik = (put, dio) => readFileSync(put, 'utf8').split(dio)[1].split('}')[0].match(/border-radius: ?(\d+)px/)[1]
   const uzor = oblik('src/components/naslovna/naslovna.css', '.h .dugme{')
   assert.equal(oblik('src/components/okvir/okvir.css', '.ok-dugme {'), uzor)
-  for (const [put, klasa] of [['cijene/cijene.css', '.pk__dugme {'], ['radovi/radovi.css', '.vg__kako {'], ['olx/olx.css', '.ox-snimak__dugme {'], ['naslovna/skica-uzivo.css', '.skz-poziv {']]) {
+  for (const [put, klasa] of [['radovi/radovi.css', '.vg__kako {'], ['olx/olx.css', '.ox-snimak__dugme {'], ['naslovna/skica-uzivo.css', '.skz-poziv {']]) {
     assert.equal(oblik(`src/components/${put}`, klasa), uzor, klasa)
   }
 })
@@ -73,5 +74,24 @@ test('O Hunaru počinje od toga ko vodi Hunar, a mjesto za fotografiju se crta s
     assert.ok(html.match(/<h1[^>]*>(.*?)<\/h1>/s)[1].includes(vlasnik), put)
     assert.equal(html.includes('on-lice'), Boolean(vlasnikSlika), put)
     for (const slug of ['mrt', 'smarttime', 'caneras', 'pizzeria-toto']) assert.match(html, new RegExp(`/${slug}-mini\\.webp`), put)
+  }
+})
+
+test('Cjenik vodi na prikazane pakete na oba jezika', () => {
+  for (const put of ['cijene.html', 'en/pricing.html']) {
+    const html = citaj(put)
+    for (let i = 1; i <= 3; i++) {
+      assert.ok(html.includes(`href="#paket-${i}"`), put)
+      assert.equal(html.split(`id="paket-${i}"`).length, 2, put)
+    }
+  }
+})
+
+test('Radovi na oba jezika počinju konkretnim rješenjem za sva četiri klijenta', async () => {
+  for (const [put, podaci] of [['radovi.html', await import('../src/stranice/radovi.js')], ['en/work.html', await import('../src/stranice/radovi.en.js')]]) {
+    const html = citaj(put)
+    const gotovi = podaci.radovi.filter((r) => !r.uIzradi)
+    assert.equal(gotovi.length, 4)
+    for (const r of gotovi) assert.ok(html.includes(`class="vg__opis">${r.rijeseno}</p>`), r.slug)
   }
 })

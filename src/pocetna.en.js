@@ -37,8 +37,7 @@ const st = satoviSmarttime('en')
 export const jezik = 'en'
 export const put = '/en'
 
-export const whatsappPoruka = 'Hi, I run a company and I am interested in a website. Can we talk?'
-export const whatsappLink = `${contact.whatsapp}?text=${encodeURIComponent(whatsappPoruka)}`
+export { whatsappPoruka, whatsappLink } from './okvir.en.js'
 
 // English pages that exist so far; the rest get English when they get the new design.
 export const meni = [
