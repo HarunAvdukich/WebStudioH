@@ -1,0 +1,30 @@
+/* Radna stranica za agenciju: jedan stubac, jedna radnja po pitanju. Boje i slova su sa sajta, mjere su stalne. */
+.zna{min-height:100vh;background:#fff;padding-bottom:6rem}
+.zna-gl{display:flex;align-items:center;justify-content:space-between;min-height:4.25rem;padding:.4rem max(1.125rem,calc((100vw - 56rem)/2));background:var(--tamna);color:#fff}.zna-gl img{height:2.75rem;width:auto}.zna-gl a{display:flex;align-items:center;min-height:3rem;font-weight:600}.zna-gl :focus-visible{outline-color:var(--lim)}
+.zna main{max-width:58.25rem;margin:0 auto;padding:2rem 1.125rem 0}
+.zna h1{font-size:2rem}.zna h2{font-size:1.25rem;line-height:1.3;font-stretch:100%;letter-spacing:0;overflow-wrap:anywhere;text-wrap:pretty}
+.zna-uv{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem 2rem;margin-top:.6rem}.zna-uv p{max-width:36em}.zna-uv b{font-weight:640}
+.zna-uv label{display:flex;align-items:center;gap:.6rem;color:var(--siva)}.zna select{min-height:3rem;padding:0 .75rem;border:1px solid var(--rubovi);border-radius:var(--kut);background:#fff;color:var(--tekst);font-weight:600}
+.zna-di{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.25rem 0 1.5rem}.zna-di .cip{min-height:3rem}
+.zna-tr{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:1rem 2rem;margin-bottom:1.5rem;padding:1.1rem 1.25rem;border-radius:var(--kut);background:var(--lila)}.zna-tr dt{color:var(--siva);font-size:1rem}.zna-tr dd{font-weight:600;line-height:1.35}
+.zna-li{border-top:1px solid var(--linija)}.zna-li>li{padding:1.4rem 0;border-bottom:1px solid var(--linija)}
+.zna-me{margin-top:.25rem;color:var(--siva);font-size:1rem;overflow-wrap:anywhere}.zna-me b{color:var(--ljub);font-weight:640}
+.zna-od{max-width:42em;margin-top:.7rem;white-space:pre-line;overflow-wrap:anywhere}.zna-od span{display:block;color:var(--siva);font-size:1rem}
+.zna-dug{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1.25rem;margin-top:1rem}.zna .dugme{min-height:3rem;padding:.5rem 1.25rem}.zna .dugme:disabled{background:var(--lila);color:var(--siva)}
+.zna-t{min-height:3rem;font-weight:600;color:var(--ljub);text-decoration:underline;text-underline-offset:.22em;text-decoration-thickness:1px}
+.zna-dod{margin-bottom:1.5rem}.zna-novo{margin-bottom:1.5rem}.zna-jos{margin-top:1.5rem}
+.zna-obr{display:grid;gap:1.1rem;margin-top:1rem;padding:1.25rem;border-radius:calc(var(--kut)*1.5);background:var(--lila);scroll-margin:1rem}
+.zna-po{display:grid;gap:.35rem}.zna-po label,.zna-obr legend{padding:0;font-weight:640}.zna-po small{color:var(--siva);font-size:1rem}
+.zna-po textarea,.zna-po input{width:100%;min-height:3rem;margin:0;padding:.7rem .85rem;border:1px solid var(--rubovi);border-radius:var(--kut);background:#fff;color:inherit;font:inherit;line-height:1.45;resize:vertical;caret-color:var(--ljub)}.zna-po [aria-invalid]{border-color:#b3261e;box-shadow:inset 0 0 0 1px #b3261e}.zna-po ::placeholder{color:var(--siva);opacity:1}
+.zna-obr fieldset{display:grid;gap:0;margin:0;padding:0;border:0}.zna-ra{display:flex;align-items:center;gap:.7rem;min-height:2.9rem;cursor:pointer}.zna-ra input{width:1.35rem;height:1.35rem;margin:0;accent-color:var(--ljub)}.zna-br{max-width:22rem;margin-top:.35rem}
+.zna-obr .zna-dug{margin-top:0}.zna-gr{color:#9c1c15;font-weight:600}.zna-sav{max-width:42em}
+.zna-pr{padding:1.5rem 0 2rem}.zna-pr p{max-width:36em;margin-top:.4rem}.zna-pr .dugme{margin-top:1.1rem}
+.zna-cek{display:grid;gap:1rem;margin-top:1.75rem}.zna-cek i{height:6.5rem;border-radius:var(--kut);background:var(--lila)}
+.zna-dno{margin-top:2.25rem;color:var(--siva);font-size:1rem}.zna-dno .zna-t{margin-left:.35rem}
+.zna-po2{position:fixed;z-index:20;inset:auto 1rem calc(1rem + env(safe-area-inset-bottom));display:grid;justify-items:center;pointer-events:none}.zna-po2 p{display:flex;align-items:center;gap:1.25rem;min-height:3.25rem;padding:.35rem 1.25rem;border-radius:var(--kut);background:var(--noc);color:#fff;pointer-events:auto;box-shadow:0 1rem 2rem -.75rem #1d0b30b3;transition:opacity .2s var(--out),transform .2s var(--out)}@starting-style{.zna-po2 p{opacity:0;transform:translateY(.5rem)}}
+.zna-po2 button{min-height:3rem;font-weight:640;color:var(--lim);text-decoration:underline;text-underline-offset:.22em}.zna-po2 :focus-visible{outline-color:var(--lim)}
+@media (hover:hover){.zna .dugme.pun:not(:disabled):hover{background:var(--ljub2)}.zna .dugme.obris:hover,.zna-di .cip[aria-pressed=false]:hover{background:var(--lila)}.zna-t:hover{text-decoration-thickness:2px}}
+@media (max-width:599.98px){.zna-di{display:grid;grid-template-columns:1fr 1fr}.zna-di .cip{padding:0 .5rem}.zna main{padding-top:1.4rem}.zna h1{font-size:1.75rem}.zna-obr{margin-inline:-.5rem;padding:1.1rem .9rem}.zna-dug .dugme{flex:1 1 100%}.zna-uv label{width:100%}.zna-uv select{flex:1}}
+@media (prefers-reduced-motion:reduce){.zna-po2 p{transition:none}}
+
+.zna-uzorci p{margin:.25rem 0 .7rem;color:var(--siva)}.zna-uzorci .cip{margin:0 .45rem .45rem 0;background:white;min-height:2.75rem}

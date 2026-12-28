@@ -110,7 +110,7 @@
   .opis-n,.detalji-n,.karakteristike{margin-top:2.4rem}.opis-n .uvod{font-size:1.2rem}
   .nek-strana{margin-top:2.6rem}.uz-stranu{position:static}
   .slicni{margin-top:3.4rem}.slicni .mreza{position:relative;display:flex;gap:14px;margin-inline:calc(-1*var(--rub));padding:0 var(--rub);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:var(--rub);scrollbar-width:none}.slicni .kartica{flex:0 0 min(82vw,22rem);scroll-snap-align:start}.slicni .film{overflow:hidden}
-  .traka-n{order:9;display:grid;grid-template-columns:1.7fr 1fr;gap:.5rem;margin:1.6rem calc(-1*var(--rub)) -4.5rem;padding:.6rem .75rem calc(.6rem + env(safe-area-inset-bottom));position:sticky;bottom:0;z-index:4;background:var(--noc);color:#fff}.traka-n .dugme{min-height:3.25rem;font-size:1.125rem;padding:.2rem .6rem;line-height:1.1}
+  .traka-n{order:9;display:grid;grid-template-columns:minmax(0,1.7fr) minmax(max-content,1fr);gap:.5rem;margin:1.6rem calc(-1*var(--rub)) -4.5rem;padding:.6rem 4.9rem calc(.6rem + env(safe-area-inset-bottom)) .75rem;position:sticky;bottom:0;z-index:4;background:var(--noc);color:#fff}.traka-n .dugme{min-height:3.25rem;font-size:1.125rem;padding:.2rem .6rem;line-height:1.1}
   .g-vrh{padding-block:.4rem}.galerija .g-str{width:3rem;height:3rem;margin-top:-1.5rem;background:#ffffffe6}.g-str.lijevo{left:.5rem}.g-str.desno{right:.5rem}.g-sitne img{width:5rem}
 }
 @media (max-width:699.98px){

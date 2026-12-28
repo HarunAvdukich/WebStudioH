@@ -5,7 +5,7 @@
 /* Serif samo od 1,6 rem naviše; sitne cijene i adresa su podebljan Sofia Sans, jer se tanak serif sitno teško čita. */
 /* Izgled "Izlog": serifni naslovi i cijene (Instrument Serif), tekst Sofia Sans, tanke linije i kontrole,
    ljubičasta samo za glavno dugme, limeta kao sitan naglasak. Sve mjere su u rem: veliki ekran uveća cijelu stranicu odjednom. */
-:root{--ljub:#673e8f;--noc:#26123a;--tamna:#1a0d27;--lila:#f5f1f9;--linija:#dcd3e5;--rubovi:#8d7ca0;--siva:#5d4a70;--lim:#b6db4c;--rub:max(1.25rem,calc((100vw - 82rem)/2));--out:cubic-bezier(.23,1,.32,1);--serif:'Instrument Serif','Sofia Sans',Georgia,'Times New Roman',serif;--kut:.2rem}
+:root{--ljub:#673e8f;--noc:#26123a;--tamna:#1a0d27;--lila:#f5f1f9;--linija:#dcd3e5;--rubovi:#8d7ca0;--siva:#5d4a70;--lim:#b6db4c;--rub:max(1.25rem,calc((100vw - 82rem)/2));--out:cubic-bezier(.23,1,.32,1);--serif:'Instrument Serif','Sofia Sans',Georgia,'Times New Roman',serif;--kut:.2rem;--as-naslov:400 1.75rem/1.1 var(--serif)}
 html{font-size:16px;scroll-padding-top:4.75rem;-webkit-text-size-adjust:100%}
 @media (min-width:1000px){html{font-size:clamp(15px,min(1.1713vw,2.435vh),27px)}}
 *{box-sizing:border-box;min-width:0}
@@ -258,7 +258,7 @@ footer{background:var(--tamna);color:#fff;display:grid;grid-template-columns:min
   .iznos{grid-template-columns:1fr auto;row-gap:1rem}.iznos .do{grid-column:1/-1}.ima{grid-area:2/1;justify-content:flex-start}.iznos .koraci{grid-area:2/2;margin:0}}
 @media (max-width:999.98px){:root{--rub:1.25rem}section{padding-block:4rem}
   h1,h2{font-size:2.6rem}
-  .traka{position:fixed;z-index:4;inset:auto 0 0;display:grid;grid-template-columns:1fr 1fr;gap:.6rem;padding:.6rem var(--rub) calc(.6rem + env(safe-area-inset-bottom));background:var(--tamna);color:#fff}.traka .dugme{min-height:3.1rem}.traka .obris{border-color:#ffffff8c}
+  .traka{position:fixed;z-index:4;inset:auto 0 0;display:grid;grid-template-columns:1fr 1fr;gap:.6rem;padding:.6rem calc(var(--rub) + 4.2rem) calc(.6rem + env(safe-area-inset-bottom)) var(--rub);background:var(--tamna);color:#fff}.traka .dugme{min-height:3.1rem}.traka .obris{border-color:#ffffff8c}
   html{scroll-padding-top:4.25rem}footer{padding-bottom:calc(4.6rem + env(safe-area-inset-bottom))}.zaglavlje{height:4.25rem}.logo img{height:3rem}.zaglavlje .zovi{display:none}
   /* Telefon i tablet: fotografija zauzme sve što ostane iznad naslova i pretrage, a sve stane iznad donje trake. */
   .izlog{margin-top:-4.25rem;height:auto;min-height:calc(100vh - 4.3rem);min-height:calc(100svh - 4.3rem);display:grid;grid-template-rows:minmax(12.4rem,1fr) auto}

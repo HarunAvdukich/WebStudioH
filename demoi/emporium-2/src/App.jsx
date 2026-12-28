@@ -1,6 +1,6 @@
 import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
-import { ucitajKatalog, filtriraj, izaberi, uPonudi, POCETNI_FILTER, poc } from './podaci'
-import { OSNOVA, putanja, pratiPut, klikVeze, kako, idi } from './put'
+import { ucitajKatalog, filtriraj, izaberi, uPonudi, slika, cijena, POCETNI_FILTER, poc } from './podaci'
+import { OSNOVA, putanja, pratiPut, klikVeze, kako, idi, linkNekretnine } from './put'
 import { Izlog, Zaglavlje } from './Prvi'
 import { Izdvojeno } from './Izdvojeno'
 import { Ekskluzivno } from './Ekskluzivno'
@@ -12,6 +12,9 @@ const StranaPonuda = lazy(() => import('./StranaPonuda'))
 const StranaNekretnina = lazy(() => import('./StranaNekretnina'))
 const StranaONama = lazy(() => import('./StranaONama'))
 const StranaSacuvane = lazy(() => import('./StranaSacuvane'))
+// AI asistent stigne kad se stranica smiri, pa početna ostaje lagana. Ako njegov kod ne stigne, sajt radi i bez njega.
+const Asistent = lazy(() => import('../../emporium/src/Asistent').catch(() => ({ default: () => null })))
+const ZA_ASISTENTA = { OSNOVA, linkNekretnine, slika, cijena, ucitajKatalog }
 const NASLOV = 'Nekretnine Brčko: stanovi, kuće i zemljišta | Emporium'
 const adresa = () => location.pathname + location.search
 const useRaspored = typeof window === 'undefined' ? useEffect : useLayoutEffect
@@ -80,6 +83,7 @@ function vrati(y) {
 
 export function App() {
   const a = useSyncExternalStore(pratiPut, adresa, () => `${OSNOVA}/`)
+  const [miran, setMiran] = useState(false)
   const i = a.indexOf('?'), p = putanja(i < 0 ? a : a.slice(0, i)), search = i < 0 ? '' : a.slice(i)
 
   useEffect(() => {
@@ -92,6 +96,7 @@ export function App() {
     document.addEventListener('click', klikVeze)
     return () => document.removeEventListener('click', klikVeze)
   }, [])
+  useEffect(() => { const h = setTimeout(() => setMiran(true), 1200); return () => clearTimeout(h) }, [])
   useRaspored(() => {
     const n = kako()
     if (n === 'zamjena') return
@@ -112,6 +117,7 @@ export function App() {
         )}
       </main>
       <Podnozje bezTrake={p.s === 'nekretnina'} />
+      {miran && <Suspense fallback={null}><Asistent a={a} oglas={p.s === 'nekretnina' ? p.id : null} v={ZA_ASISTENTA} /></Suspense>}
     </>
   )
 }
