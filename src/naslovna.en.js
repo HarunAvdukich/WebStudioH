@@ -1,6 +1,7 @@
 // English home page (/en), same shape as naslovna.js. Written for companies outside Bosnia and
 // Herzegovina, so local terms (OLX, KM) are explained. No long dashes.
 import { contact, vlasnik, dostupnost } from './data.js'
+import { okvir } from './okvir.en.js'
 import { narudzba } from './stranice/cijene.en.js'
 import { oglasiMrt, satoviSmarttime, datum } from './brojke.js'
 import { odrzavanjeCijena } from './odrzavanje.js'
@@ -20,21 +21,8 @@ export const put = '/en'
 export const telefon = '+387 60 3000 751'
 export const WA = wa('Hi, I run a company and I am interested in a website. Can we talk?')
 
-export const meni = [
-  { ime: 'Services', link: '/en/services' },
-  { ime: 'Work', link: '/en/work' },
-  { ime: 'Pricing', link: '/en/pricing' },
-  { ime: 'About', link: '/en/about' },
-  { ime: 'Contact', link: '/en/contact' },
-]
-
-const SKICA = wa('Hi, I would like a free sketch of a website for my company.')
-
-export const ui = {
-  pocetna: 'Hunar, home', glavniMeni: 'Main menu', meni: 'Menu', otvori: 'Open menu', zatvori: 'Close menu', jezik: 'Language',
-  skica: { tekst: 'Get a free sketch of your website', link: SKICA, van: true },
-  whatsapp: 'Message us on WhatsApp',
-}
+const SKICA = okvir.skica.link
+export const ui = { skica: okvir.skica, whatsapp: 'Message us on WhatsApp' }
 
 export const hero = {
   znacka: 'Web studio from Bosnia and Herzegovina',
@@ -151,16 +139,4 @@ export const poziv = {
     { vrsta: 'viber', ime: 'Viber', opis: telefon, link: contact.viber },
     { vrsta: 'mail', ime: 'Email', opis: contact.email, link: `mailto:${contact.email}` },
   ],
-}
-
-export const podnozje = {
-  opis: 'Websites, online stores and custom systems, from Bosnia and Herzegovina.',
-  ko: `Hunar is run by ${vlasnik}.`,
-  vrijeme: dostupnost.en,
-  stupci: [
-    { ime: 'Hunar', linkovi: [['Services', '/en/services'], ['Work', '/en/work'], ['Pricing', '/en/pricing'], ['About', '/en/about']] },
-    { ime: 'Work', linkovi: [['mrt.ba', '/en/work/mrt'], ['SmartTime', '/en/work/smarttime'], ['Caneras', '/en/work/caneras']] },
-  ],
-  kontakt: 'Contact',
-  privatnost: ['Privacy', '/en/privacy'],
 }

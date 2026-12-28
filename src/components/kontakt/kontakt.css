@@ -127,22 +127,7 @@ a.kt-kanal:hover { border-color: var(--mint); background: rgba(244, 241, 234, 0.
 .ob__izbor input:focus-visible + span { outline: 2px solid var(--mint); outline-offset: 3px; }
 .ob__dno { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 6px; }
 .ob__dno small { font-size: 14px; color: var(--siva); }
-.ob__salji {
-  position: relative;
-  min-width: 170px;
-  height: 54px;
-  padding: 0 28px;
-  border-radius: 27px;
-  border: 0;
-  background: var(--mint);
-  color: var(--zelena);
-  font: inherit;
-  font-size: 17px;
-  font-weight: 700;
-  cursor: pointer;
-  transition: background-color 0.2s, min-width 0.45s cubic-bezier(0.7, 0, 0.3, 1);
-}
-.ob__salji:hover { background: #fff; }
+.ob__salji { position: relative; min-width: 170px; }
 .ob__krug { position: absolute; left: 50%; top: 50%; width: 54px; height: 54px; margin: -27px 0 0 -27px; opacity: 0; }
 .ob__krug circle { fill: none; stroke: var(--zelena); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 0.3 0.7; transform-origin: center; }
 .ob__salji.je-salje .ob__krug { opacity: 1; }

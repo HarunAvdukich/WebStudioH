@@ -77,7 +77,7 @@ export default function SkicaObrazac({ t, pocetno = {} }) {
         <small className="ob__primjer">{t.primjer}</small>
       </label>
       <div className="ob__dno">
-        <button className={`ob__salji${stanje === 'saljem' ? ' je-salje' : ''}`} type="submit" disabled={stanje === 'saljem'}>
+        <button className={`ok-dugme ob__salji${stanje === 'saljem' ? ' je-salje' : ''}`} type="submit" disabled={stanje === 'saljem'}>
           <span className="ob__salji-tx">{stanje === 'saljem' ? t.saljem : t.dugme}</span>
           <svg className="ob__krug" viewBox="0 0 54 54" aria-hidden="true">
             <circle cx="27" cy="27" r="20" pathLength="1" />

@@ -28,12 +28,12 @@ export function smjerZaglavlja(prije, sada, { prag = 6, vrh = 80 } = {}) {
   return null
 }
 
-// Traka sa WhatsAppom na telefonu: tek poslije prvog ekrana i ne pri dnu (tamo je podnožje
-// sa kontaktom). Stoji stalno, i dok posjetilac skrola dolje: posjetilac sa reklame samo
+// Traka sa WhatsAppom na telefonu: tek poslije prvog ekrana i dok se ne vidi podnožje (tamo je
+// isti kontakt, pa traka ne smije prekriti njegove linkove). Stoji stalno, i dok posjetilac skrola dolje: posjetilac sa reklame samo
 // skrola dolje, pa bi je inače gotovo nikad ne vidio (6. 12. 2026).
-export function vidljivaTraka({ y, ekran, visina }) {
+export function vidljivaTraka({ y, ekran, visina, podnozje = 240 }) {
   if (y < ekran * 0.8) return false
-  return y + ekran <= visina - 240
+  return y + ekran <= visina - podnozje
 }
 
 // Koliko je stranice pročitano, od 0 do 1.
@@ -42,8 +42,9 @@ export function procitano(y, visina, ekran) {
   return max > 0 ? cl(y / max) : 0
 }
 
-// Dugme za vrh: samo na dugim stranicama i kad se posjetilac odmakne od vrha.
-export const vidljivVrh = (y, visina, ekran) => visina > ekran * 3 && y > ekran * 1.5
+// Dugme za vrh: samo na dugim stranicama, kad se posjetilac odmakne od vrha i dok se ne vidi podnožje.
+export const vidljivVrh = (y, visina, ekran, podnozje = 0) =>
+  visina > ekran * 3 && y > ekran * 1.5 && (!podnozje || y + ekran <= visina - podnozje)
 
 // Magnetno dugme: koliko se pomjeri prema mišu, u pikselima.
 export function magnet(dx, dy, { radijus = 140, snaga = 0.3 } = {}) {

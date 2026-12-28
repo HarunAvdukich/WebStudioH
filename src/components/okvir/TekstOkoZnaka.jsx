@@ -13,9 +13,13 @@ export default function TekstOkoZnaka({ className = '' }) {
   useEffect(() => {
     const svg = ref.current
     if (!svg || !document.documentElement.classList.contains('pokret')) return undefined
-    const duzina = svg.querySelector('defs path').getTotalLength()
     const tekstovi = [...svg.querySelectorAll('textPath')]
-    tekstovi.forEach((t) => t.parentNode.setAttribute('textLength', duzina))
+    // Mjeri se tek kad znak dođe na ekran: na telefonu je sakriven, a početna ne čeka na njega.
+    let duzina = 0
+    const izmjeri = () => {
+      duzina = svg.querySelector('defs path').getTotalLength()
+      tekstovi.forEach((t) => t.parentNode.setAttribute('textLength', duzina))
+    }
     let pomak = 0
     let brzina = 1
     let cilj = 1
@@ -33,6 +37,7 @@ export default function TekstOkoZnaka({ className = '' }) {
     }
     const io = new IntersectionObserver(([u]) => {
       vidljiv = u.isIntersecting
+      if (vidljiv && !duzina) izmjeri()
       if (vidljiv && !kadar) kadar = requestAnimationFrame(korak)
     })
     const brze = () => (cilj = 4)

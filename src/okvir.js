@@ -1,25 +1,48 @@
-// Tekst zajedničkog okvira ostalih stranica: zaglavlje, meni, podnožje, traka na telefonu,
-// dugme za vrh i 404. Meni i WhatsApp poruka su isti kao na početnoj (pocetna.js).
-// Glas studija (mi), kupcu "Vi". Bez dugih crta.
-import { meni, whatsappLink, ui, podnozje } from './pocetna.js'
-import { contact } from './data.js'
+// Tekst zajedničkog okvira svih stranica, i početne: zaglavlje, meni, podnožje, traka na telefonu,
+// dugme za vrh i 404. Glas studija (mi), kupcu "Vi". Bez dugih crta.
+import { meni, whatsappLink, ui } from './pocetna.js'
+import { contact, dostupnost, vlasnik } from './data.js'
 
 export { meni, whatsappLink }
 
 export const okvir = {
-  dugme: ui.dugme,
-  dugmeKratko: ui.dugmeKratko,
   glavniMeni: ui.glavniMeni,
   otvoriMeni: ui.otvoriMeni,
   zatvoriMeni: ui.zatvoriMeni,
   meniTelefon: ui.meniTelefon,
   podnozjeMeni: ui.podnozjeMeni,
-  privatnost: ui.privatnost,
-  kontakt: ui.kontakt,
-  podnozje,
+  privatnost: { naziv: 'Privatnost', put: '/politika-privatnosti' },
+  skica: { tekst: 'Besplatna skica Vaše stranice', link: '/skica', van: false },
+  podnozje: {
+    opis: 'Web stranice, web shopovi i sistemi za firme iz cijele Bosne i Hercegovine.',
+    ko: `Hunar vodi ${vlasnik}.`,
+    vrijeme: `Dostupni smo ${dostupnost.bs}.`,
+    kontakt: 'Kontakt',
+    stupci: [
+      {
+        ime: 'Usluge',
+        linkovi: [
+          { naziv: 'Izrada web stranica', put: '/izrada-web-stranica' },
+          { naziv: 'Izrada web shopa', put: '/izrada-web-shopa' },
+          { naziv: 'Online zakazivanje', put: '/zakazivanje' },
+          { naziv: 'Veza sa OLX-om', put: '/olx' },
+        ],
+      },
+      {
+        ime: 'Hunar',
+        linkovi: [
+          { naziv: 'Radovi', put: '/radovi' },
+          { naziv: 'Cijene', put: '/cijene' },
+          { naziv: 'O Hunaru', put: '/o-nama' },
+          { naziv: 'Savjeti', put: '/savjeti' },
+        ],
+      },
+    ],
+  },
   logo: 'Hunar, početna',
   pocetna: '/',
-  jezik: { oznaka: 'EN', naziv: 'English', kod: 'en' },
+  jezik: 'Jezik',
+  jezici: { bs: 'BS bosanski', en: 'EN English' },
   telefon: contact.phoneDisplay,
   email: contact.email,
   znakTekst: 'vještina · umijeće · hunar · ',

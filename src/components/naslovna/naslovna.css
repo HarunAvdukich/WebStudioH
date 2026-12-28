@@ -27,29 +27,6 @@ body:has(.h){background:#131312}
 .h .dugme.drugo:hover{background:rgba(244,241,234,.06);border-color:rgba(244,241,234,.36)}
 .h .akcije{display:flex;gap:12px;flex-wrap:wrap}
 
-/* zaglavlje */
-.h .zag{position:relative;z-index:5;border-bottom:1px solid var(--linija)}
-.h .zag .okvir{display:flex;align-items:center;gap:36px;height:78px}
-.h .zag .logo svg{height:30px;width:auto;display:block}
-.h .meni{display:flex;gap:28px;font-weight:500;color:var(--tiho);font-size:15.5px}
-.h .meni a{padding:10px 0;transition:color .2s}
-.h .meni a:hover{color:var(--tekst)}
-.h .zag-desno{margin-left:auto;display:flex;align-items:center;gap:12px}
-.h .jezik{display:flex;border:1px solid var(--linija2);border-radius:999px;padding:3px;font-weight:700;font-size:13px}
-.h .jezik a{padding:6px 11px;border-radius:999px;color:var(--tiho)}
-.h .jezik a.akt{background:var(--tekst);color:var(--bg)}
-.h .tel{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 16px;border-radius:10px;background:var(--tekst);color:var(--bg);font-weight:600;font-size:15px;white-space:nowrap}
-.h .tel svg{width:16px;height:16px}
-.h .meni-dugme{display:none;width:44px;height:44px;border-radius:12px;border:1px solid var(--linija2);background:transparent;color:var(--tekst);cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:5px}
-.h .meni-dugme i{display:block;width:18px;height:2px;border-radius:2px;background:currentColor;transition:transform .25s,opacity .2s}
-.h .zag.otvoren .meni-dugme i:nth-child(2){transform:translateY(7px) rotate(45deg)}
-.h .zag.otvoren .meni-dugme i:nth-child(3){opacity:0}
-.h .zag.otvoren .meni-dugme i:nth-child(4){transform:translateY(-7px) rotate(-45deg)}
-.h .meni-mob{position:absolute;left:0;right:0;top:100%;z-index:20;display:grid;gap:2px;padding:12px 16px 20px;background:var(--bg);border-bottom:1px solid var(--linija2);box-shadow:0 30px 60px -30px rgba(0,0,0,.8)}
-.h .meni-mob[hidden]{display:none}
-.h .meni-mob a:not(.dugme){display:block;padding:14px 4px;font-size:18px;font-weight:600;border-bottom:1px solid var(--linija)}
-.h .meni-mob .dugme{margin-top:14px;justify-content:center}
-
 /* prvi ekran */
 .h .hero{padding:88px 0 96px}
 .h .hero-mreza{display:grid;grid-template-columns:1.08fr .92fr;gap:56px;align-items:center}
@@ -200,27 +177,7 @@ body:has(.h){background:#131312}
 .h .kanal.zlatni span{color:var(--tiho)}
 .h .kanal.zlatni svg{color:var(--svijetli)}
 
-/* podnožje */
-.h .pod{padding:80px 0 40px}
-.h .pod-mreza{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:40px;padding-bottom:48px;border-bottom:1px solid var(--linija)}
-.h .pod .logo svg{height:30px;width:auto}
-.h .pod-mreza p{color:var(--tiho);font-size:16px;margin-top:16px;max-width:34ch}
-.h .pod h2{font-size:15px;color:var(--tise);font-weight:500;margin-bottom:10px}
-.h .pod ul{display:grid;gap:2px;font-size:16px;color:var(--tiho)}
-.h .pod li{line-height:1.5;padding:4px 0}
-.h .pod ul a{display:inline-block;transition:color .2s}
-.h .pod ul a:hover,.h .pod-dno a:hover{color:var(--tekst)}
-.h .pod-dno{display:flex;justify-content:space-between;align-items:center;padding-top:26px;color:var(--tise);font-size:15px}
-.h .pod-dno span a{text-decoration:underline;text-underline-offset:3px}
-
-/* dijelovi zajedničkog okvira na početnoj (traka, dugme za vrh, izbor kanala) */
-.page--naslovna .ok-vrh,.page--naslovna .ok-pristanak,.page--naslovna .ok-kanali,.page--naslovna .ok-tost{--zelena:#1b1b19;--zelena-dublja:#131312;--smaragd:#d8c39a;--smaragd-tamni:#c4ae83;--svijetli:#d8c39a;--krec:#f4f1ea;--mint:#f4f1ea;--siva:#b5b0a4;--tekst2:#d8d3c7}
-.page--naslovna .ok-traka{--zelena:#1b1b19;--mint:#f4f1ea;background:rgba(27,27,25,.92)}
-.page--naslovna .ok-traka small i{background:#d8c39a}
-
 @media (max-width:1100px){
-  .h .meni{display:none}
-  .h .meni-dugme{display:inline-flex}
   .h h1.naslov{font-size:60px}
   .h .hero{padding:64px 0 80px}
   .h .hero-mreza,.h .cjenik,.h .ko,.h .djel,.h .faq-mreza,.h .poziv-kutija{grid-template-columns:minmax(0,1fr)}
@@ -230,17 +187,11 @@ body:has(.h){background:#131312}
   .h .radovi{grid-template-columns:minmax(0,1fr)}
   .h .koraci{grid-template-columns:repeat(2,1fr);row-gap:40px}
   .h .mjerenja{grid-template-columns:minmax(0,1fr)}
-  .h .pod-mreza{grid-template-columns:1fr 1fr}
 }
-@media (min-width:1101px){.h .meni-mob{display:none}}
-@media (min-width:1101px) and (max-width:1200px){.h .meni{gap:20px;font-size:15px}.h .zag .okvir{gap:24px}}
 @media (min-width:1180px) and (max-height:760px){.h .hero{padding:32px 0 56px}}
 @media (max-width:720px){
   .h{font-size:17px}
   .h .okvir,.h .poziv{padding:0 16px}
-  .h .zag .okvir{height:66px;gap:12px}
-  .h .zag .logo svg{height:24px}
-  .h .tel{display:none}
   .h .hero{padding:30px 0 52px}
   .h .hero-mreza{gap:44px}
   .h h1.naslov{font-size:42px;margin:14px 0 18px}
@@ -298,11 +249,6 @@ body:has(.h){background:#131312}
   .h details .odg{padding-right:0;font-size:16.5px}
   .h .poziv-kutija{padding:36px 20px 24px;border-radius:14px;gap:28px}
   .h .poziv-kutija h2{font-size:34px}
-  .h .pod{padding-top:60px}
-  .h .pod-mreza{gap:32px 24px}
-  .h .pod-mreza>div:first-child{grid-column:1/-1}
-  .h .pod-mreza>div:last-child{grid-column:1/-1}
-  .h .pod-dno{padding-bottom:64px}
 }
 
 /* pokreti: kratko i tiho, samo ispod prvog ekrana i samo gdje preglednik to zna sam */

@@ -10,6 +10,7 @@ import TrakaTelefon from './components/okvir/TrakaTelefon.jsx'
 import NazadNaVrh from './components/okvir/NazadNaVrh.jsx'
 import Pristanak from './components/okvir/Pristanak.jsx'
 import IzborKanala from './components/okvir/IzborKanala.jsx'
+import Tost from './components/okvir/Tost.jsx'
 import JsonLd from './components/JsonLd.jsx'
 import { pokreniPokrete } from './lib/pokreti/pokretac.js'
 import './lib/pokreti/pokreti.css'
@@ -20,7 +21,7 @@ import { pokreniStatistiku } from './lib/statistika.js'
 
 export default function App() {
   const { pathname } = useLocation()
-  // Početna (bosanska i engleska) ima svoje zaglavlje i podnožje (naslovna/Naslovna.jsx).
+  // Početna je na bosanskom i engleskom; okvir je isti kao na ostalim stranicama.
   const naslovna = pathname === '/' || pathname === '/en' || pathname === '/en/'
   const engleski = pathname === '/en' || pathname.startsWith('/en/')
   // Evidencija rada (/sati) je alat za klijenta: bez okvira, statistike i naslova koji zove nazad.
@@ -77,15 +78,16 @@ export default function App() {
     <div className={naslovna ? 'page page--naslovna' : 'page'}>
       <JsonLd />
       <ScrollToTop />
-      {!naslovna && <Zaglavlje />}
+      <Zaglavlje />
       <main>
         <Outlet />
       </main>
-      {!naslovna && <Podnozje />}
+      <Podnozje />
       <TrakaTelefon />
       <NazadNaVrh />
       <Pristanak />
       <IzborKanala />
+      <Tost />
       <Zavjesa />
     </div>
   )

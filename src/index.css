@@ -43,7 +43,6 @@ a { color: inherit; text-decoration: none; }
 :focus-visible {
   outline: 2px solid #f4f1ea;
   outline-offset: 3px;
-  border-radius: 6px;
 }
 
 @media (prefers-reduced-motion: reduce) {

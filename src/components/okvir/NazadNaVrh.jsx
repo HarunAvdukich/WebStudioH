@@ -1,19 +1,28 @@
 import { useEffect, useState } from 'react'
 import { useOkvir } from '../../lib/useOkvir.js'
-import { procitano, vidljivVrh } from '../../lib/pokreti/racun.js'
-import { glatko } from '../../lib/glatkiSkrol.js'
+import { procitano, smjerZaglavlja, vidljivVrh } from '../../lib/pokreti/racun.js'
+import { naVrh } from '../../lib/glatkiSkrol.js'
 
-// Dugme za vrh na dugim stranicama. Prsten oko njega pokazuje koliko je pročitano.
+// Dugme za vrh na dugim stranicama. Prsten oko njega pokazuje koliko je pročitano. Kad se vidi
+// podnožje, skloni se, da ne prekrije njegove linkove (tamo je "Nazad na vrh" u redu na dnu).
+// Na telefonu se pokaže tek kad posjetilac krene nazad gore, da ne stoji preko teksta.
 export default function NazadNaVrh() {
   const { okvir } = useOkvir()
   const [stanje, setStanje] = useState({ vidljiv: false, p: 0 })
 
   useEffect(() => {
+    const telefon = window.matchMedia('(max-width: 760px)')
+    let prije = window.scrollY
+    let gore = false
     const naSkrol = () => {
       const y = window.scrollY
+      const s = smjerZaglavlja(prije, y)
+      prije = y
+      if (s) gore = s === 'vidi'
       const ekran = window.innerHeight
       const visina = document.documentElement.scrollHeight
-      const vidljiv = vidljivVrh(y, visina, ekran)
+      const podnozje = document.querySelector('.ok-podnozje')?.offsetHeight ?? 0
+      const vidljiv = vidljivVrh(y, visina, ekran, podnozje) && (gore || !telefon.matches)
       const p = procitano(y, visina, ekran)
       setStanje((s) => (s.vidljiv === vidljiv && Math.abs(s.p - p) < 0.005 ? s : { vidljiv, p }))
     }
@@ -22,16 +31,11 @@ export default function NazadNaVrh() {
     return () => window.removeEventListener('scroll', naSkrol)
   }, [])
 
-  const gore = () => {
-    if (glatko.lenis) glatko.lenis.scrollTo(0)
-    else window.scrollTo({ top: 0, behavior: 'smooth' })
-  }
-
   return (
     <button
       type="button"
       className={`ok-vrh${stanje.vidljiv ? ' je-vidljiv' : ''}`}
-      onClick={gore}
+      onClick={naVrh}
       aria-label={okvir.nazadNaVrh}
       tabIndex={stanje.vidljiv ? 0 : -1}
     >

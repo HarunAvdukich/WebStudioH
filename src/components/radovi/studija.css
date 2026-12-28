@@ -22,13 +22,13 @@
 
 /* ---------- galerija snimaka (33) sa lupom (29) ---------- */
 .sd-snimci { background: var(--zelena-dublja); }
-.sd-snimci__traka { padding-left: max(var(--rub), calc((100vw - 1200px) / 2)); }
+.sd-snimci__traka { padding-left: max(var(--rub), calc((100vw - 1176px) / 2)); }
 .gs { margin: 0; }
 .gs__traka {
   display: flex;
   gap: 20px;
   overflow-x: auto;
-  padding: 10px max(var(--rub), calc((100vw - 1200px) / 2)) 24px 0;
+  padding: 10px max(var(--rub), calc((100vw - 1176px) / 2)) 24px 0;
   scroll-snap-type: x proximity;
   scrollbar-width: thin;
   scrollbar-color: rgba(244, 241, 234, 0.25) transparent;

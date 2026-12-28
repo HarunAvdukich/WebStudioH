@@ -2,6 +2,7 @@
 // (src/components/naslovna/Naslovna.jsx). Skraćena 27. 12. 2026: svaka stvar se kaže jednom.
 // Cijene, brojke, recenzije, mjerenja i pravilo plaćanja se čitaju iz svojih fajlova.
 import { contact, vlasnik, dostupnost } from './data.js'
+import { okvir } from './okvir.js'
 import { gradovi as sviGradovi, putGrada, cijeneOd } from './stranice/gradovi.js'
 import { oglasiMrt, satoviSmarttime, datum } from './brojke.js'
 import { placanje, PRVA, OSTATAK } from './placanje.js'
@@ -16,21 +17,7 @@ export const put = '/'
 export const telefon = contact.phoneDisplay
 export const WA = contact.whatsapp
 
-export const meni = [
-  { ime: 'Usluge', link: '/usluge' },
-  { ime: 'Radovi', link: '/radovi' },
-  { ime: 'Cijene', link: '/cijene' },
-  { ime: 'O Hunaru', link: '/o-nama' },
-  { ime: 'Savjeti', link: '/savjeti' },
-  { ime: 'Besplatna skica', link: '/skica' },
-  { ime: 'Kontakt', link: '/kontakt' },
-]
-
-export const ui = {
-  pocetna: 'Hunar, početna', glavniMeni: 'Glavni meni', meni: 'Meni', otvori: 'Otvori meni', zatvori: 'Zatvori meni', jezik: 'Jezik',
-  skica: { tekst: 'Besplatna skica Vaše stranice', link: '/skica' },
-  whatsapp: 'Pišite na WhatsApp',
-}
+export const ui = { skica: okvir.skica, whatsapp: 'Pišite na WhatsApp' }
 
 export const hero = {
   znacka: 'Web studio za firme iz cijele BiH',
@@ -161,16 +148,4 @@ export const poziv = {
     { vrsta: 'viber', ime: 'Viber', opis: telefon, link: contact.viber },
     { vrsta: 'mail', ime: 'Email', opis: contact.email, link: `mailto:${contact.email}` },
   ],
-}
-
-export const podnozje = {
-  opis: 'Web stranice, web shopovi i sistemi za firme iz cijele Bosne i Hercegovine.',
-  ko: `Hunar vodi ${vlasnik}.`,
-  vrijeme: dostupnost.bs,
-  stupci: [
-    { ime: 'Usluge', linkovi: [['Web stranice', '/izrada-web-stranica'], ['Web shop', '/izrada-web-shopa'], ['Online rezervacije', '/zakazivanje'], ['Veza sa OLX-om', '/olx']] },
-    { ime: 'Hunar', linkovi: [['Radovi', '/radovi'], ['O Hunaru', '/o-nama'], ['Savjeti', '/savjeti'], ['Cijene', '/cijene']] },
-  ],
-  kontakt: 'Kontakt',
-  privatnost: ['Privatnost', '/politika-privatnosti'],
 }

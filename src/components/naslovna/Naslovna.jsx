@@ -1,4 +1,3 @@
-import { useEffect, useState } from 'react'
 import SkicaUzivo from './SkicaUzivo.jsx'
 import Gradovi from './Gradovi.jsx'
 import GoogleRecenzije, { GoogleOcjena } from '../stranica/GoogleRecenzije.jsx'
@@ -7,7 +6,8 @@ import { POCETNA } from '../../mjerenja.js'
 import { datum } from '../../brojke.js'
 import './naslovna.css'
 
-// Početna na oba jezika (/ i /en). Tekst je u src/naslovna.js i src/naslovna.en.js.
+// Početna na oba jezika (/ i /en). Tekst je u src/naslovna.js i src/naslovna.en.js, a zaglavlje
+// i podnožje su isti kao na ostalim stranicama (okvir/).
 // Redoslijed prati pitanja kupca: kako bi izgledala moja, šta ste već uradili, koliko košta,
 // kad plaćam, ko ste vi, imate li primjer za moj posao.
 const TEL = 'tel:+387603000751'
@@ -15,21 +15,6 @@ const van = { target: '_blank', rel: 'noopener' }
 const PSI = 'https://pagespeed.web.dev/analysis?url=https://hunar.ba/&form_factor=desktop'
 
 const PETLJA = 'M0,0 V159 A149,149 0 0 0 298,159 V96.009 A57,57 0 0 0 220,149 V159 A71,71 0 0 1 78,159 V0 Z'
-const PETLJA_LOGO = 'M0.000,0 V159.000 A149.000,149.000 0 0 0 298.000,159.000 V96.009 A57.000,57.000 0 0 0 220.000,149.000 V159.000 A71.000,71.000 0 0 1 78.000,159.000 V0 Z'
-const SLOVA = 'M0.000,0.000 H24.000 V142.000 H0.000 Z M72.000,90.000 H96.000 V142.000 H72.000 Z M0.000,90.000 A48.000,48.000 0 0 1 96.000,90.000 L72.000,90.000 A24.000,24.000 0 0 0 24.000,90.000 Z M121.200,42.000 H145.200 V94.000 H121.200 Z M193.200,42.000 H217.200 V142.000 H193.200 Z M217.200,94.000 A48.000,48.000 0 0 1 121.200,94.000 L145.200,94.000 A24.000,24.000 0 0 0 193.200,94.000 Z M242.400,42.000 H266.400 V142.000 H242.400 Z M314.400,90.000 H338.400 V142.000 H314.400 Z M242.400,90.000 A48.000,48.000 0 0 1 338.400,90.000 L314.400,90.000 A24.000,24.000 0 0 0 266.400,90.000 Z M462.220,92.000 A51.200,51.200 0 0 1 359.820,92.000 L383.820,92.000 A27.200,27.200 0 0 0 438.220,92.000 Z M359.820,92.000 A51.200,51.200 0 0 1 462.220,92.000 L438.220,92.000 A27.200,27.200 0 0 0 383.820,92.000 Z M438.220,42.000 H462.220 V142.000 H438.220 Z M487.420,42.000 H511.420 V142.000 H487.420 Z M487.420,88.200 A46.200,46.200 0 0 1 549.421,44.786 L541.213,67.339 A22.200,22.200 0 0 0 511.420,88.200 Z'
-
-function Logo({ skriven }) {
-  const a11y = skriven ? { 'aria-hidden': 'true' } : { role: 'img', 'aria-label': 'hunar' }
-  return (
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 573.7 124.0" width="573.7" height="124" {...a11y}>
-      <g transform="translate(2,2)"><g transform="scale(0.38961)"><g fill="#0E8A64">
-        <path d={PETLJA_LOGO} />
-        <path d={PETLJA_LOGO} transform="rotate(180 213.000 154.000)" />
-      </g></g></g>
-      <g transform="translate(206.37,20.82) scale(0.6592)"><path fill="#F4F4F2" d={SLOVA} /></g>
-    </svg>
-  )
-}
 
 function Ik({ d, sw = 2, children, ...rest }) {
   return (
@@ -64,48 +49,6 @@ const L = ({ l, children, ...r }) => (
   <a href={l.link} {...(l.van ? van : {})} {...(l.direktno ? { 'data-bez-zavjese': '' } : {})} {...r}>{children}</a>
 )
 
-function Jezik({ jezik, oznaka }) {
-  const en = jezik === 'en'
-  return (
-    <div className="jezik" role="group" aria-label={oznaka}>
-      <a className={en ? undefined : 'akt'} href="/" hrefLang="bs" lang="bs" aria-current={en ? undefined : 'true'}>BS</a>
-      <a className={en ? 'akt' : undefined} href="/en" hrefLang="en" lang="en" aria-current={en ? 'true' : undefined}>EN</a>
-    </div>
-  )
-}
-
-function Zaglavlje({ t }) {
-  const [otvoren, setOtvoren] = useState(false)
-  useEffect(() => {
-    if (!otvoren) return
-    const esc = (e) => { if (e.key === 'Escape') setOtvoren(false) }
-    document.addEventListener('keydown', esc)
-    return () => document.removeEventListener('keydown', esc)
-  }, [otvoren])
-  return (
-    <header className={'zag' + (otvoren ? ' otvoren' : '')}>
-      <div className="okvir">
-        <a className="logo" href={t.put} aria-label={t.ui.pocetna}><Logo /></a>
-        <nav className="meni" aria-label={t.ui.glavniMeni}>
-          {t.meni.map((m) => <a key={m.link} href={m.link}>{m.ime}</a>)}
-        </nav>
-        <div className="zag-desno">
-          <Jezik jezik={t.jezik} oznaka={t.ui.jezik} />
-          <a className="tel" href={TEL}><Ik d={TEL_IK} />{t.telefon}</a>
-          <button type="button" className="meni-dugme" aria-expanded={otvoren} aria-controls="meni-mob" onClick={() => setOtvoren((o) => !o)}>
-            <span className="sr-samo">{otvoren ? t.ui.zatvori : t.ui.otvori}</span>
-            <i /><i /><i />
-          </button>
-        </div>
-      </div>
-      <nav id="meni-mob" className="meni-mob" aria-label={t.ui.meni} hidden={!otvoren}>
-        {t.meni.filter((m) => m.link !== '/skica').map((m) => <a key={m.link} href={m.link} onClick={() => setOtvoren(false)}>{m.ime}</a>)}
-        <L l={t.ui.skica} className="dugme zlatno">{t.ui.skica.tekst}</L>
-      </nav>
-    </header>
-  )
-}
-
 function Naslov({ t, opis }) {
   return (
     <div className="sek-zag">
@@ -137,11 +80,9 @@ function Rad({ r, t, jezik }) {
 }
 
 export default function Naslovna({ t }) {
-  const { hero, radovi, usluge, koraci, ko, mjerenja, djelatnosti, pitanja, poziv, podnozje, ui } = t
+  const { hero, radovi, usluge, koraci, ko, mjerenja, djelatnosti, pitanja, poziv, ui } = t
   return (
     <div className="h" lang={t.jezik}>
-      <Zaglavlje t={t} />
-
       <section className="hero">
         <div className="okvir hero-mreza">
           <div>
@@ -302,36 +243,6 @@ export default function Naslovna({ t }) {
           </div>
         </div>
       </section>
-
-      <footer className="pod">
-        <div className="okvir">
-          <div className="pod-mreza">
-            <div>
-              <a className="logo" href={t.put} aria-label={ui.pocetna}><Logo skriven /></a>
-              <p>{podnozje.opis} {podnozje.ko}</p>
-            </div>
-            {podnozje.stupci.map((s) => (
-              <div key={s.ime}>
-                <h2>{s.ime}</h2>
-                <ul>{s.linkovi.map(([ime, l]) => <li key={l}><a href={l}>{ime}</a></li>)}</ul>
-              </div>
-            ))}
-            <div>
-              <h2>{podnozje.kontakt}</h2>
-              <ul>
-                <li><a href={t.WA} {...van}>WhatsApp</a></li>
-                <li><a href={TEL}>{t.telefon}</a></li>
-                <li><a href="mailto:info@hunar.ba">info@hunar.ba</a></li>
-                <li>{podnozje.vrijeme}</li>
-              </ul>
-            </div>
-          </div>
-          <div className="pod-dno">
-            <span>© 2026 Hunar · <a href={podnozje.privatnost[1]}>{podnozje.privatnost[0]}</a></span>
-            <Jezik jezik={t.jezik} oznaka={ui.jezik} />
-          </div>
-        </div>
-      </footer>
     </div>
   )
 }

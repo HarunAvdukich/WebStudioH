@@ -5,6 +5,13 @@ import { poslijeInterakcije } from './interakcija.js'
 
 export const glatko = { lenis: null }
 
+// Na vrh stranice: dugme sa strelicom i "Nazad na vrh" u podnožju. Bez Lenisa odlučuje
+// scroll-behavior iz index.css, pa uz "smanji pokrete" skoči odmah.
+export function naVrh() {
+  if (glatko.lenis) glatko.lenis.scrollTo(0)
+  else window.scrollTo({ top: 0 })
+}
+
 export function useGlatkiSkrol(ukljuceno) {
   useEffect(() => {
     if (!ukljuceno) return undefined

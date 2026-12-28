@@ -14,7 +14,7 @@
   --tekst2: #d8d3c7;
   --linija: rgba(244, 241, 234, 0.14);
   --e: cubic-bezier(0.2, 0.7, 0.1, 1);
-  --rub: max(20px, 5.5vw);
+  --rub: 32px;
   --znak-polje: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-40 -40 250 204'%3E%3Cg transform='translate(2%2C2) scale(0.38961)' fill='%23f4f1ea'%3E%3Cpath d='M0.000%2C0 V159.000 A149.000%2C149.000 0 0 0 298.000%2C159.000 V96.009 A57.000%2C57.000 0 0 0 220.000%2C149.000 V159.000 A71.000%2C71.000 0 0 1 78.000%2C159.000 V0 Z'/%3E%3Cpath d='M0.000%2C0 V159.000 A149.000%2C149.000 0 0 0 298.000%2C159.000 V96.009 A57.000%2C57.000 0 0 0 220.000%2C149.000 V159.000 A71.000%2C71.000 0 0 1 78.000%2C159.000 V0 Z' transform='rotate(180 213 154)'/%3E%3C/g%3E%3C/svg%3E");
   --zrno: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23f)' opacity='.55'/%3E%3C/svg%3E");
 
@@ -28,13 +28,15 @@
 .st a:focus-visible, .st button:focus-visible, .st summary:focus-visible, .st input:focus-visible, .st textarea:focus-visible {
   outline: 2px solid var(--mint);
   outline-offset: 3px;
-  border-radius: 8px;
 }
 :where(.st) :is(h1, h2, h3, h4) { letter-spacing: -0.03em; }
 :where(.st) p { margin: 0; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 
-.st-sirina { width: min(1200px, 100% - 2 * var(--rub)); margin-inline: auto; }
+/* ista širina i rub kao zaglavlje, podnožje i početna */
+.st-sirina { width: min(1176px, 100% - 2 * var(--rub)); margin-inline: auto; }
+@media (min-width: 761px) { .st .tt { width: min(1176px, 100% - 2 * var(--rub)); } }
+@media (max-width: 720px) { .st { --rub: 16px; } }
 .st-dio { position: relative; padding: clamp(64px, 7.6vw, 112px) 0; }
 .st-nad { font-size: 13px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--siva); }
 .st-h1 { margin: 14px 0 0; max-width: 980px; font-size: clamp(42px, 6.4vw, 92px); line-height: 1; font-weight: 700; letter-spacing: -0.04em; }
@@ -141,7 +143,7 @@
 }
 .st-pitaj:hover { border-color: var(--mint); background: rgba(244, 241, 234, 0.05); }
 .st-pitaj__ime { font-size: 16px; font-weight: 700; }
-.st-pitaj__dugme { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 20px; background: var(--mint); color: var(--zelena); font-size: 14px; font-weight: 700; }
+.st-pitaj__dugme { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border-radius: 10px; background: var(--mint); color: var(--zelena); font-size: 15.5px; font-weight: 600; }
 .st-pitaj__dugme svg { transition: transform 0.35s var(--e); }
 .st-pitaj:hover .st-pitaj__dugme svg { transform: translateX(3px); }
 

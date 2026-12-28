@@ -10,7 +10,7 @@
 
 /* ---------- iz jedne ruke: telefon i bez JavaScripta (kartice se slažu jedna na drugu) ---------- */
 .ir { position: relative; padding: clamp(72px, 10vw, 140px) 0; }
-.ir__ekran { width: min(1200px, 100% - 2 * var(--rub)); margin: 0 auto; }
+.ir__ekran { width: min(1176px, 100% - 2 * var(--rub)); margin: 0 auto; }
 .ir__naslov .st-nad span, .ir__naslov h2 span { display: block; }
 .ir__naslov h2 { margin: 12px 0 0; font-size: clamp(32px, 4.4vw, 60px); line-height: 1.04; font-weight: 700; }
 .ir__b2 { display: none !important; }
