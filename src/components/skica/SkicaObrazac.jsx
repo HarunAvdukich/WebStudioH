@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { pratiUpit } from '../../lib/metaPiksel.js'
 import { prati } from '../../lib/statistika.js'
 
 const IME_OBRASCA = 'skica'
@@ -25,6 +26,7 @@ export default function SkicaObrazac({ t, pocetno = {} }) {
       ])
       if (!odgovor.ok) throw new Error(String(odgovor.status))
       setStanje('poslano')
+      if (!podaci['bot-field']) pratiUpit(IME_OBRASCA)
       prati('Skica forma')
     } catch {
       setStanje('greska')

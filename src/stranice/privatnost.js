@@ -53,7 +53,7 @@ export const dijelovi = [
     naslov: 'Kolačići',
     p: [
       'Za statistiku ne koristimo kolačiće. Jedini kolačići su Meta piksel (Meta Platforms), i to samo za posjetioce koji su došli sa naše reklame na Facebooku ili Instagramu i to dozvolili u traci na dnu stranice.',
-      'Uz pristanak, Meta dobija da ste otvorili stranicu i da ste kliknuli WhatsApp, Viber, poziv, mail ili Instagram. Tako znamo da li reklama pomaže, a Meta reklamu pokazuje ljudima kojima je korisna. Ne šaljemo ime, telefon ni sadržaj poruka. Meta te podatke obrađuje prema svojim pravilima privatnosti.',
+      'Uz Vaš pristanak Meta bilježi preglede stranica, klikove na kontakt (WhatsApp, Viber, Messenger, Instagram, telefon ili e-mail) i uspješno slanje obrasca za kontakt ili skicu. Tako znamo da li reklama pomaže, a Meta reklamu pokazuje ljudima kojima je korisna. Ne šaljemo ime, telefon ni sadržaj poruka. Meta te podatke obrađuje prema svojim pravilima privatnosti.',
       'Bez pristanka se piksel ne učitava. Odluku možete promijeniti brisanjem podataka stranice u pregledniku; tada Vas traka pita ponovo kad opet dođete sa reklame.',
     ],
   },

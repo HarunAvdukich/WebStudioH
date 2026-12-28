@@ -55,3 +55,37 @@ test('traka ima oba jezika, a Politika privatnosti opisuje Meta kolačiće', () 
     assert.doesNotMatch(tekst, /nema ni trake|no cookie consent banner/)
   }
 })
+
+test('Lead se šalje samo uz pristanak, samo s nazivom obrasca', async (t) => {
+  const pixel = await import('../src/lib/metaPiksel.js?upit')
+  let odluka = null
+  const pozivi = []
+  globalThis.window = {
+    location: { hostname: DOMEN },
+    localStorage: { getItem: () => odluka },
+    fbq: (...args) => pozivi.push(args),
+  }
+  globalThis.document = { createElement: () => ({}), head: { append() {} }, addEventListener() {} }
+  t.after(() => {
+    delete globalThis.window
+    delete globalThis.document
+  })
+  pixel.pratiUpit('kontakt')
+  odluka = 'da'
+  pixel.pratiUpit('kontakt')
+  pixel.pokreniPiksel()
+  pixel.pratiUpit('skica')
+  pixel.pratiUpit('kontakt')
+  pixel.pratiUpit('nepoznato')
+  odluka = 'ne'
+  pixel.pratiUpit('kontakt')
+  assert.deepEqual(pozivi, [
+    ['init', PIKSEL_ID],
+    ['track', 'PageView'],
+    ['track', 'Lead', { content_name: 'skica' }],
+    ['track', 'Lead', { content_name: 'kontakt' }],
+  ])
+  odluka = 'da'
+  window.fbq = () => { throw new Error('blokirano') }
+  assert.doesNotThrow(() => pixel.pratiUpit('skica'))
+})
