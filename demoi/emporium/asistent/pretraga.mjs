@@ -115,7 +115,7 @@ export function procitaj(pitanje) {
   if (kv) { const n = +kv[2]; if (kv[1] === 'do') u.mdo = n; else if (kv[1] === 'oko') { u.m = Math.round(n * 0.85); u.mdo = Math.round(n * 1.15) } else u.m = n }
   const izm = c.match(new RegExp(`(?:od|izmedju)\\s+${br}${val}\\s+(?:do|i)\\s+${br}`))
   if (izm) { const h = izm[2] || izm[4]; u.od = iznos(izm[1], h); u.do = iznos(izm[3], h) } else {
-    const d = c.match(new RegExp(`(?:do|ispod|maksimalno|max|najvise|jeftinij\\w* od|imam|budzet\\w*(?: \\w+)?)\\s+(?:oko\\s+)?${br}`)), o = c.match(new RegExp(`(?:preko|iznad|skuplj\\w* od|od)\\s+${br}${val}`)), g = !d && !o && c.match(new RegExp(`${br}\\s*(?:km|maraka|eur\\w*|€)`))
+    const d = c.match(new RegExp(`(?:do|ispod|maksimalno|max|najvise|jeftinij\\w* od|imam\\w*|budzet\\w*(?: \\w+)?)\\s+(?:oko\\s+)?${br}`)), o = c.match(new RegExp(`(?:preko|iznad|skuplj\\w* od|od)\\s+${br}${val}`)), g = !d && !o && c.match(new RegExp(`${br}\\s*(?:km|maraka|eur\\w*|€)`))
     if (d) u.do = iznos(d[1], d[2]); if (o) u.od = iznos(o[1], o[2]); if (g) u.do = iznos(g[1], g[2])
   }
   if (/\beur|€/.test(c)) { if (u.do) u.do = Math.round(u.do * 1.95583); if (u.od) u.od = Math.round(u.od * 1.95583) }
@@ -141,8 +141,12 @@ export const sazmi = (z, { cijeli = false } = {}) => ({
 const PRIDJEV = { jednosoban: ['jednosoban', 'jednosobna', 'jednosobnih'], jednoiposoban: ['jednoiposoban', 'jednoiposobna', 'jednoiposobnih'], dvosoban: ['dvosoban', 'dvosobna', 'dvosobnih'], dvoiposoban: ['dvoiposoban', 'dvoiposobna', 'dvoiposobnih'], trosoban: ['trosoban', 'trosobna', 'trosobnih'], troiposoban: ['troiposoban', 'troiposobna', 'troiposobnih'], cetverosoban: ['četverosoban', 'četverosobna', 'četverosobnih'], petosoban: ['petosoban', 'petosobna', 'petosobnih'] }
 const sta = (n, u) => (u.struktura === 'garsonjera' ? mn(n, 'garsonjera', 'garsonjere', 'garsonjera') : `${u.struktura ? `${mn(n, ...PRIDJEV[u.struktura])} ` : ''}${rijec(n, u.v)}`)
 const gdje = (m) => (!m ? '' : jeCentar(m) ? ' u centru' : jeBrcko(m) ? ' u Brčkom' : `, lokacija ${m}`)
-const uslovi = (u) => `${u.dan ? ' na dan' : u.a === 'najam' ? ' u najmu' : ' u prodaji'}${gdje(u.mjesto)}${u.ispod ? ` jeftinije od ${km(u.ispod)}` : u.od && u.do ? ` od ${km(u.od)} do ${km(u.do)}` : u.do ? ` do ${km(u.do)}` : u.od ? ` preko ${km(u.od)}` : ''}${u.m && u.mdo ? `, od ${broj(u.m)} do ${broj(u.mdo)} m²` : u.m ? `, od ${broj(u.m)} m² naviše` : u.mdo ? `, do ${broj(u.mdo)} m²` : ''}${u.spavace ? `, spavaćih soba ${u.spavace} ili više` : ''}${u.osobine.length ? `, uz traženo: ${u.osobine.map((o) => OSOBINE_NATPIS[o] || o).join(', ')}` : ''}`
-const OSOBINE_NATPIS = { gradjevinsko: 'građevinsko', garaza: 'garaža', dvoriste: 'dvorište', namjesten: 'namješteno', uknjizeno: 'uknjiženo', renoviran: 'renovirano', podno: 'podno grijanje', etazno: 'etažno grijanje', centralno: 'centralno grijanje' }
+const uslovi = (u) => `${u.dan ? ' na dan' : u.a === 'najam' ? ' u najmu' : ' u prodaji'}${gdje(u.mjesto)}${u.ispod ? ` jeftinije od ${km(u.ispod)}` : u.od && u.do ? ` od ${km(u.od)} do ${km(u.do)}` : u.do ? ` do ${km(u.do)}` : u.od ? ` preko ${km(u.od)}` : ''}${u.m && u.mdo ? `, od ${broj(u.m)} do ${broj(u.mdo)} m²` : u.m ? `, od ${broj(u.m)} m² naviše` : u.mdo ? `, do ${broj(u.mdo)} m²` : ''}${u.spavace ? `, spavaćih soba ${u.spavace} ili više` : ''}${saOsobinama(u.osobine)}`
+// "sa bazenom i dvorištem, namješteno"
+const SA = { lift: 'liftom', parking: 'parkingom', garaza: 'garažom', balkon: 'balkonom', terasa: 'terasom', dvoriste: 'dvorištem', podrum: 'podrumom', klima: 'klimom', bazen: 'bazenom', internet: 'internetom', podno: 'podnim grijanjem', etazno: 'etažnim grijanjem', centralno: 'centralnim grijanjem', kamin: 'kaminom' }
+const saOsobinama = (l) => { const sa = l.filter((o) => SA[o]).map((o) => SA[o]), ost = l.filter((o) => !SA[o]).map((o) => OSOBINE_NATPIS[o] || o)
+  return `${sa.length ? ` sa ${sa.length > 1 ? `${sa.slice(0, -1).join(', ')} i ${sa.at(-1)}` : sa[0]}` : ''}${ost.length ? `, ${ost.join(', ')}` : ''}` }
+const OSOBINE_NATPIS = { novogradnja: 'novogradnja', prizemlje: 'u prizemlju', gradjevinsko: 'građevinsko', garaza: 'garaža', dvoriste: 'dvorište', namjesten: 'namješteno', uknjizeno: 'uknjiženo', renoviran: 'renovirano', podno: 'podno grijanje', etazno: 'etažno grijanje', centralno: 'centralno grijanje' }
 const RAZLIKA = { struktura: 'Tu su i slični, malo veći ili manji.', osobine: 'Tu su i oglasi u kojima to ne piše.', cijena: 'Tu su i oglasi malo iznad te cijene.', mjesto: 'Tu su i oglasi na drugim lokacijama.' }
 export function sastavi({ u, tacno, slicno, razlika }) {
   const n = tacno.length
@@ -155,6 +159,7 @@ export function sastavi({ u, tacno, slicno, razlika }) {
 // Pitanje o oglasu na čijoj je stranici posjetilac, bez modela. null: ne pita o njemu, nego traži po ponudi.
 export function oOglasu(z, pitanje, u) {
   const t = bez(pitanje), { x } = z, ime = `U oglasu „${x.n}”`
+  if (/\beur|€/.test(t) && x.c) return `Cijena je ${cijenaT(x)}, to je oko ${broj(x.c / 1.95583)} €.`
   if (/\b(kolik\w* (kosta|je cijena|je\b.*cijen)|koja je cijena|cijena\?*$)/.test(t)) return `Cijena je ${cijenaT(x)}.`
   if (/\b(kolik\w* (ima )?(kvadrat|je velik)|kvadratur|povrsin)/.test(t) && x.m) return `Površina je ${broj(x.m)} m².`
   if (/\b(koj\w* (je )?sprat|na kojem|spratu)/.test(t)) return z.det.Sprat ? `${ime} piše sprat: ${z.det.Sprat}.` : `${ime} ne piše sprat.`

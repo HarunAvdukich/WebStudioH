@@ -19,6 +19,7 @@ export function oAgenciji(pitanje, sad = new Date()) {
   if (/adres|gdje (se nalaz|ste)|kancelarij\w* (je|se)|kako doci/.test(t)) return `Kancelarija je na adresi ${ADRESA}.`
   if (/obilazak|obilaz|pogleda(ti|m) (stan|kuc|uzivo)|zakaz|termin/.test(t)) return 'Za obilazak nazovite ili pišite agentici koja vodi nekretninu. Termin se prilagodi Vašem rasporedu.'
   if (/proviz|naknad|kolik\w* (kost\w*|naplac\w*) (uslug|posred)|uslug\w* za kupc/.test(t)) return `${kupci[2]} Ako prodajete, uslove Vam najbolje kaže agencija.`
+  if (/isplati\b|isplativ|zarad|investici|ulaga/.test(t)) return 'O isplativosti ne mogu savjetovati. To je najbolje pitati agenciju.'
   if (/(cijena|cijene).*(fiksn|dogovor|spust)|dogovor.*cijen|popust/.test(t)) return `${fiksna[2]}`
   if (/papir|dokumentacij|uknjiz.*(sve|svi)|vlasnick/.test(t)) return papiri[2]
   if (/(prodajem|prodati|prodao|prodala|prodaj\w* (svoj|moj))/.test(t)) return /drug\w* agencij|preko drugih/.test(t) ? `${preko[1]} ${preko[2]}` : 'Agencija napravi fotografije i video, oglasi nekretninu i pregovara umjesto Vas, skupi papire, zakaže notara i organizuje isplatu. Nazovite ili pišite, pa dođu pogledati.'

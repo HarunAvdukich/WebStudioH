@@ -6,7 +6,7 @@ import { readFileSync, readdirSync, existsSync } from 'node:fs'
 import { pripremi, procitaj, trazi, sastavi, uMjestu, uPonudu, jeCentar } from '../demoi/emporium/asistent/pretraga.mjs'
 import { oAgenciji } from '../demoi/emporium/asistent/cinjenice.mjs'
 import { filtriraj, izUrla } from '../demoi/emporium/src/filter.js'
-import { napraviObradu, napraviModel, provjeri, bezKontakta, bezLicnog, smijeModel, prebroj, config, PO_POSJETIOCU, UKUPNO, NAJDUZE } from '../netlify/functions/emporium-pitanje.mjs'
+import { MODEL, REZERVNI, napraviObradu, napraviModel, provjeri, bezKontakta, bezLicnog, smijeModel, prebroj, config, PO_POSJETIOCU, UKUPNO, NAJDUZE } from '../netlify/functions/emporium-pitanje.mjs'
 
 const P = 'public/demo-emporium/podaci/'
 const katalog = JSON.parse(readFileSync(`${P}katalog.json`, 'utf8'))
@@ -172,6 +172,35 @@ test('asistent: poziv Googleu ima ključ u zaglavlju, a ne u adresi', async () =
   const m = napraviModel('KLJUC', async (a, b) => { u = a; i = b; return new Response(JSON.stringify({ candidates: [{ content: { parts: [{ text: 'misao', thought: true }, { text: '{"a":1}' }] } }] })) })
   assert.deepEqual(await m('uputstvo', [{ ja: true, t: 'x' }], {}, 0), { a: 1 })
   assert.ok(!u.includes('KLJUC') && i.headers['x-goog-api-key'] === 'KLJUC')
+})
+
+test('asistent: kad je prvi model preopterećen ili kasni, odgovara rezervni', async () => {
+  const dobro = () => new Response(JSON.stringify({ candidates: [{ content: { parts: [{ text: '{"a":2}' }] } }] }))
+  const pada = [], kasni = [], sve = []
+  assert.deepEqual(await napraviModel('K', async (a) => { pada.push(a); return a.includes(MODEL) ? new Response('', { status: 503 }) : dobro() })('u', [], {}, 0), { a: 2 })
+  assert.ok(pada.length === 2 && pada[1].includes(REZERVNI))
+  let prekinut = false
+  const spor = (a, b) => { kasni.push(a); return a.includes(MODEL) ? new Promise((_, x) => b.signal.addEventListener('abort', () => { prekinut = true; x(new Error('prekid')) })) : Promise.resolve(dobro()) }
+  assert.deepEqual(await napraviModel('K', spor, 10)('u', [], {}, 0), { a: 2 })
+  assert.ok(prekinut && kasni.length === 2)
+  await napraviModel('K', async (a) => { sve.push(a); return dobro() }, 5)('u', [], {}, 0); await new Promise((r) => setTimeout(r, 20))
+  assert.equal(sve.length, 1)   // dok prvi radi, rezervni se ne troši
+  await assert.rejects(napraviModel('K', async () => new Response('', { status: 503 }))('u', [], {}, 0), /503.*503/)
+})
+
+test('asistent: kad drugi poziv padne, ostaju oglasi po shvaćenom pitanju', async () => {
+  let n = 0
+  const r = await odgovori(obrada(async () => { if (n++) throw new Error('model 503'); return { ...USLOVI, struktura: 'nije_navedena', mjesto: '', v: 'kuca', do: 180000, osobine: ['dvoriste'] } }), { pitanje: 'nešto za porodicu' })
+  assert.match(r.odgovor, /kuć\p{L}+ u prodaji do 180\.000\sKM sa dvorištem/u)
+  assert.equal(r.oglasi.length, 4)
+})
+
+test('asistent: bez modela razumije i "ovaj stan", eure, "imamo oko" i isplativost', async () => {
+  const o = obrada(null), q = async (pitanje, oglas) => odgovori(o, { pitanje, oglas })
+  assert.match((await q('Ima li ovaj stan lift i parking?', 48020)).odgovor, /U oglasu ne piše/)
+  assert.match((await q('Koliko je to u eurima?', 48020)).odgovor, /74\.137 €/)
+  assert.match((await q('Tražimo kuću sa dvorištem, imamo oko 180 hiljada')).odgovor, /do 180\.000\sKM sa dvorištem/)
+  assert.match((await q('Isplati li se kupiti stan za izdavanje?')).odgovor, /isplativosti ne mogu/)
 })
 
 test('asistent: na oba izgleda, bez ključa u kodu i bez zabranjenih riječi na sajtu', () => {
