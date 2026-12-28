@@ -1,13 +1,16 @@
 // English home page (/en), same shape as naslovna.js. Written for companies outside Bosnia and
 // Herzegovina, so local terms (OLX, KM) are explained. No long dashes.
 import { contact, vlasnik, dostupnost } from './data.js'
+import { okvir } from './okvir.en.js'
 import { narudzba } from './stranice/cijene.en.js'
 import { oglasiMrt, satoviSmarttime, datum } from './brojke.js'
 import { odrzavanjeCijena } from './odrzavanje.js'
 import { placanje, PRVA, OSTATAK } from './placanje.js'
+import { radovi as allWork } from './stranice/radovi.en.js'
 
 const olx = oglasiMrt('en')
 const satovi = satoviSmarttime('en')
+const toto = allWork.find((r) => r.slug === 'pizzeria-toto')
 const wa = (tekst) => `${contact.whatsapp}?text=${encodeURIComponent(tekst)}`
 
 // "from 399 KM (about €204)": the KM is pegged at 1.95583 to the euro.
@@ -20,21 +23,8 @@ export const put = '/en'
 export const telefon = '+387 60 3000 751'
 export const WA = wa('Hi, I run a company and I am interested in a website. Can we talk?')
 
-export const meni = [
-  { ime: 'Services', link: '/en/services' },
-  { ime: 'Work', link: '/en/work' },
-  { ime: 'Pricing', link: '/en/pricing' },
-  { ime: 'About', link: '/en/about' },
-  { ime: 'Contact', link: '/en/contact' },
-]
-
-const SKICA = wa('Hi, I would like a free sketch of a website for my company.')
-
-export const ui = {
-  pocetna: 'Hunar, home', glavniMeni: 'Main menu', meni: 'Menu', otvori: 'Open menu', zatvori: 'Close menu', jezik: 'Language',
-  skica: { tekst: 'Get a free sketch of your website', link: SKICA, van: true },
-  whatsapp: 'Message us on WhatsApp',
-}
+const SKICA = okvir.skica.link
+export const ui = { skica: okvir.skica, whatsapp: 'Message us on WhatsApp' }
 
 export const hero = {
   znacka: 'Web studio from Bosnia and Herzegovina',
@@ -48,8 +38,8 @@ export const hero = {
 }
 
 export const radovi = {
-  naslov: ['Websites that', 'already sell.'],
-  opis: 'Open them on your phone. Under each one is what the company we built it for says about it.',
+  naslov: ['Websites that', 'are already live.'],
+  opis: 'Open them on your phone and check for yourself.',
   studija: 'How we built it',
   otvori: 'Open',
   lista: [
@@ -66,10 +56,16 @@ export const radovi = {
       slika: { src: '/radovi/smarttime-sat.webp', w: 780, h: 1688, alt: 'A Casio watch on smarttime.ba with a photo gallery, a phone screenshot' },
     },
     {
-      id: 'caneras', nad: 'E-bikes and scooters', ime: 'caneras.ba', put: '/en/work/caneras', siroko: true,
+      id: 'caneras', nad: 'E-bikes and scooters', ime: 'caneras.ba', put: '/en/work/caneras',
       opis: 'A brand website where customers filter the models and compare them in a table.',
       broj: '4', uz: 'models in the catalogue', datum: datum('2026-11-20', 'en'),
-      slika: { src: '/project-caneras.webp', w: 1200, h: 769, alt: 'The caneras.ba home page on a desktop: Caneras e-bikes and scooters' },
+      slika: { src: '/radovi/caneras-pocetna.webp', w: 780, h: 1688, alt: 'The caneras.ba home page with an electric scooter, a phone screenshot' },
+    },
+    {
+      // No client quote until Pizzeria Toto approves one. The text and numbers come from the Work page.
+      id: toto.slug, nad: toto.oznaka, ime: toto.ime, koga: toto.koga, put: `/en/work/${toto.slug}`, url: toto.url,
+      opis: toto.opis, brojke: toto.brojke.map((b) => ({ broj: b.do, uz: b.opis })), datum: datum('2026-12-27', 'en'),
+      slika: { src: toto.snimci[0].src, w: 780, h: 1688, alt: toto.snimci[0].alt },
     },
   ],
   jos: ['And quite a few more.', 'Ask us for an example from your line of business.'],
@@ -80,12 +76,12 @@ export const usluge = {
   naslov: ['You know the price', 'before we talk.'],
   opis: 'Starting prices are the same for everyone. The exact amount goes into the quote, before we start. KM is the Bosnian mark, pegged to the euro.',
   lista: [
-    { ime: 'Website', opis: 'Customers see in half a minute what you do and how to reach you.', cijena: od('Website'), link: '/en/services' },
-    { ime: 'Online store', opis: 'Catalogue, cart and payment. Orders come in even when you are closed.', cijena: od('Online store'), link: '/en/services' },
-    { ime: 'Online booking', opis: 'Clients pick a service and a time themselves, around the clock.', cijena: od('Online booking'), link: '/en/services' },
-    { ime: 'Marketplace and supplier links', opis: 'Enter a product once, and listings, prices and stock update themselves.', cijena: 'quoted', link: '/en/services' },
+    { ime: 'Website', opis: 'What you do, where you are and how to reach you.', cijena: od('Website'), link: '/en/services' },
+    { ime: 'Online store', opis: 'Orders come in even when you are closed.', cijena: od('Online store'), link: '/en/services' },
+    { ime: 'Online booking', opis: 'Clients pick a service and a time themselves.', cijena: od('Online booking'), link: '/en/services' },
+    { ime: 'Marketplace and supplier links', opis: 'Enter a product once, listings update themselves.', cijena: 'quoted', link: '/en/services' },
     { ime: 'AI chatbot, app, B2B portal', opis: 'For when you need more than a website.', cijena: 'quoted', link: '/en/services' },
-    { ime: 'Maintenance and hosting', opis: 'Only if you want it. Without it you pay just the domain and hosting.', cijena: odrzavanjeCijena.en.mjesecno, link: '/en/pricing' },
+    { ime: 'Maintenance and hosting', opis: 'You take it only if you need it.', cijena: odrzavanjeCijena.en.mjesecno, link: '/en/pricing' },
   ],
   sve: { tekst: 'All packages and prices', link: '/en/pricing' },
 }
@@ -151,16 +147,4 @@ export const poziv = {
     { vrsta: 'viber', ime: 'Viber', opis: telefon, link: contact.viber },
     { vrsta: 'mail', ime: 'Email', opis: contact.email, link: `mailto:${contact.email}` },
   ],
-}
-
-export const podnozje = {
-  opis: 'Websites, online stores and custom systems, from Bosnia and Herzegovina.',
-  ko: `Hunar is run by ${vlasnik}.`,
-  vrijeme: dostupnost.en,
-  stupci: [
-    { ime: 'Hunar', linkovi: [['Services', '/en/services'], ['Work', '/en/work'], ['Pricing', '/en/pricing'], ['About', '/en/about']] },
-    { ime: 'Work', linkovi: [['mrt.ba', '/en/work/mrt'], ['SmartTime', '/en/work/smarttime'], ['Caneras', '/en/work/caneras']] },
-  ],
-  kontakt: 'Contact',
-  privatnost: ['Privacy', '/en/privacy'],
 }

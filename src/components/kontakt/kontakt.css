@@ -113,44 +113,34 @@ a.kt-kanal:hover { border-color: var(--mint); background: rgba(244, 241, 234, 0.
   transition: border-color 0.25s, background-color 0.25s, box-shadow 0.25s;
 }
 .ob__p input:focus, .ob__p textarea:focus { outline: none; border-color: var(--svijetli); background: rgba(244, 241, 234, 0.07); box-shadow: 0 0 0 4px rgba(216, 195, 154, 0.15); }
-.ob__p > span { position: absolute; left: 17px; top: 18px; font-size: 16px; color: var(--siva); pointer-events: none; transform-origin: 0 0; transition: transform 0.3s var(--e), color 0.3s; }
+.ob__p label { position: relative; display: block; }
+.ob__p label > span { position: absolute; left: 17px; top: 18px; font-size: 16px; color: var(--siva); pointer-events: none; transform-origin: 0 0; transition: transform 0.3s var(--e), color 0.3s; }
 .ob__p input:focus + span, .ob__p input:not(:placeholder-shown) + span,
-.ob__p textarea:focus + span, .ob__p textarea:not(:placeholder-shown) + span { transform: translateY(-11px) scale(0.76); color: var(--svijetli); }
-.ob__primjer { display: block; margin-top: 6px; font-size: 13px; color: var(--siva); }
+.ob__p textarea:focus + span, .ob__p textarea:not(:placeholder-shown) + span { transform: translateY(-12px) scale(0.82); color: var(--svijetli); }
+.ob__primjer { display: block; margin-top: 8px; font-size: 14.5px; line-height: 1.45; color: var(--siva); }
+.ob__fali { margin: 7px 0 0; font-size: 15px; line-height: 1.4; color: #f3b9ad; }
+.ob__p.je-prazno input, .ob__p.je-prazno textarea { border-color: #e08a78; }
 .ob__izbor { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0; padding: 0; border: 0; }
 .ob__izbor legend { width: 100%; margin-bottom: 8px; font-size: 14px; font-weight: 700; color: var(--siva); }
 .ob__izbor label { position: relative; }
 .ob__izbor input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
-.ob__izbor span { display: inline-flex; align-items: center; min-height: 42px; padding: 0 16px; border-radius: 21px; border: 1.5px solid var(--linija); font-size: 15px; font-weight: 700; transition: background-color 0.25s, border-color 0.25s, color 0.25s, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
+.ob__izbor span { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 22px; border: 1.5px solid var(--linija); font-size: 15px; font-weight: 700; transition: background-color 0.25s, border-color 0.25s, color 0.25s, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
 .ob__izbor label:hover span { border-color: var(--mint); }
 .ob__izbor input:checked + span { background: var(--mint); border-color: var(--mint); color: var(--zelena); transform: scale(1.04); }
 .ob__izbor input:focus-visible + span { outline: 2px solid var(--mint); outline-offset: 3px; }
 .ob__dno { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 6px; }
 .ob__dno small { font-size: 14px; color: var(--siva); }
-.ob__salji {
-  position: relative;
-  min-width: 170px;
-  height: 54px;
-  padding: 0 28px;
-  border-radius: 27px;
-  border: 0;
-  background: var(--mint);
-  color: var(--zelena);
-  font: inherit;
-  font-size: 17px;
-  font-weight: 700;
-  cursor: pointer;
-  transition: background-color 0.2s, min-width 0.45s cubic-bezier(0.7, 0, 0.3, 1);
-}
-.ob__salji:hover { background: #fff; }
+.ob__salji { position: relative; min-width: 170px; }
 .ob__krug { position: absolute; left: 50%; top: 50%; width: 54px; height: 54px; margin: -27px 0 0 -27px; opacity: 0; }
 .ob__krug circle { fill: none; stroke: var(--zelena); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 0.3 0.7; transform-origin: center; }
 .ob__salji.je-salje .ob__krug { opacity: 1; }
 .ob__salji.je-salje .ob__krug circle { animation: ob-vrti 0.8s linear infinite; }
 .ob__salji.je-salje .ob__salji-tx { opacity: 0; }
 @keyframes ob-vrti { to { transform: rotate(360deg); } }
-.ob__greska { grid-column: 1 / -1; padding: 12px 16px; border-radius: 14px; background: rgba(214, 80, 60, 0.14); border: 1px solid rgba(214, 80, 60, 0.4); font-size: 15px; color: #f3c9c0; }
-.ob-hvala { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding: 32px; border-radius: 28px; background: var(--zelena-svjetlija); border: 1px solid var(--linija); }
+.ob__greska a { display: inline-block; padding: 4px 0; font-weight: 700; color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+.ob__greska { grid-column: 1 / -1; margin: 0; padding: 12px 16px; border-radius: 12px; line-height: 1.5; background: rgba(214, 80, 60, 0.14); border: 1px solid rgba(214, 80, 60, 0.4); font-size: 16px; color: #f3c9c0; }
+.ob-hvala { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding: 32px; border-radius: 18px; background: var(--zelena-svjetlija); border: 1px solid var(--linija); }
+.ob-hvala:focus { outline: none; }
 .ob-hvala svg { width: 72px; height: 72px; }
 .ob-hvala circle { fill: var(--smaragd); }
 .ob-hvala path { fill: none; stroke: #fff; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1 1; animation: ob-kvacica 0.6s 0.2s ease-out both; }

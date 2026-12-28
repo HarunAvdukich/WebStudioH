@@ -14,7 +14,7 @@ export const vrh = {
   nad: 'Pravno',
   naslov: 'Politika privatnosti',
   uvod: 'Kako prikupljamo, koristimo i štitimo Vaše lične podatke.',
-  azurirano: 'Posljednje ažuriranje: 5. 12. 2026.',
+  azurirano: 'Posljednje ažuriranje: 28. 12. 2026.',
 }
 
 export const dijelovi = [
@@ -45,7 +45,7 @@ export const dijelovi = [
   {
     naslov: 'Statistika posjeta',
     p: [
-      'Da znamo koje stranice i usluge zanimaju posjetioce, posjete brojimo alatom Umami. Bilježi se koja je stranica otvorena, odakle ste došli (link ili pretraga), država, vrsta uređaja i preglednika, te klikovi na dugmad kao što su WhatsApp, poziv i „Pitajte za ovo“.',
+      'Da znamo koje stranice i usluge zanimaju posjetioce, posjete brojimo alatom Umami. Bilježi se koja je stranica otvorena, odakle ste došli (link ili pretraga), država, vrsta uređaja i preglednika, te klikovi na dugmad kao što su WhatsApp, poziv i „Pitajte za ovo“. Za skicu stranice brojimo samo da li je neko isprobao i za koju djelatnost, a naziv firme koji upišete ne šaljemo.',
       'Umami ne koristi kolačiće, ne čuva Vašu IP adresu i ne prati Vas na drugim sajtovima, pa iz tih podataka ne možemo saznati ko ste. Podatke čuvamo najviše šest mjeseci.',
     ],
   },

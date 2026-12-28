@@ -47,11 +47,11 @@
   gap: 10px;
   min-height: 54px;
   padding: 0 22px;
-  border-radius: 27px;
+  border-radius: 10px;
   background: var(--mint);
   color: var(--zelena);
-  font-size: 17px;
-  font-weight: 700;
+  font-size: 16.5px;
+  font-weight: 600;
   white-space: nowrap;
   box-shadow: 0 14px 34px rgba(0, 0, 0, 0.4);
   transition: scale 0.35s var(--e);

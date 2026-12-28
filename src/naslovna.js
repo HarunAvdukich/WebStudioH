@@ -2,13 +2,16 @@
 // (src/components/naslovna/Naslovna.jsx). Skraćena 27. 12. 2026: svaka stvar se kaže jednom.
 // Cijene, brojke, recenzije, mjerenja i pravilo plaćanja se čitaju iz svojih fajlova.
 import { contact, vlasnik, dostupnost } from './data.js'
+import { okvir } from './okvir.js'
 import { gradovi as sviGradovi, putGrada, cijeneOd } from './stranice/gradovi.js'
 import { oglasiMrt, satoviSmarttime, datum } from './brojke.js'
 import { placanje, PRVA, OSTATAK } from './placanje.js'
+import { radovi as sviRadovi } from './stranice/radovi.js'
 import { odrzavanjeCijena } from './odrzavanje.js'
 
 const olx = oglasiMrt()
 const satovi = satoviSmarttime()
+const toto = sviRadovi.find((r) => r.slug === 'pizzeria-toto')
 const wa = (tekst) => `${contact.whatsapp}?text=${encodeURIComponent(tekst)}`
 
 export const jezik = 'bs'
@@ -16,21 +19,7 @@ export const put = '/'
 export const telefon = contact.phoneDisplay
 export const WA = contact.whatsapp
 
-export const meni = [
-  { ime: 'Usluge', link: '/usluge' },
-  { ime: 'Radovi', link: '/radovi' },
-  { ime: 'Cijene', link: '/cijene' },
-  { ime: 'O Hunaru', link: '/o-nama' },
-  { ime: 'Savjeti', link: '/savjeti' },
-  { ime: 'Besplatna skica', link: '/skica' },
-  { ime: 'Kontakt', link: '/kontakt' },
-]
-
-export const ui = {
-  pocetna: 'Hunar, početna', glavniMeni: 'Glavni meni', meni: 'Meni', otvori: 'Otvori meni', zatvori: 'Zatvori meni', jezik: 'Jezik',
-  skica: { tekst: 'Besplatna skica Vaše stranice', link: '/skica' },
-  whatsapp: 'Pišite na WhatsApp',
-}
+export const ui = { skica: okvir.skica, whatsapp: 'Pišite na WhatsApp' }
 
 export const hero = {
   znacka: 'Web studio za firme iz cijele BiH',
@@ -46,7 +35,7 @@ export const hero = {
 // Radovi: šta je urađeno, jedna brojka sa datumom i riječi klijenta (src/recenzije.js).
 export const radovi = {
   naslov: ['Stranice koje', 'već rade.'],
-  opis: 'Otvorite ih na svom telefonu. Ispod svake piše šta o njoj kaže firma za koju smo je napravili.',
+  opis: 'Otvorite ih na svom telefonu i provjerite sami.',
   studija: 'Kako smo je napravili',
   otvori: 'Otvorite',
   lista: [
@@ -63,10 +52,16 @@ export const radovi = {
       slika: { src: '/radovi/smarttime-sat.webp', w: 780, h: 1688, alt: 'Casio sat na smarttime.ba sa galerijom slika, snimak telefona' },
     },
     {
-      id: 'caneras', nad: 'Električni bicikli i skuteri', ime: 'caneras.ba', put: '/radovi/caneras', siroko: true,
+      id: 'caneras', nad: 'Električni bicikli i skuteri', ime: 'caneras.ba', put: '/radovi/caneras',
       opis: 'Stranica brenda na kojoj kupac filtrira modele i uporedi ih u tabeli.',
       broj: '4', uz: 'modela u katalogu', datum: datum('2026-11-20'),
-      slika: { src: '/project-caneras.webp', w: 1200, h: 769, alt: 'Početna stranica caneras.ba na računaru: električni bicikli i skuteri Caneras' },
+      slika: { src: '/radovi/caneras-pocetna.webp', w: 780, h: 1688, alt: 'Početna stranica caneras.ba sa električnim skuterom, snimak telefona' },
+    },
+    {
+      // Bez riječi klijenta dok je Pizzeria Toto ne odobri. Tekst i brojke su sa stranice Radovi.
+      id: toto.slug, nad: toto.oznaka, ime: toto.ime, koga: toto.koga, put: `/radovi/${toto.slug}`, url: toto.url,
+      opis: toto.opis, brojke: toto.brojke.map((b) => ({ broj: b.do, uz: b.opis })), datum: datum('2026-12-27'),
+      slika: { src: toto.snimci[0].src, w: 780, h: 1688, alt: toto.snimci[0].alt },
     },
   ],
   jos: ['I još dosta projekata.', 'Pitajte nas za primjer iz Vaše branše.'],
@@ -77,12 +72,12 @@ export const usluge = {
   naslov: ['Cijenu znate', 'prije razgovora.'],
   opis: 'Početne cijene su iste za svakoga. Tačan iznos napišemo u ponudi, prije nego što počnemo.',
   lista: [
-    { ime: 'Web stranica', opis: 'Kupac za pola minute shvati šta radite i kako da Vas nazove.', cijena: cijeneOd.stranica, link: '/izrada-web-stranica' },
-    { ime: 'Web shop', opis: 'Katalog, korpa, pouzeće i uplata na račun. Narudžbe stižu i kad ste zatvoreni.', cijena: cijeneOd.shop, link: '/izrada-web-shopa' },
-    { ime: 'Online zakazivanje', opis: 'Klijent sam izabere uslugu i termin, u bilo koje doba dana.', cijena: cijeneOd.zakazivanje, link: '/zakazivanje' },
-    { ime: 'Veza sa OLX-om i dobavljačima', opis: 'Artikal unesete jednom, a oglasi, cijene i zalihe se ažuriraju sami.', cijena: 'po dogovoru', link: '/olx' },
+    { ime: 'Web stranica', opis: 'Šta radite, gdje ste i kako da Vas nazovu.', cijena: cijeneOd.stranica, link: '/izrada-web-stranica' },
+    { ime: 'Web shop', opis: 'Narudžbe stižu i kad ste zatvoreni.', cijena: cijeneOd.shop, link: '/izrada-web-shopa' },
+    { ime: 'Online zakazivanje', opis: 'Klijent sam izabere uslugu i termin.', cijena: cijeneOd.zakazivanje, link: '/zakazivanje' },
+    { ime: 'Veza sa OLX-om i dobavljačima', opis: 'Artikal unesete jednom, oglasi se ažuriraju sami.', cijena: 'po dogovoru', link: '/olx' },
     { ime: 'AI chatbot, aplikacija, B2B portal', opis: 'Kad Vam treba više od stranice.', cijena: 'po dogovoru', link: '/usluge' },
-    { ime: 'Održavanje i hosting', opis: 'Samo ako želite. Bez njega plaćate samo domenu i hosting.', cijena: odrzavanjeCijena.bs.mjesecno, link: '/cijene' },
+    { ime: 'Održavanje i hosting', opis: 'Uzimate ga samo ako Vam treba.', cijena: odrzavanjeCijena.bs.mjesecno, link: '/cijene' },
   ],
   sve: { tekst: 'Svi paketi i cijene', link: '/cijene' },
 }
@@ -148,7 +143,6 @@ export const pitanja = {
     { q: 'Šta ako mi se skica ne svidi?', a: 'Ništa ne dugujete. Skicu pravimo besplatno za svaku firmu iz BiH, prije ponude i prije plaćanja.' },
     { q: 'Plaćam li nešto svaki mjesec?', a: `Izradu plaćate jednom. Održavanje sa hostingom i domenom je ${odrzavanjeCijena.bs.mjesecno} i uzimate ga samo ako Vam treba. Domena i hosting bez održavanja stoje odvojeno u ponudi.` },
     { q: 'Mogu li sam mijenjati sadržaj?', a: 'Da. Tekst, slike i artikle mijenjate sami, a mi pomognemo kad zatreba. Stranica, domena i materijali su Vaši.' },
-    { q: 'Možete li povezati trgovinu sa OLX-om?', a: 'Možemo. Na mrt.ba se OLX oglasi prave i ažuriraju iz istog kataloga kao web shop, pa cijenu ili zalihu mijenjate na jednom mjestu.' },
   ],
 }
 
@@ -161,16 +155,4 @@ export const poziv = {
     { vrsta: 'viber', ime: 'Viber', opis: telefon, link: contact.viber },
     { vrsta: 'mail', ime: 'Email', opis: contact.email, link: `mailto:${contact.email}` },
   ],
-}
-
-export const podnozje = {
-  opis: 'Web stranice, web shopovi i sistemi za firme iz cijele Bosne i Hercegovine.',
-  ko: `Hunar vodi ${vlasnik}.`,
-  vrijeme: dostupnost.bs,
-  stupci: [
-    { ime: 'Usluge', linkovi: [['Web stranice', '/izrada-web-stranica'], ['Web shop', '/izrada-web-shopa'], ['Online rezervacije', '/zakazivanje'], ['Veza sa OLX-om', '/olx']] },
-    { ime: 'Hunar', linkovi: [['Radovi', '/radovi'], ['O Hunaru', '/o-nama'], ['Savjeti', '/savjeti'], ['Cijene', '/cijene']] },
-  ],
-  kontakt: 'Kontakt',
-  privatnost: ['Privatnost', '/politika-privatnosti'],
 }

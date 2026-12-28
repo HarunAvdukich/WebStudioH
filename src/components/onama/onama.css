@@ -1,16 +1,69 @@
-/* O Hunaru: naslov sa slovima koja se podebljaju, "Iz jedne ruke" (zakačena scena na
-   širokom ekranu, špil koji se slaže na telefonu), znak sa tekstom, četiri pravila. */
+/* O Hunaru: ko vodi Hunar uz Google recenzije, kako radimo (svijetli dio), radovi u redovima i
+   kratki podaci. Na dnu je "Iz jedne ruke" stare početne (TokPocetne.jsx). */
+/* fotografija stoji lijevo od imena, u visini naslova */
+.on-lice { float: left; width: 80px; height: 104px; margin-right: 18px; border-radius: 10px; object-fit: cover; }
+@media (min-width: 960px) { .on-lice { width: 124px; height: 156px; margin-right: 26px; } }
+.st-onama .st-dvoje .st-uvod { clear: both; }
+.on-dostupni { margin-top: 12px; max-width: 60ch; font-size: 18px; line-height: 1.6; color: var(--tekst2); }
+.on-broj { display: inline-flex; align-items: center; min-height: 44px; }
 
-/* ---------- vrh ---------- */
-.on-h1 { font-size: clamp(48px, 8vw, 128px); font-weight: 500; letter-spacing: -0.045em; }
-.pokret .on-h1 { animation: st-vrh-ulaz 1s var(--e) both; }
-.ps-r { display: inline-block; white-space: nowrap; }
-.ps-s { display: inline-block; transition: font-variation-settings 0.35s ease-out; }
-.on-vrh .st-vrh__dno { margin-top: 36px; }
+/* naslov lijevo, sadržaj desno */
+.on-dva { display: grid; gap: 32px; }
+.on-dva .st-dn { margin-bottom: 0; }
+.on-dva .st-h2 { font-size: clamp(32px, 3.6vw, 48px); line-height: 1.08; }
+.on-dva .st-dn .st-uvod { margin-top: 18px; }
+@media (min-width: 960px) { .on-dva { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 88px; align-items: start; } }
+
+.on-pravila { margin: 0; padding: 0; list-style: none; }
+.on-pravila li { padding: 26px 0; border-top: 1px solid var(--linija); }
+.on-pravila li:last-child { padding-bottom: 0; }
+.on-pravila h3 { margin: 0; font-size: 24px; line-height: 1.2; font-weight: 600; }
+.on-pravila p { margin-top: 8px; max-width: 60ch; font-size: 18px; line-height: 1.6; color: var(--tekst2); }
+.on-pravila a { color: var(--krec); font-weight: 600; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--svijetli); }
+
+/* radovi: cijeli red vodi na priču o radu */
+.on-rade .st-dn { margin-bottom: 28px; }
+.on-rade .st-h2 { font-size: clamp(32px, 3.6vw, 48px); line-height: 1.08; }
+.on-lista { margin: 0; padding: 0; list-style: none; border-bottom: 1px solid var(--linija); }
+.on-lista a { display: grid; grid-template-columns: 168px minmax(0, 0.8fr) minmax(0, 1.4fr); align-items: center; gap: 36px; padding: 18px 0; border-top: 1px solid var(--linija); text-decoration: none; }
+.on-lista img { display: block; width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--linija); transition: border-color 0.2s; }
+.on-lista b { display: block; font-size: 24px; line-height: 1.2; font-weight: 600; letter-spacing: -0.02em; transition: color 0.2s; }
+.on-lista small { display: block; margin-top: 4px; font-size: 15px; color: var(--siva); }
+.on-lista__opis { font-size: 18px; line-height: 1.5; color: var(--tekst2); }
+.on-lista a:is(:hover, :focus-visible) b { color: var(--svijetli); }
+.on-lista a:is(:hover, :focus-visible) img { border-color: var(--svijetli); }
+.on-jos { margin-top: 22px; font-size: 18px; line-height: 1.6; color: var(--tekst2); }
+.on-jos a { display: inline-flex; align-items: center; min-height: 44px; margin-left: 10px; color: var(--krec); font-weight: 600; text-decoration: underline; text-underline-offset: 5px; text-decoration-color: var(--svijetli); }
+
+/* podaci: pojam lijevo, opis desno; na telefonu jedno ispod drugog */
+.st-dio.on-ukratko { padding-top: 0; }
+.on-u { margin: 0; border-top: 1px solid var(--linija); }
+.on-u__red { display: grid; gap: 4px 32px; padding: 18px 0; border-bottom: 1px solid var(--linija); }
+.on-u dt { font-size: 16px; color: var(--siva); }
+.on-u dd { margin: 0; font-size: 18px; line-height: 1.55; color: var(--tekst2); }
+.on-u a { display: inline-flex; align-items: center; min-height: 44px; margin: -9px 28px -9px 0; color: var(--krec); font-weight: 600; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--svijetli); }
+@media (min-width: 760px) { .on-u__red { grid-template-columns: 130px 1fr; align-items: baseline; } }
+
+@media (max-width: 720px) {
+  .st-onama .st-dio { padding: 48px 0; }
+  .st-onama .st-dio.on-ukratko { padding-top: 0; }
+  .st-onama .st-dvoje { padding: 28px 0 44px; }
+  .st-onama .st-dvoje__in { gap: 32px; }
+  .on-dva { gap: 24px; }
+  .on-pravila li { padding: 20px 0; }
+  .on-pravila h3 { font-size: 21px; }
+  .on-pravila p, .on-u dd, .on-lista__opis { font-size: 17px; }
+  .on-lista a { grid-template-columns: 92px minmax(0, 1fr); gap: 4px 16px; padding: 16px 0; align-items: start; }
+  .on-lista img { grid-row: 1 / 3; margin-top: 4px; }
+  .on-lista b { font-size: 20px; }
+  .on-lista small { display: none; }
+  .on-lista__opis { font-size: 16px; }
+  .st-onama .zp { padding: 64px 0; }
+}
 
 /* ---------- iz jedne ruke: telefon i bez JavaScripta (kartice se slažu jedna na drugu) ---------- */
 .ir { position: relative; padding: clamp(72px, 10vw, 140px) 0; }
-.ir__ekran { width: min(1200px, 100% - 2 * var(--rub)); margin: 0 auto; }
+.ir__ekran { width: min(1176px, 100% - 2 * var(--rub)); margin: 0 auto; }
 .ir__naslov .st-nad span, .ir__naslov h2 span { display: block; }
 .ir__naslov h2 { margin: 12px 0 0; font-size: clamp(32px, 4.4vw, 60px); line-height: 1.04; font-weight: 700; }
 .ir__b2 { display: none !important; }
@@ -89,37 +142,6 @@
   box-shadow: 0 30px 70px rgba(0, 0, 0, 0.45);
 }
 
-/* ---------- ko vodi Hunar i Google recenzije ---------- */
-.on-ko { padding: clamp(20px, 3vw, 40px) 0 clamp(40px, 6vw, 80px); }
-.on-ko__in { display: grid; gap: 40px; align-items: center; }
-.on-ko h2 { margin: 0; font-size: clamp(32px, 3.6vw, 48px); line-height: 1.08; font-weight: 600; text-wrap: balance; }
-.on-ko__in > div > p { margin-top: 18px; max-width: 54ch; font-size: 18px; line-height: 1.6; color: var(--tekst2); }
-.on-ko__in > div > .on-ko__veze { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-top: 28px; }
-.on-ko__wa { display: inline-flex; align-items: center; height: 54px; padding: 0 24px; border-radius: 10px; background: var(--mint); color: var(--zelena); font-weight: 700; font-size: 17px; text-decoration: none; transition: background-color 0.2s; }
-.on-ko__wa:hover { background: #fff; }
-@media (min-width: 960px) {
-  .on-ko__in { grid-template-columns: 1fr 1fr; gap: clamp(48px, 6vw, 88px); }
-}
-
-/* ---------- kako radimo ---------- */
-.on-kako__mreza { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
-.on-k { height: 100%; padding: 28px; border-radius: 26px; background: rgba(244, 241, 234, 0.04); border: 1px solid var(--linija); transition: background-color 0.3s, border-color 0.3s; }
-.on-k:hover { background: rgba(244, 241, 234, 0.07); border-color: rgba(244, 241, 234, 0.24); }
-.on-k h3 { margin: 0; font-size: 24px; line-height: 1.15; }
-.on-k p { margin-top: 10px; font-size: 16px; line-height: 1.55; color: var(--tekst2); }
-.on-k .mj { margin-top: 18px; }
-
-/* ---------- ukratko: činjenice o firmi (pojam lijevo, opis desno; na telefonu jedno ispod drugog) ---------- */
-.on-u { margin: 40px 0 0; border-top: 1px solid var(--linija); }
-.on-u__red { display: grid; gap: 6px; padding: 20px 0; border-bottom: 1px solid var(--linija); }
-.on-u dt { font-size: 13px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--siva); }
-.on-u dd { margin: 0; max-width: 760px; font-size: clamp(17px, 1.5vw, 20px); line-height: 1.55; color: var(--tekst2); }
-.on-u a { color: var(--krec); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(244, 241, 234, 0.4); transition: text-decoration-color 0.2s; }
-.on-u a:hover { text-decoration-color: currentColor; }
-@media (min-width: 760px) {
-  .on-u__red { grid-template-columns: 200px 1fr; gap: 32px; align-items: baseline; padding: 24px 0; }
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .ps-s, .ir__jedna li, .ir.je-scena .ir__naslov span { transition: none; }
+  .ir__jedna li, .ir.je-scena .ir__naslov span { transition: none; }
 }

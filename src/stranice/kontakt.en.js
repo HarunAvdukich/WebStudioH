@@ -62,6 +62,12 @@ export const obrazac = {
   saljem: 'Sending',
   ispod: 'We use your details only to answer you.',
   hvala: { naslov: 'Thank you! Your message arrived.', opis: 'We will get back to you personally.' },
-  greska: 'The message did not go through. Try again or message us on WhatsApp +387 60 3000 751.',
+  greska: { tekst: 'The message did not go through. Check your connection and try again, or', whatsapp: 'send the same text on WhatsApp.' },
+  fali: {
+    ime: 'Add your name, so we know who to answer.',
+    kontakt: 'Add a phone number or an email, so we can answer you.',
+    kontaktKriv: 'Check the phone number or email, something seems to be missing.',
+    poruka: 'Tell us in one sentence what you need.',
+  },
   zamka: 'Do not fill in:',
 }

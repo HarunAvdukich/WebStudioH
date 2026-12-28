@@ -28,7 +28,7 @@
 .ci-kv li { position: relative; padding-left: 28px; }
 .ci-kv li::before { content: ''; position: absolute; left: 2px; top: 6px; width: 12px; height: 7px; border-left: 2px solid var(--svijetli); border-bottom: 2px solid var(--svijetli); transform: rotate(-45deg); }
 .pk__paket--plus .ci-kv li::before { border-color: var(--smaragd); }
-.pk__dugme { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; margin-top: auto; padding: 0 24px; border-radius: 10px; border: 1px solid rgba(244, 241, 234, 0.3); font-size: 17px; font-weight: 700; text-decoration: none; transition: background-color 0.2s, color 0.2s; }
+.pk__dugme { display: inline-flex; align-items: center; justify-content: center; min-height: 54px; margin-top: auto; padding: 0 24px; border-radius: 10px; border: 1px solid rgba(244, 241, 234, 0.3); font-size: 16.5px; font-weight: 600; text-decoration: none; transition: background-color 0.2s, color 0.2s; }
 .pk__dugme:hover { background: var(--mint); color: var(--zelena); }
 .pk__paket--plus .pk__dugme { border-color: var(--zelena); background: var(--zelena); color: var(--krec); }
 .pk__paket--plus .pk__dugme:hover { background: #33322e; color: var(--krec); }
