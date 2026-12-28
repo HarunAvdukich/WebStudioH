@@ -266,6 +266,8 @@ test('asistent: uslov koji ne može provjeriti kaže otvoreno i šalje agentici'
   assert.match(r.odgovor, /„kućni ljubimci” u oglasima ne piše/); assert.ok(r.kontakt && r.agentica)
   assert.match(m.poziv[1].u, /"ne_zna_se":\["kućni ljubimci"\]/)
   assert.equal((await citajPitanja(s, 1, SAD))[0].s, 'ne_zna')
+  const bm = await odgovori(obrada(null), { pitanje: 'vikendica do 80.000' })
+  assert.match(bm.odgovor, /pominje „vikendica”/); assert.equal(bm.nacin, 'pretraga')
   const m2 = laznModel({ ...USLOVI, v: 'kuca', do: 80000, struktura: 'nije_navedena', mjesto: '', ostalo: ['vikendica'] }, { odgovor: 'Izmišljam 777.', oglasi: [], ne_znam: false, obilazak: false })
   const v = await odgovori(obrada(m2), { pitanje: 'vikendica do 80.000' })
   assert.match(v.odgovor, /pominje „vikendica”/); assert.ok(v.oglasi.length && v.oglasi.every((id) => l.find((z) => z.x.id === id && /vikendic/.test(z.n + z.o))))

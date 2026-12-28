@@ -75,6 +75,14 @@ export function pominju(l, uslov) {
   return r.length ? l.filter((z) => { const t = `${z.n} ${z.o} ${z.karB.join(' ')}`; return r.every((q) => new RegExp(`\\b${q}`).test(t)) }) : []
 }
 
+// Bez modela: vrste za koje ponuda nema svoju kategoriju, a oglasi ih pominju.
+const POSEBNE = { vikendic: 'vikendica', 'pent(ha|hou)': 'penthaus', magacin: 'magacin', skladist: 'skladište', njiv: 'njiva', vocnjak: 'voćnjak', dupleks: 'dupleks' }
+export const posebne = (pitanje) => Object.entries(POSEBNE).filter(([r]) => new RegExp(`\\b${r}`).test(bez(pitanje))).map(([, t]) => t)
+export function suzi(r, rijeci) {
+  const uze = r.tacno.filter((z) => rijeci.every((t) => pominju([z], t).length))
+  return rijeci.length && uze.length ? { ...r, tacno: uze, slicno: [], razlika: '', u: { ...r.u, rijeci } } : null
+}
+
 // Tačni rezultati i, kad ih nema ili ih je malo, najbliže što postoji, uz to po čemu se razlikuje.
 export function trazi(l, ulaz) {
   const u = sredi(ulaz)
