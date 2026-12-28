@@ -6,7 +6,7 @@ import { readFileSync, readdirSync, existsSync } from 'node:fs'
 import { pripremi, procitaj, trazi, sastavi, uMjestu, uPonudu, jeCentar } from '../demoi/emporium/asistent/pretraga.mjs'
 import { oAgenciji } from '../demoi/emporium/asistent/cinjenice.mjs'
 import { filtriraj, izUrla } from '../demoi/emporium/src/filter.js'
-import { napraviObradu, napraviModel, provjeri, bezLicnog, smijeModel, prebroj, config, PO_POSJETIOCU, UKUPNO, NAJDUZE } from '../netlify/functions/emporium-pitanje.mjs'
+import { napraviObradu, napraviModel, provjeri, bezKontakta, bezLicnog, smijeModel, prebroj, config, PO_POSJETIOCU, UKUPNO, NAJDUZE } from '../netlify/functions/emporium-pitanje.mjs'
 
 const P = 'public/demo-emporium/podaci/'
 const katalog = JSON.parse(readFileSync(`${P}katalog.json`, 'utf8'))
@@ -51,6 +51,7 @@ test('asistent: cijena, najam, površina i osobine kako ih ljudi pišu', () => {
   svi('stan za najam do 600 KM', (x) => x.a === 'najam' && !x.dan && x.c <= 600)
   svi('stan na dan', (x) => x.dan)
   svi('stan od 80.000 do 120.000 KM', (x) => x.c >= 80000 && x.c <= 120000)
+  svi('plac za gradnju kuće do 50.000 KM', (x) => x.v === 'zemljiste' && x.c <= 50000)
   svi('zemljište preko 1000 m2', (x) => x.v === 'zemljiste' && x.m >= 1000)
   svi('poslovni prostor u centru za izdavanje', (x) => x.v === 'poslovni' && x.a === 'najam')
   svi('trosoban stan sa liftom', (x, z) => z.st === 3 && /lift/.test(`${z.karB} ${z.n} ${z.o}`))
@@ -106,6 +107,26 @@ test('asistent: odgovor sa brojem kojeg nema u podacima, provizijom ili tuđim t
   assert.equal(provjeri('Do 150 hiljada ima.', '150000', ''), 'Do 150 hiljada ima.')
   assert.equal(bezLicnog('zovite +387 66 123 456'), 'zovite [telefon]')
   assert.equal(bezLicnog('stan do 150.000 KM, 60 m2'), 'stan do 150.000 KM, 60 m2')
+})
+
+test('asistent: "a jeftinije od toga?" traži ispod najjeftinijeg pokazanog, sa modelom i bez njega', async () => {
+  const ranije = [{ ja: true, t: 'stan do 150.000 KM' }, { ja: false, t: 'Ima ih više.', o: [45982, 48020] }]
+  const cijena = (id) => katalog.find((x) => x.id === id).c
+  for (const m of [null, laznModel({ ...USLOVI, do: null, mjesto: '', struktura: 'nije_navedena', jeftinije: true }, { odgovor: 'Da, ima jeftinijih od 120.000 KM.', oglasi: [], ne_znam: false, obilazak: false })]) {
+    const r = await odgovori(obrada(m), { pitanje: 'a jeftinije od toga?', ranije })
+    assert.ok(r.oglasi.length && r.oglasi.every((id) => cijena(id) < 120000), r.nacin)
+    assert.match(r.odgovor, /od 120\.000\sKM/)
+  }
+})
+
+test('asistent: ime i broj agentice prikazuje sajt, a ne tekst modela', async () => {
+  assert.equal(bezKontakta('Imamo 2 stana od 65.000 KM. Javite se agentici Gorani na 066 900 222.'), 'Imamo 2 stana od 65.000 KM.')
+  assert.equal(bezKontakta('U oglasu ne piše lift. To najbolje zna agentica koja vodi ovaj stan.'), 'U oglasu ne piše lift. To najbolje zna agentica koja vodi ovaj stan.')
+  assert.equal(provjeri('Vodi ga Gornana Tanasić.', '', ''), null)
+  assert.equal(provjeri('Rade Gorana Tanasić i Ivana Petrović.', '', ''), 'Rade Gorana Tanasić i Ivana Petrović.')
+  assert.equal(provjeri('Plac je 30000 KM.', '30.000 KM', ''), 'Plac je 30.000 KM.')
+  const r = await odgovori(obrada(laznModel(USLOVI, { odgovor: 'Da, imamo 2 dvosobna stana. Nazovite agenticu Goranu Tanasić na 066 900 222.', oglasi: [], ne_znam: false, obilazak: false })), { pitanje: 'dvosoban stan do 150.000 KM u centru' })
+  assert.ok(r.nacin === 'ai' && r.odgovor === 'Da, imamo 2 dvosobna stana.' && r.agentica && !r.kontakt)
 })
 
 test('asistent: posjetiocima iz EU, Švicarske i Britanije i bez poznate zemlje ništa ne ide Googleu', async () => {
