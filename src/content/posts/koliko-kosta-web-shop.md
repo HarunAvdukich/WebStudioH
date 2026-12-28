@@ -2,8 +2,11 @@
 title: "Koliko košta web shop u BiH: cijene i od čega zavise"
 seoTitle: "Koliko košta web shop u BiH 2026"
 date: "2026-12-13"
-updated: "2026-12-27"
+updated: "2026-12-28"
 excerpt: "Web shop kod nas košta od 899 KM, a Plus paket sa OLX vezom i uvozom od dobavljača od 1.799 KM. Šta je u cijeni, šta se plaća odvojeno i šta je po dogovoru."
+pitanje: "Koliko košta web shop?"
+odgovor: "Od 899 KM, a sa OLX vezom i uvozom od 1.799 KM."
+ukratko: "Osnovni web shop kod nas košta od 899 KM, a Plus sa OLX vezom i uvozom od dobavljača od 1.799 KM. | Cijenu najviše mijenjaju broj artikala, ko ih unosi i odakle dolaze. | Prva godina osnovnog paketa sa održavanjem je od 1.499 KM, a paketa Plus od 2.249 KM. | Kartično plaćanje, OLX vezu i uvoz možete dodati i kasnije, kad Vam zatrebaju."
 ---
 
 Web shop (web trgovina, online prodavnica) kod nas košta od 899 KM, a Plus paket sa OLX vezom i uvozom od dobavljača od 1.799 KM (početne cijene, stanje 27. 12. 2026, izvor: [Cijene](/cijene)). Veće trgovine i sistemi po mjeri se dogovaraju po projektu.
@@ -35,14 +38,9 @@ Osnovna cijena je trenutno snižena (redovna je 1.499 KM); aktuelni iznos uvijek
 
 Početna cijena je samo dio računa. Ovo je računica sa našim početnim cijenama i održavanjem od 50 KM mjesečno, u kojem su hosting i domena (stanje 27. 12. 2026):
 
-| Stavka | Web shop | Web shop Plus |
-|---|---|---|
-| Izrada, jednom | od 899 KM | od 1.799 KM |
-| Održavanje, 12 mjeseci | 600 KM | 450 KM (prva 3 mjeseca su uključena) |
-| Ukupno prva godina sa održavanjem | od 1.499 KM | od 2.249 KM |
-| Svaka sljedeća godina sa održavanjem | 600 KM | 600 KM |
+[[crtez:cijena-shopa]]
 
-Održavanje nije obavezno. Bez njega sami plaćate domenu i hosting i brinete o ažuriranjima. Provizija banke za kartice i cijena kurira nisu u tabeli, jer ih dogovarate direktno sa njima.
+Održavanje nije obavezno. Bez njega sami plaćate domenu i hosting i brinete o ažuriranjima. Provizija banke za kartice i cijena kurira nisu u računici, jer ih dogovarate direktno sa njima.
 
 ## Zašto se cijene u BiH toliko razlikuju
 

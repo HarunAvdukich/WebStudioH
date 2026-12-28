@@ -3,6 +3,9 @@ title: "Besplatna skica web stranice: šta dobijete i na šta paziti"
 seoTitle: "Besplatna skica web stranice: šta dobijete"
 date: "2026-12-11"
 excerpt: "Šta je besplatna skica web stranice, po čemu se razlikuje od šablona, šta je dobro pitati prije nego je prihvatite i kako je tražiti u BiH."
+pitanje: "Šta je besplatna skica?"
+odgovor: "Prvi pogled na Vašu stranicu, prije plaćanja."
+ukratko: "Skica je prvi pogled na Vašu buduću stranicu, sa Vašim imenom, uslugama i bojama. | Ne plaćate je i ništa ne potpisujete. Ako Vam se ne sviđa, ništa ne dugujete. | Nije isto što i gotov šablon sa tuđim slikama, zato pitajte da li je rađena za Vas. | Za skicu trebaju samo naziv firme, čime se bavite i kako da Vam se javimo."
 ---
 
 Prije nego što platite stranicu, prirodno je da želite vidjeti kako će izgledati. Zato se sve češće nudi besplatna skica. Ovdje je kratko šta to znači i na šta paziti.

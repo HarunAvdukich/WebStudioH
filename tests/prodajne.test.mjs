@@ -1,7 +1,7 @@
 // Prodajne stranice, usluge i članci: ono što kupac mora naći bez traženja. Čita gotov dist.
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { existsSync, readFileSync } from 'node:fs'
+import { existsSync, readFileSync, readdirSync } from 'node:fs'
 
 const dist = existsSync('dist')
 const citaj = (put) => readFileSync(`dist${put}.html`, 'utf8')
@@ -100,5 +100,42 @@ test('usluge: na vrhu je popis sa cijenama, a svaka cjelina ima jedno WhatsApp d
     assert.deepEqual(cjeline.map((m) => m[1]), idevi, put)
     for (const m of cjeline) assert.equal(wa(m[0]).length, 1, `${put}#${m[1]}: jedno dugme`)
     assert.doesNotMatch(cist(html), /Pitajte za ovo|Ask about this/, put)
+  }
+})
+
+const clanci = readdirSync('src/content/posts').filter((f) => f.endsWith('.md')).map((f) => f.slice(0, -3))
+
+test('svaki članak ima "Ukratko" od 3 do 4 reda, pitanje i kratak odgovor za /savjeti', () => {
+  for (const slug of clanci) {
+    const raw = readFileSync(`src/content/posts/${slug}.md`, 'utf8')
+    const polje = (ime) => raw.match(new RegExp(`\\n${ime}: "(.*)"`))?.[1] || ''
+    const redovi = polje('ukratko').split(' | ')
+    assert.ok(redovi.length >= 3 && redovi.length <= 4, `${slug}: ukratko ima ${redovi.length} redova`)
+    for (const r of redovi) assert.ok(r.length >= 25 && r.length <= 130, `${slug}: "${r}"`)
+    assert.match(polje('pitanje'), /^.{10,45}\?$/, `${slug}: pitanje`)
+    assert.ok(polje('odgovor').length >= 20 && polje('odgovor').length <= 75, `${slug}: odgovor`)
+  }
+})
+
+test('članci: "Ukratko" i sadržaj su u HTML-u, a uz tekst je bar jedna slika ili crtež', { skip: !dist }, () => {
+  for (const slug of clanci) {
+    const html = citaj(`/savjeti/${slug}`)
+    assert.match(html, /class="cl-ukratko"><h2>Ukratko<\/h2>/, slug)
+    const sadrzaj = html.match(/<nav class="cl-sadrzaj"[\s\S]*?<\/nav>/)[0]
+    const veze = [...sadrzaj.matchAll(/href="#([^"]+)"/g)].map((m) => m[1])
+    assert.ok(veze.length >= 3, `${slug}: sadržaj`)
+    for (const id of veze) assert.ok(html.includes(`<h2 id="${id}"`), `${slug}: nema #${id}`)
+    const clanak = html.match(/<article class="st-tekst"[\s\S]*?<\/article>/)[0]
+    assert.match(clanak, /<figure/, `${slug}: nema vizuala`)
+    assert.doesNotMatch(clanak, /\[\[crtez/, slug)
+  }
+})
+
+test('/savjeti: svaki vodič je u spisku sa pitanjem i odgovorom', { skip: !dist }, () => {
+  const html = citaj('/savjeti')
+  for (const slug of clanci) {
+    const red = html.match(new RegExp(`<li><a[^>]*href="/savjeti/${slug}"[\\s\\S]*?</li>`))
+    assert.ok(red, slug)
+    assert.match(red[0], /<h3>[^<]+\?<\/h3><p>[^<]+<\/p>/, slug)
   }
 })

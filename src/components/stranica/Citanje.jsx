@@ -4,10 +4,8 @@ import { popuni } from '../../lib/whatsapp.js'
 
 const dvije = (n) => String(n).padStart(2, '0')
 
-// Napredak čitanja (16) i oznaka dijela (24) za duge tekstove (studije, članci): tanka linija
-// na vrhu se puni dok čitate, a gore lijevo stoji "02 / 09 · Naslov dijela · još 3 min".
-// Dijelovi su naslovi h2 sa id-jem u tekstu. Ukras: tekst je isti u članku.
-export default function Citanje({ clanak, naslovi, minuta, t }) {
+// Koliko je pročitano (p, 0 do 1) i koji je dio (h2) trenutno na ekranu.
+export function useCitanje(clanak, naslovi) {
   const [stanje, setStanje] = useState({ p: 0, aktivni: -1 })
 
   useEffect(() => {
@@ -37,6 +35,15 @@ export default function Citanje({ clanak, naslovi, minuta, t }) {
       cancelAnimationFrame(kadar)
     }
   }, [clanak, naslovi])
+
+  return stanje
+}
+
+// Napredak čitanja (16) i oznaka dijela (24) za duge tekstove (studije, članci): tanka linija
+// na vrhu se puni dok čitate, a gore lijevo stoji "02 / 09 · Naslov dijela · još 3 min".
+// Dijelovi su naslovi h2 sa id-jem u tekstu. Ukras: tekst je isti u članku.
+export default function Citanje({ clanak, naslovi, minuta, t }) {
+  const stanje = useCitanje(clanak, naslovi)
 
   const ostalo = Math.max(1, Math.ceil(minuta * (1 - stanje.p)))
   const vidljiva = stanje.aktivni >= 0 && stanje.p < 0.995

@@ -2,8 +2,11 @@
 title: "Web shop sa više dobavljača: kako se povezuje i šta košta"
 seoTitle: "Web shop sa više dobavljača: kako se povezuje"
 date: "2026-12-13"
-updated: "2026-12-13"
+updated: "2026-12-28"
 excerpt: "Kako web shop dobija artikle, cijene i zalihe od više dobavljača: četiri načina povezivanja, pravila za iste artikle i cijene, i primjer sa mrt.ba."
+pitanje: "Kako radi web shop sa više dobavljača?"
+odgovor: "Isti artikal spoji barkod, a cijenu bira pravilo."
+ukratko: "Podaci svakog dobavljača svedu se na isti oblik, pa trgovina ima jedan katalog. | Dobavljač može slati API, feed ili tabelu. Ako nema ništa od toga, čita se njegova web stranica. | Isti artikal se prepozna po EAN barkodu, a cijenu bira pravilo koje dogovorimo. | Uvoz od dobavljača ulazi u paket Web shop Plus, od 1.799 KM."
 ---
 
 Web shop sa više dobavljača se povezuje tako što se podaci svakog dobavljača (naziv, cijena, zaliha, slike, EAN barkod) uvezu u isti oblik, pa trgovina iz njih pravi jedan katalog. Način zavisi od toga šta dobavljač ima: API, feed, tabelu ili samo web stranicu. Kod nas osnovni web shop počinje od 899 KM, a uvoz od dobavljača ulazi u paket Plus, od 1.799 KM (stanje 13. 12. 2026, vidi [Cijene](/cijene)).
@@ -11,6 +14,8 @@ Web shop sa više dobavljača se povezuje tako što se podaci svakog dobavljača
 Primjer iz prakse je [mrt.ba](/radovi/mrt): trgovina u Brčkom koja robu nabavlja od više dobavljača. Na provjeri 2. 11. 2026. imala je 8.714 artikala u 269 kategorija (izvor: javni API trgovine mrt.ba). Ručni unos toga bi trajao mjesecima, a cijene bi zastarjele prije nego se završi.
 
 ## Četiri načina da dobavljač pošalje podatke
+
+[[crtez:dobavljaci]]
 
 Prvo pitanje svakom dobavljaču je isto: u kom obliku šaljete katalog? Odgovor određuje koliko je veza pouzdana.
 
@@ -34,6 +39,8 @@ Ovo je razlika između pravog kataloga i spojenih spiskova. Pravila treba odredi
 - **Cijena se bira po pravilu**, ne ručno: na primjer najjeftinija ponuda dobavljača koji ima zalihu.
 - **Dobavljačeva šifra ostaje skrivena.** Svaki artikal dobije šifru prodavnice (na mrt.ba je to oblik MR-000001), a dobavljačeva se čuva u administraciji. Kupac sa stranice ne vidi od koga se roba nabavlja.
 
+[[crtez:isti-artikal]]
+
 ## Cijene i marža
 
 Dobavljač šalje nabavnu cijenu, a trgovina prodaje po svojoj. Prije uključivanja automatike dogovorite tri stvari:
@@ -48,15 +55,11 @@ Ako se ovo ne dogovori, uvoz će jedne noći postaviti cijenu koja Vas košta no
 
 Zaliha je podatak koji se mijenja najčešće, i za njega uvoz ima najviše smisla. Treba odlučiti šta artikal prikazuje kad nijedan dobavljač nema zalihu: da se sakrije, da piše "nema na stanju" ili da ostane kupovina uz rok isporuke. Za trgovinu koja prodaje i na OLX-u važi i druga strana: artikal koji nestane kod dobavljača treba nestati i sa oglasa, inače prodajete nešto što nemate. Kako to radi veza sa OLX-om opisali smo u vodiču [Kako povezati web shop sa OLX-om](/savjeti/povezivanje-web-shopa-sa-olx-om).
 
-## Slike i opisi: najviše posla
+## Da katalog izgleda kao jedna trgovina
 
-Dobavljači šalju slike u različitim oblicima: široke snimke koje u kartici izgledaju kao traka, sivu studijsku pozadinu, proizvod preko cijele slike. Kad se sve uvuče kako stiže, trgovina izgleda kao pet spojenih. Kod mrt.ba svaka slika postane kvadrat na bijeloj pozadini, a slika koja je zapravo logo dobavljača se prepozna i odbije.
+Svaki dobavljač slika i opisuje artikle drugačije. Kad se sve uvuče kako stiže, trgovina izgleda kao pet spojenih. Kod mrt.ba svaka slika postane kvadrat na bijeloj pozadini, a slika koja je zapravo logo dobavljača se prepozna i odbije.
 
-Opisi su druga zamka. Isti opis ima svaki preprodavač tog artikla, pa Google nema razlog da baš Vašu stranicu pokaže prvu. Zato dobavljačev opis treba da bude početak, a ono što vlasnik napiše ostaje i poslije sljedećeg uvoza. Detalje imate u vodiču [Uvoz artikala od dobavljača u web shop](/savjeti/uvoz-artikala-od-dobavljaca).
-
-## Ponovni uvoz: gdje se najčešće griješi
-
-Uvoz se ne pokreće jednom, nego svaki dan ili svakih nekoliko sati. Svaki put mora artikal prvo naći po izvoru i dobavljačevoj šifri, pa tek onda odlučiti da li je nov. Ako to ne radi, nastaju duplikati ili se prepiše ono što je vlasnik ručno sredio. To je razlog zašto uvoz nije "dugme koje se klikne", nego dio trgovine koji se pravi i provjerava zajedno sa njom.
+Isto važi za kategorije: kategorija svakog dobavljača se jednom poveže sa Vašom, pa kupac vidi jedno stablo. Kako teče sam uvoz, koja polja tražiti i kako se ponavlja bez duplikata, piše u vodiču [uvoz kataloga proizvoda u web shop](/savjeti/uvoz-artikala-od-dobavljaca).
 
 ## Šta košta
 

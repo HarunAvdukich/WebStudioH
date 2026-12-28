@@ -2,15 +2,16 @@
 title: "Koliko košta izrada web stranice u BiH u 2026?"
 seoTitle: "Koliko košta izrada web stranice u BiH (2026)"
 date: "2026-06-18"
-updated: "2026-12-27"
+updated: "2026-12-28"
 excerpt: "Web stranica košta od 399 KM, Plus paket od 799 KM. Od čega zavisi cijena, šta se plaća jednom a šta svake godine i kako izbjeći skrivene troškove."
+pitanje: "Koliko košta web stranica?"
+odgovor: "Od 399 KM, a Plus sa više stranica od 799 KM."
+ukratko: "Web stranica kod nas košta od 399 KM, a paket Plus sa više stranica od 799 KM. | Cijenu mijenjaju broj stranica, ko piše tekst i pravi slike, i veze sa drugim sistemima. | Izrada se plaća jednom, a domena i hosting svake godine. Održavanje je 50 KM mjesečno, samo ako želite. | Prije nego što prihvatite ponudu, pitajte šta je uključeno i na koga glasi domena."
 ---
 
 Izrada web stranice u BiH kod nas košta od 399 KM, web shop od 899 KM, a online zakazivanje od 499 KM (početne cijene, stanje 27. 12. 2026, vidi [Cijene](/cijene)). Koliko će koštati Vaša, zavisi od broja stranica, pripreme sadržaja i funkcija.
 
-Najčešće pitanje koje dobijemo glasi: „Koliko košta web stranica?“ Iskren odgovor je: zavisi. Jednostavna prezentacijska stranica i web trgovina sa hiljadama artikala nisu isti posao, kao što ni kuća i garaža nisu ista gradnja.
-
-Ali to ne znači da cijena mora biti misterija. U nastavku je sve od čega cijena zavisi, šta se plaća jednom, šta svake godine i kako uporediti dvije ponude.
+Jednostavna prezentacijska stranica i web trgovina sa hiljadama artikala nisu isti posao, kao što ni kuća i garaža nisu ista gradnja. U nastavku je od čega cijena zavisi, šta se plaća jednom, šta svake godine i kako uporediti dvije ponude.
 
 ## Cijene web stranice po paketima
 
@@ -23,14 +24,9 @@ Stanje 27. 12. 2026, izvor: [Cijene](/cijene). Osnovna cijena je trenutno sniže
 
 ## Koliko stranica košta u prvoj godini
 
-| Stavka | Web stranica | Web stranica Plus |
-|---|---|---|
-| Izrada, jednom | od 399 KM | od 799 KM |
-| Održavanje sa hostingom i domenom, 50 KM mjesečno, po želji | 600 KM godišnje | 450 KM (prva 3 mjeseca su uključena) |
-| Prva godina bez održavanja | od 399 KM, plus domena i hosting | od 799 KM, domena i hosting su uključeni |
-| Prva godina sa održavanjem | od 999 KM | od 1.249 KM |
+[[crtez:cijena-stranice]]
 
-Računica je po našim cijenama, stanje 27. 12. 2026. Ako stranicu rijetko mijenjate, održavanje Vam možda i ne treba. Šta tačno pokriva piše u vodiču [održavanje web stranice](/savjeti/odrzavanje-web-stranice).
+Bez održavanja prva godina je samo izrada, uz domenu i hosting. Kod paketa Plus su i oni uključeni za prvu godinu. Računica je po našim cijenama, stanje 27. 12. 2026. Ako stranicu rijetko mijenjate, održavanje Vam možda i ne treba. Šta tačno pokriva piše u vodiču [održavanje web stranice](/savjeti/odrzavanje-web-stranice).
 
 ## Zašto neko traži 400 KM, a neko 1.000 KM
 
@@ -106,10 +102,6 @@ Ne poredite samo konačan iznos. Stavite ponude jednu pored druge i pitajte:
 
 Posljednje pitanje je najvažnije. Stranice koje rade govore više od svake ponude.
 
-## Zašto cijenu potvrđujemo tek u ponudi
-
-Početne cijene objavljujemo na stranici [Cijene](/cijene), ali konačna zavisi od obima: broja stranica, artikala i veza sa drugim sistemima. Cijenu potvrđujemo poslije kratkog razgovora o tome šta Vam treba. Ponuda onda jasno kaže šta je uključeno, šta se plaća godišnje i ko je vlasnik čega, bez iznenađenja na kraju.
-
 ## Česta pitanja
 
 ### Može li prvo jednostavno, pa kasnije više?
@@ -130,4 +122,4 @@ Osnovna stranica je gotova za 2 dana od kad pošaljete tekst i slike. Prezentaci
 
 ## Zanima Vas cijena za Vašu stranicu?
 
-[Pišite nam](/kontakt) šta radite i šta biste htjeli da stranica radi. Pogledajte ponudu za [izradu web stranice](/izrada-web-stranica) ili [izradu web shopa](/izrada-web-shopa), te [naše radove](/radovi).
+[Pišite nam](/kontakt) šta radite i šta biste htjeli da stranica radi. Ponuda jasno kaže šta je uključeno, šta se plaća svake godine i ko je vlasnik čega. Pogledajte ponudu za [izradu web stranice](/izrada-web-stranica) ili [izradu web shopa](/izrada-web-shopa), te [naše radove](/radovi).

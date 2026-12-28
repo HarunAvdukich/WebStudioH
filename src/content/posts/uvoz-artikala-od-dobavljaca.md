@@ -2,17 +2,18 @@
 title: "Uvoz kataloga proizvoda od dobavljača u web shop: šta zaista treba"
 seoTitle: "Uvoz kataloga proizvoda u web shop: CSV, XML, API"
 date: "2026-10-01"
-updated: "2026-12-27"
-excerpt: "Kako se katalog proizvoda uvozi u web shop: koraci, kolone koje tražite od dobavljača i šta uvoz smije mijenjati sam. Iz prakse sa mrt.ba."
+updated: "2026-12-28"
+excerpt: "Kako se katalog proizvoda automatski uvozi u web shop: koraci, podaci koje tražite od dobavljača i šta uvoz smije mijenjati sam. Iz prakse sa mrt.ba."
+pitanje: "Kako uvesti katalog proizvoda?"
+odgovor: "CSV, XML ili API se svede na isti oblik i upiše u shop."
+ukratko: "Podaci dobavljača (CSV, Excel, XML ili API) svedu se na isti oblik i automatski upišu u trgovinu. | Prvi uvoz napravi artikle, a svaki sljedeći mijenja samo ono što dopustite, najčešće cijenu i zalihu. | Naziv, opis i slike uređujete Vi, i to ostaje i poslije sljedećeg uvoza. | Od dobavljača prvo tražite dvadesetak redova kataloga, sa šifrom, cijenom i zalihom."
 ---
 
 Uvoz kataloga proizvoda u web shop znači da se podaci dobavljača (CSV ili Excel tabela, XML feed, API ili njegova stranica) svedu na isti oblik i automatski upišu u trgovinu: naziv, kategorija, cijena, zaliha, slike i barkod. Prvi uvoz pravi artikle, a svaki sljedeći mijenja samo ono što ste dopustili, najčešće cijenu i zalihu.
 
-Trgovina koja prodaje robu od više dobavljača ne može artikle unositi ručno. Kod [mrt.ba](/radovi/mrt) katalog je 1. 10. 2026. imao 7.447 artikala u 262 kategorije, od više dobavljača. Ručni unos tolikog kataloga bi trajao mjesecima, a cijene bi zastarjele prije nego što se završi.
+Kod [mrt.ba](/radovi/mrt) katalog je 1. 10. 2026. imao 7.447 artikala u 262 kategorije. Ručni unos tolikog kataloga bi trajao mjesecima, a cijene bi zastarjele prije nego što se završi. U praksi svaki dobavljač šalje podatke na svoj način, i tu nastaje većina problema.
 
-Uvoz zvuči jednostavno: uzmeš dobavljačev spisak i ubaciš ga u trgovinu. U praksi svaki dobavljač šalje podatke na svoj način, i tu nastaje većina problema.
-
-Kako se web shop povezuje sa više dobavljača odjednom, uz pravila za iste artikle i cijene, opisano je u vodiču [Web shop sa više dobavljača](/savjeti/web-shop-sa-vise-dobavljaca).
+Ovdje je kako se uvozi jedan katalog. Ako robu uzimate od više dobavljača i isti artikal ima više njih, pročitajte i [web shop sa više dobavljača](/savjeti/web-shop-sa-vise-dobavljaca).
 
 <figure class="tel-par">
 <img src="/radovi/mrt-pocetna-artikli.webp" width="780" height="1688" alt="Motorne pile na mrt.ba sa cijenom, zalihom i garancijom, snimak ekrana telefona" loading="lazy" decoding="async">
@@ -28,6 +29,8 @@ Kako se web shop povezuje sa više dobavljača odjednom, uz pravila za iste arti
 4. **Probni uvoz.** Mali broj artikala, na probnom sajtu, uz ručnu provjeru cijene, slike i barkoda.
 5. **Cijeli katalog.** Tek kad proba prođe, uz sigurnosnu kopiju trgovine.
 6. **Redovno ažuriranje.** Uvoz se ponavlja sam i javlja ono što nije mogao obraditi.
+
+[[crtez:uvoz]]
 
 ## Koje podatke tražiti od dobavljača
 

@@ -2,8 +2,11 @@
 title: "WordPress ili izrada po mjeri: šta odabrati?"
 seoTitle: "WordPress ili custom web stranica: šta odabrati"
 date: "2026-05-30"
-updated: "2026-12-27"
+updated: "2026-12-28"
 excerpt: "WordPress ili custom web stranica: WordPress je pravi izbor za većinu firmi i shopova, izrada po mjeri kad treba posebna logika ili najveća brzina."
+pitanje: "WordPress ili izrada po mjeri?"
+odgovor: "WordPress za većinu firmi, po mjeri kad treba nešto posebno."
+ukratko: "WordPress je pravi izbor za većinu firmi i web shopova, jer je brži i jeftiniji za izradu. | Izrada po mjeri se isplati kad trebaju posebna logika, najveća brzina ili nešto neobično. | Treći put je WordPress sa temom pisanom samo za Vas, kao kod mrt.ba. | Google ne daje prednost ni jednom ni drugom. Gleda sadržaj, brzinu i kako stranica radi na telefonu."
 ---
 
 WordPress je pravi izbor za većinu firmi i web shopova, jer je brži i jeftiniji za izradu, a izrada po mjeri (custom) se isplati kad Vam treba nešto što WordPress ne radi dobro, na primjer posebna logika ili najveća brzina. Kad pravite web stranicu, jedna od prvih odluka je tehnologija. Za većinu firmi izbor se svodi na dva puta: WordPress, najrašireniji sistem za stranice i trgovine, ili izradu po mjeri (custom), gdje se stranica programira za Vas.
@@ -14,6 +17,12 @@ Mi koristimo oba, i to na stranicama koje možete otvoriti:
 - **[SmartTime](/radovi/smarttime)** je WordPress i WooCommerce, sa zakazivanjem termina.
 - **hunar.ba**, stranica koju upravo čitate, napravljena je po mjeri.
 - **caneras.ba**, stranica za električne bicikle i skutere, napravljena je po mjeri, bez baze podataka.
+
+<figure class="ekran-par" data-pokret="pojavi">
+<div><img src="/project-mrt.webp" width="1200" height="769" alt="Početna stranica trgovine mrt.ba na računaru, sa katalogom i pretragom" loading="lazy" decoding="async"><p><b>mrt.ba</b> WordPress, tema po mjeri</p></div>
+<div><img src="/project-caneras.webp" width="1200" height="769" alt="Početna stranica caneras.ba na računaru, sa električnim biciklom" loading="lazy" decoding="async"><p><b>caneras.ba</b> po mjeri, bez baze</p></div>
+<figcaption>Trgovina sa hiljadama artikala i stranica brenda sa nekoliko modela. Svaka radi na onome što joj više odgovara.</figcaption>
+</figure>
 
 Izbor nije stvar ukusa, nego toga šta stranica treba da radi.
 

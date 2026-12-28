@@ -2,8 +2,11 @@
 title: "Kako povezati web shop sa OLX-om, da se oglasi ažuriraju sami"
 seoTitle: "Povezivanje web shopa sa OLX-om"
 date: "2026-10-01"
-updated: "2026-12-27"
+updated: "2026-12-28"
 excerpt: "Kako radi veza web trgovine i OLX-a, šta treba pripremiti i koje greške izbjeći. Iz prakse: mrt.ba ima preko 8.000 OLX oglasa koji se ažuriraju sami."
+pitanje: "Kako povezati web shop sa OLX-om?"
+odgovor: "Cijenu mijenjate samo u shopu, a oglasi je prate sami."
+ukratko: "Cijenu, zalihu i opis mijenjate samo u trgovini, a OLX oglas se ažurira sam. | Najviše posla je jednom povezati kategorije i obavezna polja koja OLX traži. | Trebaju Vam uredni podaci u trgovini, OLX nalog firme i pristup OLX API-ju. | Na mrt.ba tako radi 8.073 OLX oglasa (provjereno 11. 12. 2026)."
 ---
 
 Ako prodajete i na web trgovini i na OLX-u, vjerovatno znate kako to ide: promijenite cijenu na sajtu, pa je mijenjate i na oglasu. Artikal stigne, pa ga unosite dva puta. Sa stotinu artikala to je dosadno, a sa hiljadama nemoguće.
@@ -24,6 +27,8 @@ Kako izgleda stvarna promjena cijene možete pogledati u [snimku povezivanja web
 - **Izmjene idu na oglas.** Promijenite cijenu, zalihu ili opis u trgovini, a promjena ode i na OLX.
 - **Propuštene izmjene se hvataju.** Kod mrt.ba provjera svakih 15 minuta uporedi trgovinu i OLX i pošalje ono što je promaklo.
 - **Ne treba upaljen računar.** Sve radi na serveru. Niko ne mora kliknuti dugme da bi oglasi bili tačni.
+
+[[crtez:olx]]
 
 ## Zašto trgovina mora biti izvor istine
 

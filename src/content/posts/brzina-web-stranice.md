@@ -2,8 +2,11 @@
 title: "Brzina web stranice: kako je izmjeriti i šta je usporava"
 seoTitle: "Brzina sajta: kako je izmjeriti i ubrzati"
 date: "2026-11-20"
-updated: "2026-12-20"
+updated: "2026-12-28"
 excerpt: "Brzina sajta se mjeri besplatno u PageSpeed Insightsu. Šta znače brojke, šta stranicu najčešće usporava i šta možete ubrzati sami, bez tehničkog znanja."
+pitanje: "Kako izmjeriti brzinu stranice?"
+odgovor: "Besplatno, u alatu PageSpeed Insights."
+ukratko: "Brzinu izmjerite besplatno u alatu PageSpeed Insights: upišete adresu i dobijete ocjenu od 0 do 100. | Google zeleno označi ocjenu od 90 naviše. Ocjena za telefon je važnija od one za računar. | Stranicu najčešće usporavaju prevelike slike, previše dodataka i skripte drugih firmi. | Slike možete smanjiti i dodatke obrisati sami, a ostalo je posao onoga ko pravi stranicu."
 ---
 
 Brzinu web stranice izmjerite besplatno u Googleovom PageSpeed Insightsu: upišete adresu i dobijete ocjenu od 0 do 100 za telefon i računar, uz spisak onoga što stranicu usporava. Kupac koji čeka da se stranica otvori ne čeka dugo. Vrati se na pretragu i otvori sljedeću firmu. Zato je brzina dio posla stranice, isto kao tekst i slike.
@@ -35,6 +38,8 @@ Ispod ocjene su mjere koje Google zove Core Web Vitals. Tri su najvažnije:
 - **CLS (Cumulative Layout Shift):** koliko sadržaj skače dok se stranica učitava. Ako pokušate dodirnuti dugme, a ono se pomjeri jer se iznad učitala slika, to je CLS. Dobro je do 0,1.
 
 Ako stranica ima dovoljno posjeta, PageSpeed na vrhu pokaže i podatke pravih posjetilaca iz zadnjih 28 dana. Oni su važniji od laboratorijskog mjerenja, jer pokazuju kako stranica radi kupcima, a ne alatu.
+
+[[crtez:brzina]]
 
 ## Šta najčešće usporava stranicu
 

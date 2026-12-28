@@ -102,7 +102,9 @@ export function povezano(k) {
       return {
         clanci: (UZ_CLANAK[k.slug] || ['koliko-kosta-web-stranica', 'besplatna-skica-web-stranice', 'sta-mora-imati-web-stranica-firme']).filter((s) => s !== k.slug),
         djelatnosti: poSlugu(djelatnosti, DJ_UZ_CLANAK[k.slug] || []).concat(rotiraj(djelatnosti, i, 2)).filter((d, j, a) => a.indexOf(d) === j).slice(0, 3),
-        gradovi: rotiraj(gradovi, i * 2, 4),
+        // Vodiči o cijeni i web shopu vode i na Cazin, koji ima svoj dio o web shopu.
+        gradovi: [...(/cijen|kosta|web-shop|dobavljac/.test(k.slug) ? poSlugu(gradovi, ['cazin']) : []), ...rotiraj(gradovi, i * 2, 4)]
+          .filter((g, j, a) => a.indexOf(g) === j).slice(0, 4),
       }
     }
     case 'provjera':

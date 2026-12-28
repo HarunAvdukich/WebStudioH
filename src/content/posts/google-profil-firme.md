@@ -2,7 +2,11 @@
 title: "Google profil firme: kako da Vas kupci nađu na Google mapama"
 seoTitle: "Google profil firme: kako da Vas nađu na mapama"
 date: "2026-11-20"
+updated: "2026-12-28"
 excerpt: "Besplatan Google profil firme često donese više poziva od same stranice. Kako ga popuniti, kako doći do recenzija i kako ga povezati sa web stranicom."
+pitanje: "Kako da Vas nađu na Google mapama?"
+odgovor: "Popunjen profil, prave slike i redovne recenzije."
+ukratko: "Google profil je besplatan i često je prvo što kupac vidi, prije Vaše web stranice. | Najvažniji su tačan naziv, glavna kategorija, radno vrijeme i prave slike. | Recenzije tražite redovno i odgovorite na svaku, i na lošu. | Naziv, adresa i telefon moraju biti isti na profilu i na stranici."
 ---
 
 Kad neko na telefonu ukuca „frizer Sarajevo“ ili „servis bicikala blizu mene“, prvo vidi mapu sa nekoliko firmi, a tek ispod nje web stranice. Te firme na mapi imaju Google profil (Google Business Profile).
@@ -16,6 +20,8 @@ To je kartica Vaše firme na Google pretrazi i Google mapama. Na njoj su naziv, 
 Profil otvarate na Googleovoj stranici za firme, prijavljeni Google nalogom. Prije nego što profil postane javan, Google traži potvrdu da firma stvarno postoji i da je Vaša. Način potvrde bira Google, a često je to kratak snimak radnje ili kod.
 
 Ako profil za Vašu firmu već postoji, jer ga je neko dodao na mapu, ne pravite novi. Zatražite vlasništvo nad postojećim.
+
+[[crtez:profil]]
 
 ## Šta popuniti
 
