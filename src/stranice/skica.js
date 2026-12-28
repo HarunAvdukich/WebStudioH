@@ -61,7 +61,7 @@ export const obrazac = {
     grad: 'Grad',
     kontakt: 'Telefon, Viber ili email',
     link: 'Instagram ili stara stranica (ako imate)',
-    napomena: 'Šta Vam je najvažnije na stranici? (nije obavezno)',
+    napomena: 'Šta Vam je najvažnije? (nije obavezno)',
   },
   primjer: 'Na primjer: da mušterije vide cjenovnik i zakažu termin.',
   dugme: 'Tražim besplatnu skicu',
@@ -71,7 +71,13 @@ export const obrazac = {
     naslov: 'Hvala, stiglo je.',
     opis: 'Pogledamo Vašu firmu i javimo se sa skicom na kontakt koji ste ostavili.',
   },
-  greska: 'Forma nije otišla. Pokušajte ponovo ili pišite na WhatsApp 060 3000 751.',
+  greska: { tekst: 'Forma nije otišla. Provjerite internet i pokušajte ponovo, ili', whatsapp: 'pošaljite isti tekst preko WhatsAppa.' },
+  fali: {
+    firma: 'Upišite naziv firme, stoji na vrhu skice.',
+    djelatnost: 'Upišite čime se bavite, od toga zavisi izgled skice.',
+    kontakt: 'Upišite telefon ili mail, da Vam pošaljemo link na skicu.',
+    kontaktKriv: 'Provjerite telefon ili mail, čini se da nešto fali.',
+  },
   zamka: 'Ne popunjavati:',
 }
 

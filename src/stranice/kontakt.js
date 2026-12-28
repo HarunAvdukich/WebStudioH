@@ -64,6 +64,13 @@ export const obrazac = {
   saljem: 'Šaljem',
   ispod: 'Podatke koristimo samo da Vam odgovorimo.',
   hvala: { naslov: 'Hvala! Poruka je stigla.', opis: 'Javljamo se lično.' },
-  greska: 'Poruka nije otišla. Pokušajte ponovo ili pišite na WhatsApp 060 3000 751.',
+  greska: { tekst: 'Poruka nije otišla. Provjerite internet i pokušajte ponovo, ili', whatsapp: 'pošaljite isti tekst preko WhatsAppa.' },
+  // Poruke uz prazna polja, da ih ne ispiše preglednik na svom jeziku.
+  fali: {
+    ime: 'Upišite ime, da znamo kome se javljamo.',
+    kontakt: 'Upišite telefon ili mail, da Vam možemo odgovoriti.',
+    kontaktKriv: 'Provjerite telefon ili mail, čini se da nešto fali.',
+    poruka: 'Napišite u jednoj rečenici šta Vam treba.',
+  },
   zamka: 'Ne popunjavati:',
 }

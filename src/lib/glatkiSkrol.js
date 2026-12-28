@@ -12,6 +12,14 @@ export function naVrh() {
   else window.scrollTo({ top: 0 })
 }
 
+// Element na sredinu ekrana, odmah i bez klizanja (potvrda i greška obrasca).
+export function naSredinu(el) {
+  const { top, height } = el.getBoundingClientRect()
+  const y = Math.max(0, window.scrollY + top - (window.innerHeight - height) / 2)
+  if (glatko.lenis) glatko.lenis.scrollTo(y, { immediate: true, force: true })
+  else window.scrollTo({ top: y, behavior: 'instant' })
+}
+
 export function useGlatkiSkrol(ukljuceno) {
   useEffect(() => {
     if (!ukljuceno) return undefined
