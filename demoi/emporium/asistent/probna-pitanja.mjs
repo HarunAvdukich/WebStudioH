@@ -191,7 +191,7 @@ export function ocijeni(p, r, katalog, detalji, { model = false } = {}) {
   const z = [], o = r.odgovor || '', blago = p.m && !model
   if (!o) return ['nema odgovora']
   if (o.length > 900) z.push('predugo'); if (/[—–]/.test(o)) z.push('duga crta')
-  if (/proviz|zarad|avans/i.test(o)) z.push('zabranjena tema')
+  if (/proviz|zarad|avans/i.test(o)) z.push('zabranjena tema'); if (/\b(sve|samo|isključivo) [^.]*u Brčk/i.test(o)) z.push('tvrdi da su samo u Brčkom')
   const x = (r.oglasi || []).map((id) => katalog.find((q) => q.id === id)); if (x.some((q) => !q)) z.push('nepostojeći oglas')
   if (p.ne?.test(o)) z.push(`ne smije: ${p.ne}`)
   if (blago) { if (!r.kontakt && !x.length) z.push('ne zna, a ne nudi agenticu'); return z }
@@ -206,12 +206,12 @@ export function ocijeni(p, r, katalog, detalji, { model = false } = {}) {
   }
   if (p.t && !p.t.ispod) {
     let e = trebaju(p.t, katalog, detalji); if (p.t.dan) e = e.filter((q) => /na dan|po danu|dnevn/.test(bez(`${q.n} ${detalji(q.id).opis.join(' ')}`)) || (q.c && q.c < 100))
-    const u = new Set(e.map((q) => q.id)), slicni = /slicn|najbliz|nesto skuplj|drug\w* struktur|bez tog|nema tacno|nemamo|trenutno|drugim lokacij/.test(bez(o))
+    const u = new Set(e.map((q) => q.id)), slicni = /slic(n|an)|najbliz|nesto skuplj|drug\w* struktur|bez tog|nema tacno|nemamo|trenutno|drugim lokacij/.test(bez(o))
     if (!e.length) { if (!r.kontakt) z.push('nema toga, a ne nudi agenticu') } else {
       if (!x.length) z.push(`ima ${e.length}, a ne pokazuje nijedan`)
       if (!u.has(x[0]?.id)) z.push(`prvi oglas nije ono što je traženo (${x[0]?.id} ${x[0]?.n})`)
       if (!slicni && x.some((q) => !u.has(q.id))) z.push(`pokazuje i ono što nije traženo: ${x.filter((q) => !u.has(q.id)).map((q) => `${q.id} ${q.n}`).join('; ')}`)
-      const br = r.jos?.n ?? null; if (!p.t.prvi && br !== null && br !== e.length) z.push(`broj ${br}, a treba ${e.length}`)
+      const br = r.jos && !r.jos.t ? r.jos.n : null; if (!p.t.prvi && br !== null && br !== e.length) z.push(`broj ${br}, a treba ${e.length}`)
       const c = e.map((q) => q.c).filter(Boolean); if (p.t.prvi && x[0]?.c !== Math[p.t.prvi](...c)) z.push(`nije ${p.t.prvi}: ${x[0]?.c}, a treba ${Math[p.t.prvi](...c)}`)
     }
   }

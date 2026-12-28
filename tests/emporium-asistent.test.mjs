@@ -7,7 +7,7 @@ import { pripremi, procitaj, trazi, sastavi, uMjestu, uPonudu, jeCentar, pominju
 import { oAgenciji } from '../demoi/emporium/asistent/cinjenice.mjs'
 import { createHash } from 'node:crypto'
 import { citajPitanja, nadjiNauceno, slicnost, upisiPitanje } from '../demoi/emporium/asistent/znanje.mjs'
-import { tacneTvrdnje } from '../demoi/emporium/asistent/tvrdnje.mjs'
+import { bezObjasnjenja, tacneTvrdnje } from '../demoi/emporium/asistent/tvrdnje.mjs'
 import { napraviObradu as obradaZnanja } from '../netlify/functions/emporium-znanje.mjs'
 import { filtriraj, izUrla } from '../demoi/emporium/src/filter.js'
 import { MODEL, REZERVNI, napraviObradu, napraviModel, provjeri, bezKontakta, bezLicnog, smijeModel, prebroj, config, PO_POSJETIOCU, UKUPNO, NAJDUZE } from '../netlify/functions/emporium-pitanje.mjs'
@@ -76,7 +76,8 @@ test('asistent: "blizu centra" nije u centru, a mjesto se nađe u svakom padežu
 test('asistent: link na ponudu samo kad tamo piše isti broj', () => {
   const r = pitaj('kuća do 200.000 KM'), j = uPonudu(katalog, r.u, r.tacno.length)
   assert.equal(filtriraj(katalog, izUrla(j.u)).length, r.tacno.length)
-  assert.equal(uPonudu(katalog, pitaj('kuća sa bazenom').u, 9), null)
+  const b = uPonudu(katalog, pitaj('kuća sa bazenom').u, 9)   // bazen ponuda ne filtrira, pa link ima svoj natpis i svoj broj
+  assert.equal(b.t, `Sve kuće u prodaji (${filtriraj(katalog, izUrla(b.u)).length})`)
 })
 
 test('asistent: bez modela odgovara i o agenciji i o otvorenom oglasu, a ono što ne zna upućuje na agenciju', async () => {
@@ -130,7 +131,7 @@ test('asistent: ime i broj agentice prikazuje sajt, a ne tekst modela', async ()
   assert.equal(provjeri('Rade Gorana Tanasić i Ivana Petrović.', '', ''), 'Rade Gorana Tanasić i Ivana Petrović.')
   assert.equal(provjeri('Plac je 30000 KM.', '30.000 KM', ''), 'Plac je 30.000 KM.')
   const r = await odgovori(obrada(laznModel(USLOVI, { odgovor: 'Da, imamo 2 dvosobna stana. Nazovite agenticu Goranu Tanasić na 066 900 222.', oglasi: [], ne_znam: false, obilazak: false })), { pitanje: 'dvosoban stan do 150.000 KM u centru' })
-  assert.ok(r.nacin === 'ai' && r.odgovor === 'Da, imamo 2 dvosobna stana.' && r.agentica && !r.kontakt)
+  assert.ok(r.nacin === 'ai' && /^Da, imamo 2 dvosobna stana\.( Tu su i [^\d]*)?$/.test(r.odgovor) && !/Tanasić/.test(r.odgovor) && r.agentica && !r.kontakt)
 })
 
 test('asistent: posjetiocima iz EU, Švicarske i Britanije i bez poznate zemlje ništa ne ide Googleu', async () => {
@@ -265,6 +266,10 @@ test('asistent: uslov koji ne može provjeriti kaže otvoreno i šalje agentici'
   assert.match(r.odgovor, /„kućni ljubimci” u oglasima ne piše/); assert.ok(r.kontakt && r.agentica)
   assert.match(m.poziv[1].u, /"ne_zna_se":\["kućni ljubimci"\]/)
   assert.equal((await citajPitanja(s, 1, SAD))[0].s, 'ne_zna')
+  const m2 = laznModel({ ...USLOVI, v: 'kuca', do: 80000, struktura: 'nije_navedena', mjesto: '', ostalo: ['vikendica'] }, { odgovor: 'Izmišljam 777.', oglasi: [], ne_znam: false, obilazak: false })
+  const v = await odgovori(obrada(m2), { pitanje: 'vikendica do 80.000' })
+  assert.match(v.odgovor, /pominje „vikendica”/); assert.ok(v.oglasi.length && v.oglasi.every((id) => l.find((z) => z.x.id === id && /vikendic/.test(z.n + z.o))))
+  assert.match(v.jos.t, /^Sve kuće u prodaji do 80\.000\sKM \(\d+\)$/)
   assert.ok(pominju(l, 'pogled na park').length < l.length && pominju(l, 'blizu škole').every((z) => /skol/.test(z.o + z.n + z.karB)))
 })
 
@@ -274,6 +279,8 @@ test('asistent: tvrdnja koja nije u oglasu ne prolazi', () => {
   assert.match(t('Stan od 60 m² je na drugom spratu.'), /sprat/)
   assert.match(t('Izdvajamo stan od 60 m² za 65.000 KM.'), /brojevi|par/)
   assert.match(t('Stan ima bazen.'), /osobina/)
+  assert.match(t('Sve naše nekretnine su u Brčkom.'), /Brčko/)
+  assert.equal(bezObjasnjenja('Stan u Banjoj Luci nemamo u ponudi, jer se sve nalazi u Brčkom. To najbolje zna agentica.', true), 'Stan u Banjoj Luci nemamo u ponudi.')
   const j = { nadjeni: [z(48020)], jedan: true, trazene: ['lift'], poznati: '', okolo: 'ima li lift' }
   assert.match(tacneTvrdnje('Da, zgrada ima lift.', j), /ne piše/)
   assert.equal(tacneTvrdnje('U oglasu ne piše da zgrada ima lift.', j), '')
@@ -290,4 +297,12 @@ test('asistent: na oba izgleda, bez ključa u kodu i bez zabranjenih riječi na 
     assert.doesNotMatch(s, /proviz|zarad|avans|—|–/i)
   }
   for (const f of ['netlify/functions/emporium-pitanje.mjs', 'demoi/emporium/src/Asistent.jsx']) assert.ok(existsSync(f) && !/AIza[\w-]{20}|AQ\.[\w-]{20}/.test(readFileSync(f, 'utf8')))
+})
+
+test('asistent: kad uz tražene pokaže i slične oglase, to i kaže', async () => {
+  const u = { ...USLOVI, struktura: 'jednosoban', mjesto: '', do: 80000 }, r = trazi(l, procitaj('jednosoban stan do 80.000 KM').u)
+  assert.ok(r.tacno.length && r.slicno.length)
+  const o = (odgovor) => odgovori(obrada(laznModel(u, { odgovor, oglasi: [r.tacno[0].x.id, r.slicno[0].x.id], ne_znam: false, obilazak: false })), { pitanje: 'jednosoban stan do 80.000 KM' })
+  assert.match((await o('Imamo jednosoban stan u ponudi.')).odgovor, /u ponudi\. Tu su i /)
+  assert.doesNotMatch((await o('Imamo jednosoban stan i jedan sličan.')).odgovor, /Tu su i /)
 })

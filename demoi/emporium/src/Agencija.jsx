@@ -23,11 +23,11 @@ function kada(t) {
   const n = Math.round((Date.parse(danF.format(new Date())) - Date.parse(dan)) / 864e5)
   return `${n === 0 ? 'danas' : n === 1 ? 'juče' : `${+x}. ${+m}.`} u ${sat.format(d)}`
 }
-// Isto pitanje napisano drugačije stoji jednom, sa brojem ponavljanja. Pitanje o oglasu spaja se samo na istom oglasu.
+// Isto pitanje napisano drugačije stoji jednom, sa brojem ponavljanja: pretrage sa istim uslovima, a ostala po riječima i na istom oglasu.
 function spoji(l) {
   const g = []
   for (const z of l) {
-    const s = g.find((q) => q.s === z.s && (q.og === z.og || (q.u && z.u)) && slicnost(q.p, z.p) >= 0.75)
+    const u = JSON.stringify(z.u), s = g.find((q) => q.s === z.s && (z.u ? JSON.stringify(q.u) === u : !q.u && q.og === z.og && slicnost(q.p, z.p) >= 0.5))
     if (s) { s.svi.push(z); if (!s.oblici.some((p) => p.toLowerCase() === z.p.toLowerCase())) s.oblici.push(z.p) } else g.push({ ...z, svi: [z], oblici: [z.p] })
   }
   return g
@@ -50,19 +50,19 @@ function Obrazac({ pocetno, kat, savjet, na, zatvori }) {
     setSalje(true)
     try { await na({ id: pocetno.id, pitanja: l, odgovor: o.trim(), oglas: oglas?.id || null }) } catch (x) { setG({ sve: x.message === '409' ? 'Upisano je najviše odgovora koliko stane. Obrišite neki koji više ne treba.' : 'Odgovor nije sačuvan. Provjerite internet, pa pokušajte ponovo.' }); setSalje(false) }
   }
-  const opis = (k) => (g[k] ? { 'aria-invalid': true, 'aria-describedby': `g${k}-${id}` } : {}), Gr = ({ k }) => (g[k] ? <span className="ag-gr" id={`g${k}-${id}`}>{g[k]}</span> : null)
+  const opis = (k) => (g[k] ? { 'aria-invalid': true, 'aria-describedby': `g${k}-${id}` } : {}), Gr = ({ k }) => (g[k] ? <span className="zna-gr" id={`g${k}-${id}`}>{g[k]}</span> : null)
   return (
-    <form className="ag-obr" onSubmit={posalji} noValidate onKeyDown={(e) => { if (e.key === 'Escape') zatvori() }}>
-      {savjet && <p className="ag-sav">{savjet}</p>}
-      <div className="ag-po"><label htmlFor={`p-${id}`}>Pitanje</label><textarea id={`p-${id}`} ref={pocetno.pitanja.length ? null : prvo} rows={Math.max(2, Math.min(5, pocetno.pitanja.length))} value={p} onChange={(e) => setP(e.target.value)} {...opis('p')} /><Gr k="p" /><small>Ako se isto pita na više načina, svaki način upišite u novi red.</small></div>
-      <div className="ag-po"><label htmlFor={`o-${id}`}>Vaš odgovor</label><textarea id={`o-${id}`} ref={pocetno.pitanja.length ? prvo : null} rows={4} maxLength={800} value={o} onChange={(e) => setO(e.target.value)} {...opis('o')} /><Gr k="o" /><small>Posjetilac dobije tačno ovo, od riječi do riječi.</small></div>
+    <form className="zna-obr" onSubmit={posalji} noValidate onKeyDown={(e) => { if (e.key === 'Escape') zatvori() }}>
+      {savjet && <p className="zna-sav">{savjet}</p>}
+      <div className="zna-po"><label htmlFor={`p-${id}`}>Pitanje</label><textarea id={`p-${id}`} ref={pocetno.pitanja.length ? null : prvo} rows={Math.max(2, Math.min(5, pocetno.pitanja.length))} value={p} onChange={(e) => setP(e.target.value)} {...opis('p')} /><Gr k="p" /><small>Ako se isto pita na više načina, svaki način upišite u novi red.</small></div>
+      <div className="zna-po"><label htmlFor={`o-${id}`}>Vaš odgovor</label><textarea id={`o-${id}`} ref={pocetno.pitanja.length ? prvo : null} rows={4} maxLength={800} value={o} onChange={(e) => setO(e.target.value)} {...opis('o')} /><Gr k="o" /><small>Posjetilac dobije tačno ovo, od riječi do riječi.</small></div>
       <fieldset><legend>Odgovor vrijedi</legend>
-        <label className="ag-ra"><input type="radio" name={`v-${id}`} checked={!jedan} onChange={() => setJedan(false)} />svuda na sajtu</label>
-        <label className="ag-ra"><input type="radio" name={`v-${id}`} checked={jedan} onChange={() => setJedan(true)} />samo za jedan oglas</label>
-        {jedan && <div className="ag-po ag-br"><label htmlFor={`b-${id}`}>Broj oglasa</label><input id={`b-${id}`} inputMode="text" autoComplete="off" value={broj} placeholder="npr. 2855/EN" onChange={(e) => setBroj(e.target.value)} {...opis('broj')} /><Gr k="broj" />{oglas && <small>{kratko(oglas)}</small>}</div>}
+        <label className="zna-ra"><input type="radio" name={`v-${id}`} checked={!jedan} onChange={() => setJedan(false)} />svuda na sajtu</label>
+        <label className="zna-ra"><input type="radio" name={`v-${id}`} checked={jedan} onChange={() => setJedan(true)} />samo za jedan oglas</label>
+        {jedan && <div className="zna-po zna-br"><label htmlFor={`b-${id}`}>Broj oglasa</label><input id={`b-${id}`} inputMode="text" autoComplete="off" value={broj} placeholder="npr. 2855/EN" onChange={(e) => setBroj(e.target.value)} {...opis('broj')} /><Gr k="broj" />{oglas && <small>{kratko(oglas)}</small>}</div>}
       </fieldset>
-      {g.sve && <p className="ag-gr" role="alert">{g.sve}</p>}
-      <div className="ag-dug"><button className="dugme pun" disabled={salje}>{salje ? 'Čuvam' : 'Sačuvajte odgovor'}</button><button className="ag-t" type="button" onClick={zatvori}>Odustanite</button></div>
+      {g.sve && <p className="zna-gr" role="alert">{g.sve}</p>}
+      <div className="zna-dug"><button className="dugme pun" disabled={salje}>{salje ? 'Čuvam' : 'Sačuvajte odgovor'}</button><button className="zna-t" type="button" onClick={zatvori}>Odustanite</button></div>
     </form>
   )
 }
@@ -105,31 +105,31 @@ export default function Agencija() {
   const PRAZNO = { bez: ['Na sva pitanja ima odgovor', 'Kad asistent na nešto ne bude znao odgovoriti, pitanje se pojavi ovdje i možete upisati odgovor.'], nema: ['Sve što su tražili bilo je u ponudi', 'Ovdje stoji ono što su ljudi tražili, a niste imali.'], sva: ['Još nema pitanja', 'Čim neko pita asistenta na sajtu, pitanje se pojavi ovdje.'], znanje: ['Još nema upisanih odgovora', 'Upišite pitanje koje kupci često postavljaju i odgovor koji treba da dobiju.'] }
 
   return (
-    <div className="ag">
-      <header className="ag-gl"><img src={`${OSNOVA}/logo-svijetao.svg`} alt="Emporium Nekretnine" width="400" height="207" /><a href={`${OSNOVA}/`}>Otvorite sajt</a></header>
+    <div className="zna">
+      <header className="zna-gl"><img src={`${OSNOVA}/logo-svijetao.svg`} alt="Emporium Nekretnine" width="400" height="207" /><a href={`${OSNOVA}/`}>Otvorite sajt</a></header>
       <main id="sadrzaj">
         <h1>Pitanja sa sajta</h1>
-        {st === 'kljuc' && <div className="ag-pr"><h2>Otvorite link koji ste dobili</h2><p>Ova stranica je samo za agenciju i radi samo preko posebnog linka. Ako ste ga izgubili, javite se onome ko Vam pravi sajt.</p></div>}
-        {st === 'greska' && <div className="ag-pr" role="alert"><h2>Pitanja se nisu učitala</h2><p>Provjerite internet, pa pokušajte ponovo.</p><button className="dugme pun" type="button" onClick={() => ucitaj()}>Pokušajte ponovo</button></div>}
-        {st === 'ucitava' && <div className="ag-cek" role="status"><span className="skriven">Učitavam pitanja</span><i /><i /><i /></div>}
+        {st === 'kljuc' && <div className="zna-pr"><h2>Otvorite link koji ste dobili</h2><p>Ova stranica je samo za agenciju i radi samo preko posebnog linka. Ako ste ga izgubili, javite se onome ko Vam pravi sajt.</p></div>}
+        {st === 'greska' && <div className="zna-pr" role="alert"><h2>Pitanja se nisu učitala</h2><p>Provjerite internet, pa pokušajte ponovo.</p><button className="dugme pun" type="button" onClick={() => ucitaj()}>Pokušajte ponovo</button></div>}
+        {st === 'ucitava' && <div className="zna-cek" role="status"><span className="skriven">Učitavam pitanja</span><i /><i /><i /></div>}
         {st === 'ima' && <>
-          <div className="ag-uv">
+          <div className="zna-uv">
             <p>{log.length ? <>{pitanja(log.length)} posjetilaca u zadnjih {dana} dana. {grupe.bez.length ? <b>Na {grupe.bez.length} asistent nije znao odgovor.</b> : 'Na sva ima odgovor.'}</> : `U zadnjih ${dana} dana niko nije pitao asistenta.`}</p>
             <label>Prikažite <select value={dana} onChange={(e) => { setOtvoren(null); setDana(+e.target.value) }}><option value={7}>7 dana</option><option value={30}>30 dana</option><option value={90}>90 dana</option></select></label>
           </div>
-          <div className="ag-di" role="group" aria-label="Šta prikazati">{DIJELOVI.map(([k, t, n]) => <button key={k} className="cip" type="button" aria-pressed={sad === k} onClick={() => { setDio(k); setOtvoren(null); setVise(40) }}>{t} <span>{n}</span></button>)}</div>
-          {sad === 'sva' && trazeno && <dl className="ag-tr"><div><dt>Najviše traže</dt><dd>{trazeno.v || 'bez vrste'}</dd></div>{trazeno.m && <div><dt>Gdje</dt><dd>{trazeno.m}</dd></div>}<div><dt>Najam</dt><dd>{trazeno.n} od {trazeno.od} pretraga</dd></div></dl>}
-          {sad === 'znanje' && (otvoren === 'novo' ? <div className="ag-novo"><Obrazac pocetno={{ pitanja: [] }} kat={kat} na={sacuvaj} zatvori={() => setOtvoren(null)} /></div> : <button className="dugme pun ag-dod" type="button" onClick={() => setOtvoren('novo')}>Dodajte pitanje i odgovor</button>)}
-          {!l.length && otvoren !== 'novo' && <div className="ag-pr"><h2>{PRAZNO[sad][0]}</h2><p>{PRAZNO[sad][1]}</p></div>}
-          <ul className="ag-li">
+          <div className="zna-di" role="group" aria-label="Šta prikazati">{DIJELOVI.map(([k, t, n]) => <button key={k} className="cip" type="button" aria-pressed={sad === k} onClick={() => { setDio(k); setOtvoren(null); setVise(40) }}>{t} <span>{n}</span></button>)}</div>
+          {sad === 'sva' && trazeno && <dl className="zna-tr"><div><dt>Najviše traže</dt><dd>{trazeno.v || 'bez vrste'}</dd></div>{trazeno.m && <div><dt>Gdje</dt><dd>{trazeno.m}</dd></div>}<div><dt>Najam</dt><dd>{trazeno.n} od {trazeno.od} pretraga</dd></div></dl>}
+          {sad === 'znanje' && (otvoren === 'novo' ? <div className="zna-novo"><Obrazac pocetno={{ pitanja: [] }} kat={kat} na={sacuvaj} zatvori={() => setOtvoren(null)} /></div> : <button className="dugme pun zna-dod" type="button" onClick={() => setOtvoren('novo')}>Dodajte pitanje i odgovor</button>)}
+          {!l.length && otvoren !== 'novo' && <div className="zna-pr"><h2>{PRAZNO[sad][0]}</h2><p>{PRAZNO[sad][1]}</p></div>}
+          <ul className="zna-li">
             {sad === 'znanje' ? zn.map((o) => (
               <li key={o.id}>
                 <h2>{o.pitanja[0]}</h2>
-                {o.pitanja.length > 1 && <p className="ag-me">Pita se i ovako: {o.pitanja.slice(1).join(' / ')}</p>}
-                {o.oglas && <p className="ag-me">Samo za oglas: {poOglasu(o.oglas) ? <a href={linkNekretnine(poOglasu(o.oglas))}>{kratko(poOglasu(o.oglas))}</a> : `${o.oglas}, više nije u ponudi`}</p>}
+                {o.pitanja.length > 1 && <p className="zna-me">Pita se i ovako: {o.pitanja.slice(1).join(' / ')}</p>}
+                {o.oglas && <p className="zna-me">Samo za oglas: {poOglasu(o.oglas) ? <a href={linkNekretnine(poOglasu(o.oglas))}>{kratko(poOglasu(o.oglas))}</a> : `${o.oglas}, više nije u ponudi`}</p>}
                 {otvoren === o.id ? <Obrazac pocetno={o} kat={kat} na={sacuvaj} zatvori={() => setOtvoren(null)} /> : <>
-                  <p className="ag-od">{o.odgovor}</p>
-                  <div className="ag-dug"><button className="dugme obris" type="button" onClick={() => setOtvoren(o.id)}>Izmijenite</button><button className="ag-t" type="button" onClick={() => obrisi(o)}>Obrišite</button></div>
+                  <p className="zna-od">{o.odgovor}</p>
+                  <div className="zna-dug"><button className="dugme obris" type="button" onClick={() => setOtvoren(o.id)}>Izmijenite</button><button className="zna-t" type="button" onClick={() => obrisi(o)}>Obrišite</button></div>
                 </>}
               </li>
             )) : l.slice(0, vise).map((z) => {
@@ -137,21 +137,21 @@ export default function Agencija() {
               return (
                 <li key={z.id}>
                   <h2>{z.p}</h2>
-                  <p className="ag-me">{z.svi.length > 1 ? `Pitano ${puta(z.svi.length)}, zadnji put ` : 'Pitano '}{kada(z.t)}{og && <> na oglasu <a href={linkNekretnine(og)}>{kratko(og)}</a></>}{zna && z.s !== 'nauceno' && <b> Odgovor je upisan.</b>}</p>
-                  {z.oblici.length > 1 && <p className="ag-me">I ovako: {z.oblici.slice(1, 5).join(' / ')}</p>}
+                  <p className="zna-me">{z.svi.length > 1 ? `Pitano ${puta(z.svi.length)}, zadnji put ` : 'Pitano '}{kada(z.t)}{og && <> na oglasu <a href={linkNekretnine(og)}>{kratko(og)}</a></>}{zna && z.s !== 'nauceno' && <b> Odgovor je upisan.</b>}</p>
+                  {z.oblici.length > 1 && <p className="zna-me">I ovako: {z.oblici.slice(1, 5).join(' / ')}</p>}
                   {otvoren === z.id ? <Obrazac pocetno={{ kljuc: z.id, pitanja: z.oblici.slice(0, 12), oglas: z.u ? null : z.og }} kat={kat} na={sacuvaj} zatvori={() => setOtvoren(null)} savjet={pretraga && 'Na ovo asistent sam traži po ponudi. Ako upišete odgovor, na ovo pitanje će uvijek davati samo njega, bez oglasa.'} /> : <>
-                    <p className="ag-od"><span>{z.s === 'nauceno' ? 'Vaš odgovor' : 'Asistent je odgovorio'}</span>{z.o}</p>
-                    <div className="ag-dug">{z.s !== 'nauceno' && !zna && <button className={`dugme ${sad === 'bez' ? 'pun' : 'obris'}`} type="button" onClick={() => setOtvoren(z.id)}>{sad === 'bez' ? 'Upišite odgovor' : 'Upišite drugi odgovor'}</button>}<button className="ag-t" type="button" onClick={() => ukloni(z)}>Uklonite pitanje</button></div>
+                    {!(sad === 'bez' && /^(Na to ne znam|To u oglasu ne)/.test(z.o)) && <p className="zna-od"><span>{z.s === 'nauceno' ? 'Vaš odgovor' : 'Asistent je odgovorio'}</span>{z.o}</p>}
+                    <div className="zna-dug">{z.s !== 'nauceno' && !zna && <button className={`dugme ${sad === 'bez' ? 'pun' : 'obris'}`} type="button" onClick={() => setOtvoren(z.id)}>{sad === 'bez' ? 'Upišite odgovor' : 'Upišite drugi odgovor'}</button>}<button className="zna-t" type="button" onClick={() => ukloni(z)}>Uklonite pitanje</button></div>
                   </>}
                 </li>
               )
             })}
           </ul>
-          {sad !== 'znanje' && l.length > vise && <button className="dugme obris ag-jos" type="button" onClick={() => setVise(vise + 40)}>Prikažite još</button>}
-          <p className="ag-dno">Pitanja se čuvaju 90 dana, bez imena, telefona i emaila posjetioca. <button className="ag-t" type="button" onClick={() => { try { localStorage.removeItem(KLJUC) } catch { /* nije ni bio */ } setSt('kljuc') }}>Odjavite ovaj uređaj</button></p>
+          {sad !== 'znanje' && l.length > vise && <button className="dugme obris zna-jos" type="button" onClick={() => setVise(vise + 40)}>Prikažite još</button>}
+          <p className="zna-dno">Pitanja se čuvaju 90 dana, a telefon i email posjetioca se brišu iz njih. <button className="zna-t" type="button" onClick={() => { try { localStorage.removeItem(KLJUC) } catch { /* nije ni bio */ } setSt('kljuc') }}>Odjavite ovaj uređaj</button></p>
         </>}
       </main>
-      <div className="ag-po2" role="status">{poruka && <p>{poruka.t}{poruka.vrati && <button type="button" onClick={poruka.vrati}>Vratite</button>}</p>}</div>
+      <div className="zna-po2" role="status">{poruka && <p>{poruka.t}{poruka.vrati && <button type="button" onClick={poruka.vrati}>Vratite</button>}</p>}</div>
     </div>
   )
 }

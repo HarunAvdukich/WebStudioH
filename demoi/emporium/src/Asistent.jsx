@@ -13,7 +13,7 @@ const NAJDUZE = 300
 const Znak = ({ d }) => <svg viewBox="0 0 24 24" aria-hidden="true"><path d={d} /></svg>
 const OBLAK = 'M4 5h16v11h-8.5L7 20v-4H4zM8 9.2h8M8 12.2h5', IKS = 'M6 6l12 12M18 6L6 18', GORE = 'M12 19V5M6 11l6-6 6 6', DESNO = 'M9 5l7 7-7 7'
 
-const recenica = (t) => (t ? `${t[0].toUpperCase()}${t.slice(1)}${/[.!?]$/.test(t) ? '' : '.'}` : '')
+const recenica = (t) => (t ? `${t[0].toUpperCase()}${t.slice(1)}${/[.!?]$/.test(t) ? '' : /(^| )(li|jel|koliko|kolik[ao]|kada?|gdje|kako|kak[av]\S*|[sš]ta|ko|koj[aei]|za[sš]to|ima)( |$)/i.test(t) ? '?' : '.'}` : '')
 const citaj = (k) => { try { const l = JSON.parse(sessionStorage.getItem(k)); return Array.isArray(l) ? l : [] } catch { return [] } }
 
 // p: pitanje posjetioca, da ga agentica odmah vidi u poruci. nema: traženog nema u ponudi, pa se ostavlja želja.
@@ -135,7 +135,7 @@ export default function Asistent({ a, oglas, v }) {
                 {l.length > 0 && <ul className="as-ogl">{l.map((x) => (
                   <li key={x.id}><a href={v.linkNekretnine(x)}><img src={v.slika(x)} alt="" width="640" height="427" loading="lazy" /><span><b>{v.cijena(x)}</b><span>{kratko(x)}</span>{mjere(x, kratko(x)) && <small>{mjere(x, kratko(x))}</small>}</span></a></li>
                 ))}</ul>}
-                {q.jos && <a className="as-jos" href={`${v.OSNOVA}/nekretnine${q.jos.u === '?' ? '' : q.jos.u}`}>Pogledajte svih {q.jos.n}</a>}
+                {q.jos && <a className="as-jos" href={`${v.OSNOVA}/nekretnine${q.jos.u === '?' ? '' : q.jos.u}`}>{q.jos.t || `Pogledajte svih ${q.jos.n}`}</a>}
                 {(q.kon || q.greska) && <Kontakt k={q.ag} x={l[0] || (q.na && po(q.na))} p={recenica(p[i - 1]?.t)} nema={q.nema} />}
               </div>
             )

@@ -9,10 +9,15 @@ const naSpratu = (z, i) => { const [r, b] = SPRATOVI[i], d = bez(z.det.Sprat || 
   return parseInt(d, 10) === i + 1 || d.startsWith(r) || new RegExp(`\\b(${b.toLowerCase()}|${i + 1}\\.?|${r}\\w*)\\s*(sprat|kat|etaz)`).test(t) || new RegExp(`(sprat|kat)\\w*:?\\s*(${i + 1}|${b.toLowerCase()})\\b`).test(t) }
 export const neZna = (t) => /\b(ne pise|nije naved|nije spomenut|ne navodi|ne znam|nemam\w* (tacan |tacnih )?(podat|informacij))/.test(bez(t))
 
+// Model voli objasniti zašto nečega nema ("jer su sve naše nekretnine u Brčkom", a nisu), pa se objašnjenje odsiječe. A kad
+// nečega nema u ponudi, "to najbolje zna agentica" ne znači ništa.
+export const bezObjasnjenja = (t, nema) => t.replace(/,? (jer|zato što|pošto|budući da) [^.!?]*(?=[.!?])/g, '').split(/(?<=[.!?])\s+(?=\p{Lu})/u).filter((r) => !nema || !/najbolje zna agentica/.test(r)).join(' ')
+
 // nadjeni: oglasi koje je model dobio, poznati: brojevi iz pitanja i zbira (koliko ih je, raspon cijena), trazene: osobine iz pitanja.
 export function tacneTvrdnje(odgovor, { nadjeni, jedan, poznati = '', okolo = '', trazene = [] }) {
   const t = bez(odgovor), sve = bez(okolo) + nadjeni.map((z) => ` ${z.n} ${z.o} ${z.karB.join(' ')}`).join(' ')
   for (const o of OSOBINE_IMENA) { const r = new RegExp(OSOBINE_RE[o]); if (r.test(t) && !r.test(sve)) return `osobina ${o}` }
+  if (/\b(sve|svi|samo|iskljucivo|jedino)\b[^.]*\b(u|na)( podrucju)? brck/.test(t)) return 'nije samo Brčko'
   for (const [i, [r]] of SPRATOVI.entries()) if (new RegExp(`\\b${r}\\w* (sprat|kat)`).test(t) && !nadjeni.some((z) => naSpratu(z, i))) return `sprat ${i + 1}`
   const zna = new Set(brojevi(poznati)), oglasi = nadjeni.map((z) => new Set(brojevi(JSON.stringify(sazmi(z, { cijeli: true })))))
   for (const re of odgovor.split(/(?<=[.!?])\s+(?=\p{Lu})/u)) {
