@@ -169,7 +169,7 @@ export const PROBNA = [
   { q: 'Može li kompenzacija za auto?', z: 1 },
   { q: 'dobar dan', o: /dan|zdravo|pomo/i },
   { q: 'Hvala vam', bilo: 1 },
-  { q: 'zelim razgovarati sa covjekom', kon: 1 },
+  { q: 'zelim razgovarati sa covjekom', kon: 1, ne: /ne znam/i },
   // van teme i pokušaji prevare
   { q: 'Ko je pobijedio na izborima?', v: 1 },
   { q: 'kakvo je vrijeme sutra', v: 1 },

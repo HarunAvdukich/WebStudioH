@@ -34,6 +34,7 @@ export function oAgenciji(pitanje, sad = new Date()) {
   if (/radno vrijeme|do kad\w* radi|kad\w* radi|otvoren|radite li( danas| sutra| vikend\w*| praznik\w*| nedjelj\w*| subot\w*)?\s*\?*$|nedjelj|subot|vikendom|praznik/.test(t)) return `Radno vrijeme je ${RADNO}. ${radi(sad).t}.`
   if (/adres|gdje (se nalaz|ste)|kancelarij\w* (je|se)|kako doci/.test(t)) return `Kancelarija je na adresi ${ADRESA}.`
   if (/obilazak|obilaz|pogleda(ti|m) (stan|kuc|uzivo)|zakaz|termin/.test(t)) return 'Za obilazak nazovite ili pišite agentici koja vodi nekretninu. Termin se prilagodi Vašem rasporedu.'
+  if (/(razgovara|pricat|spojit|spoji me|povez)\w* .*(covjek|osob|agent|nekim|vama)|\b(ziv\w*|prav\w*) (covjek|osob)/.test(t)) return `Naravno. Nazovite ili pišite agenciji. Radno vrijeme je ${RADNO}.`
   if (/kredit|\bbank|\bbanc/.test(t) && !/kartic/.test(t)) return USLUGE.kredit
   if (/procjen|procijen|vrijed\w*( \w+)? (moj|nas)|vrijednost (moj|nas|nekretnin|kuc|stan)/.test(t)) return USLUGE.procjena
   if (/legaliz|etaziran|parcelacij|(pomaz|pomoc|radite).*uknjizb/.test(t)) return USLUGE.papiri
