@@ -58,20 +58,24 @@ function Naslov({ t, opis }) {
   )
 }
 
+// Uz tri rada stoje riječi klijenta, a uz rad bez odobrene recenzije druga brojka.
 function Rad({ r, t, jezik }) {
   const k = recenzije[r.id]
   const navod = jezik === 'en' ? ['“', '”'] : ['„', '“']
+  const brojke = r.brojke || [{ broj: r.broj, uz: r.uz }]
   return (
-    <article className={'rad' + (r.siroko ? ' siroki' : '')}>
+    <article className="rad">
       <div className="tekst">
         <p className="nad">{r.nad}</p>
         <h3>{r.ime}</h3>
         <p>{r.opis}</p>
-        <p className="mjera"><b>{r.broj}</b> {r.uz} <span>({r.datum})</span></p>
-        <blockquote><p>{navod[0]}{k[jezik]}{navod[1]}</p></blockquote>
+        {brojke.map((b, i) => (
+          <p className="mjera" key={b.uz}><b>{b.broj}</b> {b.uz}{i === brojke.length - 1 && <> <span>({r.datum})</span></>}</p>
+        ))}
+        {k && <blockquote><p>{navod[0]}{k[jezik]}{navod[1]}</p></blockquote>}
         <p className="linkovi">
-          <a href={k.put} {...van}>{t.otvori} {r.ime}</a>
-          {r.put && <a href={r.put}>{t.studija}</a>}
+          <a href={r.url || k.put} {...van}>{t.otvori} {r.koga || r.ime}</a>
+          <a href={r.put}>{t.studija}</a>
         </p>
       </div>
       <div className="slika"><img src={r.slika.src} width={r.slika.w} height={r.slika.h} loading="lazy" decoding="async" alt={r.slika.alt} /></div>

@@ -54,3 +54,14 @@ test('dugmad imaju isti oblik: jedno zaobljenje u okviru i na početnoj', () => 
     assert.equal(oblik(`src/components/${put}`, klasa), uzor, klasa)
   }
 })
+
+test('Pizzeria Toto je među radovima na obje početne, bez recenzije koju klijent nije odobrio', () => {
+  for (const [put, studija] of [['index.html', '/radovi/pizzeria-toto'], ['en.html', '/en/work/pizzeria-toto']]) {
+    const html = citaj(put)
+    const kartica = html.split('<article class="rad">').find((x) => x.includes(`href="${studija}"`))?.split('</article>')[0]
+    assert.ok(kartica, put)
+    for (const r of [/Pizzeria Toto/, /https:\/\/pizzeria-toto-wien\.com/, /<b>90<\/b>/, /pizzeria-toto-jelovnik\.webp/]) assert.match(kartica, r, put)
+    assert.doesNotMatch(kartica, /<blockquote/, put)
+    assert.match(html, /pizzeria-toto-mini\.webp/, `${put}: sličica na prvom ekranu telefona`)
+  }
+})

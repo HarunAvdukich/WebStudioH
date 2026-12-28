@@ -1,7 +1,8 @@
 // Statistika bez kolačića (Umami): događaji iz linkova, gašenje van hunar.ba i Politika privatnosti.
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { dogadjajZaLink, pokreniStatistiku, UMAMI_ID, DOMEN } from '../src/lib/statistika.js'
+import { readFileSync } from 'node:fs'
+import { dogadjajZaLink, jednomPoPosjeti, pokreniStatistiku, UMAMI_ID, DOMEN } from '../src/lib/statistika.js'
 import * as privatnost from '../src/stranice/privatnost.js'
 import * as privatnostEn from '../src/stranice/privatnost.en.js'
 
@@ -18,6 +19,21 @@ test('poziv i mail su događaji, ostali linkovi nisu', () => {
   assert.deepEqual(dogadjajZaLink('mailto:info@hunar.ba'), { ime: 'Mail' })
   assert.equal(dogadjajZaLink('/usluge'), null)
   assert.equal(dogadjajZaLink('https://mrt.ba'), null)
+})
+
+test('proba skice se broji jednom po posjeti, a naziv firme se ne šalje', () => {
+  const s = new Map()
+  const spremnik = { getItem: (k) => s.get(k) ?? null, setItem: (k, v) => s.set(k, v) }
+  assert.equal(jednomPoPosjeti('proba-a', spremnik), true)
+  assert.equal(jednomPoPosjeti('proba-a', spremnik), false)
+  s.set('proba-b', '1') // druga stranica u istoj posjeti
+  assert.equal(jednomPoPosjeti('proba-b', spremnik), false)
+  assert.equal(jednomPoPosjeti('proba-c', { getItem() { throw new Error('zabranjeno') } }), true)
+
+  const izvor = readFileSync('src/components/naslovna/SkicaUzivo.jsx', 'utf8')
+  const pozivi = [...izvor.matchAll(/prati\('([^']+)', (\{[^}]*\})\)/g)]
+  assert.deepEqual([...new Set(pozivi.map((m) => m[1]))].sort(), ['Skica otvorena', 'Skica proba', 'Skica tražena'])
+  for (const m of pozivi) assert.doesNotMatch(m[2], /naziv|prikaz|ime/, m[0])
 })
 
 test('statistika radi samo na hunar.ba i samo sa ID-jem sajta', () => {
