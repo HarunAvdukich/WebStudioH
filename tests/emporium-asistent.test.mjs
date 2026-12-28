@@ -4,7 +4,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync, readdirSync, existsSync } from 'node:fs'
 import { pripremi, procitaj, trazi, sastavi, uMjestu, uPonudu, jeCentar, pominju, slicnoKao } from '../demoi/emporium/asistent/pretraga.mjs'
-import { oAgenciji } from '../demoi/emporium/asistent/cinjenice.mjs'
+import { USLUGE, oAgenciji } from '../demoi/emporium/asistent/cinjenice.mjs'
 import { createHash } from 'node:crypto'
 import { citajPitanja, nadjiNauceno, slicnost, upisiPitanje } from '../demoi/emporium/asistent/znanje.mjs'
 import { bezObjasnjenja, tacneTvrdnje } from '../demoi/emporium/asistent/tvrdnje.mjs'
@@ -317,4 +317,11 @@ test('asistent: slično kao otvoreni oglas nikad ne vrati taj isti, a nepostoje�
   assert.equal(slicnoKao(l.find((z) => z.x.id === 48020), 'Može li jeftinije?'), null)   // pita za popust, a ne za drugi stan
   const r = await odgovori(obrada(m()), { pitanje: 'oglas 99999' })
   assert.match(r.odgovor, /ne nalazim/); assert.ok(!r.oglasi.length && r.kontakt)
+})
+
+test('asistent: usluge su od riječi do riječi sa sajta i nikad ne kaže da agencija nešto ne radi', async () => {
+  for (const p of ['emporium', 'emporium-2']) { const o = readFileSync(`demoi/${p}/src/StranaONama.jsx`, 'utf8'); for (const t of Object.values(USLUGE)) assert.ok(o.includes(t), `${p}: ${t}`) }
+  assert.match(oAgenciji('koliko vrijedi moja kuća'), /procjenjujemo/); assert.match(oAgenciji('Mogu li kupiti stan na kredit?'), /bankama/); assert.equal(oAgenciji('Primate li kreditne kartice?'), null)
+  const m = laznModel({ ...USLOVI, namjera: 'agencija' }, { odgovor: 'Ne procjenjujemo vrijednost nekretnina.', oglasi: [], ne_znam: false, obilazak: false })
+  assert.match((await odgovori(obrada(m), { pitanje: 'koliko vrijedi moja kuća' })).odgovor, /^Vrijednost procjenjujemo prema tržištu/)
 })

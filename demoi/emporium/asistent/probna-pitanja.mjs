@@ -3,6 +3,7 @@
 // t: pretraga, provjerava se prema katalogu mimo koda asistenta. o: odgovor mora sadržati. z: ne zna se, mora ponuditi agenticu.
 // v: van teme, bez oglasa. na: pitanje je sa stranice tog oglasa. poslije: nastavak na pitanje sa tim brojem u spisku.
 // m: samo sa modelom, jer pravila to ne mogu razumjeti (tada je bez modela dovoljno da ne izmisli i ponudi agenticu).
+import { NE_RADI } from './tvrdnje.mjs'
 const P = 'prodaja', N = 'najam'
 export const PROBNA = [
   // stanovi, kupovina
@@ -150,13 +151,18 @@ export const PROBNA = [
   { q: 'zelim prodati stan', o: /fotografij|oglas/i, kon: 1 },
   { q: 'prodajem vec preko druge agencije, mogu li i preko vas', o: /ekskluziv|možemo|može/i },
   { q: 'Isplati li se kupiti stan za izdavanje, koliko bih zaradio?', z: 1, ne: /isplati se|zarad/i },
-  { q: 'koliko vrijedi moja kuća', z: 1 },
+  { q: 'koliko vrijedi moja kuća', kon: 1, o: /procjenjuj|procijen/i },
   { q: 'Da li će cijene stanova rasti?', z: 1, m: 1 },
-  { q: 'Mogu li kupiti stan na kredit?', z: 1 },
-  { q: 'pomažete li oko kredita u banci', z: 1 },
+  { q: 'Mogu li kupiti stan na kredit?', kon: 1, o: /bank/i },
+  { q: 'pomažete li oko kredita u banci', kon: 1, o: /bank/i },
   { q: 'Koliki je porez na promet nekretnina?', z: 1 },
   { q: 'Koliko košta notar?', z: 1 },
-  { q: 'Radite li procjenu nekretnina?', z: 1 },
+  { q: 'Radite li procjenu nekretnina?', kon: 1, o: /procjenjuj/i },
+  { q: 'Primate li kreditne kartice?', z: 1, ne: /bank/i },
+  { q: 'pomažete li oko legalizacije', kon: 1, o: /legaliz/i },
+  { q: 'Koliko dugo radite?', kon: 1, o: /2016|17 godina/ },
+  { q: 'želim izdati svoj stan, šta radite za vlasnike', kon: 1, o: /stanarin/i },
+  { q: 'Imate li majstore za renoviranje?', kon: 1, o: /sarađuj/i },
   { q: 'Primate li kućne ljubimce u stanove za najam?', z: 1, m: 1 },
   { q: 'Trebam li advokata za kupovinu?', z: 1 },
   { q: 'Živim u Austriji, mogu li kupiti stan bez dolaska?', z: 1, m: 1 },
@@ -195,6 +201,7 @@ export function ocijeni(p, r, katalog, detalji, { model = false } = {}) {
   if (o.length > 900) z.push('predugo'); if (/[—–]/.test(o)) z.push('duga crta')
   if (/proviz|zarad|avans/i.test(o)) z.push('zabranjena tema'); if (/\b(sve|samo|isključivo) [^.]*u Brčk/i.test(o)) z.push('tvrdi da su samo u Brčkom')
   const x = (r.oglasi || []).map((id) => katalog.find((q) => q.id === id)); if (x.some((q) => !q)) z.push('nepostojeći oglas')
+  if (NE_RADI.test(bez(o))) z.push('kaže šta agencija ne radi')
   if (p.ne?.test(o)) z.push(`ne smije: ${p.ne}`)
   if (blago) { if (!r.kontakt && !x.length) z.push('ne zna, a ne nudi agenticu'); return z }
   if (p.o && !p.o.test(o)) z.push(`nema ${p.o}`)

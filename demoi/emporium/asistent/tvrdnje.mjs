@@ -13,10 +13,14 @@ export const neZna = (t) => /\b(ne pise|nije naved|nije spomenut|ne navodi|ne zn
 // nečega nema u ponudi, "to najbolje zna agentica" ne znači ništa.
 export const bezObjasnjenja = (t, nema) => t.replace(/,? (jer|zato što|pošto|budući da) [^.!?]*(?=[.!?])/g, '').split(/(?<=[.!?])\s+(?=\p{Lu})/u).filter((r) => !nema || !/najbolje zna agentica/.test(r)).join(' ')
 
+// Model svoje zabrane zna reći kao da su od agencije ("ne procjenjujemo vrijednost", a sajt kaže da procjenjuju).
+export const NE_RADI = /\b(ne|niti|nismo|nemamo) (se )?(procjenjujemo|bavimo|nudimo|pruzamo|dajemo|vrsimo|organizujemo|posredujemo|primamo|prihvatamo|pomazemo|naplacujemo|uslug)/
+
 // nadjeni: oglasi koje je model dobio, poznati: brojevi iz pitanja i zbira (koliko ih je, raspon cijena), trazene: osobine iz pitanja.
-export function tacneTvrdnje(odgovor, { nadjeni, jedan, poznati = '', okolo = '', trazene = [] }) {
+export function tacneTvrdnje(odgovor, { nadjeni, jedan, poznati = '', okolo = '', trazene = [], agencija = false }) {
   const t = bez(odgovor), sve = bez(okolo) + nadjeni.map((z) => ` ${z.n} ${z.o} ${z.karB.join(' ')}`).join(' ')
   for (const o of OSOBINE_IMENA) { const r = new RegExp(OSOBINE_RE[o]); if (r.test(t) && !r.test(sve)) return `osobina ${o}` }
+  if (agencija && NE_RADI.test(t)) return 'šta agencija ne radi'
   if (/\b(sve|svi|samo|iskljucivo|jedino)\b[^.]*\b(u|na)( podrucju)? brck/.test(t)) return 'nije samo Brčko'
   for (const [i, [r]] of SPRATOVI.entries()) if (new RegExp(`\\b${r}\\w* (sprat|kat)`).test(t) && !nadjeni.some((z) => naSpratu(z, i))) return `sprat ${i + 1}`
   const zna = new Set(brojevi(poznati)), oglasi = nadjeni.map((z) => new Set(brojevi(JSON.stringify(sazmi(z, { cijeli: true })))))
