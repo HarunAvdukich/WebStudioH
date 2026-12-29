@@ -92,7 +92,7 @@ export const koraci = {
   opis: placanje.en.kratko,
   placate: 'You pay',
   lista: [
-    { ime: 'Sketch', opis: 'Send your company name and what you do. You get a link with the sketch and open it on your phone.', iznos: '€0' },
+    { ime: 'Sketch', opis: 'Send your company name and what you do. Within 24 hours you get a link with the sketch and open it on your phone.', iznos: '€0' },
     { ime: 'Quote', opis: 'The price, the deadline and a list of what you get, in writing before we start.', iznos: '€0' },
     { ime: 'Demo version', opis: 'You look at your real website on a test link and tell us what to change. Two rounds of changes are included.', iznos: `${PRVA}%`, puno: true },
     { ime: 'Launch', opis: 'We set up the domain, hosting and Google. The site, the content and the domain are yours.', iznos: `${OSTATAK}%`, puno: true },

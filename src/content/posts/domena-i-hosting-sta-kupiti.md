@@ -25,7 +25,7 @@ Hosting je računar na kojem stranica stoji, da bi je neko mogao otvoriti u bilo
 
 ## Šta stoji u ponudi
 
-U ponudi treba odvojeno pisati izrada, domena i hosting, svako sa iznosom i rokom obnove. Tako znate šta plaćate jednom, a šta svake godine. Kod nas je domena 54 KM godišnje, a hosting je uz web stranicu uključen (stanje 29. 12. 2026). Za osnovni web shop i zakazivanje iznos hostinga piše u ponudi. Kod paketa Plus za web stranicu i web shop domena je prve godine uključena. Pregled paketa je na stranici [Cijene](/cijene), a razliku između stavki objašnjava i vodič [šta ulazi u cijenu web stranice](/savjeti/sta-ulazi-u-cijenu-web-stranice).
+U ponudi treba odvojeno pisati izrada, domena i hosting, svako sa iznosom i rokom obnove. Tako znate šta plaćate jednom, a šta svake godine. Kod nas je domena 54 KM godišnje, a hosting je uz web stranicu uključen (stanje 29. 12. 2026). Za osnovni web shop i zakazivanje hosting je po dogovoru, jer zavisi od broja posjeta i artikala. Kod paketa Plus za web stranicu i web shop domena je prve godine uključena. Pregled paketa je na stranici [Cijene](/cijene), a razliku između stavki objašnjava i vodič [šta ulazi u cijenu web stranice](/savjeti/sta-ulazi-u-cijenu-web-stranice).
 
 ## Šta pitati prije nego prihvatite ponudu
 

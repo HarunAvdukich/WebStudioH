@@ -10,7 +10,7 @@ export const put = '/en/about'
 
 export const seo = {
   naslov: 'About Hunar, a web studio in Bosnia · Hunar',
-  opis: 'Hunar is a web studio from Bosnia and Herzegovina, formerly WebStudioH. Design, code, hosting and maintenance from one studio.',
+  opis: 'Hunar is a web studio from Bosnia and Herzegovina. Design, code, hosting and maintenance from one studio.',
 }
 
 export const vrh = {
@@ -43,7 +43,7 @@ export const rade = {
 export const ukratko = {
   naslov: 'In short.',
   stavke: [
-    { pojam: 'The name', opis: ['Hunar means skill. We used to work under the name WebStudioH.'] },
+    { pojam: 'The name', opis: ['Hunar means skill.'] },
     { pojam: 'What we build', opis: ['Websites, online stores, online booking, sync with marketplaces and suppliers, B2B portals, AI chatbots, hosting and maintenance.'] },
     { pojam: 'Who for', opis: ['Companies across Bosnia and Herzegovina, and companies abroad in English.'] },
     {

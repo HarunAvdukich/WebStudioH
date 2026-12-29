@@ -13,7 +13,7 @@ export const put = '/o-nama'
 // a ne kao riječ (9. 10. 2026 je Googleov AI odgovor za "hunar.ba" rekao da takva firma ne postoji).
 export const seo = {
   naslov: 'O Hunaru, web studiju iz BiH · Hunar',
-  opis: 'Hunar je web studio iz Bosne i Hercegovine, ranije WebStudioH. Dizajn, kod, hosting i održavanje radimo iz jedne ruke, za firme u BiH.',
+  opis: 'Hunar je web studio iz Bosne i Hercegovine. Dizajn, kod, hosting i održavanje radimo iz jedne ruke, za firme u BiH.',
 }
 
 export const vrh = {
@@ -47,7 +47,7 @@ export const rade = {
 export const ukratko = {
   naslov: 'Ukratko.',
   stavke: [
-    { pojam: 'Ime', opis: ['Hunar znači vještina, umijeće. Ranije smo radili pod imenom WebStudioH.'] },
+    { pojam: 'Ime', opis: ['Hunar znači vještina, umijeće.'] },
     { pojam: 'Šta radimo', opis: ['Web stranice, web shopove, zakazivanje termina, veze sa OLX-om i dobavljačima, B2B portale, AI chatbot, hosting i održavanje.'] },
     { pojam: 'Za koga', opis: ['Firme i radnje iz cijele BiH, a na engleskom i firme van BiH.'] },
     {

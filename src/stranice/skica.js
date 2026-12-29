@@ -18,7 +18,7 @@ export const seo = {
 export const vrh = {
   nad: 'Besplatna skica',
   naslov: 'Pogledajte svoju stranicu prije nego što išta platite.',
-  uvod: 'Upišite naziv firme i izaberite djelatnost, pa odmah vidite osnovnu skicu. Ako Vam se smjer sviđa, napravimo skicu po mjeri Vaše firme, besplatno i bez obaveze.',
+  uvod: 'Upišite naziv firme i izaberite djelatnost, pa odmah vidite osnovnu skicu. Ako Vam se smjer sviđa, napravimo skicu po mjeri Vaše firme za 24 sata, besplatno i bez obaveze.',
 }
 export const trazi = 'Tražite skicu po mjeri'
 
@@ -39,7 +39,7 @@ export const razlika = {
       'Radimo je mi, posebno za Vašu firmu',
       'Vaše usluge, tekst i slike, sa Instagrama ili stare stranice',
       'Liči na stranicu koju poslije dobijete',
-      'Besplatno i bez obaveze',
+      'Stiže za 24 sata, besplatno i bez obaveze',
     ],
   },
 }
@@ -54,7 +54,7 @@ export const koraci = [
 export const obrazac = {
   nad: 'Skica po mjeri',
   naslov: 'Pošaljite nam svoju firmu.',
-  uvod: 'Dovoljno je par riječi. Javimo se na kontakt koji ostavite, sa linkom na skicu.',
+  uvod: 'Dovoljno je par riječi. Za 24 sata se javimo na kontakt koji ostavite, sa linkom na skicu.',
   polja: {
     firma: 'Naziv firme',
     djelatnost: 'Djelatnost',
@@ -69,7 +69,7 @@ export const obrazac = {
   ispod: 'Besplatno i bez obaveze. Podatke koristimo samo da Vam odgovorimo.',
   hvala: {
     naslov: 'Hvala, stiglo je.',
-    opis: 'Pogledamo Vašu firmu i javimo se sa skicom na kontakt koji ste ostavili.',
+    opis: 'Pogledamo Vašu firmu i za 24 sata se javimo sa skicom na kontakt koji ste ostavili.',
   },
   greska: { tekst: 'Forma nije otišla. Provjerite internet i pokušajte ponovo, ili', whatsapp: 'pošaljite isti tekst preko WhatsAppa.' },
   fali: {

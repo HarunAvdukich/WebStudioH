@@ -89,7 +89,7 @@ export const koraci = {
   opis: placanje.bs.kratko,
   placate: 'Plaćate',
   lista: [
-    { ime: 'Skica', opis: 'Pošaljite naziv firme i čime se bavite. Dobijete link sa skicom i otvorite ga na telefonu.', iznos: '0 KM' },
+    { ime: 'Skica', opis: 'Pošaljite naziv firme i čime se bavite. Za 24 sata dobijete link sa skicom i otvorite ga na telefonu.', iznos: '0 KM' },
     { ime: 'Ponuda', opis: 'Cijena, rok i spisak onoga što dobijate, napisano prije početka.', iznos: '0 KM' },
     { ime: 'Demo verzija', opis: 'Svoju pravu stranicu gledate na probnom linku i kažete šta da promijenimo. Dva kruga izmjena su u cijeni.', iznos: `${PRVA}%`, puno: true },
     { ime: 'Objava', opis: 'Podesimo domenu, hosting i Google. Stranica, sadržaj i domena su Vaši.', iznos: `${OSTATAK}%`, puno: true },
