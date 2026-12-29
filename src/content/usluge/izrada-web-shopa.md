@@ -40,17 +40,17 @@ Ako danas prodajete u radnji, preko OLX-a ili društvenih mreža, vlastiti shop 
 
 Na cijenu utiču priprema kataloga, filteri, načini plaćanja i dostave te veze sa drugim sistemima. Za razgovor pripremite okviran broj artikala, postojeći OLX nalog ili shop i podatak o tome odakle dobijate cijene i zalihe. U ponudi navedemo šta ulazi u izradu, a šta se posebno dogovara. Svi početni iznosi su na stranici [Cijene](/cijene), a poređenje paketa i računica za prvu godinu u članku [koliko košta web shop u BiH](/savjeti/koliko-kosta-web-shop).
 
-[Održavanje web shopa](/savjeti/odrzavanje-web-shopa) sa hostingom i domenom je 50 KM mjesečno, po želji. Ako Vam treba OLX veza, uvoz ili veleprodaja, [pošaljite nam broj artikala i šta želite povezati](/kontakt).
+[Održavanje web shopa](/savjeti/odrzavanje-web-shopa) sa hostingom i domenom je 50 KM mjesečno, po želji. OLX veza ulazi u paket Web shop Plus, a za shop koji već imate je od 699 KM, jednokratno. Ako Vam treba i uvoz ili veleprodaja, [pošaljite nam broj artikala i šta želite povezati](/kontakt).
 
 ## Česta pitanja
 
 ### Koliko košta izrada web shopa?
 
-U BiH kod nas osnovni web shop počinje od 899 KM, a Web shop Plus od 1.799 KM (stanje 27. 12. 2026). Trgovine sa više dobavljača, Ananas feedom ili B2B portalom dobijaju ponudu prema obimu.
+U BiH kod nas osnovni web shop počinje od 899 KM, a Web shop Plus od 1.799 KM (stanje 29. 12. 2026). Trgovine sa više dobavljača, Ananas feedom ili B2B portalom dobijaju ponudu prema obimu.
 
 ### Koliko traje izrada web shopa?
 
-Osnovni web shop je gotov za 2 dana od kad pošaljete tekst i slike. Trgovina sa OLX vezom i uvozom od dobavljača traje duže, a rok stoji u ponudi.
+Osnovni web shop je gotov za 2 dana od kad pošaljete podatke i slike. Trgovina sa OLX vezom i uvozom od dobavljača traje duže, a rok stoji u ponudi.
 
 ### Može li kupac platiti pouzećem?
 
@@ -58,7 +58,7 @@ Da. Pouzeće i uplatu na račun dogovaramo uz izradu. Za kartice je potreban ugo
 
 ### Može li moj shop dobiti OLX vezu?
 
-Često može i bez nove trgovine. Pošaljite adresu shopa i OLX nalog pa provjerimo tehnologiju, podatke i pristup API-ju. Tek nakon pregleda kažemo šta se može povezati i pod kojim uslovima.
+Često može i bez nove trgovine, od 699 KM jednokratno. Pošaljite adresu shopa i OLX nalog pa provjerimo tehnologiju, podatke i pristup API-ju. Tek nakon pregleda kažemo šta se može povezati i pod kojim uslovima.
 
 ### Prenosite li stare artikle i adrese?
 

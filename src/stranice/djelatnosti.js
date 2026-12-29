@@ -63,7 +63,7 @@ export const djelatnosti = [
     slug: 'majstore', vrsta: 'usluge', ime: 'majstore i zanatlije', nominativ: 'Majstori i zanatlije', primjer: 'Majstorska radnja Novak',
     uvod: 'Stranica sa uslugama, slikama urađenih poslova i jednim jasnim dugmetom za upit, da Vas pozovu oni koji zaista trebaju majstora.',
     kupci: 'Kupac koji traži majstora vjeruje onome što vidi: slike urađenog posla, jasan opis usluga i broj telefona koji nije skriven. Ne treba mu veliki sajt, nego nešto što ga uvjeri da ste pouzdani. Mnogi dobri majstori nemaju stranicu, pa se prvi lijepo urađeni sajt u gradu odmah primijeti.',
-    ima: ['Spisak usluga sa kratkim opisom i okvirom cijene', 'Galerija urađenih poslova, prije i poslije', 'Dugme za poziv i WhatsApp na svakom ekranu', 'Obrazac za upit, sa fotografijom problema', 'Google profil i mapa, da Vas nađu u svom gradu'],
+    ima: ['Spisak usluga sa kratkim opisom i okvirom cijene', 'Slike urađenih poslova, prije i poslije', 'Dugme za poziv i WhatsApp na svakom ekranu', 'Obrazac za upit, sa fotografijom problema', 'Mapa i kontakt, da Vas nađu u svom gradu'],
     pitanja: [
       { q: 'Dovoljno li je da imam slike na Instagramu?', a: 'Slike su dobre, ali kupac traži i usluge, mapu i broj telefona na jednom mjestu. Stranica ih okupi, a slike možete uzeti sa Instagrama.' },
       { q: 'Kako me kupci nađu na Googleu?', a: 'Stranica sa jasnim uslugama i gradom, uz uređen Google profil, daje najbolju šansu. Postavimo osnove pretrage u okviru izrade.' },

@@ -4,6 +4,7 @@
 // se ne predstavljaju kao urađen posao. Svaka brojka ima datum.
 
 import { odrzavanjeCijena } from '../odrzavanje.js'
+import { olxVeza } from '../dodaci.js'
 import { oglasiMrt } from '../brojke.js'
 
 export const jezik = 'bs'
@@ -29,7 +30,7 @@ export const stepenice = [
     id: 'stranica',
     oznaka: 'Web stranica',
     ime: 'Web stranica i redizajn',
-    cijena: 'one page od 399 KM, više stranica od 799 KM',
+    cijena: 'jednostrana (one page) od 399 KM, više stranica od 799 KM',
     naslov: 'Stranica na kojoj kupac za pola minute shvati šta radite.',
     stavke: [
       'Dizajn po mjeri Vaše firme, ne iz šablona',
@@ -72,12 +73,12 @@ export const stepenice = [
     id: 'seo',
     oznaka: 'SEO i veze',
     ime: 'SEO i veze sa bh. tržištem',
-    cijena: 'uključeno u Web shop Plus, od 1.799 KM',
+    cijena: `u paketu Web shop Plus od 1.799 KM, a za postojeći shop OLX veza ${olxVeza.bs}`,
     naslov: 'Artikal unesete jednom, a pojavi se svugdje.',
     stavke: [
       'Oglasi na OLX-u se sami objave i prate cijenu i zalihu iz shopa',
-      'Katalog ide i u feed za Ananas, a cijene i zalihe stižu od dobavljača',
-      'SEO optimizacija: brzina, naslovi i opisi, strukturirani podaci i Search Console',
+      'Artikli idu i na Ananas, a cijene i zalihe stižu od dobavljača',
+      'SEO optimizacija: stranica je brza i sređena tako da Google razumije šta nudite',
     ],
     od: 'uz Web shop Plus',
     korak: { dugme: 'Povežite svoj shop', poruka: 'Zdravo, zanima me OLX veza i SEO. Moja stranica ili OLX profil: ', put: '/olx', vise: 'Snimak veze' },
@@ -93,7 +94,7 @@ export const stepenice = [
       'Online rezervacije: kupac sam bira uslugu i vrijeme (primjer: smarttime.ba)',
       'AI chatbot na stranici (primjer: asistent Kobi na mrt.ba)',
       'Mobilna aplikacija za Android i iPhone, za Vaše kupce ili za Vaš tim',
-      'B2B portal za veleprodajne kupce (primjer: b2b.mrt.ba)',
+      'Portal za veleprodajne kupce (primjer: b2b.mrt.ba)',
     ],
     od: 'od 499 KM',
     korak: { dugme: 'Opišite svoj posao', poruka: 'Zdravo, zanima me sistem za firmu. Treba nam: ', put: '/zakazivanje', vise: 'Probni termin' },

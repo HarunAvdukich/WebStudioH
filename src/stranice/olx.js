@@ -2,6 +2,7 @@
 // na OLX-u i WhatsAppu, pa je samo na bosanskom (OLX je bh. tržište). Činjenice su iz studije
 // mrt.ba (src/content/radovi/mrt.md) i zapisa snimka (public/olx/mrt-olx.json).
 
+import { olxVeza } from '../dodaci.js'
 import { oglasiMrt } from '../brojke.js'
 
 const { o, imenica, aktivni } = oglasiMrt('bs')
@@ -92,7 +93,7 @@ export const pitanja = {
     },
     {
       p: 'Koliko košta?',
-      o: 'Zavisi od broja artikala i kategorija. Pošaljemo ponudu sa tri paketa i tačnim iznosima u roku od 24 sata. Iznosi su konačni, PDV se ne dodaje.',
+      o: `Ako shop već imate, vezu dodajemo ${olxVeza.bs}. To plaćate jednom, bez mjesečne pretplate. Ako shop tek pravimo, veza ulazi u paket Web shop Plus, od 1.799 KM (cijene od 29. 12. 2026). Tačan iznos zavisi od broja artikala i kategorija, a ponudu pošaljemo u roku od 24 sata. PDV se ne dodaje.`,
     },
   ],
 }

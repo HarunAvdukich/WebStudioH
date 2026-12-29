@@ -475,8 +475,8 @@ window.DEMOSKICA_VRSTE = {
     "Okvirnu cijenu i termin znate prije dolaska."
    ],
    [
-    "Jedan broj za sve",
-    "Za popravku, ugradnju i hitan kvar zovete istog majstora."
+    "Jedan broj telefona",
+    "Zovete direktno onoga ko radi posao."
    ]
   ]
  },
@@ -1088,3 +1088,487 @@ window.DEMOSKICA_VRSTE = {
   ]
  }
 }
+window.DEMOSKICA_POSLOVI = [
+ {
+  "kljuc": "keramic|keramik|plocic",
+  "vrsta": "usluge",
+  "oznaka": "Keramičarske usluge",
+  "naslov": "Pločice postavljene ravno, kupatilo gotovo na vrijeme.",
+  "usluge": [
+   {
+    "naziv": "Postavljanje pločica",
+    "cijena": "po m²",
+    "trajanje": "zidovi i podovi"
+   },
+   {
+    "naziv": "Kupatilo od početka do kraja",
+    "cijena": "po dogovoru",
+    "trajanje": "rušenje, instalacije, pločice"
+   },
+   {
+    "naziv": "Fugiranje i sitne popravke",
+    "cijena": "po dogovoru",
+    "trajanje": "i jedna napukla pločica"
+   },
+   {
+    "naziv": "Terase i stepenice",
+    "cijena": "po m²",
+    "trajanje": "pločice za vanjski prostor"
+   }
+  ],
+  "uslugeUvod": "Cijenu javimo kad vidimo šta treba uraditi.",
+  "pitanje": "Koliko kvadrata, koje mjesto i do kada?"
+ },
+ {
+  "kljuc": "elektricar|elektroinst|elektro(?!nik)|elektricn",
+  "vrsta": "usluge",
+  "oznaka": "Električarske usluge",
+  "naslov": "Struja sređena sigurno i bez čekanja.",
+  "usluge": [
+   {
+    "naziv": "Popravka kvara",
+    "cijena": "po dogovoru",
+    "trajanje": "nestanak struje, osigurači, utičnice"
+   },
+   {
+    "naziv": "Instalacije u kući i stanu",
+    "cijena": "po dogovoru",
+    "trajanje": "nova gradnja i renoviranje"
+   },
+   {
+    "naziv": "Razvodni ormar",
+    "cijena": "po dogovoru",
+    "trajanje": "zamjena i proširenje"
+   },
+   {
+    "naziv": "Rasvjeta i utičnice",
+    "cijena": "po dogovoru",
+    "trajanje": "ugradnja i premještanje"
+   }
+  ],
+  "uslugeUvod": "Cijenu javimo kad vidimo šta treba uraditi.",
+  "pitanje": "Šta ne radi i gdje se nalazite?"
+ },
+ {
+  "kljuc": "vodoinst|vodovod|vodoterm|\\binstalater",
+  "vrsta": "usluge",
+  "oznaka": "Vodoinstalaterske usluge",
+  "naslov": "Voda teče gdje treba, a nigdje drugdje.",
+  "usluge": [
+   {
+    "naziv": "Curenje i začepljenje",
+    "cijena": "po dogovoru",
+    "trajanje": "pronalazak i popravka"
+   },
+   {
+    "naziv": "Zamjena slavine i bojlera",
+    "cijena": "po dogovoru",
+    "trajanje": "donesemo i ugradimo"
+   },
+   {
+    "naziv": "Ugradnja sanitarija",
+    "cijena": "po dogovoru",
+    "trajanje": "kupatilo i kuhinja"
+   },
+   {
+    "naziv": "Nove instalacije",
+    "cijena": "po dogovoru",
+    "trajanje": "gradnja i renoviranje"
+   }
+  ],
+  "uslugeUvod": "Cijenu javimo kad vidimo šta treba uraditi.",
+  "pitanje": "Gdje curi ili šta treba ugraditi?"
+ },
+ {
+  "kljuc": "\\bmoler|\\bkrecenj|soboslik|gipsar|\\bgips|fasad",
+  "vrsta": "usluge",
+  "oznaka": "Molerske usluge i fasade",
+  "naslov": "Čisti zidovi, a namještaj pokriven.",
+  "usluge": [
+   {
+    "naziv": "Krečenje stana ili kuće",
+    "cijena": "po m²",
+    "trajanje": "uz zaštitu poda i namještaja"
+   },
+   {
+    "naziv": "Gletovanje zidova",
+    "cijena": "po m²",
+    "trajanje": "priprema za boju"
+   },
+   {
+    "naziv": "Gipsani radovi",
+    "cijena": "po m²",
+    "trajanje": "stropovi i pregrade"
+   },
+   {
+    "naziv": "Fasada",
+    "cijena": "po m²",
+    "trajanje": "sa izolacijom ili bez nje"
+   }
+  ],
+  "uslugeUvod": "Cijenu javimo kad vidimo šta treba uraditi.",
+  "pitanje": "Koliko kvadrata ili soba, i do kada?"
+ },
+ {
+  "kljuc": "stolar|namjestaj|\\bdrvo",
+  "vrsta": "usluge",
+  "oznaka": "Stolarija i namještaj po mjeri",
+  "naslov": "Namještaj napravljen baš za Vaš prostor.",
+  "usluge": [
+   {
+    "naziv": "Kuhinje po mjeri",
+    "cijena": "po dogovoru",
+    "trajanje": "mjerenje, izrada i ugradnja"
+   },
+   {
+    "naziv": "Plakari i ormari",
+    "cijena": "po dogovoru",
+    "trajanje": "od poda do stropa"
+   },
+   {
+    "naziv": "Stolovi i police",
+    "cijena": "po dogovoru",
+    "trajanje": "drvo i boja po izboru"
+   },
+   {
+    "naziv": "Vrata i popravke",
+    "cijena": "po dogovoru",
+    "trajanje": "ugradnja i podešavanje"
+   }
+  ],
+  "uslugeUvod": "Cijenu javimo kad vidimo šta treba uraditi.",
+  "pitanje": "Šta treba napraviti i koje su mjere?"
+ },
+ {
+  "kljuc": "bravar|varilac|varenj|\\bmetal|\\bograd|kovan|\\bkapij",
+  "vrsta": "usluge",
+  "oznaka": "Bravarske usluge",
+  "naslov": "Ograde i kapije po Vašoj mjeri.",
+  "usluge": [
+   {
+    "naziv": "Ograde i gelenderi",
+    "cijena": "po dogovoru",
+    "trajanje": "dvorište, balkon, stepenice"
+   },
+   {
+    "naziv": "Kapije",
+    "cijena": "po dogovoru",
+    "trajanje": "krilne i klizne"
+   },
+   {
+    "naziv": "Nadstrešnice",
+    "cijena": "po dogovoru",
+    "trajanje": "za auto, ulaz ili terasu"
+   },
+   {
+    "naziv": "Varenje i popravke",
+    "cijena": "po dogovoru",
+    "trajanje": "na licu mjesta"
+   }
+  ],
+  "uslugeUvod": "Cijenu javimo kad vidimo šta treba uraditi.",
+  "pitanje": "Šta treba napraviti i koje su mjere?"
+ },
+ {
+  "kljuc": "\\bkrov|limar|\\btesar",
+  "vrsta": "usluge",
+  "oznaka": "Krovovi i limarija",
+  "naslov": "Krov koji ne prokišnjava.",
+  "usluge": [
+   {
+    "naziv": "Popravka krova",
+    "cijena": "po dogovoru",
+    "trajanje": "pronalazak i zatvaranje curenja"
+   },
+   {
+    "naziv": "Novi krov",
+    "cijena": "po m²",
+    "trajanje": "konstrukcija i pokrov"
+   },
+   {
+    "naziv": "Oluci i opšavi",
+    "cijena": "po dogovoru",
+    "trajanje": "izrada i ugradnja"
+   },
+   {
+    "naziv": "Pregled poslije nevremena",
+    "cijena": "po dogovoru",
+    "trajanje": "sa slikama oštećenja"
+   }
+  ],
+  "uslugeUvod": "Cijenu javimo kad vidimo šta treba uraditi.",
+  "pitanje": "Kakav je krov i gdje prokišnjava?"
+ },
+ {
+  "kljuc": "parket|laminat|\\bpodov",
+  "vrsta": "usluge",
+  "oznaka": "Podovi i parket",
+  "naslov": "Pod postavljen ravno, od zida do zida.",
+  "usluge": [
+   {
+    "naziv": "Postavljanje laminata",
+    "cijena": "po m²",
+    "trajanje": "sa podlogom i lajsnama"
+   },
+   {
+    "naziv": "Postavljanje parketa",
+    "cijena": "po m²",
+    "trajanje": "lijepljenje i lakiranje"
+   },
+   {
+    "naziv": "Brušenje i lakiranje",
+    "cijena": "po m²",
+    "trajanje": "stari parket kao nov"
+   },
+   {
+    "naziv": "Vinil i lajsne",
+    "cijena": "po m²",
+    "trajanje": "za stan i poslovni prostor"
+   }
+  ],
+  "uslugeUvod": "Cijenu javimo kad vidimo šta treba uraditi.",
+  "pitanje": "Koliko kvadrata i kakav je pod sada?"
+ },
+ {
+  "kljuc": "\\bkamen(a|o|i|om)?\\b|mermer|granit|klesar",
+  "vrsta": "usluge",
+  "oznaka": "Obrada i ugradnja kamena",
+  "naslov": "Kamen izrezan i ugrađen po mjeri.",
+  "usluge": [
+   {
+    "naziv": "Radne ploče",
+    "cijena": "po dogovoru",
+    "trajanje": "kuhinja i kupatilo"
+   },
+   {
+    "naziv": "Stepenice i prozorske klupe",
+    "cijena": "po dogovoru",
+    "trajanje": "mjerenje i ugradnja"
+   },
+   {
+    "naziv": "Oblaganje zidova",
+    "cijena": "po m²",
+    "trajanje": "unutra i vani"
+   },
+   {
+    "naziv": "Staze i terase",
+    "cijena": "po m²",
+    "trajanje": "prirodni kamen"
+   }
+  ],
+  "uslugeUvod": "Cijenu javimo kad vidimo šta treba uraditi.",
+  "pitanje": "Šta treba obložiti i koje su mjere?"
+ },
+ {
+  "kljuc": "\\bgradn|\\bgrad(j)?ev|adaptacij|renovir|\\bbeton",
+  "vrsta": "usluge",
+  "oznaka": "Građevinske usluge",
+  "naslov": "Od temelja do ključa, sa jednim izvođačem.",
+  "usluge": [
+   {
+    "naziv": "Gradnja kuće",
+    "cijena": "po dogovoru",
+    "trajanje": "grubi radovi ili ključ u ruke"
+   },
+   {
+    "naziv": "Adaptacija stana",
+    "cijena": "po dogovoru",
+    "trajanje": "od rušenja do krečenja"
+   },
+   {
+    "naziv": "Betonski radovi",
+    "cijena": "po dogovoru",
+    "trajanje": "temelji, ploče, zidovi"
+   },
+   {
+    "naziv": "Dogradnja i nadogradnja",
+    "cijena": "po dogovoru",
+    "trajanje": "uz dogovor o dozvolama"
+   }
+  ],
+  "uslugeUvod": "Cijenu javimo kad vidimo šta treba uraditi.",
+  "pitanje": "Šta gradite, gdje i do koje faze?"
+ },
+ {
+  "kljuc": "ciscenj|cleaning|dubinsk",
+  "vrsta": "usluge",
+  "oznaka": "Usluge čišćenja",
+  "naslov": "Čist prostor, bez Vašeg slobodnog dana.",
+  "usluge": [
+   {
+    "naziv": "Čišćenje stana ili kuće",
+    "cijena": "po dogovoru",
+    "trajanje": "jednom ili svake sedmice"
+   },
+   {
+    "naziv": "Dubinsko pranje namještaja",
+    "cijena": "po dogovoru",
+    "trajanje": "kauči, dušeci, stolice"
+   },
+   {
+    "naziv": "Čišćenje poslije radova",
+    "cijena": "po m²",
+    "trajanje": "prašina, folije, prozori"
+   },
+   {
+    "naziv": "Poslovni prostori",
+    "cijena": "po dogovoru",
+    "trajanje": "uz raspored koji odgovara Vama"
+   }
+  ],
+  "uslugeUvod": "Cijenu javimo kad vidimo šta treba uraditi.",
+  "pitanje": "Koliki je prostor i kada Vam odgovara?"
+ },
+ {
+  "kljuc": "vrtlar|hortikult|ozelenj|\\bkosenj|bastovan",
+  "vrsta": "usluge",
+  "oznaka": "Uređenje vrta i dvorišta",
+  "naslov": "Dvorište u kojem poželite sjediti.",
+  "usluge": [
+   {
+    "naziv": "Košenje i održavanje",
+    "cijena": "po dogovoru",
+    "trajanje": "jednom ili cijelu sezonu"
+   },
+   {
+    "naziv": "Orezivanje i živa ograda",
+    "cijena": "po dogovoru",
+    "trajanje": "sa odvozom granja"
+   },
+   {
+    "naziv": "Novi travnjak",
+    "cijena": "po m²",
+    "trajanje": "sjeme ili tepih trava"
+   },
+   {
+    "naziv": "Uređenje dvorišta",
+    "cijena": "po dogovoru",
+    "trajanje": "biljke, staze i zalijevanje"
+   }
+  ],
+  "uslugeUvod": "Cijenu javimo kad vidimo šta treba uraditi.",
+  "pitanje": "Koliko je dvorište i šta treba uraditi?"
+ },
+ {
+  "kljuc": "fotograf|\\bfoto\\b|\\bfoto ?studio",
+  "vrsta": "usluge",
+  "oznaka": "Fotografske usluge",
+  "naslov": "Slike koje ćete i za deset godina gledati.",
+  "usluge": [
+   {
+    "naziv": "Vjenčanja",
+    "cijena": "po dogovoru",
+    "trajanje": "cijeli dan ili dio dana"
+   },
+   {
+    "naziv": "Rođendani i proslave",
+    "cijena": "po dogovoru",
+    "trajanje": "uz slike u dogovorenom roku"
+   },
+   {
+    "naziv": "Porodične i portreti",
+    "cijena": "po dogovoru",
+    "trajanje": "studio ili vani"
+   },
+   {
+    "naziv": "Slike proizvoda i firme",
+    "cijena": "po dogovoru",
+    "trajanje": "za web i društvene mreže"
+   }
+  ],
+  "uslugeUvod": "Cijena zavisi od datuma i trajanja.",
+  "pitanje": "Šta slikamo, kada i gdje?"
+ },
+ {
+  "kljuc": "knjigovod|racunovod",
+  "vrsta": "usluge",
+  "oznaka": "Knjigovodstvene usluge",
+  "naslov": "Papiri u redu, a Vi se bavite poslom.",
+  "usluge": [
+   {
+    "naziv": "Vođenje poslovnih knjiga",
+    "cijena": "po dogovoru",
+    "trajanje": "za firme i obrte"
+   },
+   {
+    "naziv": "Obračun plata",
+    "cijena": "po dogovoru",
+    "trajanje": "svaki mjesec na vrijeme"
+   },
+   {
+    "naziv": "Prijave i završni račun",
+    "cijena": "po dogovoru",
+    "trajanje": "rokove pratimo mi"
+   },
+   {
+    "naziv": "Otvaranje firme ili obrta",
+    "cijena": "po dogovoru",
+    "trajanje": "spisak papira unaprijed"
+   }
+  ],
+  "uslugeUvod": "Cijena zavisi od veličine firme i broja dokumenata.",
+  "pitanje": "Kakvu firmu imate i šta Vam treba?"
+ },
+ {
+  "kljuc": "advokat|odvjetn",
+  "vrsta": "usluge",
+  "oznaka": "Advokatska kancelarija",
+  "naslov": "Recite nam o čemu se radi, dalje vodimo mi.",
+  "usluge": [
+   {
+    "naziv": "Ugovori i savjeti",
+    "cijena": "po dogovoru",
+    "trajanje": "prije nego što potpišete"
+   },
+   {
+    "naziv": "Nekretnine i nasljedstvo",
+    "cijena": "po dogovoru",
+    "trajanje": "provjera i prijenos"
+   },
+   {
+    "naziv": "Radni sporovi",
+    "cijena": "po dogovoru",
+    "trajanje": "za radnike i firme"
+   },
+   {
+    "naziv": "Zastupanje na sudu",
+    "cijena": "po dogovoru",
+    "trajanje": "od tužbe do presude"
+   }
+  ],
+  "uslugeUvod": "Prvo čujemo o čemu se radi, pa kažemo cijenu.",
+  "pitanje": "O čemu se radi, ukratko i bez povjerljivih podataka?"
+ },
+ {
+  "kljuc": "apartman|smjestaj|prenocist|\\bhotel|\\bmotel|\\bvila\\b|vikendic",
+  "vrsta": "usluge",
+  "oznaka": "Smještaj",
+  "naslov": "Odmor počinje kad stignete.",
+  "usluge": [
+   {
+    "naziv": "Apartman za dvoje",
+    "cijena": "po noći",
+    "trajanje": "na upit"
+   },
+   {
+    "naziv": "Porodični apartman",
+    "cijena": "po noći",
+    "trajanje": "na upit"
+   },
+   {
+    "naziv": "Duži boravak",
+    "cijena": "po dogovoru",
+    "trajanje": "povoljnije za više noći"
+   },
+   {
+    "naziv": "Parking i preporuke",
+    "cijena": "uključeno",
+    "trajanje": "šta posjetiti u blizini"
+   }
+  ],
+  "uslugeUvod": "Cijena zavisi od datuma i broja noći.",
+  "pitanje": "Koji datumi i koliko osoba?",
+  "dugme": "Provjerite datum",
+  "uvod": "Pošaljite datume i broj osoba, a mi Vam javimo da li je slobodno i koliko košta."
+ }
+]

@@ -4,6 +4,7 @@
 // never presented as done work. Every number carries its date.
 
 import { odrzavanjeCijena } from '../odrzavanje.js'
+import { olxVeza } from '../dodaci.js'
 import { oglasiMrt } from '../brojke.js'
 
 export const jezik = 'en'
@@ -70,12 +71,12 @@ export const stepenice = [
     id: 'seo',
     oznaka: 'SEO and links',
     ime: 'SEO and marketplace links',
-    cijena: 'included in Online store Plus, from 1,799 KM (about €920)',
+    cijena: `in Online store Plus from 1,799 KM (about €920); for an existing store the OLX link is ${olxVeza.en}`,
     naslov: 'Less typing, more time for customers.',
     stavke: [
       "Listings on OLX, Bosnia's largest classifieds site, update from your store",
-      'A product feed for Ananas, a regional marketplace, and stock from suppliers',
-      'SEO: speed, titles and descriptions, structured data and Search Console',
+      'Your products also go to Ananas, a regional marketplace, and stock comes from suppliers',
+      'SEO: a fast website, set up so Google understands what you offer',
     ],
     od: 'with Store Plus',
     korak: { dugme: 'Connect your store', poruka: 'Hi, I am interested in marketplace links and SEO. My site: ', put: '/en/work/mrt', vise: 'mrt.ba story' },
@@ -91,7 +92,7 @@ export const stepenice = [
       'Online booking: customers pick a service and time (example: smarttime.ba)',
       'An AI chatbot on your site (example: the Kobi assistant on mrt.ba)',
       'A mobile app for Android and iPhone, for your customers or your team',
-      'A B2B portal for wholesale customers (example: b2b.mrt.ba)',
+      'A portal for wholesale customers (example: b2b.mrt.ba)',
     ],
     od: 'from 499 KM',
     korak: { dugme: 'Describe your need', poruka: 'Hi, I am interested in a system for my company. We need: ', put: '/en/work/smarttime', vise: 'SmartTime' },

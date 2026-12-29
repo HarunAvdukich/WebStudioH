@@ -3,6 +3,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync, existsSync } from 'node:fs'
+import { olxVeza } from '../src/dodaci.js'
 import * as t from '../src/stranice/olx.js'
 
 function strings(v, out = []) {
@@ -27,8 +28,11 @@ test('olx: svaka velika brojka u tekstu ima datum, i svaka brojka u brojkama', (
   for (const b of t.dobijate.brojke) assert.match(b.datum, /2026/, b.opis)
 })
 
-test('olx: bez cijena u KM', () => {
-  assert.deepEqual(tekst.filter((s) => /\bKM\b/.test(s)), [])
+// Vlasnik je 29. 12. 2026. odlučio da cijena veze piše javno, samo u jednom odgovoru.
+test('olx: cijena veze piše u jednom odgovoru, iz src/dodaci.js', () => {
+  const sa = tekst.filter((s) => /\bKM\b/.test(s))
+  assert.equal(sa.length, 1)
+  assert.ok(sa[0].includes(olxVeza.bs))
 })
 
 test('olx: meta naslov i opis u granicama', () => {

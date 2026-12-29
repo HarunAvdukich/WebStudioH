@@ -56,7 +56,8 @@ test('plaćanje: 30% poslije demo verzije, isto na početnoj i Cijenama, bez ava
     for (const f of stranice) {
       const t = tekst(`dist/${f}.html`)
       assert.ok(t.includes(placanje[j].kratko), `${f}: kratko`)
-      assert.ok(t.includes(placanje[j].odgovor), `${f}: odgovor`)
+      // Na početnoj plaćanje objašnjavaju koraci, pa se odgovor ne ponavlja u pitanjima.
+      if (/cijene|pricing/.test(f)) assert.ok(t.includes(placanje[j].odgovor), `${f}: odgovor`)
       assert.doesNotMatch(t, /avans|upfront payment/i, f)
     }
   }

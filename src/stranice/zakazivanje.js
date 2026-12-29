@@ -117,7 +117,7 @@ export const pitanja = {
     },
     {
       p: 'Koliko košta?',
-      o: 'Zavisi od broja berbera i da li već imate stranicu. Pošaljemo ponudu sa tri paketa i tačnim iznosima u roku od 24 sata. Poruke na Viber i SMS se plaćaju po poruci, pa i taj iznos piše u ponudi.',
+      o: 'Početne cijene oba paketa su na stranici Cijene. Tačan iznos zavisi od broja berbera i da li već imate stranicu, a ponudu pošaljemo u roku od 24 sata. Poruke na Viber i SMS se plaćaju po poruci, pa i taj iznos piše u ponudi.',
     },
   ],
 }
@@ -125,6 +125,7 @@ export const pitanja = {
 export const vise = {
   nad: 'Detaljnije',
   linkovi: [
+    { tekst: 'Cijene zakazivanja', put: '/cijene' },
     { tekst: 'Kako smo radili SmartTime', put: '/radovi/smarttime' },
     { tekst: 'Vodič: online zakazivanje termina', put: '/savjeti/online-zakazivanje-termina' },
   ],

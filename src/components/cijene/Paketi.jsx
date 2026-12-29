@@ -4,7 +4,7 @@ import { waLink, popuni } from '../../lib/whatsapp.js'
 
 // Tri usluge, svaka sa Osnovnim i Plus paketom jedan pored drugog. Na telefonu se paket bira
 // prekidačem na kartici (radio i :has u CSS-u, radi i bez JavaScripta), a oba su uvijek u HTML-u.
-function Paket({ ime, cijena, bilo, rok, sve, stavke, link, n, usluga, plus = false }) {
+function Paket({ ime, cijena, bilo, uz, rok, sve, stavke, link, n, usluga, plus = false }) {
   return (
     <div className={`pk__paket${plus ? ' pk__paket--plus' : ' pk__paket--osnovno'}`}>
       <p className="pk__ime">{ime}</p>
@@ -12,6 +12,7 @@ function Paket({ ime, cijena, bilo, rok, sve, stavke, link, n, usluga, plus = fa
         <strong>{cijena}</strong>
         {bilo && <span><span className="sr-only">{n.bilo} </span><s>{bilo}</s></span>}
       </p>
+      {uz && <p className="pk__uz">{uz}</p>}
       {rok && <p className="pk__rok">{rok}</p>}
       {sve && <p className="pk__rok">{sve}</p>}
       <ul className="ci-kv">{stavke.map((s) => <li key={s}>{s}</li>)}</ul>
@@ -50,8 +51,8 @@ export default function Paketi({ n, plus }) {
                   </label>
                 ))}
               </div>
-              <Paket n={n} usluga={k.ime} ime={k.paket} cijena={k.cijena.od} bilo={k.cijena.bilo} rok={n.rok} stavke={k.stavke} link={poruka(k, k.paket, k.cijena.od)} />
-              <Paket n={n} usluga={k.ime} ime={plus.oznaka} cijena={p.cijena} sve={plus.sve} stavke={p.stavke} link={poruka(k, plus.oznaka, p.cijena)} plus />
+              <Paket n={n} usluga={k.ime} ime={k.paket} cijena={k.cijena.od} bilo={k.cijena.bilo} uz={odr && n.odrzavanje.uzCijenu} rok={n.rok} stavke={k.stavke} link={poruka(k, k.paket, k.cijena.od)} />
+              <Paket n={n} usluga={k.ime} ime={plus.oznaka} cijena={p.cijena} uz={odr && (p.odrPlus ? n.odrzavanje.uzPlus : n.odrzavanje.uzCijenu)} sve={plus.sve} stavke={p.stavke} link={poruka(k, plus.oznaka, p.cijena)} plus />
             </article>
           )
         })}

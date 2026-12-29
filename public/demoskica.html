@@ -122,6 +122,11 @@ button, input, select, textarea { font: inherit; color: inherit; }
 @media (max-width: 520px) { .zaglavlje .dugme { display: none; } }
 
 /* Prvi ekran */
+.mjesta-slika { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.mjesto-slike { aspect-ratio: 4 / 3; display: grid; place-content: center; justify-items: center; gap: 4px; padding: 12px; text-align: center; border: 2px dashed var(--line); border-radius: 12px; background: var(--surface-2); }
+.mjesto-slike svg { width: 34px; height: 34px; color: var(--muted); }
+.mjesto-slike small { color: var(--muted); font-size: 14px; }
+@media (max-width: 640px) { .mjesta-slika { grid-template-columns: repeat(2, minmax(0, 1fr)); } .mjesto-slike:last-child { grid-column: 1 / -1; aspect-ratio: 2 / 1; } }
 .hero { padding: clamp(32px, 4.6vw, 72px) 0 clamp(36px, 5vw, 72px); }
 .hero .omot { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: clamp(28px, 5vw, 64px); align-items: center; }
 @media (max-width: 860px) { .hero .omot { grid-template-columns: minmax(0, 1fr); } }
@@ -426,11 +431,38 @@ dialog.hunar-panel::backdrop { background: rgba(12, 12, 11, .6); backdrop-filter
     return ((s * 2654435761) >>> 0) % 7 < 2
   }
 
+  // Posao iz naziva firme mijenja oznaku, naslov i usluge vrste kojoj pripada.
+  function uzPosao(V, v, ime) {
+    var n = String(ime || '').toLowerCase().replace(/[čć]/g, 'c').replace(/š/g, 's').replace(/ž/g, 'z').replace(/đ/g, 'd')
+    var p = (window.DEMOSKICA_POSLOVI || []).filter(function (x) { return new RegExp(x.kljuc).test(n) })[0]
+    if (!p || p.vrsta !== v) return V
+    var novo = { izPosla: true }
+    for (var a in V) novo[a] = V[a]
+    for (var b in p) if (b !== 'kljuc' && b !== 'vrsta') novo[b] = p[b]
+    return novo
+  }
+
+  // Mjesto za slike kupca, samo na šablonu: bez izmišljenih fotografija, a vidi se gdje idu.
+  function dioSlike(v) {
+    var naslov = { usluge: 'Urađeni poslovi', klima: 'Urađeni poslovi', restoran: 'Jela i prostor', pekara: 'Iz naše pekare', stomatolog: 'Ordinacija i tim', veterinar: 'Ambulanta i tim', autoservis: 'Radionica', autoskola: 'Vozila i instruktori', selidbe: 'Vozila i ekipa' }[v] || 'Naš prostor i rad'
+    var potpisi = v === 'usluge' ? ['Prije', 'Poslije', 'Gotov posao'] : ['Slika 1', 'Slika 2', 'Slika 3']
+    return h('section', { class: 'dio' },
+      h('div', { class: 'omot' },
+        h('div', { class: 'naslov-dijela' }, h('h2', { text: naslov }), h('p', { text: 'Ovdje dolaze Vaše slike. Dovoljne su i one sa telefona.' })),
+        h('div', { class: 'mjesta-slika' }, potpisi.map(function (p) {
+          return h('div', { class: 'mjesto-slike' }, svg('M4 6h16v13H4z|M4 16l5-5 4 4 3-3 4 4|M15.5 9.5h.01'), h('b', { text: 'Vaša slika' }), h('small', { text: p }))
+        }))
+      )
+    )
+  }
+
   // ---------- Crtanje ----------
   function crtaj(f) {
     var v = VRSTE[f.vrsta] ? f.vrsta : (VRSTE[q.get('vrsta')] ? q.get('vrsta') : 'frizer')
     var V = VRSTE[v]
     window.skicaBoje(v)
+    // Samo na šablonu: posao se prepozna iz naziva (src/skicaPoslovi.js). Skice firmi se ne mijenjaju.
+    if (q.get('sablon') === '1' && !slug) V = uzPosao(V, v, f.ime)
     if (f.boja && /^#[0-9a-f]{6}$/i.test(f.boja)) document.documentElement.style.setProperty('--accent', f.boja)
 
     var ime = f.ime || 'Vaša firma'
@@ -488,7 +520,7 @@ dialog.hunar-panel::backdrop { background: rgba(12, 12, 11, .6); backdrop-filter
     var podaci = h('ul', { class: 'podaci' },
       h('li', { class: 'otvoreno' + (stanje.otvoreno ? '' : ' zatvoreno'), text: stanje.tekst }),
       f.adresa ? h('li', { text: f.adresa + (grad ? ', ' + grad : '') }) : null,
-      f.tel ? h('li', null, h('a', { href: telHref(f.tel), text: f.tel })) : null
+      f.tel ? h('li', null, h('a', { href: telHref(f.tel), text: f.tel })) : (sablon ? h('li', { text: 'Ovdje stoji Vaš broj telefona' }) : null)
     )
     app.appendChild(h('main', { id: 'vrh' },
       h('section', { class: 'hero' },
@@ -498,7 +530,7 @@ dialog.hunar-panel::backdrop { background: rgba(12, 12, 11, .6); backdrop-filter
             h('p', { class: 'uvod', text: f.uvod || V.uvod }),
             h('div', { class: 'dugmad' },
               h('a', { class: 'dugme', href: '#' + akcijaId, text: V.dugme }),
-              f.tel ? h('a', { class: 'dugme sporedno', href: telHref(f.tel), text: 'Pozovite nas' }) : (V.akcija === 'narudzba' ? null : h('a', { class: 'dugme sporedno', href: '#usluge', text: v === 'restoran' ? 'Pogledajte meni' : 'Pogledajte cijene' }))
+              f.tel ? h('a', { class: 'dugme sporedno', href: telHref(f.tel), text: 'Pozovite nas' }) : (V.akcija === 'narudzba' ? null : h('a', { class: 'dugme sporedno', href: '#usluge', text: v === 'restoran' ? 'Pogledajte meni' : (V.izPosla ? 'Pogledajte usluge' : 'Pogledajte cijene') }))
             ),
             podaci
           ),
@@ -507,6 +539,7 @@ dialog.hunar-panel::backdrop { background: rgba(12, 12, 11, .6); backdrop-filter
       ),
       V.akcija === 'narudzba' ? null : dioUsluge(V, usluge, primjerCijena),
       forma,
+      sablon && !slug && V.akcija !== 'narudzba' ? dioSlike(v) : null,
       dioPrednosti(V),
       dioKontakt(f, ime, grad, sati, mapa)
     ))
@@ -612,7 +645,7 @@ dialog.hunar-panel::backdrop { background: rgba(12, 12, 11, .6); backdrop-filter
           h('div', { class: 'panel' },
             h('h3', { text: ime, style: 'font-size:24px;margin-bottom:8px' }),
             f.adresa ? h('p', { style: 'margin:0;color:var(--muted)', text: f.adresa + (grad ? ', ' + grad : '') }) : (grad ? h('p', { style: 'margin:0;color:var(--muted)', text: grad }) : null),
-            f.tel ? h('p', { style: 'margin:6px 0 0' }, h('a', { href: telHref(f.tel), text: f.tel })) : null,
+            f.tel ? h('p', { style: 'margin:6px 0 0' }, h('a', { href: telHref(f.tel), text: f.tel })) : (q.get('sablon') === '1' ? h('p', { style: 'margin:0;color:var(--muted)', text: 'Ovdje stoje Vaš telefon, adresa i mapa.' }) : null),
             h('div', { class: 'kontakt-dugmad' },
               mapa ? h('a', { class: 'dugme sporedno', href: mapa, target: '_blank', rel: 'noopener', text: 'Otvorite mapu' }) : null,
               f.instagram ? h('a', { class: 'dugme sporedno', href: 'https://instagram.com/' + String(f.instagram).replace(/^@/, ''), target: '_blank', rel: 'noopener', text: 'Instagram' }) : null,

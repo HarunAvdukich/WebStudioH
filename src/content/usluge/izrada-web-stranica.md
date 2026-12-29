@@ -2,7 +2,7 @@
 
 ### Koliko košta izrada web stranice?
 
-One page web stranica za firmu je od 399 KM, a Plus paket sa više stranica od 799 KM (stanje 27. 12. 2026, izvor: [Cijene](/cijene)). Na iznos utiču broj i vrsta stranica, priprema sadržaja, jezici i dodatne funkcije. U ponudi odvojimo izradu od domene, hostinga i održavanja, pa vidite šta plaćate jednom, a šta svake godine. Računica za prvu godinu je u članku [koliko košta web stranica](/savjeti/koliko-kosta-web-stranica).
+Jednostrana web stranica (one page) za firmu je od 399 KM, a Plus paket sa više stranica od 799 KM (stanje 29. 12. 2026, izvor: [Cijene](/cijene)). Na iznos utiču broj i vrsta stranica, priprema sadržaja, jezici i dodatne funkcije. Hosting i tekst su uključeni, a domena je 54 KM godišnje. U ponudi odvojimo izradu od domene i održavanja, pa vidite šta plaćate jednom, a šta svake godine. Računica za prvu godinu je u članku [koliko košta web stranica](/savjeti/koliko-kosta-web-stranica).
 
 ### Šta tačno dobijam?
 
@@ -16,7 +16,7 @@ Stranicu složenu prema Vašem poslu, a ne gotov šablon. Radnji, servisu i ordi
 
 ### Koliko traje izrada?
 
-Stranicu dobijete gotovu za 2 dana od kad pošaljete tekst i slike. Veći obim, na primjer više jezika ili trgovina, traje duže, a rok stoji u ponudi.
+Stranicu dobijete gotovu za 2 dana od kad pošaljete podatke i slike. Veći obim, na primjer više jezika ili trgovina, traje duže, a rok stoji u ponudi.
 
 ### Šta trebam poslati?
 
