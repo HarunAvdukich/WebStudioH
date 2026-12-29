@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="bs" data-type="place">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="page-type" content="place">
+  <meta name="page-kind" content="place">
+  <meta name="site-kind" content="other">
+  <meta name="theme-color" content="#051e3b">
+  <meta name="description" content="UnaXtreme Rafting Bihać. Uporedite dvije rafting ture na Uni, upoznajte ekipu i provjerite cijenu spusta i smještaja za svoj termin.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="UnaXtreme Rafting | Bihać">
+  <meta property="og:description" content="Dvije rafting ture na Uni, fotografije sa spusta i upit za Vaš termin.">
+  <meta property="og:url" content="https://hunar.ba/demo-unaxtreme">
+  <meta property="og:image" content="https://hunar.ba/demo-unaxtreme/spust.jpg">
+  <meta property="og:image:alt" content="Ekipa UnaXtreme na brzacima Une">
+  <title>Rafting na Uni u Bihaću | UnaXtreme Rafting</title>
+  <link rel="icon" href="/demo-unaxtreme/logo.webp">
+  <link rel="preload" href="/demo-unaxtreme/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/demo-unaxtreme/una.css">
+  <script src="/demo-unaxtreme/una.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#ture" data-en="Skip to trips">Preskoči na ture</a>
+  <header class="hero" id="pocetak">
+    <img class="heroPhoto" src="/demo-unaxtreme/spust.webp" fetchpriority="high" alt="UnaXtreme" width="665" height="832">
+    <div class="shade"></div>
+    <div class="wrap top">
+      <a class="brand" href="#pocetak"><img src="/demo-unaxtreme/logo.webp" alt="" width="60" height="60"><span>UNAXTREME<small>RAFTING</small></span></a>
+      <nav id="nav">
+        <a href="#ture" data-en="Rafting trips">Rafting ture</a>
+        <a href="#izlet" data-en="Your day">Plan izleta</a>
+        <a href="#smjestaj" data-en="Stay">Smještaj</a>
+        <a href="#galerija" data-en="Gallery">Galerija</a>
+        <a href="#pitanja" data-en="FAQ">Pitanja</a>
+        <a href="#upit" class="mobileOnly" data-en="Check dates">Provjeri termin</a>
+        <a href="#kontakt" class="mobileOnly" data-en="Contact">Kontakt</a>
+      </nav>
+      <div class="tools">
+        <div class="language"><button type="button" lang="bs" aria-pressed="true">BS</button><span>/</span><button type="button" lang="en" aria-pressed="false">EN</button></div>
+        <a class="btn small" href="#upit"><span data-en="Check dates">Provjeri termin</span><i data-icon="up"></i></a>
+        <button id="menu" class="mobileOnly" aria-label="Meni" aria-expanded="false" aria-controls="nav"><i data-icon="menu"></i></button>
+      </div>
+    </div>
+    <div class="wrap intro" data-enter>
+      <h1><span>Rafting</span><span data-en="the Una">na Uni</span></h1>
+      <p data-en="Join our crew in Bihać for the rapids of Una National Park or a gentler paddle past Ostrožac Castle.">S ekipom iz Bihaća krenite kroz brzake Nacionalnog parka Una ili mirnijom rutom ispod Ostrošca.</p>
+      <div class="actions">
+        <a href="#ture" class="btn"><span data-en="Explore trips">Istraži ture</span><i data-icon="down"></i></a>
+        <a class="film" href="https://www.instagram.com/unaxtreme.rafting/reel/Dbf6B-bDqBM/" target="_blank" rel="noopener"><i data-icon="play"></i><span data-en="Watch the run">Pogledaj spust</span></a>
+      </div>
+    </div>
+    <div class="wrap heroEnd">
+      <a class="rating" target="_blank" rel="noopener" href="https://www.google.com/search?q=UNAXTREME+Rafting+Biha%C4%87">
+        <strong data-en="4.9">4,9</strong><span><b aria-hidden="true">★★★★★</b><span data-en="74 Google reviews">74 Google recenzije</span></span>
+      </a>
+      <button class="peek" type="button" data-photo="spust"><span class="prints"><img src="/demo-unaxtreme/buk-m.webp" alt=""><img src="/demo-unaxtreme/pozdrav-m.webp" alt=""><img src="/demo-unaxtreme/brzaci-m.webp" alt=""></span><span data-en="View gallery">Otvori galeriju</span><i data-icon="expand"></i></button>
+    </div>
+  </header>
+  <main>
+    <section class="wrap block" id="ture">
+      <div class="sectionHead"><div><h2 data-en="Choose your route">Izaberite etapu</h2></div><p data-en="Both trips cover 15 km. Pick the rapids or a quieter day on the river.">Obje etape imaju 15 kilometara. Birajte prema tome koliko brzaka želite na putu.</p></div>
+      <div id="routes"></div>
+      <p class="note"><i data-icon="info"></i><span data-en="Ask for a group quote. We confirm rates and river conditions for your date.">Cijene su na upit. Za Vaš datum provjeravamo uslove na rijeci i šaljemo cijenu za cijelu grupu.</span></p>
+    </section>
+    <section class="deep" id="izlet"><div class="wrap block duo">
+      <div class="feature">
+        <img loading="lazy" src="/demo-unaxtreme/vesla.webp" alt="UnaXtreme">
+        <button class="photoInset" type="button" data-photo="oprema"><img loading="lazy" src="/demo-unaxtreme/oprema-m.webp" alt="UnaXtreme"><i data-icon="expand"></i></button>
+      </div>
+      <div><h2 data-en="What’s included">Šta uključuje tura?</h2>
+        <ol id="plan"></ol>
+        <a class="textLink" href="#upit"><span data-en="Plan your trip">Dogovorite izlet</span><i data-icon="up"></i></a>
+      </div>
+    </div></section>
+    <section id="smjestaj" class="wrap block duo">
+      <div><h2 data-en="Stay by the Una">Smještaj uz Unu</h2>
+        <p data-en="Heading home the same day? You can stay near the river instead. Tell us how many beds and nights you need and we’ll check what’s available.">Nakon spusta možete ostati na noćenju u prirodi, blizu rijeke. Javite koliko Vas dolazi i koliko noći ostajete pa ćemo provjeriti slobodne kuće.</p>
+        <div class="beds"><h3 data-en="Up to 5 guests">Do 5 osoba</h3><p data-en="A cabin for a family or a small group of friends.">Vikendica za porodicu ili manju ekipu prijatelja.</p>
+        <h3 data-en="Groups of 30 or more">Grupe od 30 i više osoba</h3><p data-en="Ask about group accommodation, a pool, a hot tub and space for a barbecue. Amenities vary by property.">Za veća društva i firme organizujemo smještaj po dogovoru. Zavisno od objekta, dostupni su bazen, jacuzzi i prostor za roštilj.</p></div>
+        <a href="#upit" id="stayLink" class="btn blue"><span data-en="Ask about a stay">Pitajte za smještaj</span><i data-icon="up"></i></a>
+      </div>
+      <div class="lodging">
+        <button data-photo="kuca"><img src="/demo-unaxtreme/kuca.webp" loading="lazy" alt="UnaXtreme"><i data-icon="expand"></i></button>
+        <button data-photo="terasa"><img src="/demo-unaxtreme/terasa.webp" loading="lazy" alt="UnaXtreme"></button>
+        <button data-photo="sobe"><img src="/demo-unaxtreme/sobe.webp" loading="lazy" alt="UnaXtreme"></button>
+      </div>
+    </section>
+    <section id="galerija" class="pale"><div class="wrap block">
+      <div class="sectionHead"><div><h2 data-en="Photos from the Una">Galerija s Une</h2></div><div id="filters"></div></div>
+      <div id="photos"></div>
+      <div class="galleryEnd"><button type="button" id="more" class="btn blue"></button>
+      <a href="https://www.instagram.com/unaxtreme.rafting/" target="_blank" rel="noopener" class="textLink"><i data-icon="instagram"></i>@unaxtreme.rafting<i data-icon="up"></i></a></div>
+      <div class="reels">
+        <h3 data-en="Videos from the crew">Snimci naše ekipe</h3>
+        <a target="_blank" rel="noopener" href="https://www.instagram.com/unaxtreme.rafting/reel/DcWfNljsiCL/"><i data-icon="play"></i><span data-en="Before you board">Oprema prije spusta</span><i data-icon="up"></i></a>
+        <a target="_blank" rel="noopener" href="https://www.facebook.com/61560032249534/posts/zna-biti-i-zabavnije-od-ovog-rafting-bihac-una-unaxtreme-%C5%A1trba%C4%8Dkibuk/122255301662334408/"><i data-icon="play"></i><span data-en="The Štrbački buk run">Spust sa Štrbačkog buka</span><i data-icon="up"></i></a>
+        <a target="_blank" rel="noopener" href="https://www.instagram.com/unaxtreme.rafting/reel/DbQw48RMnzt/"><i data-icon="play"></i><span data-en="A team day out">Timski izlet na Uni</span><i data-icon="up"></i></a>
+      </div>
+    </div></section>
+    <section class="wrap block duo faq" id="pitanja">
+      <div><h2 data-en="Rafting FAQ">Pitanja prije spusta</h2>
+        <p data-en="If this is your first time rafting, tell us a little about your group. We’ll help you pick a route.">Prvi put idete na rafting? Recite nam ko sve dolazi i pomoći ćemo Vam da izaberete etapu.</p>
+        <a class="textLink" href="tel:+38762853437"><i data-icon="phone"></i>+387 62 853 437</a>
+      </div><div id="faq"></div>
+    </section>
+    <section id="upit" class="deep"><div class="wrap block duo">
+      <div><h2 data-en="When can you join us?">Kad dolazite<br>na Unu?</h2>
+        <p data-en="Choose a date and group size. We’ll reply on WhatsApp with availability, the total price and meeting details.">Odaberite datum i broj osoba. Na WhatsApp Vam javljamo slobodne termine, ukupnu cijenu i mjesto okupljanja.</p>
+        <img class="team" src="/demo-unaxtreme/grupa.webp" loading="lazy" alt="UnaXtreme Rafting">
+      </div>
+      <form id="request">
+        <label><span data-en="Rafting trip">Rafting tura</span><select name="route"><option value="0" data-en="Help me choose">Trebam preporuku</option><option value="1">Štrbački buk → Lohovo</option><option value="2">Kostela → Grmuša</option></select></label>
+        <div class="fields">
+          <label><span data-en="Preferred date">Željeni datum</span><input name="day" type="date" required></label>
+          <label><span data-en="Group size">Broj osoba</span><input name="people" type="number" min="1" required value="4" inputmode="numeric"></label>
+        </div>
+        <label class="check"><input name="stay" type="checkbox"><span data-en="Include accommodation in my quote">Želim i ponudu za smještaj</span></label>
+        <label><span data-en="Notes (optional)">Napomena (po želji)</span><textarea name="message" rows="3" maxlength="600" placeholder="Uzrast djece, broj noćenja, pitanja…" data-placeholder="Children’s ages, nights, questions…"></textarea></label>
+        <button type="submit" class="btn"><i data-icon="message"></i><span data-en="Open WhatsApp">Otvori WhatsApp</span><i data-icon="up"></i></button>
+        <small data-en="Review and send your message in WhatsApp. Your booking is confirmed only after our reply.">U WhatsAppu možete pregledati i poslati poruku. Termin je rezervisan tek nakon naše potvrde.</small>
+      </form>
+    </div></section>
+  </main>
+  <footer id="kontakt"><div class="wrap">
+    <div class="contacts">
+      <a href="#pocetak" class="brand"><img src="/demo-unaxtreme/logo.webp" loading="lazy" alt="" width="60" height="60"><span>UNAXTREME<small>RAFTING</small></span></a>
+      <div><b data-en="Contact">Kontakt</b><a href="tel:+38762853437">+387 62 853 437</a><a href="mailto:unaxtremerafting@gmail.com">unaxtremerafting@gmail.com</a></div>
+      <div><b data-en="Find us">Adresa</b><span>Ribićkih ljiljana 100, Bihać</span><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=UNAXTREME+Rafting+Biha%C4%87"><span data-en="Open in Google Maps">Otvori Google Maps</span> ↗</a></div>
+      <div><b data-en="Follow us">Pratite nas</b><a target="_blank" href="https://www.instagram.com/unaxtreme.rafting/" rel="noopener">Instagram ↗</a><a target="_blank" href="https://www.facebook.com/p/Unaxtreme-Rafting-61560032249534/" rel="noopener">Facebook ↗</a></div>
+    </div>
+    <div class="bottom"><span>© UnaXtreme Rafting Bihać</span><a href="#pocetak" data-en="Back to top ↑">Na vrh ↑</a></div>
+  </div></footer>
+  <dialog id="viewer" aria-label="Galerija">
+    <div class="viewerBar"><span id="count"></span><button type="button" data-close><i data-icon="close"></i></button></div>
+    <img id="large" src="/demo-unaxtreme/spust.webp" alt="UnaXtreme Rafting">
+    <div class="viewerBar"><button id="prev" type="button"><i data-icon="left"></i></button><a id="source" target="_blank" rel="noopener" data-en="Original post ↗">Izvorna objava ↗</a><button type="button" id="next"><i data-icon="right"></i></button></div>
+  </dialog>
+</body>
+</html>
