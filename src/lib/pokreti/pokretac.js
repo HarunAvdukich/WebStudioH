@@ -4,13 +4,12 @@
 // - "crtaj": SVG putanje se iscrtaju pa oboje;
 // - "slozi": slova se izmiješaju pa slože;
 // - "kvacice": stavke dobiju kvačice jedna za drugom (markup daje komponenta);
-// - "broji": brojka se odbroji do vrijednosti iz data-do;
 // - "pali": riječi se pale dok skrolate;
 // - "otkrij": snimak se otkrije odozdo, kao zavjesa.
 // Kartice sa data-nagib se nagnu pod mišem.
 // Radi samo uz klasu .pokret na <html> (JavaScript i bez "smanji pokrete"). Ono što je vidljivo
 // odmah pri učitavanju ostaje kakvo jeste (osim "crtaj" i "slozi"), da prvi ekran ne treperi.
-import { mijesaj, eo, paljenje, formatBroj, nagib } from './racun.js'
+import { mijesaj, paljenje, nagib } from './racun.js'
 
 // Svaku riječ u tekstu (i u unutrašnjim oznakama) umota u span; uz maska=true i u masku.
 function razbijNaRijeci(el, maska = true) {
@@ -53,20 +52,6 @@ function slozi(el) {
   const korak = (t) => {
     const q = Math.min(1, (t - t0) / trajanje)
     el.textContent = q < 1 ? mijesaj(tekst, q) : tekst
-    if (q < 1) requestAnimationFrame(korak)
-  }
-  requestAnimationFrame(korak)
-}
-
-// Brojka se odbroji od nule do data-do, sa razdjelnikom hiljada prema jeziku stranice.
-function broji(el) {
-  const cilj = Number(el.dataset.do)
-  const jezik = document.documentElement.lang === 'en' ? 'en' : 'bs'
-  const poslije = el.dataset.poslije || ''
-  const t0 = performance.now()
-  const korak = (t) => {
-    const q = Math.min(1, (t - t0) / 1400)
-    el.textContent = formatBroj(cilj * eo(q), jezik) + poslije
     if (q < 1) requestAnimationFrame(korak)
   }
   requestAnimationFrame(korak)
@@ -115,7 +100,6 @@ export function pokreniPokrete(korijen = document) {
         io.unobserve(u.target)
         u.target.classList.add('pk-vidljiv')
         if (u.target.dataset.pokret === 'slozi') slozi(u.target)
-        if (u.target.dataset.pokret === 'broji') broji(u.target)
       }
     },
     { threshold: 0.2, rootMargin: '0px 0px -8% 0px' },
@@ -151,7 +135,6 @@ export function pokreniPokrete(korijen = document) {
     }
     if (odmahVidljiv && vrsta !== 'slozi' && vrsta !== 'crtaj') continue
     if (vrsta === 'izroni') razbijNaRijeci(el)
-    if (vrsta === 'broji') el.textContent = formatBroj(0, html.lang === 'en' ? 'en' : 'bs') + (el.dataset.poslije || '')
     el.classList.add('pk-spremno')
     io.observe(el)
   }

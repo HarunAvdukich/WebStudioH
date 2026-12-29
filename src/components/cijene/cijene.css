@@ -38,6 +38,7 @@
 .pk__ime { font-size: 17px; font-weight: 600; }
 .pk__cijena { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; margin-top: 8px; font-size: 18px; color: var(--siva); }
 .pk__cijena strong { font-size: 34px; line-height: 1.05; font-weight: 600; letter-spacing: -0.03em; color: var(--krec); font-variant-numeric: tabular-nums; }
+.pk__uz { margin-top: 6px; font-size: 17px; font-weight: 600; color: var(--svijetli); }
 .pk__rok { margin-top: 10px; font-size: 16px; font-weight: 600; }
 .ci-kv { margin: 18px 0 26px; padding: 0; list-style: none; display: grid; gap: 10px; font-size: 17px; line-height: 1.45; }
 .ci-kv li { position: relative; padding-left: 28px; }

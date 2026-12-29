@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { skicaVrsta, skicaVrste, NA_POCETNOJ, slug } from '../../skicaVrste.js'
+import { prepoznajPosao, uzPosao } from '../../skicaPoslovi.js'
 import { skicaVrsteEn } from '../../skicaVrste.en.js'
 import { jednomPoPosjeti, prati } from '../../lib/statistika.js'
 import './skica-uzivo.css'
@@ -25,20 +26,31 @@ const TEKST = {
     poruka: (f, d) => `Hi, I would like a free sketch of a website for "${f}" (${d}).`,
   },
 }
-const vrstaNa = (jezik, id) => {
+const vrstaNa = (jezik, id, naziv) => {
   const v = skicaVrsta(id)
   if (jezik === 'en') return { ...v, kratko: undefined, ...skicaVrsteEn[id] }
-  return { ...v, usluge: v.usluge.map(([u]) => u) }
+  const p = uzPosao(v, naziv)
+  return { ...p, usluge: p.usluge.map((u) => u.naziv || u[0]) }
 }
 
 export default function SkicaUzivo({ vrsta, pocetna, sve = false, jezik = 'bs', ime, izbor = true, dugme = true, naTrazi }) {
   const t = TEKST[jezik]
   const [id, setId] = useState(vrsta || pocetna || 'frizer')
   const [naziv, setNaziv] = useState(ime || t.ime)
-  const v = vrstaNa(jezik, id)
+  // Dok posjetilac sam ne izabere djelatnost, bira je naziv: "Keramika Hadžić" je majstor.
+  const [rucno, setRucno] = useState(false)
+  const v = vrstaNa(jezik, id, naziv)
   const probao = (sta, djelatnost) => { if (jednomPoPosjeti('skica-proba')) prati('Skica proba', { sta, djelatnost }) }
-  const upisi = (e) => { setNaziv(e.target.value.slice(0, 40)); probao('naziv', id) }
-  const izaberi = (x) => { setId(x); probao('djelatnost', x) }
+  const upisi = (e) => {
+    const novi = e.target.value.slice(0, 40)
+    const p = !vrsta && !rucno && jezik === 'bs' ? prepoznajPosao(novi) : null
+    setNaziv(novi)
+    if (p) setId(p.vrsta)
+    probao('naziv', p ? p.vrsta : id)
+  }
+  const izaberi = (x) => { setId(x); setRucno(true); probao('djelatnost', x) }
+  // Prepoznata djelatnost koje nema među šest ponuđenih dobije svoje dugme na kraju.
+  const ponudene = NA_POCETNOJ.includes(id) ? NA_POCETNOJ : [...NA_POCETNOJ, id]
   const prikaz = naziv.trim() || t.prazno
   const adresa = `${slug(prikaz)}.${t.domena}`
   const poruka = encodeURIComponent(t.poruka(prikaz, v.ime.toLowerCase()))
@@ -66,7 +78,7 @@ export default function SkicaUzivo({ vrsta, pocetna, sve = false, jezik = 'bs', 
           )}
           {!vrsta && !sve && (
             <div className="skz-vrste" role="group" aria-label={t.izbor}>
-              {NA_POCETNOJ.map((i) => vrstaNa(jezik, i)).map((x) => (
+              {ponudene.map((i) => vrstaNa(jezik, i)).map((x) => (
                 <button type="button" key={x.id} className={x.id === id ? 'je-izabran' : ''} aria-pressed={x.id === id} onClick={() => izaberi(x.id)}>{x.kratko || x.ime}</button>
               ))}
             </div>
@@ -86,7 +98,7 @@ export default function SkicaUzivo({ vrsta, pocetna, sve = false, jezik = 'bs', 
       {sve && <button className="skz-poziv" type="submit">{t.cijela}</button>}
       {dugme && !sve && t.cijela && <a className="skz-poziv" href={cijela} target="_blank" rel="noopener" data-bez-zavjese onClick={() => prati('Skica otvorena', { djelatnost: id })}>{t.cijela}</a>}
       {naTrazi ? (
-        <a className="skz-wa" href="#forma" onClick={() => { prati('Skica tražena', { djelatnost: id }); naTrazi({ ime: naziv.trim(), djelatnost: v.izbor }) }}>{t.trazim}</a>
+        <a className="skz-wa" href="#forma" onClick={() => { prati('Skica tražena', { djelatnost: id }); naTrazi({ ime: naziv.trim(), djelatnost: v.usluge && v.oznaka !== skicaVrsta(id).oznaka ? v.oznaka : v.izbor }) }}>{t.trazim}</a>
       ) : (
         <a className={t.cijela ? 'skz-wa' : 'skz-poziv'} href={`https://wa.me/387603000751?text=${poruka}`} target="_blank" rel="noopener" onClick={() => prati('Skica tražena', { djelatnost: id })}>{t.trazim}</a>
       )}

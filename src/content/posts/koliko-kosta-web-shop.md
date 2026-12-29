@@ -16,7 +16,7 @@ Web shop (web trgovina, online prodavnica) kod nas košta od 899 KM, a Plus pake
 | Paket | Početna cijena | Šta ulazi |
 |---|---|---|
 | Web shop (osnovno) | od 899 KM | Katalog, korpa, pouzeće i uplata na račun, prilagođeno telefonu |
-| Web shop Plus | od 1.799 KM | Sve iz osnovnog, plus OLX koji se sam ažurira, feed za Ananas, uvoz artikala od dobavljača, plaćanje karticom (kad imate ugovor sa bankom), unos artikala od nas, kuponi i akcije, obavijest o narudžbi na Viber ili WhatsApp, domena i hosting za prvu godinu i 3 mjeseca održavanja |
+| Web shop Plus | od 1.799 KM | Sve iz osnovnog, plus OLX koji se sam ažurira, artikli spremni i za Ananas, uvoz artikala od dobavljača, plaćanje karticom (kad imate ugovor sa bankom), unos artikala od nas, kuponi i akcije, obavijest o narudžbi na Viber ili WhatsApp, domena i hosting za prvu godinu i 3 mjeseca održavanja |
 | Trgovina sa bh. vezama | po dogovoru | OLX, Ananas i uvoz od dobavljača po Vašem obimu, po potrebi i B2B portal |
 
 Osnovna cijena je trenutno snižena (redovna je 1.499 KM); aktuelni iznos uvijek stoji na stranici [Cijene](/cijene). Uz svaku narudžbu prvo dobijete besplatnu skicu, pa odlučite.
@@ -89,7 +89,7 @@ Kod nas je to 899 KM, a javno objavljene početne cijene drugih studija kreću s
 
 ### Koliko traje izrada web shopa?
 
-Web shop osnovnog paketa dobijete gotov za 2 dana od kad pošaljete tekst i slike. Trgovina sa OLX vezom i uvozom od dobavljača traje duže, a rok stoji u ponudi.
+Web shop osnovnog paketa dobijete gotov za 2 dana od kad pošaljete podatke i slike. Trgovina sa OLX vezom i uvozom od dobavljača traje duže, a rok stoji u ponudi.
 
 ### Mogu li prvo vidjeti kako će shop izgledati?
 

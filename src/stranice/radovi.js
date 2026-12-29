@@ -22,7 +22,7 @@ export const seo = {
 export const vrh = {
   nad: 'Radovi',
   naslov: 'Radovi koje možete otvoriti i provjeriti.',
-  uvod: 'Ovdje su samo stranice koje rade uživo. Otvorite ih na telefonu, prošetajte kroz katalog, pogledajte korpu. Radili smo i na još dosta projekata, pa nas pitajte za primjer iz Vaše branše.',
+  uvod: 'Otvorite ih na telefonu, prošetajte kroz katalog, pogledajte korpu. Radili smo i na još dosta projekata, pa nas pitajte za primjer iz Vaše branše.',
 }
 
 export const kartica = {
@@ -38,7 +38,7 @@ export const radovi = [
     slug: 'mrt',
     ime: 'mrt.ba',
     oznaka: 'Alati, mašine i oprema',
-    opis: 'Katalog od više dobavljača, OLX koji se sam ažurira, feed za Ananas, B2B portal i asistent Kobi.',
+    opis: 'Katalog od više dobavljača, OLX koji se sam ažurira, artikli za Ananas, portal za veleprodaju i asistent Kobi.',
     // Riješen problem u jednoj rečenici (kartica na Radovima i O Hunaru), iz riječi klijenta i priče rada.
     rijeseno: 'Artikal unesu jednom, pa cijene i stanje više ne prepisuju ručno na OLX.',
     url: 'https://mrt.ba',
@@ -60,7 +60,7 @@ export const radovi = [
     brojke: [
       { do: kat.a.vrijednost, opis: kat.imenica, datum: `provjereno ${kat.a.datum}` },
       { do: olx.o.vrijednost, opis: `${olx.imenica} koji se sami ažuriraju`, datum: `provjereno ${olx.o.datum}` },
-      { do: 52, poslije: ' ms', opis: 'odziv servera', datum: 'mjereno 27. 9. 2026' },
+      { do: 14, poslije: ' s', opis: 'od nove cijene u shopu do OLX oglasa', datum: 'test 6. 10. 2026' },
     ],
     citat: {
       tekst: recenzije.mrt.bs,
@@ -121,7 +121,7 @@ export const radovi = [
     ime: 'caneras.ba',
     oznaka: 'Električni bicikli i skuteri',
     opis: 'Stranica brenda sa filterima modela, prikazom svakog modela i tabelom poređenja. Kupovina ide preko mrt.ba.',
-    rijeseno: 'Kupac uporedi modele u tabeli i odmah vidi koji mu odgovara.',
+    rijeseno: 'Kupac uporedi modele u tabeli i odmah vidi koji mu odgovara. Brend zastupa Motor Remont Trade, isti klijent kao za mrt.ba.',
     url: 'https://caneras.ba',
     seo: {
       naslov: 'caneras.ba: stranica brenda električnih bicikala · Hunar',

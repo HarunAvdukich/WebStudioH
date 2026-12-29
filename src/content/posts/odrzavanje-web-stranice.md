@@ -51,7 +51,7 @@ Kod nas 50 KM mjesečno, sa hostingom i domenom (stanje 27. 12. 2026). Kad pored
 
 ### Da li je održavanje obavezno?
 
-Nije. Stranica je Vaša i radi i bez ugovora o održavanju, ali tada sami plaćate domenu i hosting i pratite da li sve radi.
+Nije. Stranica je Vaša i radi i bez ugovora o održavanju, ali tada sami plaćate domenu (54 KM godišnje) i pratite da li sve radi. Ako održavanje uzmete pa ga otkažete, predamo Vam stranicu i domenu. Dalje sami plaćate domenu, a za web shop i zakazivanje i hosting.
 
 ### Šta ako mi treba samo jedna izmjena?
 

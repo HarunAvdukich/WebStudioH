@@ -21,7 +21,7 @@ export const seo = {
 export const vrh = {
   nad: 'Work',
   naslov: 'Work you can open and check yourself.',
-  uvod: 'Only live sites are listed here. Open them on your phone, browse the catalogue, look at the cart. We have worked on many more, so ask us for an example from your line of business.',
+  uvod: 'Open them on your phone, browse the catalogue, look at the cart. We have worked on many more, so ask us for an example from your line of business.',
 }
 
 export const kartica = {
@@ -59,7 +59,7 @@ export const radovi = [
     brojke: [
       { do: kat.a.vrijednost, opis: kat.imenica, datum: `checked ${kat.a.datum}` },
       { do: olx.o.vrijednost, opis: `${olx.imenica} that update themselves`, datum: `checked ${olx.o.datum}` },
-      { do: 52, poslije: ' ms', opis: 'server response', datum: 'measured 27 Sep 2026' },
+      { do: 14, poslije: ' s', opis: 'from a new price in the store to the OLX listing', datum: 'tested 6 Oct 2026' },
     ],
     citat: {
       tekst: recenzije.mrt.en,
@@ -120,7 +120,7 @@ export const radovi = [
     ime: 'caneras.ba',
     oznaka: 'Electric bikes and scooters',
     opis: 'A brand site with model filters, a page for each model and a comparison table. Buying happens on mrt.ba.',
-    rijeseno: 'Buyers compare the models in a table and see right away which one suits them.',
+    rijeseno: 'Buyers compare the models in a table and see right away which one suits them. The brand is represented by Motor Remont Trade, the same client as mrt.ba.',
     url: 'https://caneras.ba',
     seo: {
       naslov: 'caneras.ba: a brand site for electric bikes · Hunar',

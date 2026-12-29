@@ -28,7 +28,7 @@ function Ploca({ r, t, prefiks, navigate }) {
           <dl className="vg__brojke">
             {r.brojke.map((b) => (
               <div key={b.opis}>
-                <dt data-pokret="broji" data-do={b.do} data-poslije={b.poslije || undefined}>
+                <dt>
                   {formatBroj(b.do, t.jezik)}
                   {b.poslije}
                 </dt>

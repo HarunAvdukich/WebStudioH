@@ -93,7 +93,7 @@ export function Mjerac({ vrijednost, opis, datum, udio, poslije = '', mali = fal
         <path className="mj__trag" d="M20 112 A90 90 0 0 1 200 112" />
         <path className="mj__pun" d="M20 112 A90 90 0 0 1 200 112" pathLength="1" />
       </svg>
-      <span className="mj__broj" data-pokret="broji" data-do={vrijednost} data-poslije={poslije || undefined}>
+      <span className="mj__broj">
         {vrijednost}
         {poslije}
       </span>

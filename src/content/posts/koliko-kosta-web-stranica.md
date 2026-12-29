@@ -6,7 +6,7 @@ updated: "2026-12-28"
 excerpt: "Web stranica košta od 399 KM, Plus paket od 799 KM. Od čega zavisi cijena, šta se plaća jednom a šta svake godine i kako izbjeći skrivene troškove."
 pitanje: "Koliko košta web stranica?"
 odgovor: "Od 399 KM, a Plus sa više stranica od 799 KM."
-ukratko: "Web stranica kod nas košta od 399 KM, a paket Plus sa više stranica od 799 KM. | Cijenu mijenjaju broj stranica, ko piše tekst i pravi slike, i veze sa drugim sistemima. | Izrada se plaća jednom, a domena i hosting svake godine. Održavanje je 50 KM mjesečno, samo ako želite. | Prije nego što prihvatite ponudu, pitajte šta je uključeno i na koga glasi domena."
+ukratko: "Web stranica kod nas košta od 399 KM, a paket Plus sa više stranica od 799 KM. | Cijenu mijenjaju broj stranica, ko piše tekst i pravi slike, i veze sa drugim sistemima. | Izrada se plaća jednom, a domena je 54 KM godišnje. Hosting je uključen. Održavanje je 50 KM mjesečno, samo ako želite. | Prije nego što prihvatite ponudu, pitajte šta je uključeno i na koga glasi domena."
 ---
 
 Izrada web stranice u BiH kod nas košta od 399 KM, web shop od 899 KM, a online zakazivanje od 499 KM (početne cijene, stanje 27. 12. 2026, vidi [Cijene](/cijene)). Koliko će koštati Vaša, zavisi od broja stranica, pripreme sadržaja i funkcija.
@@ -17,16 +17,16 @@ Jednostavna prezentacijska stranica i web trgovina sa hiljadama artikala nisu is
 
 | Paket | Početna cijena | Šta ulazi |
 |---|---|---|
-| Web stranica (osnovno) | od 399 KM | Jedna stranica (one page) sa uslugama, slikama i kontaktom, dizajn po mjeri, za telefon i računar, kontakt, mapa i poruke na WhatsApp, osnovni SEO |
-| Web stranica Plus | od 799 KM | Sve iz osnovnog, plus više stranica, galerija i novosti, prevod na engleski ili njemački, podešen Google profil i jači SEO, domena i hosting za prvu godinu, 3 mjeseca održavanja |
+| Web stranica (osnovno) | od 399 KM | Jednostrana web stranica (one page) sa uslugama, kontaktom i mapom, do 10 slika, tekst koji pišemo mi, dizajn po mjeri, za telefon i računar, poruke na WhatsApp, priprema za Google i hosting |
+| Web stranica Plus | od 799 KM | Sve iz osnovnog, plus više stranica, veća galerija i novosti, prevod na engleski ili njemački, podešen Google profil i jači SEO, domena za prvu godinu, 3 mjeseca održavanja |
 
-Stanje 27. 12. 2026, izvor: [Cijene](/cijene). Osnovna cijena je trenutno snižena (redovna je 669 KM). Web shop počinje od 899 KM, a detalji su u članku [koliko košta web shop](/savjeti/koliko-kosta-web-shop). Stranicu dobijete gotovu za 2 dana od kad pošaljete tekst i slike.
+Stanje 27. 12. 2026, izvor: [Cijene](/cijene). Osnovna cijena je trenutno snižena (redovna je 669 KM). Web shop počinje od 899 KM, a detalji su u članku [koliko košta web shop](/savjeti/koliko-kosta-web-shop). Stranicu dobijete gotovu za 2 dana od kad pošaljete podatke i slike.
 
 ## Koliko stranica košta u prvoj godini
 
 [[crtez:cijena-stranice]]
 
-Bez održavanja prva godina je samo izrada, uz domenu i hosting. Kod paketa Plus su i oni uključeni za prvu godinu. Računica je po našim cijenama, stanje 27. 12. 2026. Ako stranicu rijetko mijenjate, održavanje Vam možda i ne treba. Šta tačno pokriva piše u vodiču [održavanje web stranice](/savjeti/odrzavanje-web-stranice).
+Bez održavanja prva godina je izrada i domena od 54 KM: za osnovnu stranicu 453 KM. Svake sljedeće godine plaćate samo domenu, jer je hosting uključen. Kod paketa Plus je prve godine uključena i domena. Računica je po našim cijenama, stanje 29. 12. 2026. Ako stranicu rijetko mijenjate, održavanje Vam možda i ne treba. Šta tačno pokriva piše u vodiču [održavanje web stranice](/savjeti/odrzavanje-web-stranice).
 
 ## Zašto neko traži 400 KM, a neko 1.000 KM
 
@@ -114,11 +114,11 @@ Može, i često je to pametno. Stranica se može praviti tako da se trgovina ili
 
 ### Koliko košta web stranica za malu firmu?
 
-Za malu firmu je obično dovoljna osnovna one page stranica od 399 KM: usluge, slike, kontakt, mapa i poruke na WhatsApp, sve u jednom nizu. Ako trebaju više stranica, prevod ili uređen Google profil, paket Plus je od 799 KM.
+Za malu firmu je obično dovoljna osnovna, jednostrana web stranica od 399 KM: usluge, do 10 slika, kontakt, mapa i poruke na WhatsApp, sve u jednom nizu. Ako trebaju više stranica, prevod ili uređen Google profil, paket Plus je od 799 KM.
 
 ### Koliko traje izrada?
 
-Osnovna stranica je gotova za 2 dana od kad pošaljete tekst i slike. Prezentacijska stranica traje kraće od trgovine. Kod mrt.ba, velike trgovine sa vezama, prvi katalog je uvezen 10. 8. 2026, a trgovina je javna od 6. 9. 2026.
+Osnovna stranica je gotova za 2 dana od kad pošaljete podatke i slike. Prezentacijska stranica traje kraće od trgovine. Kod mrt.ba, velike trgovine sa vezama, prvi katalog je uvezen 10. 8. 2026, a trgovina je javna od 6. 9. 2026.
 
 ## Zanima Vas cijena za Vašu stranicu?
 

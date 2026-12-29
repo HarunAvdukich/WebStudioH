@@ -3,10 +3,10 @@ title: "Koliko traje izrada web stranice: od prve poruke do objave"
 seoTitle: "Koliko traje izrada web stranice"
 date: "2026-12-13"
 updated: "2026-12-28"
-excerpt: "Šta određuje rok izrade web stranice, koji su koraci i šta Vi možete uraditi da stranica bude gotova brže. Kod nas je rok 2 dana kad pošaljete tekst i slike."
+excerpt: "Šta određuje rok izrade web stranice, koji su koraci i šta Vi možete uraditi da stranica bude gotova brže. Kod nas je rok 2 dana kad pošaljete podatke i slike."
 pitanje: "Koliko traje izrada?"
-odgovor: "2 dana od kad pošaljete tekst i slike."
-ukratko: "Kod nas su stranica, osnovni web shop i zakazivanje gotovi za 2 dana od kad pošaljete tekst i slike. | Trgovina sa OLX vezom i uvozom od dobavljača traje duže, a tačan rok piše u ponudi. | Rok najčešće produži čekanje na tekst i slike, a ne programiranje. | Posao najviše ubrzate ako sve pošaljete odjednom i odredite jednu osobu za odluke."
+odgovor: "2 dana od kad pošaljete podatke i slike."
+ukratko: "Kod nas su stranica, osnovni web shop i zakazivanje gotovi za 2 dana od kad pošaljete podatke i slike. | Trgovina sa OLX vezom i uvozom od dobavljača traje duže, a tačan rok piše u ponudi. | Rok najčešće produži čekanje na podatke i slike, a ne programiranje. | Posao najviše ubrzate ako sve pošaljete odjednom i odredite jednu osobu za odluke."
 ---
 
 Rok izrade web stranice kod različitih firmi ide od dva dana do nekoliko mjeseci. Veći dio te razlike nije u poslu nego u tome ko čeka koga: firma na tekst i slike, ili klijent na prijedlog. Ako znate šta je na čijoj strani, rok postaje predvidljiv.
@@ -27,7 +27,7 @@ Najviše utiče broj stranica i funkcije. Stranica sa tri do pet cjelina i formo
 
 ## Koliko je to kod nas
 
-Stranica, web shop ili zakazivanje su gotovi za 2 dana od kad pošaljete tekst i slike, a prije plaćanja vidite kako izgledaju. Trgovina sa OLX vezom i uvozom od dobavljača traje duže, jer se podaci i veze moraju provjeriti, a tačan rok piše u ponudi. Detalji o cijenama su na stranici [Cijene](/cijene).
+Stranica, web shop ili zakazivanje su gotovi za 2 dana od kad pošaljete podatke i slike, a prije plaćanja vidite kako izgledaju. Trgovina sa OLX vezom i uvozom od dobavljača traje duže, jer se podaci i veze moraju provjeriti, a tačan rok piše u ponudi. Detalji o cijenama su na stranici [Cijene](/cijene).
 
 ## Šta Vi možete ubrzati
 

@@ -17,6 +17,12 @@ export default function Cjenik({ t, n }) {
         ))}
         <li>
           <p>
+            <span>{t.domena.ime}</span>
+            <b>{t.domena.cijena}</b>
+          </p>
+        </li>
+        <li>
+          <p>
             <span>{t.odrzavanje.ime} <small>{t.odrzavanje.uz}</small></span>
             <b>{t.odrzavanje.cijena}</b>
           </p>

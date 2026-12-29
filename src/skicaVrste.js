@@ -137,7 +137,7 @@ export const skicaVrste = [
     prednosti: [
       ['Opišete posao jednom', 'Napišete šta treba i gdje, bez dopisivanja ukrug.'],
       ['Cijena prije posla', 'Okvirnu cijenu i termin znate prije dolaska.'],
-      ['Jedan broj za sve', 'Za popravku, ugradnju i hitan kvar zovete istog majstora.'],
+      ['Jedan broj telefona', 'Zovete direktno onoga ko radi posao.'],
     ],
   },
   {

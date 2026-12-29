@@ -64,7 +64,7 @@ export default function Olx() {
             <dl>
               {t.dobijate.brojke.map((b) => (
                 <div key={b.opis}>
-                  <dt data-pokret="broji" data-do={b.do} data-poslije={b.poslije || undefined}>
+                  <dt>
                     {formatBroj(b.do, 'bs')}
                     {b.poslije}
                   </dt>

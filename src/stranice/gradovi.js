@@ -185,7 +185,7 @@ export const gradovi = [
     }],
     jos: [{
       q: 'Koliko traje izrada internet stranice?',
-      a: 'Osnovna stranica ili web shop su gotovi za 2 dana od kad pošaljete tekst i slike. Verzija na njemačkom, veza sa OLX-om ili uvoz od dobavljača traju duže, a rok stoji u ponudi.',
+      a: 'Osnovna stranica ili web shop su gotovi za 2 dana od kad pošaljete podatke i slike. Verzija na njemačkom, veza sa OLX-om ili uvoz od dobavljača traju duže, a rok stoji u ponudi.',
     }, {
       q: 'Pravite li web shop za firmu iz Cazina?',
       a: 'Da. Web shop radimo za trgovine iz cijele BiH: katalog, korpa, pouzeće i uplata na račun, a po potrebi i veza sa OLX-om. Početne cijene su na stranici [Cijene](/cijene), a za trgovinu sa više dobavljača pročitajte [kako izgleda uvoz artikala](/savjeti/uvoz-artikala-od-dobavljaca).',
@@ -240,7 +240,7 @@ export const gradovi = [
     uvod: 'Pravimo web stranice za firme iz Lukavca i okoline, od Puračića do Banovića. I za male firme koje prvi put izlaze na internet.',
     lokalno: {
       naslov: 'Prva stranica za malu firmu',
-      tekst: 'Mala firma ne mora početi velikom stranicom. Za početak su dovoljne usluge sa kratkim opisom, nekoliko fotografija rada, radno vrijeme, mapa i dugme za poziv ili WhatsApp. Uz to uredimo Google profil, jer ga kupac u manjem mjestu često vidi prije stranice. Sve to stane na one page stranicu. Kad posao poraste, dopunjava se novim uslugama, cjenovnikom ili zakazivanjem, a adresa stranice ostaje ista.',
+      tekst: 'Mala firma ne mora početi velikom stranicom. Za početak su dovoljne usluge sa kratkim opisom, nekoliko fotografija rada, radno vrijeme, mapa i dugme za poziv ili WhatsApp. Uz to uredimo Google profil, jer ga kupac u manjem mjestu često vidi prije stranice. Sve to stane na jednostranu web stranicu. Kad posao poraste, dopunjava se novim uslugama, cjenovnikom ili zakazivanjem, a adresa stranice ostaje ista.',
     },
     pitanje: {
       q: 'Šta nam treba za početak?',
