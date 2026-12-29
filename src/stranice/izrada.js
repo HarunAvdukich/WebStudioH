@@ -42,7 +42,7 @@ export const izrada = [
     koraci: {
       naslov: ['Prvo vidite,', 'pa platite.'],
       lista: [
-        { ime: 'Skica', opis: 'Pošaljete naziv i djelatnost, a dobijete link sa skicom.', iznos: '0 KM' },
+        { ime: 'Skica', opis: 'Pošaljete naziv i djelatnost, a za 24 sata dobijete link sa skicom.', iznos: '0 KM' },
         { ime: 'Ponuda', opis: 'Cijena, rok i šta dobijate, napisano prije početka.', iznos: '0 KM' },
         { ime: 'Demo verzija', opis: 'Gledate svoju pravu stranicu i kažete šta da promijenimo. Dva kruga izmjena su u cijeni.', iznos: `${PRVA}%`, puno: true },
         { ime: 'Objava', opis: 'Podesimo domenu, hosting i Google. Sve je Vaše.', iznos: `${OSTATAK}%`, puno: true },
@@ -81,7 +81,7 @@ export const izrada = [
     koraci: {
       naslov: ['Prvo vidite,', 'pa platite.'],
       lista: [
-        { ime: 'Skica', opis: 'Pošaljete šta prodajete, a dobijete link sa skicom shopa.', iznos: '0 KM' },
+        { ime: 'Skica', opis: 'Pošaljete šta prodajete, a za 24 sata dobijete link sa skicom shopa.', iznos: '0 KM' },
         { ime: 'Ponuda', opis: 'Cijena, rok, plaćanje i dostava, napisano prije početka.', iznos: '0 KM' },
         { ime: 'Demo verzija', opis: 'Na svom telefonu prođete narudžbu do kraja.', iznos: `${PRVA}%`, puno: true },
         { ime: 'Objava i obuka', opis: 'Shop ide na Vašu domenu, a Vi naučite voditi narudžbe.', iznos: `${OSTATAK}%`, puno: true },

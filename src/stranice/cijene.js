@@ -38,7 +38,7 @@ export const koraci = {
   naslov: 'Od prve poruke do objave.',
   lista: [
     { naslov: 'Napišete šta Vam treba.', opis: 'Pišite nam ili nas nazovite.' },
-    { naslov: 'Dobijete besplatnu skicu.', opis: 'Uz nju šaljemo pisanu ponudu: cijena, rok i spisak onoga što dobijate.' },
+    { naslov: 'Za 24 sata dobijete besplatnu skicu.', opis: 'Uz nju šaljemo pisanu ponudu: cijena, rok i spisak onoga što dobijate.' },
     { naslov: `Nakon pregleda plaćate ${PRVA}%.`, opis: 'Na probnom linku vidite šta treba doraditi. Dva kruga izmjena ulaze u cijenu.' },
     { naslov: `Prije objave plaćate ${OSTATAK}%.`, opis: 'Objavimo stranicu i predamo Vam pristup.' },
   ],
@@ -63,7 +63,7 @@ export const narudzba = {
     {
       ime: 'Web shop', paket: 'Osnovno', cijena: { od: 'od 899 KM', bilo: '1.499 KM' }, uPoruci: 'web shop',
       opis: 'Za online narudžbe i naplatu.',
-      stavke: ['katalog i korpa', 'pouzeće i uplata na račun', 'artikle i cijene mijenjate sami', 'podrška 30 dana'],
+      stavke: ['katalog do 500 artikala i korpa', 'prvih 20 artikala unosimo mi', 'pouzeće i uplata na račun', 'obavijest o svakoj narudžbi na telefon i mail', 'artikle i cijene mijenjate sami', 'podrška 30 dana'],
     },
     {
       ime: 'Online zakazivanje', paket: 'Osnovno', cijena: { od: 'od 499 KM', bilo: '829 KM' }, uPoruci: 'online zakazivanje',
@@ -82,7 +82,7 @@ export const plus = {
   dokaz: { tekst: `Web shop sa OLX vezom radimo za mrt.ba: ${olx.o.broj} ${olx.aktivni ?? olx.imenica} (provjereno ${olx.o.datum}).`, ime: 'Pogledajte studiju', put: '/radovi/mrt' },
   paketi: [
     { ime: 'Web stranica Plus', cijena: 'od 799 KM', stavke: ['više stranica, veća galerija i novosti', 'prevod na engleski ili njemački, za dijasporu i strane kupce', 'podešen Google profil, jača priprema za Google i statistika posjeta', 'domena za prvu godinu, uz hosting', '3 mjeseca održavanja'], odrPlus: true },
-    { ime: 'Web shop Plus', cijena: 'od 1.799 KM', stavke: ['OLX oglasi koji se sami ažuriraju', 'artikli spremni i za Ananas', 'uvoz artikala od dobavljača', 'plaćanje karticom, kad imate ugovor sa bankom', 'artikle unosimo mi', 'kuponi i akcije', 'obavijest o narudžbi na Viber ili WhatsApp', 'domena i hosting za prvu godinu, 3 mjeseca održavanja'], odrPlus: true },
+    { ime: 'Web shop Plus', cijena: 'od 1.799 KM', stavke: ['OLX oglasi koji se sami ažuriraju', 'artikli spremni i za Ananas', 'uvoz artikala od dobavljača', 'plaćanje karticom, kad imate ugovor sa bankom', 'artikle unosimo mi', 'kuponi i akcije', 'obavijest o narudžbi i na WhatsApp', 'domena i hosting za prvu godinu, 3 mjeseca održavanja'], odrPlus: true },
     { ime: 'Online zakazivanje Plus', cijena: 'od 999 KM', stavke: ['više radnika i stolica', 'podsjetnik klijentu dan ranije', 'akontacija i poklon-bonovi', 'statistika termina za vlasnika', 'web stranica salona uz zakazivanje'] },
   ],
 }
@@ -91,7 +91,7 @@ export const troskovi = {
   naslov: 'Poslije objave',
   stavke: [
     { ime: `Domena: ${domena.bs}`, opis: `To je Vaša adresa, npr. vasafirma.ba, i glasi na Vas. Stranica od 399 KM sa domenom prve godine izađe ${prvaGodina(399)} KM, a svake sljedeće plaćate samo domenu. Kod paketa Plus za web stranicu i web shop domena je prve godine uključena.` },
-    { ime: 'Hosting: uključen uz web stranicu', opis: 'Mjesto na kojem stranica stoji ne naplaćujemo posebno. Za osnovni web shop i zakazivanje iznos piše u ponudi, a kod paketa Web shop Plus je prva godina uključena.' },
+    { ime: 'Hosting: uključen uz web stranicu', opis: 'Mjesto na kojem stranica stoji ne naplaćujemo posebno. Za osnovni web shop i zakazivanje je po dogovoru, jer zavisi od broja posjeta i artikala, a kod paketa Web shop Plus je prva godina uključena.' },
     { ime: `OLX veza za postojeći shop: ${olxVeza.bs}`, opis: 'Plaćate je jednom, bez mjesečne pretplate. Ako shop tek pravimo, veza ulazi u paket Web shop Plus.' },
     { ime: 'Održavanje, ako želite', opis: `${odrzavanjeCijena.bs.mjesecno}, odnosno ${odrzavanjeCijena.bs.godisnje}, sa hostingom i domenom. Uključuje ažuriranja, sigurnosne kopije, nadzor maila i narudžbi te manje izmjene. Kad ga otkažete, stranica i domena ostaju Vaše.` },
   ],
@@ -103,6 +103,8 @@ export const pitanja = {
   lista: [
     { p: 'Šta ulazi u cijenu od 399 KM?', o: 'Jednostrana web stranica (one page) po mjeri: ko ste, usluge, do 10 slika, radno vrijeme, kontakt i mapa u jednom nizu, za telefon i računar, sa dugmetom za poziv i WhatsApp. Tekst i hosting su uključeni. Više stranica, veća galerija, novosti ili prevod su u paketu Plus, od 799 KM.' },
     { p: placanje.bs.pitanje, o: placanje.bs.odgovor },
+    { p: 'Koliko artikala može imati web shop od 899 KM?', o: 'Do 500. Prvih 20 unosimo mi, a ostale dodajete sami, uz kratku obuku. Ako ih imate više ili ih želite uvesti od dobavljača, tačan iznos dobijete u ponudi.' },
+    { p: 'Kako saznam da je stigla narudžba?', o: 'Obavijest Vam stigne na telefon preko besplatne WooCommerce aplikacije i na mail, čim kupac naruči.' },
     { p: 'Koliko traje izrada?', o: 'Stranicu, web shop ili zakazivanje dobijete za 2 dana nakon što pošaljete podatke i slike. Trgovina sa OLX vezom i uvozom od dobavljača traje duže, a rok stoji u ponudi.' },
     { p: 'Ko piše tekst ako ga ja ne znam napisati?', o: 'Mi, i to je u cijeni web stranice. Postavimo Vam nekoliko pitanja o poslu, a Vi pregledate tekst prije objave.' },
     { p: 'Šta ako mi se demo verzija ne sviđa?', o: 'Kažete šta da promijenimo. Dva kruga izmjena ulaze u cijenu, a ostatak plaćate tek kad je stranica spremna za objavu.' },

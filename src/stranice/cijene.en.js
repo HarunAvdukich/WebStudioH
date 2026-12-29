@@ -34,7 +34,7 @@ export const koraci = {
   naslov: 'From the first message to launch.',
   lista: [
     { naslov: 'You tell us what you need.', opis: 'WhatsApp, phone or email. We only ask what changes the job: products, marketplaces, bookings.' },
-    { naslov: 'You get a sketch and a quote.', opis: 'Free. The quote says what you get, what it costs and when it is ready.' },
+    { naslov: 'Within 24 hours you get a sketch and a quote.', opis: 'Free. The quote says what you get, what it costs and when it is ready.' },
     { naslov: `You see the demo version and pay the first ${PRVA}%.`, opis: 'The website is on a test link. Two rounds of changes are included.' },
     { naslov: `You pay the remaining ${OSTATAK}% and the site goes live.`, opis: 'We set up the domain, hosting and Google, and the access is yours.' },
   ],
@@ -58,7 +58,7 @@ export const narudzba = {
     {
       ime: 'Online store', paket: 'Basic', cijena: { od: 'from 899 KM', bilo: '1,499 KM' }, uPoruci: 'an online store',
       opis: 'For retailers who want to sell online, even when the shop is closed.',
-      stavke: ['catalogue and cart', 'cash on delivery and bank transfer', 'you change products and prices yourself', '30 days of support'],
+      stavke: ['a catalogue of up to 500 products and a cart', 'we enter the first 20 products', 'cash on delivery and bank transfer', 'every order alert on your phone and by email', 'you change products and prices yourself', '30 days of support'],
     },
     {
       ime: 'Online booking', paket: 'Basic', cijena: { od: 'from 499 KM', bilo: '829 KM' }, uPoruci: 'online booking',
@@ -75,7 +75,7 @@ export const plus = {
   dokaz: { tekst: `We built the OLX-linked online store for mrt.ba: ${olx.o.broj} ${olx.aktivni} (checked ${olx.o.datum}).`, ime: 'See the case study', put: '/en/work/mrt' },
   paketi: [
     { ime: 'Website Plus', cijena: 'from 799 KM', stavke: ['more pages, a larger gallery and news', 'an English or German version, for the diaspora and foreign buyers', 'a set up Google profile, stronger SEO and visitor statistics', 'the domain for the first year, plus hosting', '3 months of maintenance'], odrPlus: true },
-    { ime: 'Online store Plus', cijena: 'from 1,799 KM', stavke: ['OLX listings that update themselves', 'products ready for the Ananas marketplace too', 'product import from suppliers', 'card payments, once you have a contract with a bank', 'we enter the products for you', 'coupons and sales', 'order alerts on Viber or WhatsApp', 'domain and hosting for the first year, 3 months of maintenance'], odrPlus: true },
+    { ime: 'Online store Plus', cijena: 'from 1,799 KM', stavke: ['OLX listings that update themselves', 'products ready for the Ananas marketplace too', 'product import from suppliers', 'card payments, once you have a contract with a bank', 'we enter the products for you', 'coupons and sales', 'order alerts on WhatsApp too', 'domain and hosting for the first year, 3 months of maintenance'], odrPlus: true },
     { ime: 'Online booking Plus', cijena: 'from 999 KM', stavke: ['more staff and chairs', 'a reminder to the client a day before', 'deposits and gift vouchers', 'booking statistics for the owner', 'a salon website along with booking'] },
   ],
 }
@@ -84,7 +84,7 @@ export const troskovi = {
   naslov: 'After launch',
   stavke: [
     { ime: `Domain: ${domena.en}`, opis: `Your address, registered in your name. The price is for a .ba domain; others are in the quote. A 399 KM website with a domain comes to ${prvaGodina(399)} KM in the first year, and after that you pay only for the domain. The Plus packages for a website and an online store include the first year.` },
-    { ime: 'Hosting: included with a website', opis: 'We do not charge extra for the place where your website lives. For a basic online store and online booking the amount is in the quote, and Online store Plus includes the first year.' },
+    { ime: 'Hosting: included with a website', opis: 'We do not charge extra for the place where your website lives. For a basic online store and online booking it is quoted, as it depends on the number of visits and products, and Online store Plus includes the first year.' },
     { ime: `OLX link for an existing store: ${olxVeza.en}`, opis: 'You pay once, with no monthly subscription. If we are building the store, the link is part of Online store Plus.' },
     { ime: 'Maintenance, if you want it', opis: `${odrzavanjeCijena.en.mjesecno}, or ${odrzavanjeCijena.en.godisnje}, hosting and domain included. It covers updates, backups, email and order monitoring, and small changes. If you cancel it, the website and the domain stay yours.` },
   ],
@@ -96,6 +96,8 @@ export const pitanja = {
   lista: [
     { p: 'What does the 399 KM website include?', o: 'A custom one-page website: who you are, services, up to 10 photos, opening hours, contact and a map in one flow, for phone and desktop, with call and WhatsApp buttons. The text and hosting are included. More pages, a larger gallery, news or a second language are in the Plus package, from 799 KM.' },
     { p: placanje.en.pitanje, o: placanje.en.odgovor },
+    { p: 'How many products can the 899 KM store have?', o: 'Up to 500. We enter the first 20, and you add the rest yourself after a short training. If you have more, or want them imported from suppliers, the exact price is in the quote.' },
+    { p: 'How do I know an order has arrived?', o: 'You get an alert on your phone, through the free WooCommerce app, and an email as soon as a customer orders.' },
     { p: 'How long does it take?', o: 'A website, an online store or booking is ready in 2 days after you send your details and photos. A store with marketplace links and supplier import takes longer, and the deadline is in the quote.' },
     { p: 'Who writes the text?', o: 'We do, and it is part of the website price. We ask you a few questions about your business, and you check the text before launch.' },
     { p: 'What if I do not like the demo version?', o: 'You tell us what to change. Two rounds of changes are included, and you pay the rest only when the website is ready for launch.' },

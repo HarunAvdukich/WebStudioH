@@ -16,7 +16,7 @@ const organizacija = {
   '@type': 'Organization',
   '@id': ORGANIZACIJA_ID,
   name: SITE_NAME,
-  alternateName: ['Hunar web studio', 'hunar.ba', 'WebStudioH'],
+  alternateName: ['Hunar web studio', 'hunar.ba'],
   url: `${SITE_URL}/`,
   logo: {
     '@type': 'ImageObject',
@@ -27,7 +27,7 @@ const organizacija = {
   image: `${SITE_URL}/og/home.jpg`,
   sameAs: profili,
   description:
-    'Hunar je web studio iz Bosne i Hercegovine (hunar.ba, ranije WebStudioH). Svakoj firmi iz BiH besplatno pravimo skicu web stranice prije nego išta plati. Pravimo web stranice, web trgovine i sisteme po mjeri: veze sa OLX-om, Ananasom i dobavljačima, zakazivanje termina i B2B portale.',
+    'Hunar je web studio iz Bosne i Hercegovine (hunar.ba). Svakoj firmi iz BiH besplatno pravimo skicu web stranice prije nego išta plati. Pravimo web stranice, web trgovine i sisteme po mjeri: veze sa OLX-om, Ananasom i dobavljačima, zakazivanje termina i B2B portale.',
   // "hunar" je i riječ (vještina); ovo kaže da je ovdje riječ o firmi.
   disambiguatingDescription: 'Web studio iz Bosne i Hercegovine na adresi hunar.ba.',
   foundingDate: osnovano,
@@ -115,7 +115,7 @@ export function sajt(jezik = 'bs') {
     '@type': 'WebSite',
     '@id': SAJT_ID,
     name: SITE_NAME,
-    alternateName: ['hunar.ba', 'WebStudioH'],
+    alternateName: ['hunar.ba'],
     url: `${SITE_URL}/`,
     inLanguage: jezik,
     publisher: { '@id': ORGANIZACIJA_ID },

@@ -1,6 +1,6 @@
 # Hunar
 
-> Hunar (hunar.ba, ranije WebStudioH) je web studio iz Bosne i Hercegovine, otvoren 1. 6. 2026. Pravimo web stranice, web trgovine i sisteme po mjeri za firme u BiH: veze sa OLX-om, Ananasom i dobavljačima, zakazivanje termina i B2B portale. Dizajn, kod, hosting i održavanje su na jednom mjestu. Svakoj firmi iz BiH besplatno pravimo skicu web stranice prije nego išta plati (https://hunar.ba/skica). Početne cijene paketa su u cjenovniku; sistemi po mjeri se dogovaraju po projektu.
+> Hunar (hunar.ba) je web studio iz Bosne i Hercegovine, otvoren 1. 6. 2026. Pravimo web stranice, web trgovine i sisteme po mjeri za firme u BiH: veze sa OLX-om, Ananasom i dobavljačima, zakazivanje termina i B2B portale. Dizajn, kod, hosting i održavanje su na jednom mjestu. Svakoj firmi iz BiH besplatno pravimo skicu web stranice za 24 sata, prije nego išta plati (https://hunar.ba/skica). Početne cijene paketa su u cjenovniku; sistemi po mjeri se dogovaraju po projektu.
 
 English: Hunar is a web studio from Bosnia and Herzegovina building websites, online stores and custom systems.
 
@@ -39,7 +39,7 @@ English: Hunar is a web studio from Bosnia and Herzegovina building websites, on
 
 - [Usluge](https://hunar.ba/usluge): web stranice i redizajn, web shop sa OLX vezom, SEO optimizacija, online rezervacije, AI chatbot, mobilne aplikacije, hosting i održavanje. Mobilne aplikacije nudimo, ali za njih još nema javnog primjera; primjer preuređene stranice je Pizzeria Toto, a AI chatbota asistent Kobi na mrt.ba.
 - [OLX veza za trgovine](https://hunar.ba/olx): web shop iz kojeg se OLX oglasi ažuriraju sami, sa snimkom sa mrt.ba (cijena na OLX-u promijenjena 14 sekundi poslije klika, 6. 10. 2026; 8.073 aktivna oglasa, 11. 12. 2026).
-- [Cijene izrade](https://hunar.ba/cijene): početni iznosi za osnovne i Plus pakete web stranica, web shopova i online zakazivanja, sa obimom i rokom izrade. Osnovna stranica od 399 KM je jednostrana (one page), sa tekstom, do 10 slika i hostingom. Domena je 54 KM godišnje, a održavanje sa hostingom i domenom je 50 KM mjesečno, po želji. OLX veza je u paketu Web shop Plus, a za postojeći shop od 699 KM jednokratno. Dva kruga izmjena demo verzije ulaze u cijenu. Prvih 30% plaća se tek kad kupac vidi demo verziju stranice, a ostalih 70% na kraju, prije objave.
+- [Cijene izrade](https://hunar.ba/cijene): početni iznosi za osnovne i Plus pakete web stranica, web shopova i online zakazivanja, sa obimom i rokom izrade. Osnovna stranica od 399 KM je jednostrana (one page), sa tekstom, do 10 slika i hostingom. Domena je 54 KM godišnje, a održavanje sa hostingom i domenom je 50 KM mjesečno, po želji. Osnovni web shop od 899 KM ima katalog do 500 artikala, a hosting za shop je po dogovoru. OLX veza je u paketu Web shop Plus, a za postojeći shop od 699 KM jednokratno. Dva kruga izmjena demo verzije ulaze u cijenu. Prvih 30% plaća se tek kad kupac vidi demo verziju stranice, a ostalih 70% na kraju, prije objave.
 - [Kontakt](https://hunar.ba/kontakt): WhatsApp, telefon, mail i obrazac.
 
 ## Vodiči
