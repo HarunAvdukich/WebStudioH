@@ -296,6 +296,7 @@ test('asistent: na oba izgleda, bez ključa u kodu i bez zabranjenih riječi na 
     assert.ok(js && f.some((n) => /^Asistent-.*\.css$/.test(n)), d)
     const s = readFileSync(`public/${d}/app/${js}`, 'utf8')
     assert.match(s, /\/api\/emporium-pitanje/)
+    for (const tekst of ['Razgovarajte s agenticom', 'WhatsApp', 'Pitajte asistenta', '-prikazan']) assert.ok(s.includes(tekst), d + ' ' + tekst)
     assert.doesNotMatch(s, /proviz|zarad|avans|—|–/i)
   }
   for (const f of ['netlify/functions/emporium-pitanje.mjs', 'demoi/emporium/src/Asistent.jsx']) assert.ok(existsSync(f) && !/AIza[\w-]{20}|AQ\.[\w-]{20}/.test(readFileSync(f, 'utf8')))
