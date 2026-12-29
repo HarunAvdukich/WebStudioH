@@ -3,6 +3,7 @@
 // pa su cijena, površina i slika uvijek one iz ponude. Na telefonu je preko cijelog ekrana i dugme Nazad ga zatvara.
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { AGENTICE, TEL, TEL_T, wa } from './firma'
+import { OSNOVA } from './put'
 import { kratko, mjere } from './rijeci'
 import { PREDLOSCI, NA_OGLASU } from '../asistent/predlosci.mjs'
 import './asistent.css'
@@ -28,6 +29,35 @@ function Kontakt({ k, x, p, nema }) {
   )
 }
 
+// Agencija je dostupna i prije prvog pitanja. Na oglasu koristi podatke osobe koja ga vodi.
+function Direktno({ x }) {
+  const agentica = AGENTICE.find((q) => q.k === x?.g)
+  const tel = agentica?.tel || TEL
+  const poruka = x
+    ? `Dobar dan, zanima me ${kratko(x)} (ID ${x.e || x.id}). Možemo li razgovarati?`
+    : 'Dobar dan, želim razgovarati s agenticom za nekretnine.'
+  return (
+    <div className="as-direktno" role="group" aria-label="Razgovor s agenticom">
+      <div className="as-tim" aria-hidden="true">
+        {(agentica ? [agentica] : AGENTICE).map((osoba) => (
+          <img key={osoba.k} src={`${OSNOVA}/tim/${osoba.slika}-mala.webp`} width="80" height="80" alt="" />
+        ))}
+      </div>
+      <div>
+        <strong>{agentica ? `Agentica ${agentica.ime}` : 'Razgovarajte s agenticom'}</strong>
+        <div className="as-kanali">
+          <a href={`tel:${tel}`} aria-label={`Nazovite ${agentica?.koga || 'agenticu'}, ${agentica?.telT || TEL_T}`}>
+            <Znak d="M5 3h4l2 5-3 2a15 15 0 0 0 6 6l2-3 5 2v4c0 1-1 2-2 2C11 21 3 13 3 5q0-2 2-2Z" />Nazovite
+          </a>
+          <a href={wa(poruka, tel)} target="_blank" rel="noopener">
+            <Znak d="M4 16a9 9 0 1 1 4 4l-6 2zM8 8c0 4 4 8 8 8M8 8l1 2m7 6-2-1" />WhatsApp
+          </a>
+        </div>
+      </div>
+    </div>
+  )
+}
+
 // v: šta se u dva izgleda razlikuje (OSNOVA, linkNekretnine, slika, cijena, ucitajKatalog). a: adresa, oglas: id otvorene nekretnine.
 export default function Asistent({ a, oglas, v }) {
   const KLJUC = `${v.OSNOVA}-asistent`
@@ -41,10 +71,19 @@ export default function Asistent({ a, oglas, v }) {
 
   const otvori = () => {
     if (telefon()) history.pushState({ ...history.state, asistent: 1 }, '')
-    v.ucitajKatalog().then(setKat, () => {})
     setO(true)
   }
   const zatvori = () => (history.state?.asistent ? history.back() : setO(false))
+
+  // Svaki izgled se sam otvori jednom u ovoj kartici, bez slanja pitanja.
+  useLayoutEffect(() => {
+    const kljuc = `${KLJUC}-prikazan`
+    try {
+      if (sessionStorage.getItem(kljuc)) return
+      sessionStorage.setItem(kljuc, '1')
+    } catch { /* bez spremišta ostaje otvoren samo pri ulasku u aplikaciju */ }
+    if (!o && !history.state?.asistent && !document.querySelector('dialog[open]')) otvori()
+  }, [])
 
   // Na telefonu je razgovor korak u historiji: Nazad ga zatvori, a Nazad sa nekretnine ga opet otvori.
   useEffect(() => {
@@ -57,7 +96,7 @@ export default function Asistent({ a, oglas, v }) {
     prosla.current = a
     if (telefon()) setO(!!history.state?.asistent)
   }, [a])
-  useEffect(() => { if (p.length || o) v.ucitajKatalog().then(setKat, () => {}) }, [])   // razgovor iz ove kartice preglednika
+  useEffect(() => { if (o && !kat && (oglas || p.length)) v.ucitajKatalog().then(setKat, () => {}) }, [o, kat, oglas, p.length])
   useEffect(() => { try { sessionStorage.setItem(KLJUC, JSON.stringify((p.at(-1)?.ja ? p.slice(0, -1) : p).slice(-20))) } catch { /* bez spremišta traje do osvježavanja */ } }, [p])
 
   useLayoutEffect(() => {
@@ -67,10 +106,11 @@ export default function Asistent({ a, oglas, v }) {
       if (bio.current) dugme.current?.focus({ preventScroll: true })
       return
     }
+    const automatski = !bio.current
     bio.current = true
     const tel = telefon(), html = document.documentElement, vv = window.visualViewport
     if (!e.open) (tel ? e.showModal() : e.show());
-    (tel ? naslov : polje).current.focus({ preventScroll: true })
+    (tel || automatski ? naslov : polje).current.focus({ preventScroll: true })
     if (!tel) return
     // Tastatura telefona smanji samo vidljivi dio ekrana, pa se prozor mjeri po njemu i polje ostaje iznad nje.
     const mjeri = () => { if (vv && vv.scale < 1.05) { e.style.setProperty('--vis', `${vv.height}px`); e.style.setProperty('--od', `${vv.offsetTop}px`) } }
@@ -129,7 +169,7 @@ export default function Asistent({ a, oglas, v }) {
 
   return (
     <>
-      <button ref={dugme} className="as-otvori" type="button" hidden={o} aria-haspopup="dialog" onClick={otvori}><Znak d={OBLAK} />Pitajte<span className="skriven"> · Emporium asistent</span></button>
+      <button ref={dugme} className="as-otvori" type="button" hidden={o} aria-label="Pitajte asistenta · Emporium AI" aria-haspopup="dialog" onClick={otvori}><Znak d={OBLAK} /><span>Pitajte<span className="as-dugo"> asistenta</span></span><b>AI</b></button>
       <dialog ref={d} className="asistent" aria-labelledby="as-n" onCancel={(e) => { e.preventDefault(); zatvori() }} onKeyDown={(e) => { if (e.key === 'Escape' && !e.currentTarget.matches(':modal')) zatvori() }}>
         <header className="as-gl">
           <span className="as-znak"><Znak d={OBLAK} /></span>
@@ -137,6 +177,7 @@ export default function Asistent({ a, oglas, v }) {
           {p.length > 0 && !radi && <button className="as-novi" type="button" onClick={() => { setP([]); setUnos(''); setTema('Kupovina'); (telefon() ? naslov : polje).current.focus() }}>Novi<span className="skriven"> razgovor</span></button>}
           <button className="as-x" type="button" aria-label="Zatvorite asistenta" onClick={zatvori}><Znak d={IKS} /></button>
         </header>
+        <Direktno x={x} />
         <div className="as-log" ref={log} role="log" aria-label="Razgovor" tabIndex={0}>
           {p.map((q, i) => {
             if (q.ja) return <p key={i} className="as-ja"><span className="skriven">Vaše pitanje: </span>{q.t}</p>

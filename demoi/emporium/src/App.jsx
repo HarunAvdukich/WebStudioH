@@ -19,7 +19,7 @@ naPripremu((id) => Promise.all([ucitajStranu(), ucitajKatalog(), ucitajNekretnin
 const StranaONama = lazy(() => import('./StranaONama'))
 const StranaSacuvane = lazy(() => import('./StranaSacuvane'))
 const Agencija = lazy(() => import('./Agencija'))   // pitanja posjetilaca i upis odgovora, samo za agenciju
-// AI asistent stigne kad se stranica smiri, pa početna ostaje lagana. Ako njegov kod ne stigne, sajt radi i bez njega.
+// Počni učitavati asistenta odmah nakon hidratacije, nezavisno od ostatka stranice.
 const Asistent = lazy(() => import('./Asistent').catch(() => ({ default: () => null })))
 const ZA_ASISTENTA = { OSNOVA, linkNekretnine, slika, cijena, ucitajKatalog }
 const NASLOV = 'Nekretnine Brčko: stanovi, kuće i zemljišta | Emporium'
@@ -91,7 +91,7 @@ function vrati(y) {
 export function App() {
   const a = useSyncExternalStore(pratiPut, adresa, () => `${OSNOVA}/`)
   const Strana = Nekretnina || LijenaNekretnina
-  const [miran, setMiran] = useState(false)
+  const [klijent, setKlijent] = useState(false)
   const i = a.indexOf('?'), p = putanja(i < 0 ? a : a.slice(0, i)), search = i < 0 ? '' : a.slice(i)
 
   useEffect(() => {
@@ -105,7 +105,7 @@ export function App() {
     document.addEventListener('click', klik)
     return () => document.removeEventListener('click', klik)
   }, [])
-  useEffect(() => { const h = setTimeout(() => setMiran(true), 1200); return () => clearTimeout(h) }, [])
+  useEffect(() => { setKlijent(true) }, [])
   useRaspored(() => {
     const n = kako()
     if (n === 'zamjena') return
@@ -128,7 +128,7 @@ export function App() {
         )}
       </main>
       <Podnozje bezTrake={p.s === 'nekretnina'} />
-      {miran && <Suspense fallback={null}><Asistent a={a} oglas={p.s === 'nekretnina' ? p.id : null} v={ZA_ASISTENTA} /></Suspense>}
+      {klijent && <Suspense fallback={null}><Asistent a={a} oglas={p.s === 'nekretnina' ? p.id : null} v={ZA_ASISTENTA} /></Suspense>}
     </>
   )
 }
