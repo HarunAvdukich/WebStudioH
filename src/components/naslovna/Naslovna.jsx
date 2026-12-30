@@ -2,6 +2,8 @@ import { useState } from 'react'
 import SkicaUzivo from './SkicaUzivo.jsx'
 import Ponude from './Ponude.jsx'
 import VrhTok from './VrhTok.jsx'
+import TokNarudzbe from './TokNarudzbe.jsx'
+import Placanje from './Placanje.jsx'
 import { useNagib } from './nagib.js'
 import Gradovi from './Gradovi.jsx'
 import GoogleRecenzije, { GoogleOcjena } from '../stranica/GoogleRecenzije.jsx'
@@ -88,7 +90,7 @@ function Rad({ r, t, jezik }) {
 }
 
 export default function Naslovna({ t }) {
-  const { hero, radovi, skicaDio, ponude, usluge, koraci, ko, mjerenja, djelatnosti, pitanja, poziv, ui } = t
+  const { hero, radovi, skicaDio, ponude, tokNarudzbe, usluge, koraci, ko, mjerenja, djelatnosti, pitanja, poziv, ui } = t
   const korijen = useNagib()
   const [fokus, setFokus] = useState(null)
   return (
@@ -109,8 +111,8 @@ export default function Naslovna({ t }) {
               </ul>
             )}
             <div className="akcije">
+              <a className="dugme poruka" href={t.WA} {...van}><Ik d={WA_IK} /><span>{ui.whatsapp}</span></a>
               <L l={ui.skica} className="dugme zlatno">{ui.skica.tekst}</L>
-              <a className="dugme drugo" href={t.WA} {...van}><Ik d={WA_IK} /><span>{ui.whatsapp}</span></a>
             </div>
             {/* samo telefon: radovi se vide na prvom ekranu, a vode na dio ispod */}
             <p className="rade">
@@ -141,6 +143,7 @@ export default function Naslovna({ t }) {
       )}
 
       {ponude && <Ponude t={ponude} />}
+      {tokNarudzbe && <TokNarudzbe t={tokNarudzbe} />}
 
       <section className="sek" id="radovi">
         <div className="okvir">
@@ -180,15 +183,7 @@ export default function Naslovna({ t }) {
       <section className="sek svijetla" id="placanje">
         <div className="okvir">
           <Naslov t={koraci.naslov} opis={koraci.opis} />
-          <ol className="koraci">
-            {koraci.lista.map((k) => (
-              <li className={k.puno ? 'puno' : undefined} key={k.ime}>
-                <p className="iznos"><span>{koraci.placate}</span> <b>{k.iznos}</b></p>
-                <h3>{k.ime}</h3>
-                <p>{k.opis}</p>
-              </li>
-            ))}
-          </ol>
+          <Placanje t={koraci} />
           {koraci.uz && <ul className="uz">
             {koraci.uz.map((u) => (
               <li key={u.naslov}>
