@@ -12,6 +12,8 @@ Stranicu složenu prema Vašem poslu, a ne gotov šablon. Radnji, servisu i ordi
 - WhatsApp, telefon, poslovni mail i kontakt obrazac prema dogovorenom obimu.
 - Tehničku SEO osnovu: naslove, opise, interne linkove, sitemap i provjeru indeksiranja.
 - Upravljanje tekstom i slikama, uz kratku obuku pri predaji.
+- Prijavu i osnovno popunjavanje Google profila, ako se s kupcima srećete uživo.
+- Link i QR kod za recenzije, uz brojanje klikova na poziv i na WhatsApp.
 - Dogovor o domeni, hostingu, sigurnosnim kopijama i održavanju poslije objave.
 
 ### Koliko traje izrada?

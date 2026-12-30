@@ -48,6 +48,7 @@ export const routes = [
       { path: 'savjeti', lazy: () => import('./pages/Savjeti.jsx').then(komponenta) },
       { path: 'olx', lazy: () => import('./pages/Olx.jsx').then(komponenta) },
       { path: 'zakazivanje', lazy: () => import('./pages/Zakazivanje.jsx').then(komponenta) },
+      { path: 'ai-asistent', lazy: () => import('./pages/Ai.jsx').then(komponenta) },
       { path: 'skica', lazy: () => import('./pages/Skica.jsx').then(komponenta) },
       { path: 'provjera', lazy: () => import('./pages/Provjera.jsx').then(komponenta) },
       // Skrivena evidencija rada za klijenta: van menija, sitemapa i indeksa (vidi src/pages/Sati.jsx).

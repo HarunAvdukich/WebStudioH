@@ -25,6 +25,7 @@ export const okvir = {
           { naziv: 'Izrada web stranica', put: '/izrada-web-stranica' },
           { naziv: 'Izrada web shopa', put: '/izrada-web-shopa' },
           { naziv: 'Online zakazivanje', put: '/zakazivanje' },
+          { naziv: 'AI asistent', put: '/ai-asistent' },
           { naziv: 'Veza sa OLX-om', put: '/olx' },
         ],
       },

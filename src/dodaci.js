@@ -9,6 +9,13 @@ export const DOMENA = 54
 export const OLX_VEZA = 699
 export const eur = (km) => Math.round(km / 1.95583)
 
+// AI asistent i automatizacije (prijedlog 30. 12. 2026, vlasnik potvrđuje prije objave). Mjesečni
+// dio asistenta pokriva potrošnju modela do ASISTENT_PITANJA pitanja i dopune znanja.
+export const ASISTENT = 499
+export const ASISTENT_MJESECNO = 30
+export const ASISTENT_PITANJA = 1000
+export const AUTOMATIZACIJA = 299
+
 export const domena = {
   bs: `${DOMENA} KM godišnje`,
   en: `${DOMENA} KM a year (about €${eur(DOMENA)})`,

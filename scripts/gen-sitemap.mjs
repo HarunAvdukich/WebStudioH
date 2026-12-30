@@ -38,6 +38,7 @@ const urls = [
   ['/savjeti', ['src/pages/Savjeti.jsx', 'src/stranice/savjeti.js', 'src/components/savjeti', 'src/content/posts']],
   ['/olx', nova('Olx', 'olx', ['src/components/olx', 'src/components/igre', 'public/olx'])],
   ['/zakazivanje', nova('Zakazivanje', 'zakazivanje', ['src/components/zakazivanje', 'src/components/olx', 'public/demo-termini.html'])],
+  ['/ai-asistent', nova('Ai', 'ai', ['src/components/ai'])],
   ['/skica', nova('Skica', 'skica', ['src/components/skica', 'src/components/kontakt', 'public/demoskica.html'])],
   ['/provjera', nova('Provjera', 'provjera', ['src/components/provjera', 'src/lib/provjera.js', 'netlify/functions/provjera.mjs'])],
   ['/kontakt', nova('Kontakt', 'kontakt', ['src/components/kontakt'])],

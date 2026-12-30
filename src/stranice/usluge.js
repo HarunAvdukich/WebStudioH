@@ -4,7 +4,7 @@
 // se ne predstavljaju kao urađen posao. Svaka brojka ima datum.
 
 import { odrzavanjeCijena } from '../odrzavanje.js'
-import { olxVeza } from '../dodaci.js'
+import { olxVeza, ASISTENT, AUTOMATIZACIJA } from '../dodaci.js'
 import { oglasiMrt } from '../brojke.js'
 
 export const jezik = 'bs'
@@ -88,15 +88,16 @@ export const stepenice = [
     id: 'sistemi',
     oznaka: 'Sistemi',
     ime: 'Sistemi i aplikacije',
-    cijena: 'zakazivanje od 499 KM, ostalo po dogovoru',
+    cijena: `zakazivanje i AI asistent od 499 KM, automatizacije od ${AUTOMATIZACIJA} KM`,
     naslov: 'Kad Vam treba više od web shopa.',
     stavke: [
       'Online rezervacije: kupac sam bira uslugu i vrijeme (primjer: smarttime.ba)',
-      'AI chatbot na stranici (primjer: asistent Kobi na mrt.ba)',
+      `AI chatbot na stranici, od ${ASISTENT} KM (primjer: asistent Kobi na mrt.ba)`,
+      `Automatizacije posla od ${AUTOMATIZACIJA} KM: uvoz od dobavljača, upiti i podsjetnici`,
       'Mobilna aplikacija za Android i iPhone, za Vaše kupce ili za Vaš tim',
       'Portal za veleprodajne kupce (primjer: b2b.mrt.ba)',
     ],
-    od: 'od 499 KM',
+    od: `od ${AUTOMATIZACIJA} KM`,
     korak: { dugme: 'Opišite svoj posao', poruka: 'Zdravo, zanima me sistem za firmu. Treba nam: ', put: '/zakazivanje', vise: 'Probni termin' },
     igra: 'termin',
   },

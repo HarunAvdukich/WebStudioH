@@ -91,6 +91,7 @@ export const stepenice = [
     stavke: [
       'Online booking: customers pick a service and time (example: smarttime.ba)',
       'An AI chatbot on your site (example: the Kobi assistant on mrt.ba)',
+      'Business automations: supplier import, enquiries and reminders',
       'A mobile app for Android and iPhone, for your customers or your team',
       'A portal for wholesale customers (example: b2b.mrt.ba)',
     ],
