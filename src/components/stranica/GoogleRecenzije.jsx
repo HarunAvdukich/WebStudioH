@@ -9,7 +9,6 @@ const T = {
   bs: { na: 'na Googleu', stanje: 'Prepisano sa Google profila', link: 'Pročitajte na Googleu', navod: ['„', '“'] },
   en: { na: 'on Google', stanje: 'Translated from Bosnian, from our Google profile on', link: 'Read them on Google', navod: ['“', '”'] },
 }
-const broj = (jezik) => (jezik === 'en' ? `${g.broj} reviews` : `${g.broj} ${g.broj % 10 >= 2 && g.broj % 10 <= 4 && ![12, 13, 14].includes(g.broj % 100) ? 'recenzije' : 'recenzija'}`)
 const ocjena = (jezik) => g.ocjena.toFixed(1).replace('.', jezik === 'en' ? '.' : ',')
 
 export function Zvjezdice() {
@@ -22,13 +21,13 @@ export function Zvjezdice() {
   )
 }
 
-// Kratka oznaka: "5,0 na Googleu, 3 recenzije", vodi na profil.
+// Kratka oznaka: "5,0 na Googleu", vodi na profil. Broj recenzija se ne ispisuje.
 export function GoogleOcjena({ jezik = 'bs', className = '' }) {
   const t = T[jezik]
   return (
     <a className={`gr-oznaka ${className}`} href={google.profil} target="_blank" rel="noopener">
       <Zvjezdice />
-      <span><b>{ocjena(jezik)} {t.na}</b> {broj(jezik)}</span>
+      <span><b><i>{ocjena(jezik)}</i> {t.na}</b></span>
     </a>
   )
 }
@@ -41,7 +40,7 @@ export default function GoogleRecenzije({ jezik = 'bs' }) {
         <strong>{ocjena(jezik)}</strong>
         <span>
           <Zvjezdice />
-          {t.na}, {broj(jezik)}
+          {t.na}
         </span>
       </p>
       <ul>

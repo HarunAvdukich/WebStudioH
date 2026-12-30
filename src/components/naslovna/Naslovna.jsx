@@ -114,6 +114,7 @@ export default function Naslovna({ t }) {
               <a className="dugme poruka" href={t.WA} {...van}><Ik d={WA_IK} /><span>{ui.whatsapp}</span></a>
               <L l={ui.skica} className="dugme zlatno">{ui.skica.tekst}</L>
             </div>
+            <p className="ocjena-vrh"><GoogleOcjena jezik={t.jezik} /></p>
             {/* samo telefon: radovi se vide na prvom ekranu, a vode na dio ispod */}
             <p className="rade">
               <span>{hero.rade}</span>
@@ -123,7 +124,6 @@ export default function Naslovna({ t }) {
             </p>
             <ul className="kuke">
               {hero.kuke.map((k) => <li key={k.b}><b>{k.b}</b>{k.s}</li>)}
-              <li><GoogleOcjena jezik={t.jezik} /></li>
             </ul>
           </div>
           <div className="scena-skz">{hero.slika ? <VrhTok s={hero.slika} fokus={fokus} /> : <SkicaUzivo jezik={t.jezik} napomena={false} />}</div>

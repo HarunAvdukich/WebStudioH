@@ -41,9 +41,6 @@ body:has(.h){background:#131312}
 .h .rade{display:none}
 .h .kuke{display:flex;flex-wrap:wrap;gap:18px 40px;margin-top:34px;padding-top:26px;border-top:1px solid var(--linija);font-size:15.5px;line-height:1.45;color:var(--tiho)}
 .h .kuke b{display:block;color:var(--tekst);font-size:19px;font-weight:600;letter-spacing:-.01em;line-height:1.3}
-.h .kuke .gr-oznaka{gap:4px}
-.h .kuke .gr-zv{display:none}
-.h .kuke .gr-oznaka b{text-decoration:underline;text-decoration-color:var(--svijetli);text-decoration-thickness:1.5px;text-underline-offset:4px}
 .h .scena-skz{max-width:560px;width:100%;justify-self:end}
 
 /* dijelovi */
@@ -331,3 +328,11 @@ body:has(.h){background:#131312}
 .h .hero .akcije .poruka:hover{background:#09684a}
 .h .hero .akcije .poruka svg{width:22px;height:22px}
 @media (max-width:720px){.h .hero .akcije{grid-template-columns:minmax(0,1fr)}.h .hero .akcije .dugme{width:100%;height:56px;justify-content:center;padding:0 16px;font-size:17px}}
+
+/* Ocjena na Googleu stoji odmah ispod dugmadi, kao zasebna oznaka */
+.h .ocjena-vrh{margin:16px 0 0}
+.h .ocjena-vrh .gr-oznaka{flex-direction:row;align-items:center;gap:14px;min-height:52px;padding:6px 20px 6px 18px;border:1px solid rgba(216,195,154,.5);border-radius:14px;background:rgba(216,195,154,.09);transition:border-color .25s,background-color .25s}
+.h .ocjena-vrh .gr-oznaka:hover{border-color:var(--svijetli);background:rgba(216,195,154,.16)}
+.h .ocjena-vrh .gr-zv{width:122px;height:23px}
+.h .ocjena-vrh b{font-size:17px;font-weight:600;color:var(--tekst)}
+.h .ocjena-vrh b i{margin-right:4px;font-style:normal;font-size:30px;font-weight:700;letter-spacing:-.02em;vertical-align:-2px}
