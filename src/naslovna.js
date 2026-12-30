@@ -10,7 +10,6 @@ import { placanje, PRVA, OSTATAK } from './placanje.js'
 import { radovi as sviRadovi } from './stranice/radovi.js'
 import { odrzavanjeCijena } from './odrzavanje.js'
 import { domena, olxVeza, ASISTENT, ASISTENT_MJESECNO, AUTOMATIZACIJA, TABLA } from './dodaci.js'
-import { proba as aiProba, tabla as aiTabla } from './stranice/ai.js'
 
 const olx = oglasiMrt()
 const satovi = satoviSmarttime()
@@ -26,57 +25,67 @@ export const ui = { skica: { ...okvir.skica, tekst: 'Besplatna skica' }, whatsap
 
 export const hero = {
   znacka: 'Web studio za firme iz cijele BiH',
-  naslov: ['Da Vas kupci nađu', 'i', 'jave Vam se'],
-  uvod: ['Skicu svoje stranice vidite besplatno.', 'Plaćate tek kad vidite demo verziju.'],
+  naslov: ['Pravimo web stranice, AI asistente i sisteme', 'koji rade', 'umjesto Vas'],
   ponuda: [
-    { ime: 'Web stranica i web shop', opis: 'da Vas nađu i na Googleu', cijena: cijeneOd.stranica, link: '#ponuda-stranica' },
-    { ime: 'AI asistent', opis: 'odgovara kupcima i noću', cijena: `od ${ASISTENT} KM`, link: '#ponuda-asistent' },
-    { ime: 'Automatizacije i kontrolna tabla', opis: 'poruke, brza pošta, ponude, uplate', cijena: `od ${AUTOMATIZACIJA} KM`, link: '#ponuda-automatizacije' },
+    { ime: 'Web stranica ili web shop', cijena: cijeneOd.stranica, link: '#ponuda-stranica' },
+    { ime: 'AI asistent koji odgovara kupcima', cijena: `od ${ASISTENT} KM`, link: '#ponuda-asistent' },
+    { ime: 'Posao koji se radi sam', cijena: `od ${AUTOMATIZACIJA} KM`, link: '#ponuda-automatizacije' },
   ],
+  slika: {
+    src: '/mrt-pocetna-danas.webp',
+    mala: '/mrt-pocetna-danas-720.webp',
+    alt: 'Početna stranica web shopa mrt.ba na računaru, snimljena 30. 12. 2026.',
+    razgovor: ['Imate li kosilicu na stanju?', 'Imamo, evo tri sa cijenama.'],
+    redovi: [
+      { ime: 'Narudžbe', stanje: '6 novih' },
+      { ime: 'Pošiljke', stanje: '1 se vraća' },
+      { ime: 'Uplate', stanje: '3 kasne' },
+    ],
+    napomena: 'Na slici je mrt.ba, web shop koji smo napravili. Razgovor i tabla su ilustracije.',
+  },
   rade: 'Već rade:',
   kuke: [
     { b: 'Gotovo za 2 dana', s: 'stranica, od kad pošaljete slike' },
+    { b: 'Plaćate tek kad vidite', s: 'demo verziju svoje stranice' },
     { b: 'Dostupni 0 do 24', s: 'i vikendom i praznikom' },
   ],
 }
 
+export const skicaDio = {
+  naslov: ['Vidite svoju stranicu', 'besplatno.'],
+  opis: 'Upišite naziv firme i izaberite čime se bavite. Pravu skicu pošaljemo za 24 sata, bez obaveze.',
+}
+
 // Tri glavne ponude, jedna pored druge (samo na bosanskom). Detalji su na svojim stranicama.
 export const ponude = {
-  naslov: ['Tri stvari koje', 'radimo za Vas.'],
-  napomena: 'Razgovor i tabla na slikama su ilustracije s izmišljenim podacima.',
+  naslov: ['Šta tačno', 'dobijate.'],
   lista: [
     {
       id: 'stranica',
       ime: 'Stranica i web shop',
       opis: 'Da Vas kupci nađu, vide šta nudite i jave Vam se.',
       stavke: ['Dizajn po mjeri Vaše firme', 'Dugmad za poziv i WhatsApp', 'Tekst i slike mijenjate sami'],
-      cijena: cijeneOd.stranica,
-      uz: `one page stranica, web shop ${cijeneOd.shop}`,
+      uz: `${cijeneOd.stranica.replace('od ', '')} je one page stranica. Web shop ${cijeneOd.shop}.`,
       dugme: 'Pogledajte pakete',
       link: '/cijene',
-      slika: { src: '/project-mrt.webp', w: 1200, h: 769, alt: 'Web shop mrt.ba na računaru' },
     },
     {
       id: 'asistent',
       ime: 'AI asistent',
       opis: 'Odgovara kupcima i kad Vi ne stignete, i noću.',
       stavke: ['Iz Vašeg kataloga i cjenovnika', 'Na stranici, a po želji i na WhatsAppu i mrežama', 'Kad nije siguran, preda razgovor Vama'],
-      cijena: `od ${ASISTENT} KM`,
-      uz: `i ${ASISTENT_MJESECNO} KM mjesečno`,
+      uz: `Uz cijenu ide ${ASISTENT_MJESECNO} KM mjesečno.`,
       dugme: 'Kako radi asistent',
       link: '/ai-asistent',
-      razgovor: [aiProba.razgovori[0].p, 'Imamo. Evo tri koje su na stanju, sa cijenama.'],
     },
     {
       id: 'automatizacije',
       ime: 'Automatizacije i kontrolna tabla',
       opis: 'Ručni posao ide sam, a sve vidite na jednom ekranu.',
       stavke: ['Odgovori, ponude i opomene', 'Adresnice za brzu poštu koja to podržava', 'OLX oglasi i uvoz od dobavljača'],
-      cijena: `od ${AUTOMATIZACIJA} KM`,
-      uz: `tabla od ${formatBroj(TABLA, 'bs')} KM`,
+      uz: `Kontrolna tabla od ${formatBroj(TABLA, 'bs')} KM.`,
       dugme: 'Svi poslovi i cijene',
       link: '/ai-asistent#tabla',
-      redovi: aiTabla.redovi.filter((r) => r.ceka),
     },
   ],
 }

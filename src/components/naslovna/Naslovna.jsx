@@ -1,5 +1,6 @@
 import SkicaUzivo from './SkicaUzivo.jsx'
 import Ponude from './Ponude.jsx'
+import VrhSlika from './VrhSlika.jsx'
 import Gradovi from './Gradovi.jsx'
 import GoogleRecenzije, { GoogleOcjena } from '../stranica/GoogleRecenzije.jsx'
 import { recenzije } from '../../recenzije.js'
@@ -85,20 +86,20 @@ function Rad({ r, t, jezik }) {
 }
 
 export default function Naslovna({ t }) {
-  const { hero, radovi, ponude, usluge, koraci, ko, mjerenja, djelatnosti, pitanja, poziv, ui } = t
+  const { hero, radovi, skicaDio, ponude, usluge, koraci, ko, mjerenja, djelatnosti, pitanja, poziv, ui } = t
   return (
     <div className="h" lang={t.jezik}>
       <section className="hero">
         <div className="okvir hero-mreza">
           <div>
             <p className="znacka">{hero.znacka}</p>
-            <h1 className="naslov"><span>{hero.naslov[0]}</span> <span className="tise">{hero.naslov[1]} <em>{hero.naslov[2]}</em>.</span></h1>
-            <p className="uvod"><b>{hero.uvod[0]}</b> {hero.uvod[1]}</p>
+            <h1 className={hero.slika ? 'naslov cijeli' : 'naslov'}><span>{hero.naslov[0]}</span> <span className="tise">{hero.naslov[1]} <em>{hero.naslov[2]}</em>.</span></h1>
+            {hero.uvod && <p className="uvod"><b>{hero.uvod[0]}</b> {hero.uvod[1]}</p>}
             {hero.ponuda && (
               <ul className="ponuda">
                 {hero.ponuda.map((p) => (
                   <li key={p.ime}>
-                    <a href={p.link}><b>{p.ime}</b><span>{p.opis}</span><em>{p.cijena}</em><Ik d={STRELICA} /></a>
+                    <a href={p.link}><Ik d="M4 12.5l5 5L20 6.5" sw={2.6} /><b>{p.ime},</b> <em>{p.cijena}</em></a>
                   </li>
                 ))}
               </ul>
@@ -119,9 +120,21 @@ export default function Naslovna({ t }) {
               <li><GoogleOcjena jezik={t.jezik} /></li>
             </ul>
           </div>
-          <div className="scena-skz"><SkicaUzivo jezik={t.jezik} /></div>
+          <div className="scena-skz">{hero.slika ? <VrhSlika s={hero.slika} /> : <SkicaUzivo jezik={t.jezik} />}</div>
         </div>
       </section>
+
+      {skicaDio && (
+        <section className="sek" id="probajte">
+          <div className="okvir skica-mreza">
+            <div>
+              <h2 className="n2">{skicaDio.naslov[0]} <span>{skicaDio.naslov[1]}</span></h2>
+              <p>{skicaDio.opis}</p>
+            </div>
+            <div className="scena-skz"><SkicaUzivo jezik={t.jezik} /></div>
+          </div>
+        </section>
+      )}
 
       {ponude && <Ponude t={ponude} />}
 
