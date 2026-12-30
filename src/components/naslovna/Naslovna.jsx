@@ -1,6 +1,8 @@
+import { useState } from 'react'
 import SkicaUzivo from './SkicaUzivo.jsx'
-import Ponude from './Ponude.jsx'
-import VrhSlika from './VrhSlika.jsx'
+import VrhUzivo from './VrhUzivo.jsx'
+import Slozi from './Slozi.jsx'
+import Vrijeme from './Vrijeme.jsx'
 import Gradovi from './Gradovi.jsx'
 import GoogleRecenzije, { GoogleOcjena } from '../stranica/GoogleRecenzije.jsx'
 import { recenzije } from '../../recenzije.js'
@@ -86,20 +88,27 @@ function Rad({ r, t, jezik }) {
 }
 
 export default function Naslovna({ t }) {
-  const { hero, radovi, skicaDio, ponude, usluge, koraci, ko, mjerenja, djelatnosti, pitanja, poziv, ui } = t
+  const { hero, radovi, skicaDio, demo, slozi, vrijeme, usluge, koraci, ko, mjerenja, djelatnosti, pitanja, poziv, ui } = t
+  const [tab, setTab] = useState('stranica')
+  // Na telefonu je proba ispod teksta, pa se uz izbor i pomjeri do nje.
+  const pokazi = (id) => {
+    setTab(id)
+    const e = document.getElementById('proba')
+    if (e && e.getBoundingClientRect().top > window.innerHeight * 0.6) e.scrollIntoView({ block: 'start' })
+  }
   return (
     <div className="h" lang={t.jezik}>
       <section className="hero">
         <div className="okvir hero-mreza">
           <div>
             <p className="znacka">{hero.znacka}</p>
-            <h1 className={hero.slika ? 'naslov cijeli' : 'naslov'}><span>{hero.naslov[0]}</span> <span className="tise">{hero.naslov[1]} <em>{hero.naslov[2]}</em>.</span></h1>
+            <h1 className={demo ? 'naslov cijeli' : 'naslov'}><span>{hero.naslov[0]}</span> <span className="tise">{hero.naslov[1]} <em>{hero.naslov[2]}</em>.</span></h1>
             {hero.uvod && <p className="uvod"><b>{hero.uvod[0]}</b> {hero.uvod[1]}</p>}
             {hero.ponuda && (
               <ul className="ponuda">
                 {hero.ponuda.map((p) => (
                   <li key={p.ime}>
-                    <a href={p.link}><Ik d="M4 12.5l5 5L20 6.5" sw={2.6} /><b>{p.ime},</b> <em>{p.cijena}</em></a>
+                    <button type="button" aria-pressed={tab === p.id} onClick={() => pokazi(p.id)}><Ik d="M4 12.5l5 5L20 6.5" sw={2.6} /><b>{p.ime},</b> <em>{p.cijena}</em></button>
                   </li>
                 ))}
               </ul>
@@ -120,7 +129,7 @@ export default function Naslovna({ t }) {
               <li><GoogleOcjena jezik={t.jezik} /></li>
             </ul>
           </div>
-          <div className="scena-skz">{hero.slika ? <VrhSlika s={hero.slika} /> : <SkicaUzivo jezik={t.jezik} />}</div>
+          <div className="scena-skz">{demo ? <VrhUzivo d={demo} tab={tab} naTab={setTab} /> : <SkicaUzivo jezik={t.jezik} napomena={false} />}</div>
         </div>
       </section>
 
@@ -131,12 +140,13 @@ export default function Naslovna({ t }) {
               <h2 className="n2">{skicaDio.naslov[0]} <span>{skicaDio.naslov[1]}</span></h2>
               <p>{skicaDio.opis}</p>
             </div>
-            <div className="scena-skz"><SkicaUzivo jezik={t.jezik} /></div>
+            <div className="scena-skz"><SkicaUzivo jezik={t.jezik} napomena={false} /></div>
           </div>
         </section>
       )}
 
-      {ponude && <Ponude t={ponude} />}
+      {vrijeme && <Vrijeme t={vrijeme} wa={t.WA} />}
+      {slozi && <Slozi t={slozi} wa={t.WA} />}
 
       <section className="sek" id="radovi">
         <div className="okvir">
@@ -151,7 +161,7 @@ export default function Naslovna({ t }) {
         </div>
       </section>
 
-      <section className="sek bez-vrha" id="cijene">
+      {usluge && <section className="sek bez-vrha" id="cijene">
         <div className="okvir cjenik">
           <div className="lijevo">
             <h2 className="n2">{usluge.naslov[0]} <span>{usluge.naslov[1]}</span></h2>
@@ -171,7 +181,7 @@ export default function Naslovna({ t }) {
             ))}
           </ul>
         </div>
-      </section>
+      </section>}
 
       <section className="sek svijetla" id="placanje">
         <div className="okvir">
