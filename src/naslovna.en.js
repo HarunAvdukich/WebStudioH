@@ -30,7 +30,7 @@ export const ui = { skica: okvir.skica, whatsapp: 'Message us on WhatsApp' }
 export const hero = {
   znacka: 'Web studio from Bosnia and Herzegovina',
   naslov: ['See your website', 'before you', 'pay anything'],
-  uvod: ['Websites and online stores for companies in Bosnia and abroad.', 'Type in your company name and see right away what your website could look like. We make the real sketch for free.'],
+  uvod: ['Websites and online stores for companies in Bosnia and abroad, so customers find you and get in touch.', 'Type in your company name and see right away what your website could look like. We make the real sketch for free.'],
   rade: 'Already live:',
   kuke: [
     { b: `From 399 KM`, s: `a one-page website, about €${eur('399')}` },

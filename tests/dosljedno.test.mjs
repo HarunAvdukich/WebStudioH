@@ -7,7 +7,7 @@ import { okvir as bs, meni as meniBs } from '../src/okvir.js'
 import { okvir as en, meni as meniEn } from '../src/okvir.en.js'
 
 const citaj = (put) => readFileSync(`dist/${put}`, 'utf8')
-const BS = ['index.html', 'usluge.html', 'cijene.html', 'radovi.html', 'radovi/mrt.html', 'o-nama.html', 'savjeti.html', 'skica.html', 'kontakt.html', 'olx.html', 'zakazivanje.html', 'provjera.html', 'izrada-web-stranica.html', 'politika-privatnosti.html', '404.html']
+const BS = ['index.html', 'usluge.html', 'cijene.html', 'radovi.html', 'radovi/mrt.html', 'o-nama.html', 'savjeti.html', 'skica.html', 'kontakt.html', 'olx.html', 'zakazivanje.html', 'ai-asistent.html', 'provjera.html', 'izrada-web-stranica.html', 'politika-privatnosti.html', '404.html']
 const EN = ['en.html', 'en/services.html', 'en/work.html', 'en/pricing.html', 'en/about.html', 'en/contact.html', 'en/privacy.html']
 
 const dio = (html, oznaka, put) => {

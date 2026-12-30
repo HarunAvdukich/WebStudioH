@@ -17,8 +17,8 @@ Jednostavna prezentacijska stranica i web trgovina sa hiljadama artikala nisu is
 
 | Paket | Početna cijena | Šta ulazi |
 |---|---|---|
-| Web stranica (osnovno) | od 399 KM | Jednostrana web stranica (one page) sa uslugama, kontaktom i mapom, do 10 slika, tekst koji pišemo mi, dizajn po mjeri, za telefon i računar, poruke na WhatsApp, priprema za Google i hosting |
-| Web stranica Plus | od 799 KM | Sve iz osnovnog, plus više stranica, veća galerija i novosti, prevod na engleski ili njemački, podešen Google profil i jači SEO, domena za prvu godinu, 3 mjeseca održavanja |
+| Web stranica (osnovno) | od 399 KM | Jednostrana web stranica (one page) sa uslugama, kontaktom i mapom, do 10 slika, tekst koji pišemo mi, dizajn po mjeri, za telefon i računar, poruke na WhatsApp, priprema za Google, osnovni Google profil, link i QR kod za recenzije i hosting |
+| Web stranica Plus | od 799 KM | Sve iz osnovnog, plus više stranica, veća galerija i novosti, prevod na engleski ili njemački, Google profil popunjen do kraja i jači SEO, domena za prvu godinu, 3 mjeseca održavanja |
 
 Stanje 27. 12. 2026, izvor: [Cijene](/cijene). Osnovna cijena je trenutno snižena (redovna je 669 KM). Web shop počinje od 899 KM, a detalji su u članku [koliko košta web shop](/savjeti/koliko-kosta-web-shop). Stranicu dobijete gotovu za 2 dana od kad pošaljete podatke i slike.
 

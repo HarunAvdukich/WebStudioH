@@ -9,7 +9,10 @@ const PRELOAD_FONT = /<link rel="preload" as="font"[^>]*>/g
 export default function pripremiStilove() {
   let manifest, poFajlu
 
-  return (put, html) => {
+  return (put, sirovo) => {
+    // React 18 u ispisu zna ubaciti višak znaka U+FFFD kad slovo sa dva bajta padne na granicu
+    // bloka (slovo iza njega ostane cijelo). U tekstu sajta tog znaka nema, pa se briše.
+    const html = sirovo.replaceAll('\uFFFD', '')
     if (put === '/') {
       return html
         .replace(PRELOAD_FONT, '')

@@ -21,6 +21,8 @@ Hunar pravi sve na webu za firme u BiH: web stranice, web trgovine (web shop), s
 
 Usluge za koje još nema urađenog primjera (mobilne aplikacije) nude se, ali se nigdje ne predstavljaju kao urađen posao. Primjer preuređene postojeće stranice je Pizzeria Toto u Beču (na sajt po odluci vlasnika 27. 12. 2026). Primjeri na stranici su ilustracije, a kao dokaz se pokazuju samo stvarni radovi (mrt.ba, SmartTime, caneras.ba, Pizzeria Toto). Za AI chatbot postoji stvaran primjer: asistent Kobi na mrt.ba.
 
+Glavna poruka (odluka vlasnika 30. 12. 2026): „Da Vas kupci nađu i jave Vam se.“ Osnovni paketi od tada uključuju Google profil (za firme koje se s kupcima sreću uživo), link i QR kod za recenzije i brojanje klikova na poziv i WhatsApp. Uz web ide i druga polovina ponude: AI asistent od 699 KM uz 50 KM mjesečno (web shop od 1.290 uz 80, poruke na WhatsAppu i mrežama od 1.990 uz 120) i automatizacije od 390, 690 i 1.490 KM (stranica `/ai-asistent`). Broj kupaca ili prodaje se ne obećava; garantuje se samo ono što je u našim rukama.
+
 ## Positioning
 
 Ono što lokalna agencija ili freelancer ne mogu iskreno tvrditi:

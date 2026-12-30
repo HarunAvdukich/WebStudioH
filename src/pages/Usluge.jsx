@@ -88,6 +88,7 @@ export default function Usluge({ t }) {
               <p className="us-korak__dalje">
                 <a className="ok-dugme" href={waLink(s.korak.poruka)} target="_blank" rel="noopener">{s.korak.dugme}</a>
                 <Link to={s.korak.put}>{s.korak.vise}</Link>
+                {t.jezik === 'bs' && s.id === 'sistemi' && <Link to="/ai-asistent">AI asistent i automatizacije</Link>}
               </p>
             </div>
             {s.slike && <Snimci s={s.slike} />}

@@ -1,5 +1,6 @@
 import SkicaUzivo from './SkicaUzivo.jsx'
 import Gradovi from './Gradovi.jsx'
+import AiProba from '../ai/AiProba.jsx'
 import GoogleRecenzije, { GoogleOcjena } from '../stranica/GoogleRecenzije.jsx'
 import { recenzije } from '../../recenzije.js'
 import { POCETNA } from '../../mjerenja.js'
@@ -84,7 +85,7 @@ function Rad({ r, t, jezik }) {
 }
 
 export default function Naslovna({ t }) {
-  const { hero, radovi, usluge, koraci, ko, mjerenja, djelatnosti, pitanja, poziv, ui } = t
+  const { hero, radovi, ai, usluge, koraci, ko, mjerenja, djelatnosti, pitanja, poziv, ui } = t
   return (
     <div className="h" lang={t.jezik}>
       <section className="hero">
@@ -125,6 +126,23 @@ export default function Naslovna({ t }) {
           </div>
         </div>
       </section>
+
+      {ai && (
+        <section className="sek bez-vrha" id="ai">
+          <div className="okvir ai-red">
+            <div>
+              <h2 className="n2">{ai.naslov[0]} <span>{ai.naslov[1]}</span></h2>
+              <p className="ai-opis">{ai.opis}</p>
+              <ul className="ai-stavke">
+                {ai.lista.map((s) => <li key={s}><Ik d="M5 12.5l4.5 4.5L19 7.5" />{s}</li>)}
+              </ul>
+              <p className="ai-od">{ai.cijena}</p>
+              <a className="dugme zlatno" href={ai.link}>{ai.dugme}</a>
+            </div>
+            <AiProba t={ai.proba} />
+          </div>
+        </section>
+      )}
 
       <section className="sek bez-vrha" id="cijene">
         <div className="okvir cjenik">

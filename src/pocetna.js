@@ -43,6 +43,7 @@ export const whatsappLink = `${contact.whatsapp}?text=${encodeURIComponent(whats
 
 export const meni = [
   { naziv: 'Usluge', put: '/usluge' },
+  { naziv: 'AI asistent', put: '/ai-asistent' },
   { naziv: 'Radovi', put: '/radovi' },
   { naziv: 'Cijene', put: '/cijene' },
   { naziv: 'O Hunaru', put: '/o-nama' },

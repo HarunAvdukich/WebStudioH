@@ -281,3 +281,12 @@ body:has(.h){background:#131312}
     @keyframes crtaj{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
   }
 }
+
+/* AI asistent i automatizacije */
+.h .ai-red{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.h .ai-opis{margin-top:18px;color:var(--tiho);max-width:52ch;text-wrap:pretty}
+.h .ai-stavke{margin-top:22px;display:grid;gap:10px}
+.h .ai-stavke li{display:flex;gap:12px;align-items:center}
+.h .ai-stavke svg{width:18px;height:18px;flex:none;color:var(--svijetli)}
+.h .ai-od{margin:24px 0 18px;font-weight:600}
+@media (max-width:900px){.h .ai-red{grid-template-columns:1fr;gap:36px}}
