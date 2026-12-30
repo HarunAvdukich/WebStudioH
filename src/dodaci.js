@@ -9,7 +9,7 @@ export const DOMENA = 54
 export const OLX_VEZA = 699
 export const eur = (km) => Math.round(km / 1.95583)
 
-// AI asistent i automatizacije (prijedlog 30. 12. 2026, vlasnik potvrđuje prije objave). Uz tržište:
+// AI asistent i automatizacije (vlasnik potvrdio 30. 12. 2026). Uz tržište:
 // indigo.ba asistent 500 / 1.000 / 1.950 KM bez PDV-a, blue.ba od 500 KM + 150 KM mjesečno (30. 12. 2026).
 // Mjesečni dio pokriva potrošnju modela do tog broja pitanja i dopune znanja.
 export const ASISTENT = 699
