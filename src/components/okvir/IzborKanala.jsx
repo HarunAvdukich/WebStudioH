@@ -39,6 +39,7 @@ const IKONE = {
 function imeDugmeta(a) {
   if (!a) return 'nepoznato'
   if (a.closest('.ok-traka')) return 'traka'
+  if (a.closest('.ok-poruka')) return 'plutajuce'
   if (a.closest('.ok-zaglavlje, .ok-meni')) return 'zaglavlje'
   if (a.closest('.ok-podnozje')) return 'podnozje'
   return (a.getAttribute('aria-label') || a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 40) || 'link'

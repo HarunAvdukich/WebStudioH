@@ -54,6 +54,7 @@ export const okvir = {
   nazadNaVrh: 'Nazad na vrh',
   // P2: uz brojku brzine, otvara PageSpeed Insights za tu stranicu.
   izmjerite: 'Izmjerite sami',
+  poruka: 'Pošaljite poruku',
   traka: { pisite: 'Pišite nam', licno: 'odgovaramo lično', pozovite: 'Pozovite' },
   // Izbor kanala kad se klikne WhatsApp dugme (IzborKanala.jsx, lib/kanali.js).
   kanali: {

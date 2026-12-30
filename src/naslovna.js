@@ -9,7 +9,7 @@ import { placanje, PRVA, OSTATAK } from './placanje.js'
 import { radovi as sviRadovi } from './stranice/radovi.js'
 import { odrzavanjeCijena } from './odrzavanje.js'
 import { domena, olxVeza, ASISTENT, AUTOMATIZACIJA } from './dodaci.js'
-import { proba as aiProba } from './stranice/ai.js'
+import { proba as aiProba, automatizacije } from './stranice/ai.js'
 
 const olx = oglasiMrt()
 const satovi = satoviSmarttime()
@@ -21,17 +21,38 @@ export const put = '/'
 export const telefon = contact.phoneDisplay
 export const WA = contact.whatsapp
 
-export const ui = { skica: okvir.skica, whatsapp: 'Pišite na WhatsApp' }
+export const ui = { skica: { ...okvir.skica, tekst: 'Besplatna skica' }, whatsapp: 'Pošaljite poruku' }
 
 export const hero = {
   znacka: 'Web studio za firme iz cijele BiH',
-  naslov: ['Vidite svoju stranicu', 'prije nego', 'išta platite'],
-  uvod: ['Izrada web stranica i web shopova, da Vas kupci nađu i jave Vam se.', 'Upišite naziv firme i odmah vidite kako bi izgledala Vaša stranica. Pravu skicu pošaljemo besplatno.'],
+  naslov: ['Da Vas kupci nađu', 'i', 'jave Vam se'],
+  uvod: ['Web stranice, AI asistent i automatizacije.', 'Skicu svoje stranice vidite besplatno, a plaćate tek kad vidite demo verziju.'],
+  ponuda: [
+    { ime: 'Web stranica i web shop', opis: 'da Vas nađu i na Googleu', cijena: cijeneOd.stranica, link: '/cijene' },
+    { ime: 'AI asistent', opis: 'odgovara kupcima i noću', cijena: `od ${ASISTENT} KM`, link: '/ai-asistent' },
+    { ime: 'Automatizacije', opis: 'poruke, ponude, OLX, podsjetnici', cijena: `od ${AUTOMATIZACIJA} KM`, link: '/ai-asistent#automatizacije' },
+  ],
   rade: 'Već rade:',
   kuke: [
-    { b: cijeneOd.stranica[0].toUpperCase() + cijeneOd.stranica.slice(1), s: 'jednostrana web stranica' },
-    { b: 'Gotovo za 2 dana', s: 'od kad pošaljete podatke i slike' },
+    { b: 'Gotovo za 2 dana', s: 'stranica, od kad pošaljete slike' },
+    { b: 'Dostupni 0 do 24', s: 'i vikendom i praznikom' },
   ],
+}
+
+// Kartice na desnoj strani prvog ekrana (Izlog.jsx). Primjeri se čitaju iz /ai-asistent.
+const sveStavke = automatizacije.grupe.flatMap((g) => g.lista)
+export const izlog = {
+  oznaka: 'Pogledajte šta radimo',
+  kartice: ['Vaša stranica', 'AI asistent', 'Automatizacije'],
+  proba: aiProba,
+  primjeri: [
+    'Odgovori na poruke kupaca', 'Ponude i predračuni iz upita', 'OLX oglasi iz web shopa',
+    'Uvoz od dobavljača', 'Podsjetnik za termin', 'Molba za recenziju',
+  ].map((naslov) => sveStavke.find((s) => s.naslov === naslov)),
+  radiOznaka: automatizacije.radiOznaka,
+  dogovorOznaka: automatizacije.dogovorOznaka,
+  sve: 'Sve automatizacije i cijene',
+  link: '/ai-asistent#automatizacije',
 }
 
 // Radovi: šta je urađeno, jedna brojka sa datumom i riječi klijenta (src/recenzije.js).
@@ -84,17 +105,6 @@ export const usluge = {
     { ime: 'Održavanje', opis: 'Samo ako želite, sa domenom i hostingom u cijeni.', cijena: odrzavanjeCijena.bs.mjesecno, link: '/cijene' },
   ],
   sve: { tekst: 'Svi paketi i cijene', link: '/cijene' },
-}
-
-// AI asistent i automatizacije (/ai-asistent). Samo na bosanskom.
-export const ai = {
-  naslov: ['Radi i kad', 'Vi ne radite.'],
-  opis: 'AI asistent odgovara kupcima iz Vašeg kataloga, a automatizacije preuzimaju ručni posao. Tako radi Kobi na mrt.ba.',
-  lista: ['Kupac dobije odgovor i u ponoć', 'Poruke i ponude napišete za par minuta', 'OLX oglasi se ažuriraju sami', 'Artikli i cijene stižu od dobavljača'],
-  cijena: `Asistent od ${ASISTENT} KM, automatizacije od ${AUTOMATIZACIJA} KM.`,
-  dugme: 'Pogledajte šta može samo',
-  link: '/ai-asistent',
-  proba: aiProba,
 }
 
 // Tok posla i plaćanje u istom nizu, da se vidi kad šta plaćate.

@@ -1,6 +1,6 @@
 import SkicaUzivo from './SkicaUzivo.jsx'
+import Izlog from './Izlog.jsx'
 import Gradovi from './Gradovi.jsx'
-import AiProba from '../ai/AiProba.jsx'
 import GoogleRecenzije, { GoogleOcjena } from '../stranica/GoogleRecenzije.jsx'
 import { recenzije } from '../../recenzije.js'
 import { POCETNA } from '../../mjerenja.js'
@@ -85,7 +85,7 @@ function Rad({ r, t, jezik }) {
 }
 
 export default function Naslovna({ t }) {
-  const { hero, radovi, ai, usluge, koraci, ko, mjerenja, djelatnosti, pitanja, poziv, ui } = t
+  const { hero, radovi, izlog, usluge, koraci, ko, mjerenja, djelatnosti, pitanja, poziv, ui } = t
   return (
     <div className="h" lang={t.jezik}>
       <section className="hero">
@@ -94,6 +94,15 @@ export default function Naslovna({ t }) {
             <p className="znacka">{hero.znacka}</p>
             <h1 className="naslov"><span>{hero.naslov[0]}</span> <span className="tise">{hero.naslov[1]} <em>{hero.naslov[2]}</em>.</span></h1>
             <p className="uvod"><b>{hero.uvod[0]}</b> {hero.uvod[1]}</p>
+            {hero.ponuda && (
+              <ul className="ponuda">
+                {hero.ponuda.map((p) => (
+                  <li key={p.ime}>
+                    <a href={p.link}><b>{p.ime}</b><span>{p.opis}</span><em>{p.cijena}</em><Ik d={STRELICA} /></a>
+                  </li>
+                ))}
+              </ul>
+            )}
             <div className="akcije">
               <L l={ui.skica} className="dugme zlatno">{ui.skica.tekst}</L>
               <a className="dugme drugo" href={t.WA} {...van}><Ik d={WA_IK} /><span>{ui.whatsapp}</span></a>
@@ -110,7 +119,7 @@ export default function Naslovna({ t }) {
               <li><GoogleOcjena jezik={t.jezik} /></li>
             </ul>
           </div>
-          <div className="scena-skz"><SkicaUzivo jezik={t.jezik} /></div>
+          <div className="scena-skz">{izlog ? <Izlog t={izlog} jezik={t.jezik} /> : <SkicaUzivo jezik={t.jezik} />}</div>
         </div>
       </section>
 
@@ -126,23 +135,6 @@ export default function Naslovna({ t }) {
           </div>
         </div>
       </section>
-
-      {ai && (
-        <section className="sek bez-vrha" id="ai">
-          <div className="okvir ai-red">
-            <div>
-              <h2 className="n2">{ai.naslov[0]} <span>{ai.naslov[1]}</span></h2>
-              <p className="ai-opis">{ai.opis}</p>
-              <ul className="ai-stavke">
-                {ai.lista.map((s) => <li key={s}><Ik d="M5 12.5l4.5 4.5L19 7.5" />{s}</li>)}
-              </ul>
-              <p className="ai-od">{ai.cijena}</p>
-              <a className="dugme zlatno" href={ai.link}>{ai.dugme}</a>
-            </div>
-            <AiProba t={ai.proba} />
-          </div>
-        </section>
-      )}
 
       <section className="sek bez-vrha" id="cijene">
         <div className="okvir cjenik">

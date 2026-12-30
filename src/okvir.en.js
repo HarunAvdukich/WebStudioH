@@ -66,6 +66,7 @@ export const okvir = {
   viberKopirano: 'Number copied, in case Viber does not open.',
   nazadNaVrh: 'Back to top',
   izmjerite: 'Measure it yourself',
+  poruka: 'Send a message',
   traka: { pisite: 'Message us', licno: 'we answer personally', pozovite: 'Call' },
   kanali: {
     naslov: 'Where would you rather message us?',

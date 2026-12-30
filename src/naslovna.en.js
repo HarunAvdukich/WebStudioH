@@ -25,7 +25,7 @@ export const telefon = '+387 60 3000 751'
 export const WA = wa('Hi, I run a company and I am interested in a website. Can we talk?')
 
 const SKICA = okvir.skica.link
-export const ui = { skica: okvir.skica, whatsapp: 'Message us on WhatsApp' }
+export const ui = { skica: { ...okvir.skica, tekst: 'Free sketch' }, whatsapp: 'Message us' }
 
 export const hero = {
   znacka: 'Web studio from Bosnia and Herzegovina',
