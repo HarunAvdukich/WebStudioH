@@ -19,7 +19,9 @@
 .ai-auto { background: var(--zelena-svjetlija); }
 .ai-lista { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--linija); }
 .ai-lista li { display: grid; grid-template-columns: 1fr auto; gap: 6px 20px; align-items: baseline; padding: 20px 0; border-bottom: 1px solid var(--linija); }
-.ai-lista h3 { margin: 0; font-size: 20px; line-height: 1.3; font-weight: 700; }
+.ai-lista h4 { margin: 0; font-size: 20px; line-height: 1.3; font-weight: 700; }
+.ai-grupa + .ai-grupa { margin-top: 48px; }
+.ai-grupa__ime { margin: 0 0 14px; font-size: 26px; line-height: 1.2; font-weight: 700; color: var(--svijetli); }
 .ai-lista p { grid-column: 1 / -1; margin: 0; font-size: 16.5px; line-height: 1.5; color: var(--tekst2); }
 .ai-oznaka { justify-self: start; font-size: 13.5px; font-weight: 600; line-height: 1.4; padding: 3px 10px; border-radius: 999px; border: 1px solid var(--linija); color: var(--siva); }
 .ai-oznaka.je-radi { border-color: var(--svijetli); color: var(--svijetli); }
@@ -30,11 +32,13 @@
 }
 .ai-drugo { max-width: 62ch; margin: 24px 0 0; font-size: 17px; line-height: 1.55; color: var(--tekst2); }
 
-.ai-cijene__dva { display: grid; gap: 32px 72px; }
-@media (min-width: 760px) { .ai-cijene__dva { grid-template-columns: 1fr 1fr; } }
-.ai-cijene__dva > div { padding-top: 22px; border-top: 2px solid var(--smaragd); }
-.ai-cijene__dva h3 { margin: 0; font-size: 22px; font-weight: 700; }
-.ai-cijena { margin: 10px 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
-.ai-cijena b { font-size: clamp(34px, 3.6vw, 46px); line-height: 1.1; color: var(--svijetli); }
+.ai-cijene__dva { display: grid; gap: 40px 72px; }
+@media (min-width: 900px) { .ai-cijene__dva { grid-template-columns: 1fr 1fr; } }
+.ai-cijene__dva h3 { margin: 0 0 16px; padding-bottom: 14px; font-size: 26px; line-height: 1.2; font-weight: 700; border-bottom: 2px solid var(--smaragd); }
+.ai-cijene__dva ul { margin: 0; padding: 0; list-style: none; }
+.ai-cijene__dva li { padding: 18px 0; border-bottom: 1px solid var(--linija); }
+.ai-cijene__dva h4 { margin: 0; font-size: 19px; line-height: 1.3; font-weight: 700; }
+.ai-cijena { margin: 6px 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
+.ai-cijena b { font-size: clamp(28px, 2.8vw, 36px); line-height: 1.15; color: var(--svijetli); font-variant-numeric: tabular-nums; }
 .ai-cijena span { font-size: 17px; color: var(--tekst2); }
-.ai-cijene__dva p:last-child { margin: 0; max-width: 48ch; font-size: 17px; line-height: 1.55; color: var(--tekst2); }
+.ai-cijene__dva li > p:last-child { margin: 0; max-width: 52ch; font-size: 16.5px; line-height: 1.5; color: var(--tekst2); }

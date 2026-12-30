@@ -81,16 +81,21 @@ export default function Ai() {
       <section className="st-dio ai-auto" id="automatizacije">
         <div className="st-sirina">
           <DioNaslov naslov={t.automatizacije.naslov} uvod={t.automatizacije.uvod} />
-          <ul className="ai-lista">
-            {t.automatizacije.lista.map((a) => (
-              <li key={a.naslov}>
-                <h3>{a.naslov}</h3>
-                <p>{a.opis}</p>
-                <span className={a.radi ? 'ai-oznaka je-radi' : 'ai-oznaka'}>{a.radi ? t.automatizacije.radiOznaka : t.automatizacije.dogovorOznaka}</span>
-                <b>{a.cijena}</b>
-              </li>
-            ))}
-          </ul>
+          {t.automatizacije.grupe.map((g) => (
+            <div className="ai-grupa" key={g.ime}>
+              <h3 className="ai-grupa__ime">{g.ime}</h3>
+              <ul className="ai-lista">
+                {g.lista.map((a) => (
+                  <li key={a.naslov}>
+                    <h4>{a.naslov}</h4>
+                    <p>{a.opis}</p>
+                    <span className={a.radi ? 'ai-oznaka je-radi' : 'ai-oznaka'}>{a.radi ? t.automatizacije.radiOznaka : t.automatizacije.dogovorOznaka}</span>
+                    <b>{a.cijena}</b>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
           <p className="ai-drugo">{t.automatizacije.drugo}</p>
         </div>
       </section>
@@ -99,14 +104,22 @@ export default function Ai() {
         <div className="st-sirina">
           <DioNaslov naslov={t.cijene.naslov} />
           <div className="ai-cijene__dva">
-            {t.cijene.lista.map((c) => (
-              <div key={c.ime}>
-                <h3>{c.ime}</h3>
-                <p className="ai-cijena"><b>{c.cijena}</b> <span>{c.uz}</span></p>
-                <p>{c.opis}</p>
+            {t.cijene.grupe.map((g) => (
+              <div key={g.ime}>
+                <h3>{g.ime}</h3>
+                <ul>
+                  {g.lista.map((c) => (
+                    <li key={c.ime}>
+                      <h4>{c.ime}</h4>
+                      <p className="ai-cijena"><b>{c.cijena}</b> <span>{c.uz}</span></p>
+                      <p>{c.opis}</p>
+                    </li>
+                  ))}
+                </ul>
               </div>
             ))}
           </div>
+          <p className="ai-drugo">{t.cijene.napomena}</p>
         </div>
       </section>
 

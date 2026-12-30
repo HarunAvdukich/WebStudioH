@@ -88,11 +88,11 @@ export const stepenice = [
     id: 'sistemi',
     oznaka: 'Sistemi',
     ime: 'Sistemi i aplikacije',
-    cijena: `zakazivanje i AI asistent od 499 KM, automatizacije od ${AUTOMATIZACIJA} KM`,
+    cijena: `zakazivanje od 499 KM, AI asistent od ${ASISTENT} KM, automatizacije od ${AUTOMATIZACIJA} KM`,
     naslov: 'Kad Vam treba više od web shopa.',
     stavke: [
       'Online rezervacije: kupac sam bira uslugu i vrijeme (primjer: smarttime.ba)',
-      `AI chatbot na stranici, od ${ASISTENT} KM (primjer: asistent Kobi na mrt.ba)`,
+      `AI chatbot na stranici od ${ASISTENT} KM (za web shop, kao Kobi na mrt.ba, postoji poseban paket)`,
       `Automatizacije od ${AUTOMATIZACIJA} KM: odgovori na poruke, ponude, opisi i uvoz od dobavljača`,
       'Mobilna aplikacija za Android i iPhone, za Vaše kupce ili za Vaš tim',
       'Portal za veleprodajne kupce (primjer: b2b.mrt.ba)',
