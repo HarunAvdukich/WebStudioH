@@ -7,6 +7,7 @@ import Zaglavlje from './components/okvir/Zaglavlje.jsx'
 import Podnozje from './components/okvir/Podnozje.jsx'
 import Zavjesa from './components/okvir/Zavjesa.jsx'
 import TrakaTelefon from './components/okvir/TrakaTelefon.jsx'
+import DugmePoruka from './components/okvir/DugmePoruka.jsx'
 import NazadNaVrh from './components/okvir/NazadNaVrh.jsx'
 import Pristanak from './components/okvir/Pristanak.jsx'
 import IzborKanala from './components/okvir/IzborKanala.jsx'
@@ -84,6 +85,7 @@ export default function App() {
       </main>
       <Podnozje />
       <TrakaTelefon />
+      <DugmePoruka />
       <NazadNaVrh />
       <Pristanak />
       <IzborKanala />
