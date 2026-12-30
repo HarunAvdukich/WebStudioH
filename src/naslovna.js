@@ -54,7 +54,7 @@ export const ponude = {
       uz: `one page stranica, web shop ${cijeneOd.shop}`,
       dugme: 'Pogledajte pakete',
       link: '/cijene',
-      slika: { src: '/project-caneras.webp', w: 1200, h: 769, alt: 'Stranica caneras.ba na računaru' },
+      slika: { src: '/project-mrt.webp', w: 1200, h: 769, alt: 'Web shop mrt.ba na računaru' },
     },
     {
       id: 'asistent',
