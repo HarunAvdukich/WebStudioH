@@ -36,14 +36,13 @@ export const hero = {
     mala: '/mrt-pocetna-danas-720.webp',
     adresa: 'mrt.ba',
     alt: 'Početna stranica web shopa mrt.ba na računaru, snimljena 30. 12. 2026.',
-    ulazIme: 'Šta kupci pišu',
-    izlazIme: 'Šta Vi dobijete',
-    ulaz: [
-      { od: 'WhatsApp', tekst: 'Imate li kosilicu?' },
-      { od: 'Google', tekst: 'alati blizu mene' },
-      { od: 'Instagram', tekst: 'Koliko je dostava?' },
+    izbor: 'Koji zahtjev da pratite',
+    dalje: 'Sljedeći korak',
+    zahtjevi: [
+      { od: 'WhatsApp', tekst: 'Imate li kosilicu?', naStranici: 'Asistent: imamo, evo koje su na stanju.', ishod: 'Odgovor poslan' },
+      { od: 'Google', tekst: 'alati blizu mene', naStranici: 'Kupac otvara Vašu stranicu i naručuje.', ishod: 'Narudžba stigla' },
+      { od: 'Instagram', tekst: 'Naručujem, šaljite na adresu', naStranici: 'Podaci idu u narudžbu bez prekucavanja.', ishod: 'Adresnica spremna' },
     ],
-    izlaz: ['Odgovor poslan', 'Narudžba stigla', 'Adresnica spremna'],
   },
   rade: 'Već rade:',
   kuke: [
@@ -89,6 +88,19 @@ export const ponude = {
       dugme: 'Svi poslovi i cijene',
       link: '/ai-asistent#tabla',
     },
+  ],
+}
+
+// Jedna narudžba kroz posao (TokNarudzbe.jsx). Narudžba je primjer.
+export const tokNarudzbe = {
+  naslov: ['Jedna narudžba,', 'sama do kraja.'],
+  opis: 'Kliknite korak i pogledajte šta se tada desi.',
+  koraci: [
+    { ime: 'Narudžba stigne', opis: 'Sa stranice ili iz poruke.', ekran: { naslov: 'Nova narudžba', redovi: [['Artikal', 'Kosilica, 1 kom'], ['Kupac', 'Sarajevo'], ['Plaćanje', 'pouzećem']], stanje: 'Zaprimljeno u 23:14' } },
+    { ime: 'Račun nastane', opis: 'Narudžba se prenese u program za račune.', ekran: { naslov: 'Račun', redovi: [['Kosilica', '399,00 KM'], ['Dostava', '0,00 KM'], ['Ukupno', '399,00 KM']], stanje: 'Prenesen bez prekucavanja' } },
+    { ime: 'Adresnica je spremna', opis: 'Kod brze pošte koja to podržava.', ekran: { naslov: 'Adresnica', redovi: [['Prima', 'kupac iz Sarajeva'], ['Otkupnina', '399,00 KM']], kod: true, stanje: 'Preuzimanje prijavljeno' } },
+    { ime: 'Kupac dobije poruku', opis: 'Zna da je paket krenuo.', ekran: { naslov: 'Poruka kupcu', redovi: [['Tekst', 'Vaš paket je poslan i stiže za 1 do 2 dana.']], stanje: 'Poslano' } },
+    { ime: 'Vi vidite na tabli', opis: 'Šta ide, šta se vraća i šta nije plaćeno.', ekran: { naslov: 'Kontrolna tabla', redovi: [['Narudžbe danas', 'poslane'], ['Pošiljke', '1 se vraća'], ['Uplate', '3 računa kasne']], stanje: 'Na telefonu i računaru' } },
   ],
 }
 
