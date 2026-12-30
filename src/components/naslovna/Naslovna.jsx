@@ -1,7 +1,6 @@
 import SkicaUzivo from './SkicaUzivo.jsx'
-import Izlog from './Izlog.jsx'
-import Tabla from '../ai/Tabla.jsx'
-import { waLink } from '../../lib/whatsapp.js'
+import Ponude from './Ponude.jsx'
+import VrhSlika from './VrhSlika.jsx'
 import Gradovi from './Gradovi.jsx'
 import GoogleRecenzije, { GoogleOcjena } from '../stranica/GoogleRecenzije.jsx'
 import { recenzije } from '../../recenzije.js'
@@ -87,20 +86,20 @@ function Rad({ r, t, jezik }) {
 }
 
 export default function Naslovna({ t }) {
-  const { hero, radovi, izlog, tabla, poslovi, sve, usluge, koraci, ko, mjerenja, djelatnosti, pitanja, poziv, ui } = t
+  const { hero, radovi, skicaDio, ponude, usluge, koraci, ko, mjerenja, djelatnosti, pitanja, poziv, ui } = t
   return (
     <div className="h" lang={t.jezik}>
       <section className="hero">
         <div className="okvir hero-mreza">
           <div>
             <p className="znacka">{hero.znacka}</p>
-            <h1 className="naslov"><span>{hero.naslov[0]}</span> <span className="tise">{hero.naslov[1]} <em>{hero.naslov[2]}</em>.</span></h1>
-            <p className="uvod"><b>{hero.uvod[0]}</b> {hero.uvod[1]}</p>
+            <h1 className={hero.slika ? 'naslov cijeli' : 'naslov'}><span>{hero.naslov[0]}</span> <span className="tise">{hero.naslov[1]} <em>{hero.naslov[2]}</em>.</span></h1>
+            {hero.uvod && <p className="uvod"><b>{hero.uvod[0]}</b> {hero.uvod[1]}</p>}
             {hero.ponuda && (
               <ul className="ponuda">
                 {hero.ponuda.map((p) => (
                   <li key={p.ime}>
-                    <a href={p.link}><b>{p.ime}</b><span>{p.opis}</span><em>{p.cijena}</em><Ik d={STRELICA} /></a>
+                    <a href={p.link}><Ik d="M4 12.5l5 5L20 6.5" sw={2.6} /><b>{p.ime},</b> <em>{p.cijena}</em></a>
                   </li>
                 ))}
               </ul>
@@ -121,9 +120,23 @@ export default function Naslovna({ t }) {
               <li><GoogleOcjena jezik={t.jezik} /></li>
             </ul>
           </div>
-          <div className="scena-skz">{izlog ? <Izlog t={izlog} jezik={t.jezik} /> : <SkicaUzivo jezik={t.jezik} />}</div>
+          <div className="scena-skz">{hero.slika ? <VrhSlika s={hero.slika} /> : <SkicaUzivo jezik={t.jezik} />}</div>
         </div>
       </section>
+
+      {skicaDio && (
+        <section className="sek" id="probajte">
+          <div className="okvir skica-mreza">
+            <div>
+              <h2 className="n2">{skicaDio.naslov[0]} <span>{skicaDio.naslov[1]}</span></h2>
+              <p>{skicaDio.opis}</p>
+            </div>
+            <div className="scena-skz"><SkicaUzivo jezik={t.jezik} /></div>
+          </div>
+        </section>
+      )}
+
+      {ponude && <Ponude t={ponude} />}
 
       <section className="sek" id="radovi">
         <div className="okvir">
@@ -137,48 +150,6 @@ export default function Naslovna({ t }) {
           </div>
         </div>
       </section>
-
-      {tabla && (
-        <section className="sek bez-vrha" id="tabla">
-          <div className="okvir tabla-mreza">
-            <div>
-              <h2 className="n2">{tabla.naslov[0]} <span>{tabla.naslov[1]}</span></h2>
-              <p className="tabla-uvod">{tabla.uvod}</p>
-              <ol className="tabla-koraci">
-                {tabla.koraci.map((k) => <li key={k.b}><b>{k.b}</b> {k.s}</li>)}
-              </ol>
-              <p className="tabla-cijena"><b>{tabla.cijena}</b> {tabla.uz}</p>
-              <a className="dugme zlatno" href={waLink(tabla.poruka)} {...van}><Ik d={WA_IK} />{tabla.dugme}</a>
-            </div>
-            <Tabla t={tabla} />
-          </div>
-          <div className="okvir poslovi">
-            <h3>{poslovi.naslov}</h3>
-            <dl>
-              {poslovi.grupe.map((g) => <div key={g.ime}><dt>{g.ime}</dt><dd>{g.lista}</dd></div>)}
-            </dl>
-            <a className="dugme drugo" href={poslovi.link}>{poslovi.dugme}</a>
-          </div>
-        </section>
-      )}
-
-      {sve && (
-        <section className="sek bez-vrha" id="sve">
-          <div className="okvir">
-            <Naslov t={sve.naslov} opis={sve.opis} />
-            <div className="sve-mreza">
-              {sve.grupe.map((g) => (
-                <div key={g.ime}>
-                  <h3>{g.ime}</h3>
-                  <ul>
-                    {g.lista.map((s) => <li key={s.ime}><L l={s}><b>{s.ime}</b><span>{s.opis}</span></L></li>)}
-                  </ul>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
 
       <section className="sek bez-vrha" id="cijene">
         <div className="okvir cjenik">
@@ -214,7 +185,7 @@ export default function Naslovna({ t }) {
               </li>
             ))}
           </ol>
-          <ul className="uz">
+          {koraci.uz && <ul className="uz">
             {koraci.uz.map((u) => (
               <li key={u.naslov}>
                 <h3>{u.naslov}</h3>
@@ -222,7 +193,7 @@ export default function Naslovna({ t }) {
                 <L l={u}>{u.dugme}<Ik d={STRELICA} /></L>
               </li>
             ))}
-          </ul>
+          </ul>}
         </div>
       </section>
 
@@ -232,7 +203,7 @@ export default function Naslovna({ t }) {
             <h2 className="n2">{ko.naslov[0]} <span>{ko.naslov[1]}</span></h2>
             <p className="ko-ime"><b>{ko.ime}</b> {ko.uloga}</p>
             <p>{ko.tekst}</p>
-            <p>{ko.vrijeme}</p>
+            {ko.vrijeme && <p>{ko.vrijeme}</p>}
             <div className="akcije">
               <a className="dugme zlatno" href={TEL}><Ik d={TEL_IK} />{t.telefon}</a>
               <a className="dugme drugo" href={ko.vise.link}>{ko.vise.tekst}</a>
@@ -240,7 +211,7 @@ export default function Naslovna({ t }) {
           </div>
           <GoogleRecenzije jezik={t.jezik} />
         </div>
-        <div className="okvir">
+        {mjerenja && <div className="okvir">
           <div className="mjerenja">
             <p><b>{mjerenja.naslov}</b> {mjerenja.opis.replace('{datum}', datum(POCETNA.datum, t.jezik))}</p>
             <dl>
@@ -249,7 +220,7 @@ export default function Naslovna({ t }) {
             </dl>
             <a href={PSI} {...van}>{mjerenja.dugme}<Ik d={STRELICA} /></a>
           </div>
-        </div>
+        </div>}
       </section>
 
       {djelatnosti && (
