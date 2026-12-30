@@ -1,5 +1,7 @@
 import SkicaUzivo from './SkicaUzivo.jsx'
 import Izlog from './Izlog.jsx'
+import Tabla from '../ai/Tabla.jsx'
+import { waLink } from '../../lib/whatsapp.js'
 import Gradovi from './Gradovi.jsx'
 import GoogleRecenzije, { GoogleOcjena } from '../stranica/GoogleRecenzije.jsx'
 import { recenzije } from '../../recenzije.js'
@@ -85,7 +87,7 @@ function Rad({ r, t, jezik }) {
 }
 
 export default function Naslovna({ t }) {
-  const { hero, radovi, izlog, usluge, koraci, ko, mjerenja, djelatnosti, pitanja, poziv, ui } = t
+  const { hero, radovi, izlog, tabla, poslovi, sve, usluge, koraci, ko, mjerenja, djelatnosti, pitanja, poziv, ui } = t
   return (
     <div className="h" lang={t.jezik}>
       <section className="hero">
@@ -135,6 +137,48 @@ export default function Naslovna({ t }) {
           </div>
         </div>
       </section>
+
+      {tabla && (
+        <section className="sek bez-vrha" id="tabla">
+          <div className="okvir tabla-mreza">
+            <div>
+              <h2 className="n2">{tabla.naslov[0]} <span>{tabla.naslov[1]}</span></h2>
+              <p className="tabla-uvod">{tabla.uvod}</p>
+              <ol className="tabla-koraci">
+                {tabla.koraci.map((k) => <li key={k.b}><b>{k.b}</b> {k.s}</li>)}
+              </ol>
+              <p className="tabla-cijena"><b>{tabla.cijena}</b> {tabla.uz}</p>
+              <a className="dugme zlatno" href={waLink(tabla.poruka)} {...van}><Ik d={WA_IK} />{tabla.dugme}</a>
+            </div>
+            <Tabla t={tabla} />
+          </div>
+          <div className="okvir poslovi">
+            <h3>{poslovi.naslov}</h3>
+            <dl>
+              {poslovi.grupe.map((g) => <div key={g.ime}><dt>{g.ime}</dt><dd>{g.lista}</dd></div>)}
+            </dl>
+            <a className="dugme drugo" href={poslovi.link}>{poslovi.dugme}</a>
+          </div>
+        </section>
+      )}
+
+      {sve && (
+        <section className="sek bez-vrha" id="sve">
+          <div className="okvir">
+            <Naslov t={sve.naslov} opis={sve.opis} />
+            <div className="sve-mreza">
+              {sve.grupe.map((g) => (
+                <div key={g.ime}>
+                  <h3>{g.ime}</h3>
+                  <ul>
+                    {g.lista.map((s) => <li key={s.ime}><L l={s}><b>{s.ime}</b><span>{s.opis}</span></L></li>)}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       <section className="sek bez-vrha" id="cijene">
         <div className="okvir cjenik">

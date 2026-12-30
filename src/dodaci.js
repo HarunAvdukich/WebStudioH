@@ -23,6 +23,8 @@ export const ASISTENT_PITANJA_VECI = 3000
 export const AUTOMATIZACIJA = 390
 export const AUTOMATIZACIJA_AI = 690
 export const AUTOMATIZACIJA_NAPREDNA = 1490
+// Kontrolna tabla iz koje se vodi cijeli posao.
+export const TABLA = 1990
 
 export const domena = {
   bs: `${DOMENA} KM godišnje`,

@@ -23,6 +23,8 @@ Usluge za koje još nema urađenog primjera (mobilne aplikacije) nude se, ali se
 
 Glavna poruka (odluka vlasnika 30. 12. 2026): „Da Vas kupci nađu i jave Vam se.“ Osnovni paketi od tada uključuju Google profil (za firme koje se s kupcima sreću uživo), link i QR kod za recenzije i brojanje klikova na poziv i WhatsApp. Uz web ide i druga polovina ponude: AI asistent od 699 KM uz 50 KM mjesečno (web shop od 1.290 uz 80, poruke na WhatsAppu i mrežama od 1.990 uz 120) i automatizacije od 390, 690 i 1.490 KM (stranica `/ai-asistent`). Broj kupaca ili prodaje se ne obećava; garantuje se samo ono što je u našim rukama.
 
+Od 30. 12. 2026. (zahtjev vlasnika) nude se i kontrolna tabla s AI iz koje vlasnik firme vodi sav posao (od 1.990 KM), povezivanje s brzom poštom i druge agencijske usluge (reklame, objave za mreže, logo, poslovni mail, obuka). Uz pojedine automatizacije se više ne piše „Radi na mrt.ba“ ni „Po dogovoru“. Tabla nema urađen primjer, pa se prikazuje samo kao ilustracija s izmišljenim podacima.
+
 ## Positioning
 
 Ono što lokalna agencija ili freelancer ne mogu iskreno tvrditi:

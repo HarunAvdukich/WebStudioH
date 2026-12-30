@@ -1,12 +1,12 @@
 // Tekst stranice /ai-asistent: AI asistent na stranici i automatizacije posla. Samo na bosanskom
 // (kao /zakazivanje i /olx). Kao urađeno se predstavlja samo ono što radi na mrt.ba
-// (src/content/radovi/mrt.md); ostalo je "po dogovoru". Brojke su iz src/brojke.js i src/dodaci.js.
+// (src/content/radovi/mrt.md). Brojke su iz src/brojke.js i src/dodaci.js.
 // Ne obećava se broj klijenata ni prodaje: garantuje se samo ono što je u našim rukama.
 
 import {
   ASISTENT, ASISTENT_MJESECNO, ASISTENT_PITANJA, ASISTENT_SHOP, ASISTENT_SHOP_MJESECNO,
   ASISTENT_KANALI, ASISTENT_KANALI_MJESECNO, ASISTENT_PITANJA_VECI,
-  AUTOMATIZACIJA, AUTOMATIZACIJA_AI, AUTOMATIZACIJA_NAPREDNA, olxVeza,
+  AUTOMATIZACIJA, AUTOMATIZACIJA_AI, AUTOMATIZACIJA_NAPREDNA, TABLA, olxVeza,
 } from '../dodaci.js'
 import { katalogMrt, oglasiMrt } from '../brojke.js'
 import { PRVA } from '../placanje.js'
@@ -74,59 +74,119 @@ export const asistent = {
   ],
 }
 
-// `radi` = već radi na mrt.ba; ostalo pravimo po dogovoru i ne predstavljamo kao urađeno.
-const radi = (naslov, opis, cijena) => ({ naslov, opis, cijena, radi: true })
-const dogovor = (naslov, opis, cijena) => ({ naslov, opis, cijena, radi: false })
+const posao = (naslov, opis, cijena) => ({ naslov, opis, cijena })
 
 export const automatizacije = {
   naslov: 'Posao koji se radi sam.',
   uvod: 'Ono što danas prekucavate, kopirate, pišete ispočetka ili zaboravite, može ići brže ili samo.',
-  radiOznaka: 'Radi na mrt.ba',
-  dogovorOznaka: 'Po dogovoru',
   grupe: [
     {
-      ime: 'Upiti i kupci',
+      ime: 'Poruke i upiti',
       lista: [
-        dogovor('Upit odmah na telefon', 'Poruka sa stranice stiže Vama na mail i telefon, a kupac dobije potvrdu da ste je primili.', jednostavna),
-        dogovor('Odgovori na poruke kupaca', 'Za poruku sa WhatsAppa, Vibera ili maila AI pripremi odgovor po Vašim cijenama i pravilima. Vi ga pogledate i pošaljete.', pametna),
-        dogovor('Spisak upita i praćenje', 'Svaki upit se zapiše sa izvorom i stanjem, a za one na koje niste odgovorili stigne podsjetnik.', pametna),
-        dogovor('Javljanje poslije ponude', 'Kad kupac ne odgovori na ponudu, pripremi se kratka poruka u dogovorenom roku.', pametna),
-        dogovor('Glasovni asistent na telefonu', 'Prima poziv kad ne možete i zapiše šta kupac treba. Prije dogovora ga čujete na probi.', napredna),
+        posao('Poruke se odgovaraju same', 'Na WhatsAppu, Instagramu i Facebooku AI odmah odgovara po Vašim cijenama i pravilima, a kad nije siguran, razgovor preda Vama.', `od ${broj(ASISTENT_KANALI)} KM`),
+        posao('Priprema odgovora za Viber i mail', 'AI napiše odgovor, a Vi ga pogledate i pošaljete.', pametna),
+        posao('Upit odmah na telefon', 'Poruka sa stranice stiže Vama na mail i telefon, a kupac dobije potvrdu.', jednostavna),
+        posao('Odgovor na komentare', 'Na pitanje ispod objave stigne odgovor i privatna poruka sa cijenom.', pametna),
+        posao('Spisak upita i praćenje', 'Svaki upit se zapiše sa izvorom i stanjem, a neodgovoreni Vas podsjete.', pametna),
+        posao('Javljanje poslije ponude', 'Kad kupac ne odgovori na ponudu, ode kratka poruka u dogovorenom roku.', pametna),
+        posao('Glasovni asistent na telefonu', 'Prima poziv kad ne možete i zapiše šta kupac treba.', napredna),
       ],
     },
     {
-      ime: 'Web shop i prodaja',
+      ime: 'Narudžbe i brza pošta',
       lista: [
-        radi('OLX oglasi iz web shopa', 'Cijenu promijenite jednom, a oglas se ažurira sam.', olxVeza.bs),
-        radi('Uvoz od dobavljača', 'Artikli, cijene i zalihe stižu od dobavljača, bez ručnog prekucavanja.', napredna),
-        radi('Feed za Ananas', 'Trgovina sama priprema artikle, cijene i zalihu za Ananas.', pametna),
-        radi('Uređivanje sadržaja uz AI', 'Opise i tekstove sređujete kroz Claude ili ChatGPT, bez pristupa narudžbama i kupcima.', jednostavna),
-        dogovor('Opisi artikala i oglasa', 'Iz naziva i osobina nastane opis za web shop i OLX.', pametna),
-        dogovor('Napuštena korpa', 'Kupac koji nije dovršio narudžbu dobije podsjetnik, uz njegov pristanak.', jednostavna),
-        dogovor('Praćenje cijena', 'Cijene izabranih artikala kod drugih prodavaca stižu Vam u jednoj tabeli.', napredna),
+        posao('Pošiljka iz narudžbe', 'Adresnica i preuzimanje se prijave bez prekucavanja, kod brze pošte koja to podržava.', napredna),
+        posao('Kupac prati paket', 'Dobije broj pošiljke i odgovor na "gdje je moj paket" bez Vašeg poziva.', pametna),
+        posao('Zapele i vraćene pošiljke', 'Kad paket stoji ili se vraća, Vi dobijete upozorenje, a kupac poruku.', pametna),
+        posao('Provjera otkupnine', 'Šta je kurir naplatio uporedi se sa onim što Vam je uplatio.', pametna),
+        posao('Potvrda narudžbe', 'Kupac potvrdi narudžbu i adresu prije slanja, pa manje paketa dođe nazad.', jednostavna),
       ],
     },
     {
-      ime: 'Papiri i vođenje posla',
+      ime: 'Web shop i oglasi',
       lista: [
-        dogovor('Ponude i predračuni iz upita', 'Iz upita i cjenovnika nastane PDF ponuda, koju pregledate prije slanja.', pametna),
-        dogovor('Čitanje računa i otpremnica', 'Od slike ili PDF-a nastane tabela ili unos u Vaš program, bez prekucavanja.', napredna),
-        dogovor('Povezivanje programa', 'Narudžbe, zalihe i kupci prelaze iz jednog programa u drugi, ako program to dopušta.', napredna),
-        dogovor('Izvještaj na telefon', 'Svake sedmice stigne kratak pregled: upiti, narudžbe i šta čeka na Vas.', pametna),
-        dogovor('Asistent za radnike', 'Radnik pita, a odgovor dobije iz Vaših cjenovnika i uputa.', napredna),
+        posao('OLX oglasi iz web shopa', 'Cijenu promijenite jednom, a oglas se ažurira sam.', olxVeza.bs),
+        posao('Uvoz od dobavljača', 'Artikli, cijene i zalihe stižu od dobavljača, bez ručnog prekucavanja.', napredna),
+        posao('Ananas i Google ponuda', 'Trgovina sama priprema artikle, cijene i zalihu za Ananas i Google.', pametna),
+        posao('Opisi i slike artikala', 'Iz naziva i osobina nastane opis, a slike se urede za shop i OLX.', pametna),
+        posao('Napuštena korpa', 'Kupac koji nije dovršio narudžbu dobije podsjetnik, uz njegov pristanak.', jednostavna),
+        posao('Javi kad stigne', 'Kupac ostavi broj i dobije poruku kad artikal opet bude na stanju.', jednostavna),
+        posao('Akcije po datumu', 'Akcijska cijena počne i završi sama, na vrijeme.', jednostavna),
+        posao('Praćenje cijena', 'Cijene izabranih artikala kod drugih prodavaca stižu u jednoj tabeli.', napredna),
       ],
     },
     {
-      ime: 'Termini, recenzije i objave',
+      ime: 'Zalihe i nabavka',
       lista: [
-        dogovor('Podsjetnik za termin', 'Klijent dan ranije dobije poruku, pa manje termina ostane prazno.', jednostavna),
-        dogovor('Molba za recenziju', 'Poslije posla kupac dobije link i ostavi ocjenu na Googleu.', jednostavna),
-        dogovor('Odgovori na recenzije', 'Za svaku Google recenziju pripremi se odgovor, a Vi ga objavite.', jednostavna),
-        dogovor('Objave za Facebook i Instagram', 'Od slike i dvije rečenice nastane objava, a Vi je odobrite.', pametna),
+        posao('Upozorenje da roba nestaje', 'Stigne poruka prije nego artikla ponestane.', jednostavna),
+        posao('Narudžba dobavljaču', 'Od onoga što nestaje nastane narudžba, a Vi je potvrdite.', pametna),
+        posao('Jedna zaliha svuda', 'Prodaja u radnji, shopu i na OLX-u skida istu zalihu, ako program to dopušta.', napredna),
+      ],
+    },
+    {
+      ime: 'Papiri i novac',
+      lista: [
+        posao('Ponude i predračuni iz upita', 'Iz upita i cjenovnika nastane PDF ponuda, koju pregledate prije slanja.', pametna),
+        posao('Računi iz narudžbe', 'Narudžba se prenese u Vaš program za račune.', napredna),
+        posao('Čitanje računa i otpremnica', 'Od slike ili PDF-a nastane unos, bez prekucavanja.', napredna),
+        posao('Praćenje uplata i opomene', 'Vidite ko kasni, a ljubazan podsjetnik ode sam.', pametna),
+        posao('Povezivanje programa', 'Narudžbe, zalihe i kupci prelaze iz jednog programa u drugi.', napredna),
+        posao('Izvještaj na telefon', 'Svake sedmice stigne pregled: upiti, narudžbe i šta čeka na Vas.', pametna),
+      ],
+    },
+    {
+      ime: 'Termini, servis i radnici',
+      lista: [
+        posao('Podsjetnik za termin', 'Klijent dan ranije dobije poruku, pa manje termina ostane prazno.', jednostavna),
+        posao('Servisni nalog', 'Nalog se otvori iz poruke, a kupac dobije javljanje kad je gotovo.', pametna),
+        posao('Redovni servis i garancija', 'Kupac na vrijeme dobije poziv na servis ili kontrolu.', jednostavna),
+        posao('Asistent za radnike', 'Radnik pita, a odgovor dobije iz Vaših cjenovnika i uputa.', napredna),
+        posao('Zadaci i sati radnika', 'Zadatak stigne radniku na telefon, a sati se upišu uz njega.', pametna),
+      ],
+    },
+    {
+      ime: 'Marketing i recenzije',
+      lista: [
+        posao('Molba za recenziju', 'Poslije posla kupac dobije link i ostavi ocjenu na Googleu.', jednostavna),
+        posao('Odgovori na recenzije', 'Za svaku Google recenziju pripremi se odgovor, a Vi ga objavite.', jednostavna),
+        posao('Objave za Facebook i Instagram', 'Od slike i dvije rečenice nastane objava, a Vi je odobrite.', pametna),
+        posao('Poruke starim kupcima', 'Kupci koji su pristali dobiju novu ponudu u pravo vrijeme.', pametna),
+        posao('Pregled reklama', 'Koliko je reklama koštala i koliko je upita donijela, u jednoj poruci.', pametna),
       ],
     },
   ],
   drugo: 'Imate posao koji ponavljate svaki dan, a nije na spisku? Opišite ga, pa kažemo da li se može i koliko košta.',
+}
+
+// Kontrolna tabla: jedan ekran iz kojeg se vodi posao. Brojke u ilustraciji su izmišljene.
+export const tabla = {
+  naslov: ['Sav posao', 'na jednom ekranu.'],
+  uvod: 'Kontrolna tabla s AI: poruke, narudžbe, pošiljke, uplate i termini na jednom mjestu, na računaru i telefonu.',
+  koraci: [
+    { b: 'Sve stiže na jedno mjesto.', s: 'Ne otvarate pet aplikacija i ne prekucavate iz jedne u drugu.' },
+    { b: 'Rutina se radi sama.', s: 'Odgovori, adresnice, podsjetnici i opomene idu po pravilima koja Vi odredite.' },
+    { b: 'Vi odlučujete.', s: 'Vidite šta čeka na Vas, a AI-u napišete šta da pripremi.' },
+  ],
+  cijena: `od ${broj(TABLA)} KM`,
+  uz: 'Tačan iznos zavisi od toga šta povezujemo, i stoji u ponudi.',
+  dugme: 'Želim ovo za svoju firmu',
+  poruka: 'Zdravo, zanima me kontrolna tabla za firmu. Bavim se: ',
+  ime: 'Vaša firma',
+  dan: 'Danas',
+  redovi: [
+    { ime: 'Poruke', stanje: '14 odgovorenih', ceka: '2 čekaju Vas' },
+    { ime: 'Narudžbe', stanje: '6 novih, adresnice spremne' },
+    { ime: 'Pošiljke', stanje: '11 na putu', ceka: '1 se vraća' },
+    { ime: 'Uplate', stanje: 'otkupnina provjerena', ceka: '3 računa kasne' },
+    { ime: 'Termini', stanje: '5 sutra, podsjetnici poslani' },
+  ],
+  pitajte: 'Pitajte AI',
+  razgovori: [
+    { p: 'Šta me čeka danas?', o: 'Dvije poruke traže Vaš odgovor, jedan paket se vraća i tri računa kasne. Da krenemo od paketa?' },
+    { p: 'Pošalji opomene', o: 'Pripremio sam tri kratke i ljubazne poruke. Pogledajte ih i potvrdite slanje.' },
+    { p: 'Šta nam nestaje?', o: 'Tri artikla su pri kraju. Narudžba dobavljaču je spremna za Vašu potvrdu.' },
+  ],
+  napomena: 'Ilustracija sa izmišljenim podacima.',
 }
 
 export const garancije = {
@@ -164,7 +224,7 @@ export const cijene = {
 export const pitanja = {
   naslov: 'Česta pitanja.',
   lista: [
-    { p: 'Radi li asistent na mojoj stranici?', o: 'Na web shopu na WooCommerceu imamo gotovo rješenje, isto kao na mrt.ba. Za drugu stranicu ga pravimo po dogovoru, a prvo ga vidite na probnom linku.' },
+    { p: 'Radi li asistent na mojoj stranici?', o: 'Na web shopu na WooCommerceu imamo gotovo rješenje, isto kao na mrt.ba. Za drugu stranicu ga pravimo posebno, a prvo ga vidite na probnom linku.' },
     { p: 'Može li odgovarati i na WhatsAppu?', o: 'Da, preko službenog WhatsApp Business API-ja, a razgovor u svakom trenutku može preuzeti čovjek. Meta daje 1.000 poruka mjesečno besplatno po broju, a preko toga naplaćuje posebno (Meta cjenovnik, provjereno 30. 12. 2026).' },
     { p: 'Može li pogriješiti?', o: 'Može, kao i svaki AI. Zato odgovara iz Vašeg kataloga i pravila, kupca uputi na Vas kad nije siguran, a pitanja vidite i odgovore ispravljate.' },
     { p: 'Šta se dešava sa pitanjima kupaca?', o: 'Obrađuju se preko Google Gemini servisa, bez imena i IP adrese, a e-mail i telefon se uklanjaju prije slanja. To upišemo i u Vašu politiku privatnosti.' },
