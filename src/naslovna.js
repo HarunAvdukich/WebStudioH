@@ -5,11 +5,12 @@ import { contact, vlasnik, dostupnost } from './data.js'
 import { okvir } from './okvir.js'
 import { gradovi as sviGradovi, putGrada, cijeneOd } from './stranice/gradovi.js'
 import { oglasiMrt, satoviSmarttime, datum } from './brojke.js'
-import { formatBroj } from './lib/pokreti/racun.js'
 import { placanje, PRVA, OSTATAK } from './placanje.js'
 import { radovi as sviRadovi } from './stranice/radovi.js'
-import { odrzavanjeCijena } from './odrzavanje.js'
-import { domena, olxVeza, ASISTENT, ASISTENT_MJESECNO, AUTOMATIZACIJA, TABLA } from './dodaci.js'
+import { odrzavanjeCijena, MJESECNO } from './odrzavanje.js'
+import { plus } from './stranice/cijene.js'
+import { recenzije } from './recenzije.js'
+import { domena, OLX_VEZA, ASISTENT, ASISTENT_MJESECNO, ASISTENT_SHOP, ASISTENT_SHOP_MJESECNO, ASISTENT_KANALI, ASISTENT_KANALI_MJESECNO, AUTOMATIZACIJA, TABLA } from './dodaci.js'
 
 const olx = oglasiMrt()
 const satovi = satoviSmarttime()
@@ -27,22 +28,10 @@ export const hero = {
   znacka: 'Web studio za firme iz cijele BiH',
   naslov: ['Pravimo web stranice, AI asistente i sisteme', 'koji rade', 'umjesto Vas'],
   ponuda: [
-    { ime: 'Web stranica ili web shop', cijena: cijeneOd.stranica, link: '#ponuda-stranica' },
-    { ime: 'AI asistent koji odgovara kupcima', cijena: `od ${ASISTENT} KM`, link: '#ponuda-asistent' },
-    { ime: 'Posao koji se radi sam', cijena: `od ${AUTOMATIZACIJA} KM`, link: '#ponuda-automatizacije' },
+    { ime: 'Web stranica ili web shop', cijena: cijeneOd.stranica, id: 'stranica' },
+    { ime: 'AI asistent koji odgovara kupcima', cijena: `od ${ASISTENT} KM`, id: 'asistent' },
+    { ime: 'Posao koji se radi sam', cijena: `od ${AUTOMATIZACIJA} KM`, id: 'automatizacije' },
   ],
-  slika: {
-    src: '/mrt-pocetna-danas.webp',
-    mala: '/mrt-pocetna-danas-720.webp',
-    alt: 'Početna stranica web shopa mrt.ba na računaru, snimljena 30. 12. 2026.',
-    razgovor: ['Imate li kosilicu na stanju?', 'Imamo, evo tri sa cijenama.'],
-    redovi: [
-      { ime: 'Narudžbe', stanje: '6 novih' },
-      { ime: 'Pošiljke', stanje: '1 se vraća' },
-      { ime: 'Uplate', stanje: '3 kasne' },
-    ],
-    napomena: 'Na slici je mrt.ba, web shop koji smo napravili. Razgovor i tabla su ilustracije.',
-  },
   rade: 'Već rade:',
   kuke: [
     { b: 'Gotovo za 2 dana', s: 'stranica, od kad pošaljete slike' },
@@ -54,40 +43,6 @@ export const hero = {
 export const skicaDio = {
   naslov: ['Vidite svoju stranicu', 'besplatno.'],
   opis: 'Upišite naziv firme i izaberite čime se bavite. Pravu skicu pošaljemo za 24 sata, bez obaveze.',
-}
-
-// Tri glavne ponude, jedna pored druge (samo na bosanskom). Detalji su na svojim stranicama.
-export const ponude = {
-  naslov: ['Šta tačno', 'dobijate.'],
-  lista: [
-    {
-      id: 'stranica',
-      ime: 'Stranica i web shop',
-      opis: 'Da Vas kupci nađu, vide šta nudite i jave Vam se.',
-      stavke: ['Dizajn po mjeri Vaše firme', 'Dugmad za poziv i WhatsApp', 'Tekst i slike mijenjate sami'],
-      uz: `${cijeneOd.stranica.replace('od ', '')} je one page stranica. Web shop ${cijeneOd.shop}.`,
-      dugme: 'Pogledajte pakete',
-      link: '/cijene',
-    },
-    {
-      id: 'asistent',
-      ime: 'AI asistent',
-      opis: 'Odgovara kupcima i kad Vi ne stignete, i noću.',
-      stavke: ['Iz Vašeg kataloga i cjenovnika', 'Na stranici, a po želji i na WhatsAppu i mrežama', 'Kad nije siguran, preda razgovor Vama'],
-      uz: `Uz cijenu ide ${ASISTENT_MJESECNO} KM mjesečno.`,
-      dugme: 'Kako radi asistent',
-      link: '/ai-asistent',
-    },
-    {
-      id: 'automatizacije',
-      ime: 'Automatizacije i kontrolna tabla',
-      opis: 'Ručni posao ide sam, a sve vidite na jednom ekranu.',
-      stavke: ['Odgovori, ponude i opomene', 'Adresnice za brzu poštu koja to podržava', 'OLX oglasi i uvoz od dobavljača'],
-      uz: `Kontrolna tabla od ${formatBroj(TABLA, 'bs')} KM.`,
-      dugme: 'Svi poslovi i cijene',
-      link: '/ai-asistent#tabla',
-    },
-  ],
 }
 
 // Radovi: šta je urađeno, jedna brojka sa datumom i riječi klijenta (src/recenzije.js).
@@ -126,17 +81,102 @@ export const radovi = {
   svi: { tekst: 'Svi radovi', link: '/radovi' },
 }
 
-export const usluge = {
-  naslov: ['Uz to radimo', 'i ovo.'],
-  opis: 'Početne cijene su iste za svakoga. Tačan iznos napišemo u ponudi, prije nego što počnemo.',
-  lista: [
-    { ime: 'Online zakazivanje', opis: 'Klijent sam izabere uslugu i termin.', cijena: cijeneOd.zakazivanje, link: '/zakazivanje' },
-    { ime: 'OLX veza za postojeći shop', opis: 'Cijenu promijenite u shopu, a oglas se ažurira sam. Uz nov shop je u paketu Plus.', cijena: olxVeza.bs, link: '/olx' },
-    { ime: 'Aplikacija, veleprodaja, sistem po mjeri', opis: 'Kad Vam treba više od stranice.', cijena: 'cijena u ponudi', link: '/usluge' },
-    { ime: 'Google profil, reklame i objave', opis: 'SEO, reklame na Facebooku i Instagramu, objave, logo, poslovni mail i obuka.', cijena: 'cijena u ponudi', link: wa('Zdravo, zanima me: Google profil, reklame ili objave. Bavim se: ') },
-    { ime: 'Održavanje', opis: 'Samo ako želite, sa domenom i hostingom u cijeni.', cijena: odrzavanjeCijena.bs.mjesecno, link: '/cijene' },
+// Proba na prvom ekranu: tri usluge iz spiska lijevo, svaka se može isprobati (VrhUzivo.jsx).
+// Razgovor i tabla su izmišljena trgovina; ništa se ne šalje.
+const rad = (id, ime, src, alt, url, koga, mob) => ({ id, ime, src, alt, url, koga, mob })
+export const demo = {
+  izbor: 'Šta želite isprobati',
+  kartice: [
+    { id: 'stranica', ime: 'Stranica' },
+    { id: 'asistent', ime: 'AI asistent' },
+    { id: 'automatizacije', ime: 'Automatizacije' },
   ],
-  sve: { tekst: 'Svi paketi i cijene', link: '/cijene' },
+  stranice: {
+    izbor: 'Koji rad', uredjaj: 'Uređaj', racunar: 'Računar', telefon: 'Telefon', otvori: 'Otvorite',
+    lista: [
+      ['mrt', 'mrt.ba', '/mrt-pocetna-danas.webp', 'Početna stranica web shopa mrt.ba na računaru'],
+      ['smarttime', 'smarttime.ba', '/project-smarttime.webp', 'Početna stranica web shopa smarttime.ba na računaru'],
+      ['caneras', 'caneras.ba', '/project-caneras.webp', 'Početna stranica caneras.ba na računaru'],
+      [toto.slug, toto.ime, '/project-pizzeria-toto.webp', 'Početna stranica Pizzerije Toto na računaru'],
+    ].map(([id, ime, src, alt]) => {
+      const r = radovi.lista.find((x) => x.id === id)
+      return rad(id, ime, src, alt, r.url || recenzije[id].put, r.koga || ime, r.slika)
+    }),
+  },
+  razgovor: {
+    glava: 'Trgovina alatom, asistent',
+    pozdrav: 'Dobar dan! Pitajte me za artikal, dostavu ili radno vrijeme.',
+    pitanja: ['Imate li kosilicu za manje dvorište?', 'Kad stiže ako danas naručim?', 'Radite li subotom?', 'Može li popust na dvije?'],
+    polje: 'Upišite svoje pitanje', posalji: 'Pošalji', pise: 'Asistent piše',
+    znanje: [
+      { kada: /popust|jeftinij|snižen|snizen/, odgovor: 'O popustu odlučuje vlasnik, pa mu prosljeđujem pitanje. Ostavite broj i javit će Vam se.' },
+      { kada: /kosil|trav|dvori[sš]/, odgovor: 'Imamo dvije: električnu za 249 KM i akumulatorsku za 399 KM. Imate li struju blizu travnjaka?' },
+      { kada: /dostav|sti[zž]|[sš]alje|po[sš]ilj|naru[cč]/, odgovor: 'Narudžbe do 14 sati šaljemo isti dan i stižu za 1 do 2 radna dana.' },
+      { kada: /subot|nedjelj|radn|otvor|vrijeme/, odgovor: 'Subotom radimo od 8 do 15 sati. Nedjeljom ne, ali narudžbu možete ostaviti i ovdje.' },
+    ],
+    neZnam: 'To ne znam sigurno, pa razgovor prosljeđujem vlasniku. Ostavite broj i javit će Vam se.',
+  },
+  tabla: {
+    glava: 'Jutros na tabli', od: 'od', rijeseno: 'riješeno', posalji: 'Pošalji', kraj: 'Sve riješeno prije prve kafe.', ponovo: 'Ispočetka',
+    redovi: [
+      { id: 'poruke', ime: 'Poruke', stanje: '2 čekaju Vas', pripremi: 'Pripremi odgovor', gotovo: 'odgovoreno', nacrt: 'Dobar dan, kosilica je na stanju. Možemo je poslati još danas.' },
+      { id: 'posiljke', ime: 'Pošiljke', stanje: '1 se vraća', pripremi: 'Javi kupcu', gotovo: 'kupac obaviješten', nacrt: 'Vaš paket se vraća jer adresa nije potpuna. Pošaljite nam broj ulaza i šaljemo ponovo.' },
+      { id: 'uplate', ime: 'Uplate', stanje: '3 računa kasne', pripremi: 'Pripremi opomene', gotovo: 'opomene poslane', nacrt: 'Tri opomene su spremne, svaka s brojem računa, iznosom i rokom.' },
+    ],
+  },
+}
+
+// Posjetilac sam složi šta mu treba (Slozi.jsx). Iznosi su iz paketa i src/dodaci.js.
+const broj = (s) => Number(s.replace(/\D/g, ''))
+export const slozi = {
+  naslov: ['Složite šta Vam', 'treba.'],
+  opis: 'Označite i odmah vidite početnu cijenu. Tačan iznos napišemo u ponudi.',
+  prvo: 'Šta pravimo?',
+  drugo: 'Šta još želite da radi za Vas?',
+  glavno: [
+    { id: 'bez', ime: 'Stranicu već imam', opis: 'Treba mi samo nešto od dodataka ispod.' },
+    { id: 'jedna', ime: 'One page stranica', opis: 'Usluge, kontakt i mapa na jednoj stranici.', km: broj(cijeneOd.stranica) },
+    { id: 'vise', ime: 'Stranica sa više strana', opis: 'Veća galerija, novosti i drugi jezik.', km: broj(plus.paketi[0].cijena) },
+    { id: 'shop', ime: 'Web shop', opis: 'Katalog, korpa i obavijest o svakoj narudžbi.', km: broj(cijeneOd.shop) },
+    { id: 'termini', ime: 'Online zakazivanje', opis: 'Klijent sam bira uslugu i termin.', km: broj(cijeneOd.zakazivanje) },
+  ],
+  dodaci: [
+    { id: 'asistent', ime: 'AI asistent', opis: 'Odgovara kupcima i noću, a kad nije siguran preda razgovor Vama.', km: ASISTENT, mj: ASISTENT_MJESECNO, uzShop: { km: ASISTENT_SHOP, mj: ASISTENT_SHOP_MJESECNO } },
+    { id: 'kanali', uz: 'asistent', umjesto: 'asistent', ime: 'AI asistent i na WhatsAppu i mrežama', opis: 'Isti asistent odgovara i na Instagramu i Facebooku.', km: ASISTENT_KANALI, mj: ASISTENT_KANALI_MJESECNO },
+    { id: 'automatizacije', ime: 'Automatizacije', opis: 'Ponude, opomene i adresnice za brzu poštu koja to podržava.', km: AUTOMATIZACIJA },
+    { id: 'tabla', ime: 'Kontrolna tabla', opis: 'Poruke, pošiljke i uplate na jednom ekranu.', km: TABLA },
+    { id: 'olx', ime: 'OLX veza', opis: 'Cijenu promijenite u shopu, a oglas se ažurira sam.', km: OLX_VEZA },
+    { id: 'reklame', ime: 'Google profil, reklame i objave', opis: 'SEO, reklame na Facebooku i Instagramu, logo, poslovni mail i obuka.' },
+    { id: 'mjera', ime: 'Sistem po mjeri', opis: 'Aplikacija, veleprodaja ili nešto što samo Vama treba.' },
+    { id: 'odrzavanje', ime: 'Održavanje', opis: 'Samo ako želite, sa domenom i hostingom u cijeni.', mj: MJESECNO },
+  ],
+  vas: 'Vaš izbor', od: 'od', plus: 'i', mjesecno: 'mjesečno', uPonudi: 'cijena u ponudi',
+  ostalo: 'Za ostalo cijena stoji u ponudi.',
+  prazno: 'Označite bar jednu stavku.',
+  prvaRata: PRVA,
+  placanje: `Prvih ${PRVA}% (od {iznos}) plaćate tek kad vidite demo verziju.`,
+  dugme: 'Pošaljite ovaj izbor',
+  poruka: 'Zdravo, zanima me:', nista: 'savjet šta mi treba', okvirno: 'Okvirno', bavim: 'Bavim se:',
+  linkovi: [
+    { ime: 'Svi paketi i cijene', link: '/cijene' },
+    { ime: 'AI asistent', link: '/ai-asistent' },
+    { ime: 'Zakazivanje', link: '/zakazivanje' },
+    { ime: 'OLX veza', link: '/olx' },
+    { ime: 'Sve usluge', link: '/usluge' },
+  ],
+}
+
+export const vrijeme = {
+  naslov: ['Koliko Vam vremena', 'odnesu poruke?'],
+  dnevno: 'Poruka i poziva dnevno',
+  minuta: 'Minuta po jednom odgovoru',
+  sati: ['sat', 'sata', 'sati'],
+  dani: ['cijeli radni dan', 'cijela radna dana', 'cijelih radnih dana'],
+  mjesecno: 'mjesečno ode na odgovaranje.',
+  toJe: 'To je',
+  racun: 'Računato s {dana} radnih dana u mjesecu.',
+  dugme: 'Neka asistent preuzme dio',
+  poruka: 'Zdravo, dnevno nam stigne oko {n} poruka. Zanima me AI asistent.',
 }
 
 // Tok posla i plaćanje u istom nizu, da se vidi kad šta plaćate.

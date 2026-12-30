@@ -33,7 +33,7 @@ const vrstaNa = (jezik, id, naziv) => {
   return { ...p, usluge: p.usluge.map((u) => u.naziv || u[0]) }
 }
 
-export default function SkicaUzivo({ vrsta, pocetna, sve = false, jezik = 'bs', ime, izbor = true, dugme = true, naTrazi }) {
+export default function SkicaUzivo({ vrsta, pocetna, sve = false, jezik = 'bs', ime, izbor = true, dugme = true, napomena = true, naTrazi }) {
   const t = TEKST[jezik]
   const [id, setId] = useState(vrsta || pocetna || 'frizer')
   const [naziv, setNaziv] = useState(ime || t.ime)
@@ -94,7 +94,7 @@ export default function SkicaUzivo({ vrsta, pocetna, sve = false, jezik = 'bs', 
           <span className="skz-akcija">{v.dugme}</span>
         </div>
       </div>
-      {dugme && <p className="skz-nap">{t.napomena}</p>}
+      {dugme && napomena && <p className="skz-nap">{t.napomena}</p>}
       {sve && <button className="skz-poziv" type="submit">{t.cijela}</button>}
       {dugme && !sve && t.cijela && <a className="skz-poziv" href={cijela} target="_blank" rel="noopener" data-bez-zavjese onClick={() => prati('Skica otvorena', { djelatnost: id })}>{t.cijela}</a>}
       {naTrazi ? (
