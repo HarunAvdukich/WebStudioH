@@ -90,7 +90,7 @@ export const usluge = {
 export const ai = {
   naslov: ['Radi i kad', 'Vi ne radite.'],
   opis: 'AI asistent odgovara kupcima iz Vašeg kataloga, a automatizacije preuzimaju ručni posao. Tako radi Kobi na mrt.ba.',
-  lista: ['Kupac dobije odgovor i u ponoć', 'OLX oglasi se ažuriraju sami', 'Artikli i cijene stižu od dobavljača'],
+  lista: ['Kupac dobije odgovor i u ponoć', 'Poruke i ponude napišete za par minuta', 'OLX oglasi se ažuriraju sami', 'Artikli i cijene stižu od dobavljača'],
   cijena: `Asistent od ${ASISTENT} KM, automatizacije od ${AUTOMATIZACIJA} KM.`,
   dugme: 'Pogledajte šta može samo',
   link: '/ai-asistent',

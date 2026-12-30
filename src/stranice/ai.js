@@ -70,7 +70,7 @@ export const asistent = {
 // `radi` = već radi na mrt.ba; ostalo pravimo po dogovoru i ne predstavljamo kao urađeno.
 export const automatizacije = {
   naslov: 'Posao koji se radi sam.',
-  uvod: 'Ono što danas prekucavate, kopirate ili zaboravite, može ići samo.',
+  uvod: 'Ono što danas prekucavate, kopirate, pišete ispočetka ili zaboravite, može ići brže ili samo.',
   radiOznaka: 'Radi na mrt.ba',
   dogovorOznaka: 'Po dogovoru',
   lista: [
@@ -78,6 +78,10 @@ export const automatizacije = {
     { naslov: 'Uvoz od dobavljača', opis: 'Artikli, cijene i zalihe stižu od dobavljača, bez ručnog prekucavanja.', cijena: 'po dogovoru', radi: true },
     { naslov: 'Feed za Ananas', opis: 'Trgovina sama priprema artikle, cijene i zalihu za Ananas.', cijena: 'po dogovoru', radi: true },
     { naslov: 'Uređivanje sadržaja uz AI', opis: 'Opise i tekstove sređujete kroz Claude ili ChatGPT, bez pristupa narudžbama i kupcima.', cijena: `od ${AUTOMATIZACIJA} KM`, radi: true },
+    { naslov: 'Odgovori na poruke kupaca', opis: 'Za poruku sa WhatsAppa, Vibera ili maila AI pripremi odgovor po Vašim cijenama i pravilima. Vi ga pogledate i pošaljete.', cijena: `od ${AUTOMATIZACIJA} KM`, radi: false },
+    { naslov: 'Pisanje poruka i ponuda', opis: 'Iz nekoliko podataka nastane uredna poruka kupcu ili ponuda, bez pisanja ispočetka.', cijena: `od ${AUTOMATIZACIJA} KM`, radi: false },
+    { naslov: 'Opisi artikala i oglasa', opis: 'Iz naziva i osobina nastane opis za web shop i OLX.', cijena: `od ${AUTOMATIZACIJA} KM`, radi: false },
+    { naslov: 'Objave za Facebook i Instagram', opis: 'Od slike i dvije rečenice nastane objava, a Vi je odobrite.', cijena: `od ${AUTOMATIZACIJA} KM`, radi: false },
     { naslov: 'Upit odmah na telefon', opis: 'Poruka sa stranice stiže Vama na mail i telefon, a kupac dobije potvrdu da ste je primili.', cijena: `od ${AUTOMATIZACIJA} KM`, radi: false },
     { naslov: 'Podsjetnik za termin', opis: 'Klijent dan ranije dobije poruku, pa manje termina ostane prazno.', cijena: `od ${AUTOMATIZACIJA} KM`, radi: false },
     { naslov: 'Molba za recenziju', opis: 'Poslije posla kupac dobije link i ostavi ocjenu na Googleu.', cijena: `od ${AUTOMATIZACIJA} KM`, radi: false },
