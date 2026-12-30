@@ -4,6 +4,7 @@ import { mrvice, pitanjaClanka, usluga } from '../components/JsonLd.jsx'
 import { VrhDvoje, DioNaslov, Kvacice, CestaPitanja } from '../components/stranica/dijelovi.jsx'
 import ZavrsniPoziv from '../components/stranica/ZavrsniPoziv.jsx'
 import AiProba from '../components/ai/AiProba.jsx'
+import Tabla from '../components/ai/Tabla.jsx'
 import { waLink } from '../lib/whatsapp.js'
 import * as t from '../stranice/ai.js'
 import '../components/stranica/stranica.css'
@@ -78,23 +79,39 @@ export default function Ai() {
         </div>
       </section>
 
+      <section className="st-dio ai-tabla" id="tabla">
+        <div className="st-sirina ox-dva ai-dva">
+          <div>
+            <DioNaslov naslov={t.tabla.naslov.join(' ')} uvod={t.tabla.uvod} />
+            <ol className="ai-koraci">
+              {t.tabla.koraci.map((k) => <li key={k.b}><b>{k.b}</b> {k.s}</li>)}
+            </ol>
+            <p className="ai-cijena"><b>{t.tabla.cijena}</b> <span>{t.tabla.uz}</span></p>
+            <a className="ok-dugme" href={waLink(t.tabla.poruka)} target="_blank" rel="noopener">{t.tabla.dugme}</a>
+          </div>
+          <Tabla t={t.tabla} />
+        </div>
+      </section>
+
       <section className="st-dio ai-auto" id="automatizacije">
         <div className="st-sirina">
           <DioNaslov naslov={t.automatizacije.naslov} uvod={t.automatizacije.uvod} />
-          {t.automatizacije.grupe.map((g) => (
-            <div className="ai-grupa" key={g.ime}>
-              <h3 className="ai-grupa__ime">{g.ime}</h3>
+          {t.automatizacije.grupe.map((g, n) => (
+            <details className="ai-grupa" key={g.ime} open={n === 0}>
+              <summary>
+                <h3 className="ai-grupa__ime">{g.ime}</h3>
+                <span>{g.lista.length}</span>
+              </summary>
               <ul className="ai-lista">
                 {g.lista.map((a) => (
                   <li key={a.naslov}>
                     <h4>{a.naslov}</h4>
                     <p>{a.opis}</p>
-                    <span className={a.radi ? 'ai-oznaka je-radi' : 'ai-oznaka'}>{a.radi ? t.automatizacije.radiOznaka : t.automatizacije.dogovorOznaka}</span>
                     <b>{a.cijena}</b>
                   </li>
                 ))}
               </ul>
-            </div>
+            </details>
           ))}
           <p className="ai-drugo">{t.automatizacije.drugo}</p>
         </div>

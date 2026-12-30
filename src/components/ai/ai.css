@@ -16,19 +16,29 @@
 .ai-garancije h3 { margin: 0; font-size: 21px; line-height: 1.25; font-weight: 700; }
 .ai-garancije p { margin: 8px 0 0; font-size: 17px; line-height: 1.55; color: var(--tekst2); }
 
+.ai-tabla .ai-koraci { margin: -12px 0 20px; padding-left: 22px; }
+.ai-tabla .ai-cijena { margin: 0 0 20px; }
+.ai-koraci li { padding: 6px 0; font-size: 17px; line-height: 1.55; color: var(--tekst2); }
+.ai-koraci b { color: var(--svijetli); }
+
 .ai-auto { background: var(--zelena-svjetlija); }
-.ai-lista { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--linija); }
-.ai-lista li { display: grid; grid-template-columns: 1fr auto; gap: 6px 20px; align-items: baseline; padding: 20px 0; border-bottom: 1px solid var(--linija); }
-.ai-lista h4 { margin: 0; font-size: 20px; line-height: 1.3; font-weight: 700; }
-.ai-grupa + .ai-grupa { margin-top: 48px; }
-.ai-grupa__ime { margin: 0 0 14px; font-size: 26px; line-height: 1.2; font-weight: 700; color: var(--svijetli); }
-.ai-lista p { grid-column: 1 / -1; margin: 0; font-size: 16.5px; line-height: 1.5; color: var(--tekst2); }
-.ai-oznaka { justify-self: start; font-size: 13.5px; font-weight: 600; line-height: 1.4; padding: 3px 10px; border-radius: 999px; border: 1px solid var(--linija); color: var(--siva); }
-.ai-oznaka.je-radi { border-color: var(--svijetli); color: var(--svijetli); }
+.ai-grupa { border-bottom: 1px solid var(--linija); }
+.ai-grupa:first-of-type { border-top: 1px solid var(--linija); }
+.ai-grupa summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 68px; cursor: pointer; list-style: none; }
+.ai-grupa summary::-webkit-details-marker { display: none; }
+.ai-grupa summary:focus-visible { outline: 2px solid var(--svijetli); outline-offset: 2px; }
+.ai-grupa summary span { display: flex; align-items: center; gap: 14px; font-size: 16px; color: var(--siva); }
+.ai-grupa summary span::after { content: '+'; font-size: 28px; line-height: 1; color: var(--svijetli); }
+.ai-grupa[open] summary span::after { content: '\2212'; }
+.ai-grupa__ime { margin: 0; font-size: 24px; line-height: 1.2; font-weight: 700; color: var(--svijetli); }
+.ai-lista { margin: 0; padding: 0; list-style: none; }
+.ai-lista li { display: grid; grid-template-columns: 1fr auto; gap: 6px 20px; align-items: baseline; padding: 16px 0; border-top: 1px solid var(--linija); }
+.ai-lista h4 { margin: 0; font-size: 18px; line-height: 1.3; font-weight: 700; }
+.ai-lista p { grid-column: 1 / -1; grid-row: 2; margin: 0; font-size: 16px; line-height: 1.5; color: var(--tekst2); }
 .ai-lista b { justify-self: end; font-size: 17px; font-weight: 700; white-space: nowrap; }
 @media (min-width: 900px) {
-  .ai-lista li { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.5fr) 150px 130px; gap: 24px; }
-  .ai-lista p { grid-column: auto; }
+  .ai-lista li { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.6fr) 130px; gap: 24px; }
+  .ai-lista p { grid-column: auto; grid-row: auto; }
 }
 .ai-drugo { max-width: 62ch; margin: 24px 0 0; font-size: 17px; line-height: 1.55; color: var(--tekst2); }
 

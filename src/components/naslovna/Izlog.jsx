@@ -29,7 +29,6 @@ export default function Izlog({ t, jezik }) {
           <li key={p.naslov}>
             <b>{p.naslov}</b>
             <span>{p.cijena}</span>
-            <small>{p.radi ? t.radiOznaka : t.dogovorOznaka}</small>
           </li>
         ))}
       </ul>

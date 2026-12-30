@@ -5,11 +5,12 @@ import { contact, vlasnik, dostupnost } from './data.js'
 import { okvir } from './okvir.js'
 import { gradovi as sviGradovi, putGrada, cijeneOd } from './stranice/gradovi.js'
 import { oglasiMrt, satoviSmarttime, datum } from './brojke.js'
+import { formatBroj } from './lib/pokreti/racun.js'
 import { placanje, PRVA, OSTATAK } from './placanje.js'
 import { radovi as sviRadovi } from './stranice/radovi.js'
 import { odrzavanjeCijena } from './odrzavanje.js'
-import { domena, olxVeza, ASISTENT, AUTOMATIZACIJA } from './dodaci.js'
-import { proba as aiProba, automatizacije } from './stranice/ai.js'
+import { domena, olxVeza, ASISTENT, AUTOMATIZACIJA, TABLA } from './dodaci.js'
+import { proba as aiProba, automatizacije, tabla as aiTabla } from './stranice/ai.js'
 
 const olx = oglasiMrt()
 const satovi = satoviSmarttime()
@@ -30,7 +31,7 @@ export const hero = {
   ponuda: [
     { ime: 'Web stranica i web shop', opis: 'da Vas nađu i na Googleu', cijena: cijeneOd.stranica, link: '/cijene' },
     { ime: 'AI asistent', opis: 'odgovara kupcima i noću', cijena: `od ${ASISTENT} KM`, link: '/ai-asistent' },
-    { ime: 'Automatizacije', opis: 'poruke, ponude, OLX, podsjetnici', cijena: `od ${AUTOMATIZACIJA} KM`, link: '/ai-asistent#automatizacije' },
+    { ime: 'Automatizacije i kontrolna tabla', opis: 'poruke, brza pošta, ponude, uplate', cijena: `od ${AUTOMATIZACIJA} KM`, link: '#tabla' },
   ],
   rade: 'Već rade:',
   kuke: [
@@ -46,13 +47,65 @@ export const izlog = {
   kartice: ['Vaša stranica', 'AI asistent', 'Automatizacije'],
   proba: aiProba,
   primjeri: [
-    'Odgovori na poruke kupaca', 'Ponude i predračuni iz upita', 'OLX oglasi iz web shopa',
-    'Uvoz od dobavljača', 'Podsjetnik za termin', 'Molba za recenziju',
+    'Poruke se odgovaraju same', 'Pošiljka iz narudžbe', 'Ponude i predračuni iz upita',
+    'OLX oglasi iz web shopa', 'Praćenje uplata i opomene', 'Podsjetnik za termin',
   ].map((naslov) => sveStavke.find((s) => s.naslov === naslov)),
-  radiOznaka: automatizacije.radiOznaka,
-  dogovorOznaka: automatizacije.dogovorOznaka,
   sve: 'Sve automatizacije i cijene',
   link: '/ai-asistent#automatizacije',
+}
+
+// Kontrolna tabla, poslovi koji idu sami i sve usluge (samo na bosanskom).
+export const tabla = aiTabla
+export const poslovi = {
+  naslov: 'Koji posao biste prvo prestali raditi ručno?',
+  grupe: automatizacije.grupe.map((g) => ({ ime: g.ime, lista: g.lista.map((s) => s.naslov).join(', ') })),
+  dugme: 'Svaki posao sa cijenom',
+  link: '/ai-asistent#automatizacije',
+}
+const usl = (ime, opis, link) => ({ ime, opis, link: link || wa(`Zdravo, zanima me: ${ime}. Bavim se: `), van: !link })
+export const sve = {
+  naslov: ['Sve za firmu', 'na jednom broju.'],
+  opis: 'Od toga da Vas nađu do toga da posao ide sam. Uzimate samo ono što Vam treba.',
+  grupe: [
+    {
+      ime: 'Da Vas nađu',
+      lista: [
+        usl('Web stranica i redizajn', 'Jasno piše šta radite i kako do Vas.', '/izrada-web-stranica'),
+        usl('Google profil i SEO', 'Da Vas nađu na karti i u pretrazi.'),
+        usl('Reklame na Facebooku i Instagramu', 'Postavimo ih i pratimo koliko upita donose.'),
+        usl('Objave za mreže', 'Slike i tekstovi, redovno i na vrijeme.'),
+        usl('Logo i izgled firme', 'Logo, boje i materijali koji se slažu.'),
+      ],
+    },
+    {
+      ime: 'Da prodate',
+      lista: [
+        usl('Web shop', 'Narudžbe stižu i kad ste zatvoreni.', '/izrada-web-shopa'),
+        usl('OLX, Ananas i dobavljači', 'Artikal unesete jednom, a pojavi se svugdje.', '/olx'),
+        usl('Online zakazivanje', 'Klijent sam izabere termin.', '/zakazivanje'),
+        usl('Portal za veleprodaju', 'Kupci na veliko vide svoje cijene i naručuju sami.'),
+        usl('Mobilna aplikacija', 'Za Vaše kupce ili za Vaš tim.'),
+      ],
+    },
+    {
+      ime: 'Da posao ide sam',
+      lista: [
+        usl('AI asistent', 'Odgovara kupcima, i noću.', '/ai-asistent'),
+        usl('Automatizacije', 'Ručni posao radi se sam.', '/ai-asistent#automatizacije'),
+        usl('Kontrolna tabla', 'Sav posao na jednom ekranu.', '#tabla'),
+        usl('Asistent za radnike', 'Odgovori iz Vaših cjenovnika i uputa.', '/ai-asistent#automatizacije'),
+      ],
+    },
+    {
+      ime: 'Da sve radi i sutra',
+      lista: [
+        usl('Domena i hosting', 'Podesimo ih i pazimo na rokove.', '/cijene'),
+        usl('Poslovni mail', 'Adresa sa imenom Vaše firme.'),
+        usl('Održavanje', 'Izmjene, kopije i pomoć kad zapne.', '/cijene'),
+        usl('Obuka za Vas i radnike', 'Pokažemo kako se koristi ono što smo napravili.'),
+      ],
+    },
+  ],
 }
 
 // Radovi: šta je urađeno, jedna brojka sa datumom i riječi klijenta (src/recenzije.js).
@@ -101,7 +154,8 @@ export const usluge = {
     { ime: 'OLX veza za postojeći shop', opis: 'Cijenu promijenite u shopu, a oglas se ažurira sam. Uz nov shop je u paketu Plus.', cijena: olxVeza.bs, link: '/olx' },
     { ime: 'AI asistent', opis: 'Odgovara kupcima na stranici, i noću.', cijena: `od ${ASISTENT} KM`, link: '/ai-asistent' },
     { ime: 'Automatizacije', opis: 'Posao koji danas radite ručno ide sam.', cijena: `od ${AUTOMATIZACIJA} KM`, link: '/ai-asistent' },
-    { ime: 'Aplikacija, veleprodaja, sistem po mjeri', opis: 'Kad Vam treba više od stranice.', cijena: 'po dogovoru', link: '/usluge' },
+    { ime: 'Kontrolna tabla', opis: 'Sav posao na jednom ekranu, uz AI.', cijena: `od ${formatBroj(TABLA, 'bs')} KM`, link: '#tabla' },
+    { ime: 'Aplikacija, veleprodaja, sistem po mjeri', opis: 'Kad Vam treba više od stranice.', cijena: 'cijena u ponudi', link: '/usluge' },
     { ime: 'Održavanje', opis: 'Samo ako želite, sa domenom i hostingom u cijeni.', cijena: odrzavanjeCijena.bs.mjesecno, link: '/cijene' },
   ],
   sve: { tekst: 'Svi paketi i cijene', link: '/cijene' },
@@ -162,6 +216,8 @@ export const pitanja = {
   opis: 'Ako ovdje nema Vašeg pitanja, pošaljite ga na WhatsApp.',
   dugme: 'Postavite pitanje',
   lista: [
+    { q: 'Mogu li cijeli posao voditi sa jednog mjesta?', a: `Da. Napravimo kontrolnu tablu na kojoj su poruke, narudžbe, pošiljke, uplate i termini, a AI pripremi ono što zatražite. Počinje od ${formatBroj(TABLA, 'bs')} KM, a može se uvoditi dio po dio.` },
+    { q: 'Odgovaraju li se poruke stvarno same?', a: 'Na stranici, WhatsAppu, Instagramu i Facebooku AI odgovara sam, po Vašim cijenama i pravilima. Kad nije siguran, razgovor preda Vama. Za Viber i mail pripremi odgovor, a Vi ga pošaljete.' },
     { q: 'Koliko košta izrada web stranice?', a: `Jednostrana web stranica (one page) je ${cijeneOd.stranica}, stranica sa više strana od 799 KM, web shop ${cijeneOd.shop}, a online zakazivanje ${cijeneOd.zakazivanje}. Tačan iznos zavisi od broja stranica, veze sa OLX-om i uvoza od dobavljača. Napišemo ga u ponudi prije nego što počnemo.` },
     { q: 'Koliko traje izrada?', a: 'Stranicu, web shop ili zakazivanje dobijete za 2 dana od kad pošaljete podatke i slike. Trgovina sa OLX vezom i uvozom od dobavljača traje duže, a rok stoji u ponudi.' },
     { q: 'Ko piše tekst ako ga ja ne znam napisati?', a: 'Mi, i to je u cijeni web stranice. Odgovorite nam na nekoliko pitanja, a tekst pregledate prije objave.' },
@@ -173,7 +229,7 @@ export const pitanja = {
 
 export const poziv = {
   naslov: 'Recite šta Vam treba. Mi Vam kažemo koliko košta.',
-  opis: 'Napišite čime se bavite i šta Vam treba. Šaljemo ponudu sa tačnom cijenom i rokom, bez obaveze.',
+  opis: 'Napišite čime se bavite i koji posao biste skinuli sa sebe. Šaljemo ponudu sa tačnom cijenom i rokom, bez obaveze.',
   kanali: [
     { vrsta: 'skica', ime: 'Pogledajte svoju skicu', opis: 'Osnovnu vidite odmah', link: '/skica' },
     { vrsta: 'whatsapp', ime: 'WhatsApp', opis: 'Najbrži put do nas', link: WA, van: true },
