@@ -45,6 +45,13 @@ test('netlify.toml šalje sigurnosna zaglavlja na sve putanje', () => {
   assert.doesNotMatch(blok, /Content-Security-Policy/, 'CSP ide samo u dist/_headers, da se dva CSP-a ne saberu')
 })
 
+test('lokaciju smije pitati samo skica MT-Komex', () => {
+  const blokovi = readFileSync(koren + 'netlify.toml', 'utf8').split('[[headers]]').slice(1).filter((b) => /geolocation=\((?!\))/.test(b))
+  assert.equal(blokovi.length, 1)
+  assert.match(blokovi[0], /for\s*=\s*"\/demo-mt-komex"/)
+  assert.match(blokovi[0], /camera=\(\), microphone=\(\), geolocation=\(self\)/)
+})
+
 test('build pravi dist/_headers', () => {
   assert.ok(existsSync(dist + '/_headers'), 'nema dist/_headers; pokrenuti npm run build')
   assert.match(readFileSync(koren + 'package.json', 'utf8'), /scripts\/zaglavlja\.mjs/)
