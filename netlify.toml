@@ -15,6 +15,12 @@
     Referrer-Policy = "strict-origin-when-cross-origin"
     Permissions-Policy = "camera=(), microphone=(), geolocation=()"
 
+# Skica MT-Komex: dugme "Ovdje sam" upiše lokaciju krova, pa samo ona smije pitati za lokaciju.
+[[headers]]
+  for = "/demo-mt-komex"
+  [headers.values]
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(self)"
+
 # Long-cache hashed assets (safe: filenames change on content change)
 [[headers]]
   for = "/assets/*"
