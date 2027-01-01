@@ -1,0 +1,572 @@
+<!doctype html>
+<html lang="bs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Ručni usisivači za auto | skica web shopa</title>
+<meta name="description" content="Ručni usisivač za auto bez kabla, srebrni ili crni, sa trinaest nastavaka u kutiji. Plaćanje pouzećem.">
+<meta name="theme-color" content="#5C2DB0">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Usisivač koji živi u autu">
+<meta property="og:description" content="Ručni usisivač za auto bez kabla, srebrni ili crni, sa trinaest nastavaka u kutiji. Plaćanje pouzećem.">
+<meta property="og:image" content="https://hunar.ba/demo-usisivaci/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="icon" type="image/png" href="/demo-usisivaci/znak.png">
+<link rel="preload" as="font" type="font/woff2" href="/demo-usisivaci/mona-latin.woff2" crossorigin><link rel="preload" as="font" type="font/woff2" href="/demo-usisivaci/mona-latin-ext.woff2" crossorigin>
+
+<style>@font-face{font-family:"Mona Sans";font-weight:200 900;font-stretch:75% 125%;font-display:swap;src:url(/demo-usisivaci/mona-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:"Mona Sans";font-weight:200 900;font-stretch:75% 125%;font-display:swap;src:url(/demo-usisivaci/mona-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+20A0-20AB,U+20AD-20C4,U+2113}</style>
+<style>
+body{margin:0;background:#F2F0F5}
+.u{--a:#5C2DB0;--t:#fff;--b:#D3C4F5;--jak:#5C2DB0;--ink:#17131C;--sv:#F2F0F5;--tih:#5B5563;--g:clamp(18px,4.4vw,120px);--vrh:64px;--e:cubic-bezier(.16,1,.3,1);--sjed:cubic-bezier(.5,0,.1,1);font-family:"Mona Sans","Segoe UI",sans-serif;font-size:clamp(16px,1.22vw,24px);line-height:1.5;color:var(--ink);background:var(--sv);accent-color:var(--jak);caret-color:var(--jak);-webkit-font-smoothing:antialiased;overflow-x:clip}
+.u.c{--a:#E58F49;--t:#17110B;--b:#F7CFA6;--jak:#97470C}
+.u *,.u *::before,.u *::after{box-sizing:border-box}
+.u ::selection{background:var(--a);color:var(--t)}
+:where(.u) :where(h1,h2,h3,p,ul,ol,dl,dd,figure,fieldset,legend){margin:0;padding:0;border:0;min-width:0}
+.u ul,.u ol{list-style:none}
+.u img{display:block}
+:where(.u) :where(a){color:inherit;text-decoration:none}
+:where(.u) :where(button,input){font:inherit;color:inherit;margin:0;padding:0;border:0;background:none;border-radius:0}
+:where(.u) :where(button){cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.u :focus-visible{outline:3px solid currentColor;outline-offset:3px;border-radius:8px}
+.u section[id]{scroll-margin-top:var(--vrh)}
+.u h1,.u h2{font-weight:800;font-stretch:116%;letter-spacing:-.035em;line-height:1;text-wrap:balance}
+.u h2{font-size:clamp(34px,4.5vw,92px)}
+.u h3{font-weight:750;font-stretch:110%;letter-spacing:-.02em;line-height:1.1}
+.nl{white-space:nowrap}
+.d{display:inline-flex;align-items:center;justify-content:center;gap:.6em;min-height:3.3em;padding:0 1.6em;border-radius:99px;font-weight:700;line-height:1.1;white-space:nowrap;background:var(--ink);color:#fff;transition:background-color .2s,color .2s,transform .18s var(--e)}
+.d:active{transform:scale(.96)}
+.d.bi{background:#fff;color:var(--ink)}
+.d.ob{background:none;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+@media (hover:hover){.d:hover{transform:translateY(-2px)}.d:hover:active{transform:scale(.97)}.d.ob:hover{background:var(--ink);color:#fff;box-shadow:none}}
+.d svg,.ik{width:1.25em;height:1.25em;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* zaglavlje */
+.vrh{position:sticky;top:0;z-index:40;height:var(--vrh);padding:0 var(--g);display:flex;align-items:center;gap:clamp(16px,2.4vw,48px);background:var(--a);color:var(--t);transition:background-color .6s,color .3s}
+.ime{margin-right:auto;font-size:1.4em;font-weight:850;font-stretch:122%;letter-spacing:-.04em;min-height:44px;display:flex;align-items:center}
+.vrh nav{display:flex;gap:clamp(16px,2vw,40px);font-weight:600}
+.vrh nav a{min-height:44px;display:flex;align-items:center;background:linear-gradient(currentColor,currentColor) 0 calc(50% + .75em)/0 2px no-repeat;transition:background-size .35s var(--e)}
+@media (hover:hover){.vrh nav a:hover{background-size:100% 2px}}
+.korpa{display:flex;align-items:center;gap:.55em;min-height:44px;padding:0 1.1em;border-radius:99px;background:#fff;color:#17131C;font-weight:700}
+.korpa b{min-width:1.5em;height:1.5em;padding:0 .35em;border-radius:99px;background:var(--a);color:var(--t);display:grid;place-items:center;font-size:.86em;transition:background-color .6s}
+.korpa.skok b{animation:skok .5s var(--e)}
+@keyframes skok{40%{transform:scale(1.55)}}
+
+/* uredjaj iz dijelova: --d je pomak do sklopljenog polozaja */
+.poz{position:relative;aspect-ratio:1536/810}
+.dio{position:absolute;display:block;transform:translate3d(var(--d),0,0)}
+.dio img{width:100%;height:auto;transition:opacity .35s,transform .5s var(--e)}
+
+/* naslovna */
+.prvi{position:relative;height:clamp(540px,calc(100svh - var(--vrh)),1240px);overflow:hidden;color:var(--t);background:var(--a)}
+.pol{position:absolute;inset:0;z-index:1;--W:min(88vw,calc((100svh - var(--vrh))*1.93),2380px)}
+.pol.ps{background:#5C2DB0}.pol.pc{background:#E58F49}
+.pol.akt{z-index:2;animation:otvori .95s var(--sjed) both}
+@keyframes otvori{from{clip-path:circle(0 at 82% 34%)}to{clip-path:circle(125% at 82% 34%)}}
+.prvi.nov .pol.akt{animation:none}
+.pol .poz{position:absolute;width:var(--W);left:calc(70.5% - var(--W)*.524);top:calc(51% - var(--W)*.527*.54);animation:lebdi 5.5s ease-in-out infinite alternate}
+.pol.pc .poz{left:calc(70.5% - var(--W)*.491);top:calc(51% - var(--W)*.527*.549)}
+@keyframes lebdi{from{transform:translateY(-.5%) rotate(-.7deg)}to{transform:translateY(.9%) rotate(.8deg)}}
+.pol.akt .dio{animation:sjedni 1.15s var(--sjed) both;animation-delay:calc(.1s + var(--r)*.055s)}
+@keyframes sjedni{from{transform:translate3d(calc(var(--d)*.28),0,0);opacity:0}30%{opacity:1}to{transform:translate3d(var(--d),0,0)}}
+.zrak{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
+.prvi .tekst{position:absolute;z-index:4;left:var(--g);top:50%;transform:translateY(-50%);width:min(43vw,20em*2)}
+.u h1{font-size:clamp(42px,min(5.7vw,11.8svh),138px);line-height:.96}
+.u h1 span{display:block;white-space:nowrap}
+.prvi p{margin-top:1.3em;max-width:25em;font-size:1.1em;line-height:1.45;font-weight:500;text-wrap:pretty}
+.kupi{display:flex;flex-wrap:wrap;align-items:center;gap:12px 14px;margin-top:1.7em}
+.cij{font-weight:800;font-stretch:112%;font-size:1.5em;letter-spacing:-.02em;margin-right:.3em}
+.bira{display:flex;gap:10px;margin-top:1.6em}
+.bira button{display:flex;align-items:center;gap:.7em;min-height:56px;padding:4px 1.25em 4px 5px;border-radius:99px;font-weight:650;box-shadow:inset 0 0 0 2px transparent;transition:box-shadow .3s,background-color .3s}
+.bira button[aria-pressed="true"]{box-shadow:inset 0 0 0 2px currentColor}
+.bira img{width:46px;height:46px;transition:transform .9s var(--e)}
+.bira button[aria-pressed="true"] img{transform:rotate(300deg)}
+@media (hover:hover){.bira button:hover img{transform:rotate(90deg)}.bira button[aria-pressed="true"]:hover img{transform:rotate(390deg)}}
+
+/* proba: ocistite sjediste */
+.proba{position:relative;height:clamp(540px,min(calc(100svh - var(--vrh)),60vw),1240px);overflow:hidden;background:#2a2a2d;color:#fff;cursor:none;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.proba .sj{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.proba::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(18,16,22,.78),rgba(18,16,22,.3) 38%,rgba(18,16,22,0) 52%)}
+.proba canvas{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
+.usis{position:absolute;z-index:4;left:0;top:0;width:var(--uw);pointer-events:none;will-change:transform;--uw:clamp(250px,33vw,760px);filter:drop-shadow(-18px 34px 22px rgba(0,0,0,.45))}
+.usis img{width:100%;height:auto}
+.usis canvas{position:absolute;inset:auto;left:20%;top:5%;width:31%;height:31%;z-index:1}
+.proba .gore{position:absolute;z-index:5;left:var(--g);right:var(--g);top:clamp(26px,3.4vw,70px);display:flex;justify-content:space-between;align-items:flex-start;gap:24px;pointer-events:none}
+.proba p{margin-top:.8em;font-weight:500;max-width:25em}
+.mjer{text-align:right;flex:none}
+.mjer b{display:block;font-size:clamp(44px,6vw,124px);font-weight:850;font-stretch:112%;letter-spacing:-.04em;line-height:.9}
+.opet{position:absolute;z-index:6;right:var(--g);bottom:clamp(20px,2.6vw,54px);cursor:pointer}
+
+/* iznutra */
+.iznutra{padding:clamp(34px,3.4vw,80px) var(--g) clamp(40px,4vw,90px);background:var(--sv);overflow:hidden}
+.scena{position:relative;margin:0 auto;width:min(100%,calc((100svh - var(--vrh) - 76px)*1.896));min-width:min(100%,900px)}
+.iz{display:none}.iz.on{display:block}
+.iz .poz{width:100%}
+.iz .dio{transition:transform .95s var(--sjed);transition-delay:calc(var(--r)*.035s)}
+.iz.rast .dio{transform:none}
+.iz.bira1 .dio img{opacity:.22}
+.iz.bira1 .dio.on img{opacity:1;transform:scale(1.07)}
+.ozn{position:absolute;left:calc(var(--x)*100%);top:0;height:calc(var(--y)*100% - 6px);transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;font-weight:600;font-size:.94em;line-height:1.15;color:var(--tih);opacity:0;transition:opacity .25s,color .2s;white-space:nowrap;min-width:44px;min-height:44px}
+.ozn i{display:block;width:2px;flex:1;margin-top:7px;background:currentColor;transform:scaleY(0);transform-origin:top;transition:transform .5s var(--e) .1s;border-radius:2px}
+.iz.rast .ozn{opacity:1;transition-delay:.6s,0s}
+.iz.rast .ozn i{transform:none;transition-delay:.7s}
+.ozn[aria-pressed="true"]{color:var(--jak);font-weight:800}
+.opis{position:absolute;left:0;top:51%;width:54%}
+.opis h2{font-size:clamp(34px,4.9vw,104px)}
+.opis .sta{margin-top:1.1em;min-height:4.6em;max-width:27em}
+.opis .sta b{display:block;font-weight:800;font-stretch:108%;font-size:1.22em;color:var(--jak)}
+.red{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.opis .red{margin-top:.7em}
+.par{display:inline-flex;padding:4px;border-radius:99px;background:#fff}
+.par button{min-height:calc(3.3em - 8px);padding:0 1.15em;border-radius:99px;font-weight:700;transition:background-color .25s,color .25s}
+.par button[aria-pressed="true"]{background:var(--a);color:var(--t)}
+
+/* nastavci */
+.nastavci{background:var(--b);padding-top:clamp(40px,3.4vw,90px);transition:background-color .6s;overflow:hidden}
+.nas{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(0,1fr);gap:0 3vw;align-items:center;padding-right:var(--g)}
+.dok{position:relative;--p:min(30.5vw,64svh);--l:max(18px,2.4vw);height:calc(var(--p)*.97)}
+.dok .ur{position:absolute;left:var(--l);top:3%;width:var(--p);transform:scaleX(-1)}
+.dok .ur.trz{animation:trz .5s var(--e) .26s}
+@keyframes trz{20%{transform:scaleX(-1) translateX(2%)}}
+.nast{position:absolute;left:calc(var(--l) + var(--p)*.955 + var(--o)*var(--p));top:calc(3% + var(--p)*var(--cy));width:calc(var(--p)*var(--s));transform:translateY(-53%)}
+.nast img{width:100%;height:auto}
+.nast.okr img{transform:scaleX(-1)}
+.nast.n0{animation:dok0 .62s var(--sjed) both}.nast.n1{animation:dok1 .62s var(--sjed) both}
+@keyframes dok0{from{opacity:0;transform:translate(70%,-53%)}35%{opacity:1}}
+@keyframes dok1{from{opacity:0;transform:translate(70%,-53%)}35%{opacity:1}}
+.nas .rij h3{margin-top:1.3em;font-size:clamp(22px,2vw,42px)}
+.nas .rij p{margin-top:.5em;max-width:24em;min-height:4.5em}
+.polica{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));margin-top:clamp(18px,2vw,46px);padding:12px calc(var(--g) - 10px);background:#fff;gap:2px}
+.polica button{position:relative;height:clamp(84px,7.4vw,170px);border-radius:16px;display:grid;place-items:center;transition:background-color .25s}
+.polica img{max-width:84%;max-height:76%;width:auto;height:auto;transition:transform .45s var(--e)}
+.polica button[aria-pressed="true"]{background:var(--b)}
+@media (hover:hover){.polica button:hover img{transform:scale(1.1) rotate(-4deg)}}
+.pada .polica img{animation:padni .7s var(--e) both;animation-delay:calc(var(--i)*.045s)}
+@keyframes padni{from{transform:translateY(-130%) rotate(24deg);opacity:0}}
+
+/* u autu */
+.uautu{background:var(--ink);color:#fff;display:grid;grid-template-columns:minmax(0,1.72fr) minmax(0,1fr)}
+.slk{position:relative;height:clamp(480px,min(calc(100svh - var(--vrh)),58vw),1180px);overflow:hidden}
+.slk img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;visibility:hidden}
+.slk img.bio{z-index:1;visibility:visible}
+.slk img.on{z-index:2;visibility:visible;animation:brisi 1s var(--sjed) both}
+@keyframes brisi{from{clip-path:polygon(100% 0,140% 0,140% 100%,125% 100%)}to{clip-path:polygon(-25% 0,140% 0,140% 100%,0 100%)}}
+.mj{padding:clamp(34px,3.6vw,84px) var(--g) clamp(28px,3vw,70px) clamp(24px,3vw,70px);display:flex;flex-direction:column}
+.mj h2{font-size:clamp(32px,3.5vw,74px)}
+.mj ul{margin-top:auto;padding-top:28px}
+.mj li button{display:block;width:100%;text-align:left;padding:.85em 0;font-weight:700;font-stretch:108%;font-size:clamp(19px,1.55vw,32px);line-height:1.15;color:#A79FB2;position:relative;transition:color .25s}
+.mj li{position:relative}
+.mj li::after,.mj li::before{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:#3B3443;transform-origin:left}
+.mj li::after{background:var(--b);transform:scaleX(0)}
+.mj li button[aria-pressed="true"]{color:#fff}
+.mj.ide li.on::after{animation:puni 5.2s linear both}
+@keyframes puni{to{transform:none}}
+.mj li p{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s var(--e);color:#D8D2E0}
+.mj li p span{overflow:hidden;display:block}
+.mj li.on p{grid-template-rows:1fr}
+.mj li p span::after{content:"";display:block;height:1.1em}
+.mj li.on button{padding-bottom:.4em}
+.mj small{margin-top:1.4em;color:#A79FB2;font-size:.84em}
+
+/* modeli */
+.modeli{display:grid;grid-template-columns:1fr 1fr}
+.mod{position:relative;padding:clamp(34px,4vw,92px) var(--g) clamp(34px,3.6vw,84px);color:#fff;background:#5C2DB0;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr);align-content:start}
+.mod.mc{background:#E58F49;color:#17110B}
+.mod .sl{height:clamp(240px,min(27vw,46svh),640px);display:flex;justify-content:center;align-items:center}
+.mod .sl img{height:100%;width:auto;max-width:100%;object-fit:contain;transition:transform .7s var(--e)}
+.mod.mc .sl img{height:91%}
+@media (hover:hover){.mod:hover .sl img{transform:translateX(-3%) rotate(-5deg) scale(1.03)}}
+.mod .gl{display:flex;align-items:center;gap:16px;margin-top:clamp(20px,2vw,44px)}
+.mod .gl img{width:clamp(58px,5vw,112px);height:auto;transition:transform 1.4s var(--e)}
+@media (hover:hover){.mod:hover .gl img{transform:rotate(360deg)}}
+.mod h2{font-size:clamp(34px,3.9vw,84px)}
+.mod dl{margin-top:1.5em;display:grid;grid-template-columns:auto minmax(0,1fr);gap:.62em 1.6em}
+.mod dt{opacity:.86}
+.mod dd{font-weight:700}
+.mod .kupi{margin-top:1.8em}
+
+/* narudzba */
+.nar{padding:clamp(54px,6.4vw,150px) var(--g);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:clamp(30px,5vw,120px);align-items:start}
+.stav{margin-top:1.8em;display:grid;gap:12px}
+.st{display:grid;grid-template-columns:clamp(84px,8vw,170px) minmax(0,1fr) auto;gap:16px;align-items:center;padding:12px 18px 12px 12px;border-radius:22px;background:#fff}
+.st .t{border-radius:14px;background:#5C2DB0;aspect-ratio:1;display:grid;place-items:center}
+.st.mc .t{background:#E58F49}
+.st .t img{width:82%;height:auto}
+.st b{display:block;font-weight:750;font-size:1.1em;line-height:1.2}
+.st span{color:var(--tih)}.st span i{font-style:normal}
+.kol{display:flex;align-items:center;gap:2px;font-weight:750}
+.kol button{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;transition:background-color .2s}
+.kol output{min-width:1.4em;text-align:center}
+@media (hover:hover){.kol button:hover{background:var(--b)}}
+.zb{display:flex;justify-content:space-between;gap:20px;padding:10px 18px;font-weight:750;font-size:1.15em}
+.zb+.zb{padding-top:0;font-weight:500;font-size:1em;color:var(--tih)}
+.obr{background:#fff;border-radius:28px;padding:clamp(22px,2.6vw,58px);display:grid;gap:18px}
+.obr h3{font-size:clamp(22px,1.9vw,40px)}
+.po{display:grid;gap:7px}
+.po label{font-weight:650}
+.po input{width:100%;min-height:3.3em;padding:0 1.1em;border-radius:14px;background:var(--sv);box-shadow:inset 0 0 0 2px transparent;transition:box-shadow .2s}
+.po input:focus{outline:none;box-shadow:inset 0 0 0 2px var(--jak)}
+.po em{font-style:normal;font-weight:600;color:#B3261E;font-size:.9em}
+.dva{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.obr small{color:var(--tih);font-size:.88em;line-height:1.45}
+.got{text-align:left;align-content:center;min-height:100%}
+.kut{height:210px;position:relative;overflow:hidden}
+.kut img{position:absolute;left:50%;top:0;height:150px;width:auto;margin-left:-85px;animation:ukut 1.1s var(--sjed) .15s both}
+.kut i{position:absolute;left:50%;bottom:0;width:230px;height:112px;margin-left:-115px;border-radius:10px;background:var(--ink)}
+.kut i::after{content:"";position:absolute;inset:0 42% 0 42%;background:var(--a)}
+@keyframes ukut{from{transform:translateY(-30px) rotate(-8deg)}60%{transform:translateY(0) rotate(0)}to{transform:translateY(112px)}}
+
+/* pitanja i dno */
+.pit{padding:0 var(--g) clamp(60px,6.6vw,150px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:30px clamp(30px,5vw,120px)}
+.pit details{border-bottom:2px solid #D9D4E0}
+.pit summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:20px;min-height:64px;padding:.7em 0;font-weight:700;font-size:1.14em;line-height:1.25}
+.pit summary::-webkit-details-marker{display:none}
+.pit summary svg{transition:transform .4s var(--e)}
+.pit details[open] summary svg{transform:rotate(135deg)}
+.pit details p{padding:0 3em 1.4em 0;max-width:38em;text-wrap:pretty}
+.pit details[open] p{animation:spusti .45s var(--e)}
+@keyframes spusti{from{opacity:0;transform:translateY(-8px)}}
+.dno{background:var(--a);color:var(--t);padding:clamp(40px,4.4vw,100px) var(--g) clamp(28px,2.6vw,60px);transition:background-color .6s,color .3s;overflow:hidden}
+.dno .ime{font-size:clamp(52px,12.6vw,330px);line-height:.95;white-space:nowrap}
+.dno div{display:flex;flex-wrap:wrap;gap:8px 34px;margin-top:1.6em;font-weight:600}
+.dno a{min-height:44px;display:inline-flex;align-items:center}
+
+/* let do korpe i traka */
+.let{position:fixed;z-index:60;left:0;top:0;width:220px;height:auto;pointer-events:none;opacity:0}
+.tost{position:fixed;z-index:50;left:50%;bottom:22px;transform:translate(-50%,160%);visibility:hidden;display:flex;align-items:center;gap:18px;padding:9px 9px 9px 24px;border-radius:99px;background:var(--ink);color:#fff;font-weight:650;white-space:nowrap;transition:transform .5s var(--e),visibility 0s .5s;box-shadow:0 14px 34px rgba(23,19,28,.34)}
+.tost.on{transform:translate(-50%,0);visibility:visible;transition:transform .5s var(--e)}
+.tost .d{min-height:46px;padding:0 1.3em}
+
+@media (max-width:899px){
+.u{--vrh:58px}
+.vrh nav{display:none}
+.prvi{height:auto;min-height:calc(100svh - var(--vrh));padding:22px var(--g) 22px;display:flex;flex-direction:column;justify-content:space-between}
+.pol{--W:min(172vw,calc((100svh - 470px)*2.05))}
+.pol .poz{left:calc(51% - var(--W)*.524);top:calc(232px + (100svh - 58px - 232px - 226px - var(--W)*.474)/2 - var(--W)*.05)}
+.pol.pc .poz{left:calc(51% - var(--W)*.491);top:calc(232px + (100svh - 58px - 232px - 226px - var(--W)*.474)/2 - var(--W)*.049)}
+.prvi .tekst{display:contents}
+.prvi .gt,.prvi .dt{position:relative;z-index:4}
+.u h1{font-size:clamp(40px,12.4vw,64px)}
+.prvi p{margin-top:12px;font-size:16px}
+.prvi .bira{margin:0 0 14px;justify-content:space-between}
+.bira button{flex:1;padding-right:10px}
+.prvi .kupi{margin:0;flex-wrap:nowrap}
+.prvi .kupi .d{flex:1;padding:0 1em}
+.prvi .kupi .ob{display:none}
+.proba{height:min(calc(100svh - 110px),640px)}
+.proba .gore{flex-direction:column;gap:12px}
+.mjer{text-align:left;display:flex;align-items:baseline;gap:10px}
+.opet{left:var(--g);right:var(--g)}
+.iznutra{padding-top:44px}
+.scena{width:100%;min-width:0;display:flex;flex-direction:column}
+.opis{position:static;width:100%;order:-1}
+.opis .sta{min-height:5.6em}
+.iz .vod{position:relative;height:760px;margin-top:18px}
+.iz .poz{position:absolute;width:760px;top:0;left:calc(100% - 84px + 111px);transform-origin:0 0;transform:rotate(90deg)}
+.ozn{left:0;right:150px;top:calc(var(--x)*760px);height:auto;min-height:44px;transform:translateY(-50%);flex-direction:row;text-align:left;font-size:16px}
+.ozn.ruc{top:calc(var(--hx)*760px - 25px)}
+.ozn i{width:auto;height:2px;margin:0 0 0 10px;transform:scaleX(0);transform-origin:left}
+.nas{grid-template-columns:minmax(0,1fr);padding:0}
+.nas .rij{order:-1;padding:0 var(--g)}
+.dok{--p:62vw;--l:-15vw;height:calc(var(--p)*.98);margin-top:10px}
+.polica{display:flex;overflow-x:auto;scroll-snap-type:x proximity;padding:12px var(--g);scrollbar-width:none}
+.polica button{flex:0 0 104px;height:96px;scroll-snap-align:center}
+.uautu,.modeli,.nar,.pit{grid-template-columns:minmax(0,1fr)}
+.slk{height:78vw}
+.mj{padding:30px var(--g)}
+.mod .sl{height:66vw}
+.nar{gap:30px}
+.dva{grid-template-columns:1fr}
+.st span i{display:none}
+.tost{left:12px;right:12px;transform:translateY(160%);justify-content:space-between}
+.tost.on{transform:none}
+}
+@media (max-width:899px) and (max-height:740px){.pol{--W:min(150vw,calc((100svh - 440px)*2.05))}}
+@media (prefers-reduced-motion:reduce){.u *,.u *::before,.u *::after{animation:none!important;transition-duration:.01s!important;transition-delay:0s!important}.mj.ide li.on::after{transform:none}}
+.vod{position:relative}.usis{visibility:hidden}html{scroll-behavior:smooth}@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div id="stranica"><div class="u ">
+<header class="vrh"><a class="ime" href="#vrh">Vaš brend</a><nav aria-label="Glavni meni"><a href="#iznutra">Šta je unutra</a><a href="#nastavci">Nastavci</a><a href="#modeli">Modeli</a><a href="#pitanja">Pitanja</a></nav><a class="korpa " href="#narudzba" aria-label="Korpa, komada: 0"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2.4l2.3 11h10.2l2.1-8H6.3"></path><circle cx="9" cy="19.5" r="1.3"></circle><circle cx="16.6" cy="19.5" r="1.3"></circle></svg>Korpa <b>0</b></a></header>
+
+<section class="prvi nov" id="vrh">
+<div class="pol ps akt" aria-hidden="true"><div class="poz"><div class="dio s1 " style="left:0.781%;top:11.605%;width:12.695%;z-index:14;--d:194.36%;--r:0"><img src="/demo-usisivaci/s1.webp" alt="" width="195" height="258"></div><div class="dio s2 " style="left:14.779%;top:11.728%;width:20.312%;z-index:12;--d:99.04%;--r:1"><img src="/demo-usisivaci/s2.webp" alt="" width="312" height="254"></div><div class="dio s3 " style="left:36.328%;top:15.679%;width:11.589%;z-index:8;--d:55.62%;--r:2"><img src="/demo-usisivaci/s3.webp" alt="" width="178" height="195"></div><div class="dio s4 " style="left:49.414%;top:12.346%;width:3.125%;z-index:6;--d:83.33%;--r:3"><img src="/demo-usisivaci/s4.webp" alt="" width="48" height="249"></div><div class="dio s5 " style="left:54.232%;top:8.889%;width:18.229%;z-index:10;--d:0.00%;--r:4"><img src="/demo-usisivaci/s5.webp" alt="" width="280" height="731"></div><div class="dio s6 " style="left:72.786%;top:17.901%;width:12.109%;z-index:0;--d:-126.34%;--r:5"><img src="/demo-usisivaci/s6.webp" alt="" width="186" height="159"></div><div class="dio s7 " style="left:86.523%;top:11.975%;width:4.818%;z-index:16;--d:-316.22%;--r:6"><img src="/demo-usisivaci/s7.webp" alt="" width="74" height="258"></div><div class="dio s8 " style="left:93.815%;top:9.753%;width:4.557%;z-index:2;--d:-417.14%;--r:7"><img src="/demo-usisivaci/s8.webp" alt="" width="70" height="296"></div></div></div>
+<div class="pol pc " aria-hidden="true"><div class="poz"><div class="dio c1 " style="left:1.497%;top:12.840%;width:27.474%;z-index:12;--d:81.28%;--r:0"><img src="/demo-usisivaci/c1.webp" alt="" width="422" height="237"></div><div class="dio c2 " style="left:30.078%;top:16.420%;width:11.849%;z-index:8;--d:70.33%;--r:1"><img src="/demo-usisivaci/c2.webp" alt="" width="182" height="184"></div><div class="dio c3 " style="left:43.359%;top:13.210%;width:4.102%;z-index:6;--d:133.33%;--r:2"><img src="/demo-usisivaci/c3.webp" alt="" width="63" height="231"></div><div class="dio c4 " style="left:49.479%;top:9.506%;width:21.419%;z-index:10;--d:0.00%;--r:3"><img src="/demo-usisivaci/c4.webp" alt="" width="329" height="743"></div><div class="dio c5 " style="left:72.266%;top:15.556%;width:13.997%;z-index:0;--d:-139.53%;--r:4"><img src="/demo-usisivaci/c5.webp" alt="" width="215" height="193"></div><div class="dio c6 " style="left:87.435%;top:10.741%;width:2.865%;z-index:9;--d:-672.73%;--r:5"><img src="/demo-usisivaci/c6.webp" alt="" width="44" height="269"></div><div class="dio c7 " style="left:91.862%;top:8.765%;width:6.185%;z-index:2;--d:-383.16%;--r:6"><img src="/demo-usisivaci/c7.webp" alt="" width="95" height="296"></div></div></div>
+<canvas class="zrak" aria-hidden="true" width="1366" height="593"></canvas>
+<div class="tekst"><div class="gt"><h1><span>Usisivač koji</span><span>živi u autu.</span></h1><p>Bez kabla, u jednoj ruci. Trinaest nastavaka za sjedišta, otvore, pod i gepek.</p></div>
+<div class="dt"><div class="bira" role="group" aria-label="Izaberite model"><button type="button" aria-pressed="true"><img src="/demo-usisivaci/t-srebrni.webp" alt="" width="420" height="420">Srebrni</button><button type="button" aria-pressed="false"><img src="/demo-usisivaci/t-crni.webp" alt="" width="420" height="420">Crni</button></div>
+<div class="kupi"><span class="cij">[cijena] KM</span><button class="d bi" type="button">Dodaj u korpu</button><a class="d ob" href="#iznutra">Šta je unutra</a></div></div></div>
+</section>
+
+<section class="proba" id="proba" aria-label="Očistite sjedište">
+<img class="sj" src="/demo-usisivaci/sjediste.webp" alt="Zadnje sjedište auta" loading="lazy">
+<canvas class="mrv" aria-hidden="true" width="1366" height="593"></canvas>
+<div class="usis" aria-hidden="true" style="transform-origin: 3% 20.5%; transform: translate(669.47px, 415.1px) rotate(-33deg); visibility: visible;"><img src="/demo-usisivaci/srebrni.webp" alt=""><canvas class="tal" width="260" height="226"></canvas></div>
+<div class="gore"><div><h2>Očistite ovo sjedište</h2><p>Pređite usisivačem preko mrvica, mišem ili prstom.</p></div><div class="mjer" aria-live="off"><b>0 %</b>očišćeno</div></div>
+<button class="d bi opet" type="button">Prospi mrvice ponovo</button>
+</section>
+
+<section class="iznutra" id="iznutra"><div class="scena">
+<div class="iz is on "><div class="vod"><div class="poz"><div class="dio s1 " style="left:0.781%;top:11.605%;width:12.695%;z-index:14;--d:194.36%;--r:0"><img src="/demo-usisivaci/s1.webp" alt="" width="195" height="258"></div><div class="dio s2 " style="left:14.779%;top:11.728%;width:20.312%;z-index:12;--d:99.04%;--r:1"><img src="/demo-usisivaci/s2.webp" alt="" width="312" height="254"></div><div class="dio s3 " style="left:36.328%;top:15.679%;width:11.589%;z-index:8;--d:55.62%;--r:2"><img src="/demo-usisivaci/s3.webp" alt="" width="178" height="195"></div><div class="dio s4 " style="left:49.414%;top:12.346%;width:3.125%;z-index:6;--d:83.33%;--r:3"><img src="/demo-usisivaci/s4.webp" alt="" width="48" height="249"></div><div class="dio s5 " style="left:54.232%;top:8.889%;width:18.229%;z-index:10;--d:0.00%;--r:4"><img src="/demo-usisivaci/s5.webp" alt="" width="280" height="731"></div><div class="dio s6 " style="left:72.786%;top:17.901%;width:12.109%;z-index:0;--d:-126.34%;--r:5"><img src="/demo-usisivaci/s6.webp" alt="" width="186" height="159"></div><div class="dio s7 " style="left:86.523%;top:11.975%;width:4.818%;z-index:16;--d:-316.22%;--r:6"><img src="/demo-usisivaci/s7.webp" alt="" width="74" height="258"></div><div class="dio s8 " style="left:93.815%;top:9.753%;width:4.557%;z-index:2;--d:-417.14%;--r:7"><img src="/demo-usisivaci/s8.webp" alt="" width="70" height="296"></div></div><button class="ozn" type="button" aria-pressed="false" style="--x:0.0713;--y:0.1160;--hx:0.5586">Usisni otvor<i></i></button><button class="ozn" type="button" aria-pressed="false" style="--x:0.2493;--y:0.1173;--hx:0.5586">Posuda<i></i></button><button class="ozn" type="button" aria-pressed="false" style="--x:0.4212;--y:0.1568;--hx:0.5586">Filter<i></i></button><button class="ozn" type="button" aria-pressed="false" style="--x:0.5098;--y:0.1235;--hx:0.5586">Nosač<i></i></button><button class="ozn ruc" type="button" aria-pressed="false" style="--x:0.6426;--y:0.0889;--hx:0.6159">Tijelo i drška<i></i></button><button class="ozn" type="button" aria-pressed="false" style="--x:0.7884;--y:0.1790;--hx:0.5586">Motor<i></i></button><button class="ozn" type="button" aria-pressed="false" style="--x:0.8893;--y:0.1198;--hx:0.5586">Prsten<i></i></button><button class="ozn" type="button" aria-pressed="false" style="--x:0.9609;--y:0.0975;--hx:0.5586">Izlaz<i></i></button></div></div>
+<div class="iz ic "><div class="vod"><div class="poz"><div class="dio c1 " style="left:1.497%;top:12.840%;width:27.474%;z-index:12;--d:81.28%;--r:0"><img src="/demo-usisivaci/c1.webp" alt="" width="422" height="237"></div><div class="dio c2 " style="left:30.078%;top:16.420%;width:11.849%;z-index:8;--d:70.33%;--r:1"><img src="/demo-usisivaci/c2.webp" alt="" width="182" height="184"></div><div class="dio c3 " style="left:43.359%;top:13.210%;width:4.102%;z-index:6;--d:133.33%;--r:2"><img src="/demo-usisivaci/c3.webp" alt="" width="63" height="231"></div><div class="dio c4 " style="left:49.479%;top:9.506%;width:21.419%;z-index:10;--d:0.00%;--r:3"><img src="/demo-usisivaci/c4.webp" alt="" width="329" height="743"></div><div class="dio c5 " style="left:72.266%;top:15.556%;width:13.997%;z-index:0;--d:-139.53%;--r:4"><img src="/demo-usisivaci/c5.webp" alt="" width="215" height="193"></div><div class="dio c6 " style="left:87.435%;top:10.741%;width:2.865%;z-index:9;--d:-672.73%;--r:5"><img src="/demo-usisivaci/c6.webp" alt="" width="44" height="269"></div><div class="dio c7 " style="left:91.862%;top:8.765%;width:6.185%;z-index:2;--d:-383.16%;--r:6"><img src="/demo-usisivaci/c7.webp" alt="" width="95" height="296"></div></div><button class="ozn" type="button" aria-pressed="false" style="--x:0.1523;--y:0.1284;--hx:0.5586">Posuda<i></i></button><button class="ozn" type="button" aria-pressed="false" style="--x:0.3600;--y:0.1642;--hx:0.5586">Filter<i></i></button><button class="ozn" type="button" aria-pressed="false" style="--x:0.4541;--y:0.1321;--hx:0.5586">Nosač<i></i></button><button class="ozn ruc" type="button" aria-pressed="false" style="--x:0.6126;--y:0.0951;--hx:0.5586">Tijelo i drška<i></i></button><button class="ozn" type="button" aria-pressed="false" style="--x:0.7926;--y:0.1556;--hx:0.5586">Motor<i></i></button><button class="ozn" type="button" aria-pressed="false" style="--x:0.8887;--y:0.1074;--hx:0.5586">Prsten<i></i></button><button class="ozn" type="button" aria-pressed="false" style="--x:0.9495;--y:0.0877;--hx:0.5586">Izlaz<i></i></button></div></div>
+<div class="opis"><h2>Šta je unutra</h2><p class="sta" aria-live="polite"><b>Sklopljen, spreman za auto</b>Dugme vam je pod prstom, a posuda ispred očiju.</p>
+<div class="red"><button class="d" type="button">Rastavi ga</button><div class="par" role="group" aria-label="Model"><button type="button" aria-pressed="true">Srebrni</button><button type="button" aria-pressed="false">Crni</button></div></div></div>
+</div></section>
+
+<section class="nastavci " id="nastavci">
+<div class="nas"><div class="dok" aria-hidden="true"><div class="ur "><img src="/demo-usisivaci/srebrni.webp" alt="" loading="lazy" style="width:100%;height:auto"></div><div class="nast n0" style="--s:0.874;--o:-0.075;--cy:0.183"><img src="/demo-usisivaci/d12.webp" alt=""></div></div>
+<div class="rij"><h2>Trinaest nastavaka u kutiji</h2><h3>Dugi uski nastavak</h3><p aria-live="polite">Za procjep između sjedišta i konzole, i za šine ispod njega.</p></div></div>
+<div class="polica" role="group" aria-label="Nastavci"><button type="button" aria-pressed="true" aria-label="Dugi uski nastavak" title="Dugi uski nastavak" style="--i:0"><img src="/demo-usisivaci/d12.webp" alt="" loading="lazy"></button><button type="button" aria-pressed="false" aria-label="Uski nastavak" title="Uski nastavak" style="--i:1"><img src="/demo-usisivaci/d11.webp" alt="" loading="lazy"></button><button type="button" aria-pressed="false" aria-label="Široka glava" title="Široka glava" style="--i:2"><img src="/demo-usisivaci/d02.webp" alt="" loading="lazy"></button><button type="button" aria-pressed="false" aria-label="Okrugla četka" title="Okrugla četka" style="--i:3"><img src="/demo-usisivaci/d13.webp" alt="" loading="lazy"></button><button type="button" aria-pressed="false" aria-label="Mala četka" title="Mala četka" style="--i:4"><img src="/demo-usisivaci/d05.webp" alt="" loading="lazy"></button><button type="button" aria-pressed="false" aria-label="Kosa četka" title="Kosa četka" style="--i:5"><img src="/demo-usisivaci/d08.webp" alt="" loading="lazy"></button><button type="button" aria-pressed="false" aria-label="Savitljivo crijevo" title="Savitljivo crijevo" style="--i:6"><img src="/demo-usisivaci/d01.webp" alt="" loading="lazy"></button><button type="button" aria-pressed="false" aria-label="Četkica za ruke" title="Četkica za ruke" style="--i:7"><img src="/demo-usisivaci/d03.webp" alt="" loading="lazy"></button><button type="button" aria-pressed="false" aria-label="Stepenasti adapter" title="Stepenasti adapter" style="--i:8"><img src="/demo-usisivaci/d06.webp" alt="" loading="lazy"></button><button type="button" aria-pressed="false" aria-label="Okrugli adapter" title="Okrugli adapter" style="--i:9"><img src="/demo-usisivaci/d04.webp" alt="" loading="lazy"></button><button type="button" aria-pressed="false" aria-label="Duga mlaznica" title="Duga mlaznica" style="--i:10"><img src="/demo-usisivaci/d10.webp" alt="" loading="lazy"></button><button type="button" aria-pressed="false" aria-label="Kratka mlaznica" title="Kratka mlaznica" style="--i:11"><img src="/demo-usisivaci/d09.webp" alt="" loading="lazy"></button><button type="button" aria-pressed="false" aria-label="Tanka mlaznica" title="Tanka mlaznica" style="--i:12"><img src="/demo-usisivaci/d07.webp" alt="" loading="lazy"></button></div>
+</section>
+
+<section class="uautu" id="u-autu"><div class="slk"><img class="on" src="/demo-usisivaci/f-procjep.webp" srcset="/demo-usisivaci/f-procjep-m.webp 900w, /demo-usisivaci/f-procjep.webp 1536w" sizes="(max-width:899px) 100vw, 63vw" alt="Srebrni usisivač sa uskim nastavkom između sjedišta i konzole" loading="lazy"><img class="" src="/demo-usisivaci/f-otvor.webp" srcset="/demo-usisivaci/f-otvor-m.webp 900w, /demo-usisivaci/f-otvor.webp 1536w" sizes="(max-width:899px) 100vw, 63vw" alt="Crni usisivač sa četkom na otvoru ventilacije" loading="lazy"><img class="" src="/demo-usisivaci/f-dijete.webp" srcset="/demo-usisivaci/f-dijete-m.webp 900w, /demo-usisivaci/f-dijete.webp 1536w" sizes="(max-width:899px) 100vw, 63vw" alt="Srebrni usisivač kupi mrvice pored dječijeg sjedišta" loading="lazy"><img class="" src="/demo-usisivaci/f-gepek.webp" srcset="/demo-usisivaci/f-gepek-m.webp 900w, /demo-usisivaci/f-gepek.webp 1536w" sizes="(max-width:899px) 100vw, 63vw" alt="Široka glava na tepihu gepeka, pola prljavo, pola čisto" loading="lazy"></div>
+<div class="mj "><h2>Gdje se mrvice kriju</h2><ul><li class="on"><button type="button" aria-pressed="true">Između sjedišta</button><p><span>Dugi uski nastavak uđe pored konzole, tamo gdje ruka ne može.</span></p></li><li class=""><button type="button" aria-pressed="false">Otvori ventilacije</button><p><span>Mala četka podigne prašinu, a usisivač je odmah povuče.</span></p></li><li class=""><button type="button" aria-pressed="false">Pored dječijeg sjedišta</button><p><span>Keks, grickalice i pahuljice nestanu bez ijednog nastavka.</span></p></li><li class=""><button type="button" aria-pressed="false">Gepek</button><p><span>Crijevo i široka glava za pijesak, lišće i dlaku.</span></p></li></ul><small>Fotografije iz auta su ilustracija.</small></div></section>
+
+<section class="modeli" id="modeli" aria-label="Modeli">
+<article class="mod ms"><div class="sl"><img src="/demo-usisivaci/srebrni.webp" alt="Srebrni usisivač sa ljubičastim prstenom" loading="lazy"></div><div class="gl"><img src="/demo-usisivaci/t-srebrni.webp" alt="" loading="lazy"><h2>Srebrni</h2></div><dl><dt>Veličina</dt><dd>veći, sa više mjesta u posudi</dd><dt>Filter</dt><dd>metalna mreža</dd><dt>Posuda</dt><dd>sasvim providna</dd><dt>Usisna snaga</dt><dd>[podatak]</dd><dt>Baterija</dt><dd>[podatak]</dd></dl><div class="kupi"><span class="cij">[cijena] KM</span><button class="d bi" type="button">Dodaj srebrni</button></div></article>
+<article class="mod mc"><div class="sl"><img src="/demo-usisivaci/crni.webp" alt="Crni usisivač sa bakrenim detaljima" loading="lazy"></div><div class="gl"><img src="/demo-usisivaci/t-crni.webp" alt="" loading="lazy"><h2>Crni</h2></div><dl><dt>Veličina</dt><dd>manji i uži</dd><dt>Filter</dt><dd>bijeli, naborani</dd><dt>Posuda</dt><dd>zatamnjena</dd><dt>Usisna snaga</dt><dd>[podatak]</dd><dt>Baterija</dt><dd>[podatak]</dd></dl><div class="kupi"><span class="cij">[cijena] KM</span><button class="d" type="button">Dodaj crni</button></div></article>
+</section>
+
+<section class="nar" id="narudzba"><div><h2>Vaša narudžba</h2><div class="stav">
+<div class="st"><div class="t"><img src="/demo-usisivaci/srebrni.webp" alt="" loading="lazy"></div><div><b>Srebrni usisivač</b><span>[cijena] KM<i>, sa 13 nastavaka</i></span></div><div class="kol"><button type="button" aria-label="Manje, srebrni"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"></path></svg></button><output>0</output><button type="button" aria-label="Više, srebrni"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12M12 6v12"></path></svg></button></div></div>
+<div class="st mc"><div class="t"><img src="/demo-usisivaci/crni.webp" alt="" loading="lazy"></div><div><b>Crni usisivač</b><span>[cijena] KM<i>, sa 13 nastavaka</i></span></div><div class="kol"><button type="button" aria-label="Manje, crni"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"></path></svg></button><output>0</output><button type="button" aria-label="Više, crni"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12M12 6v12"></path></svg></button></div></div>
+<div class="zb"><span>Ukupno</span><span>0 KM</span></div><div class="zb"><span>Dostava</span><span>[cijena dostave]</span></div></div></div>
+<form class="obr" novalidate=""><h3>Gdje da pošaljemo?</h3>
+<div class="po"><label for="f-ime">Ime i prezime</label><input id="f-ime" name="ime" autocomplete="name" value=""></div>
+<div class="po"><label for="f-tel">Telefon</label><input id="f-tel" name="telefon" type="tel" autocomplete="tel" value=""></div>
+<div class="dva"><div class="po"><label for="f-adr">Ulica i broj</label><input id="f-adr" name="adresa" autocomplete="street-address" value=""></div>
+<div class="po"><label for="f-gr">Grad</label><input id="f-gr" name="grad" autocomplete="address-level2" value=""></div></div>
+
+<button class="d" type="submit">Naruči, plaćam pouzećem</button><small>Ovo je skica, pa se narudžba nigdje ne šalje.</small></form>
+
+</section>
+
+<section class="pit" id="pitanja"><h2>Prije nego naručite</h2><div>
+<details open=""><summary>Kako se uključuje?<svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12M12 6v12"></path></svg></summary><p>Držite dugme na dršci oko tri sekunde. Kratkim pritiskom mijenjate jačinu, a zadnjim kratkim pritiskom ga ugasite.</p></details>
+<details><summary>Kako se prazni posuda?<svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12M12 6v12"></path></svg></summary><p>Skinete prednji dio, istresete mrvice i vratite ga na mjesto. Kroz providnu posudu uvijek vidite kad je vrijeme.</p></details>
+<details><summary>Može li i puhati?<svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12M12 6v12"></path></svg></summary><p>Da. Zrak izlazi na zadnjoj strani, a uske mlaznice iz kutije ga usmjere tamo gdje nastavak za usisavanje ne može.</p></details>
+<details><summary>Koliko traje baterija?<svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12M12 6v12"></path></svg></summary><p>[Trajanje rada i punjenja za oba modela]</p></details>
+<details><summary>Kada stiže i imam li garanciju?<svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12M12 6v12"></path></svg></summary><p>[Rok dostave, kurirska služba i trajanje garancije]</p></details>
+</div></section>
+
+<footer class="dno"><p class="ime">Vaš brend</p><div><span>[telefon]</span><span>[mail]</span><span>[Facebook i Instagram]</span><a href="#vrh">Nazad na vrh</a></div></footer>
+<img class="let" src="/demo-usisivaci/srebrni.webp" alt="" aria-hidden="true">
+<div class="tost " role="status"><span>Srebrni je u korpi</span><a class="d bi" href="#narudzba">Naruči</a></div>
+</div></div>
+<template id="sablon"><div class="u {{ tema }}">
+<header class="vrh"><a class="ime" href="#vrh">Vaš brend</a><nav aria-label="Glavni meni"><a href="#iznutra">Šta je unutra</a><a href="#nastavci">Nastavci</a><a href="#modeli">Modeli</a><a href="#pitanja">Pitanja</a></nav><a class="korpa {{ skok }}" href="#narudzba" aria-label="{{ korpaOpis }}"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2.4l2.3 11h10.2l2.1-8H6.3"></path><circle cx="9" cy="19.5" r="1.3"></circle><circle cx="16.6" cy="19.5" r="1.3"></circle></svg>Korpa <b>{{ ukKom }}</b></a></header>
+
+<section class="prvi {{ nov }}" id="vrh">
+<div class="pol ps {{ hs }}" aria-hidden="true"><div class="poz"><div class="dio s1 {{ s1k }}" style="left:0.781%;top:11.605%;width:12.695%;z-index:14;--d:194.36%;--r:0"><img src="/demo-usisivaci/s1.webp" alt="" width="195" height="258"></div><div class="dio s2 {{ s2k }}" style="left:14.779%;top:11.728%;width:20.312%;z-index:12;--d:99.04%;--r:1"><img src="/demo-usisivaci/s2.webp" alt="" width="312" height="254"></div><div class="dio s3 {{ s3k }}" style="left:36.328%;top:15.679%;width:11.589%;z-index:8;--d:55.62%;--r:2"><img src="/demo-usisivaci/s3.webp" alt="" width="178" height="195"></div><div class="dio s4 {{ s4k }}" style="left:49.414%;top:12.346%;width:3.125%;z-index:6;--d:83.33%;--r:3"><img src="/demo-usisivaci/s4.webp" alt="" width="48" height="249"></div><div class="dio s5 {{ s5k }}" style="left:54.232%;top:8.889%;width:18.229%;z-index:10;--d:0.00%;--r:4"><img src="/demo-usisivaci/s5.webp" alt="" width="280" height="731"></div><div class="dio s6 {{ s6k }}" style="left:72.786%;top:17.901%;width:12.109%;z-index:0;--d:-126.34%;--r:5"><img src="/demo-usisivaci/s6.webp" alt="" width="186" height="159"></div><div class="dio s7 {{ s7k }}" style="left:86.523%;top:11.975%;width:4.818%;z-index:16;--d:-316.22%;--r:6"><img src="/demo-usisivaci/s7.webp" alt="" width="74" height="258"></div><div class="dio s8 {{ s8k }}" style="left:93.815%;top:9.753%;width:4.557%;z-index:2;--d:-417.14%;--r:7"><img src="/demo-usisivaci/s8.webp" alt="" width="70" height="296"></div></div></div>
+<div class="pol pc {{ hc }}" aria-hidden="true"><div class="poz"><div class="dio c1 {{ c1k }}" style="left:1.497%;top:12.840%;width:27.474%;z-index:12;--d:81.28%;--r:0"><img src="/demo-usisivaci/c1.webp" alt="" width="422" height="237"></div><div class="dio c2 {{ c2k }}" style="left:30.078%;top:16.420%;width:11.849%;z-index:8;--d:70.33%;--r:1"><img src="/demo-usisivaci/c2.webp" alt="" width="182" height="184"></div><div class="dio c3 {{ c3k }}" style="left:43.359%;top:13.210%;width:4.102%;z-index:6;--d:133.33%;--r:2"><img src="/demo-usisivaci/c3.webp" alt="" width="63" height="231"></div><div class="dio c4 {{ c4k }}" style="left:49.479%;top:9.506%;width:21.419%;z-index:10;--d:0.00%;--r:3"><img src="/demo-usisivaci/c4.webp" alt="" width="329" height="743"></div><div class="dio c5 {{ c5k }}" style="left:72.266%;top:15.556%;width:13.997%;z-index:0;--d:-139.53%;--r:4"><img src="/demo-usisivaci/c5.webp" alt="" width="215" height="193"></div><div class="dio c6 {{ c6k }}" style="left:87.435%;top:10.741%;width:2.865%;z-index:9;--d:-672.73%;--r:5"><img src="/demo-usisivaci/c6.webp" alt="" width="44" height="269"></div><div class="dio c7 {{ c7k }}" style="left:91.862%;top:8.765%;width:6.185%;z-index:2;--d:-383.16%;--r:6"><img src="/demo-usisivaci/c7.webp" alt="" width="95" height="296"></div></div></div>
+<canvas class="zrak" aria-hidden="true"></canvas>
+<div class="tekst"><div class="gt"><h1><span>Usisivač koji</span><span>živi u autu.</span></h1><p>Bez kabla, u jednoj ruci. Trinaest nastavaka za sjedišta, otvore, pod i gepek.</p></div>
+<div class="dt"><div class="bira" role="group" aria-label="Izaberite model"><button type="button" aria-pressed="{{ jeS }}" onClick="{{ naS }}"><img src="/demo-usisivaci/t-srebrni.webp" alt="" width="420" height="420">Srebrni</button><button type="button" aria-pressed="{{ jeC }}" onClick="{{ naC }}"><img src="/demo-usisivaci/t-crni.webp" alt="" width="420" height="420">Crni</button></div>
+<div class="kupi"><span class="cij">{{ cijena }}</span><button class="d bi" type="button" onClick="{{ uKorpu }}">Dodaj u korpu</button><a class="d ob" href="#iznutra">Šta je unutra</a></div></div></div>
+</section>
+
+<section class="proba" id="proba" aria-label="Očistite sjedište">
+<img class="sj" src="/demo-usisivaci/sjediste.webp" alt="Zadnje sjedište auta" loading="lazy">
+<canvas class="mrv" aria-hidden="true"></canvas>
+<div class="usis" aria-hidden="true"><img src="{{ sklop }}" alt=""><canvas class="tal" width="260" height="226"></canvas></div>
+<div class="gore"><div><h2>Očistite ovo sjedište</h2><p>{{ probaTx }}</p></div><div class="mjer" aria-live="off"><b>{{ cisto }} %</b>očišćeno</div></div>
+<button class="d bi opet" type="button" onClick="{{ prospi }}">Prospi mrvice ponovo</button>
+</section>
+
+<section class="iznutra" id="iznutra"><div class="scena">
+<div class="iz is {{ is }}"><div class="vod"><div class="poz"><div class="dio s1 {{ s1k }}" style="left:0.781%;top:11.605%;width:12.695%;z-index:14;--d:194.36%;--r:0"><img src="/demo-usisivaci/s1.webp" alt="" width="195" height="258"></div><div class="dio s2 {{ s2k }}" style="left:14.779%;top:11.728%;width:20.312%;z-index:12;--d:99.04%;--r:1"><img src="/demo-usisivaci/s2.webp" alt="" width="312" height="254"></div><div class="dio s3 {{ s3k }}" style="left:36.328%;top:15.679%;width:11.589%;z-index:8;--d:55.62%;--r:2"><img src="/demo-usisivaci/s3.webp" alt="" width="178" height="195"></div><div class="dio s4 {{ s4k }}" style="left:49.414%;top:12.346%;width:3.125%;z-index:6;--d:83.33%;--r:3"><img src="/demo-usisivaci/s4.webp" alt="" width="48" height="249"></div><div class="dio s5 {{ s5k }}" style="left:54.232%;top:8.889%;width:18.229%;z-index:10;--d:0.00%;--r:4"><img src="/demo-usisivaci/s5.webp" alt="" width="280" height="731"></div><div class="dio s6 {{ s6k }}" style="left:72.786%;top:17.901%;width:12.109%;z-index:0;--d:-126.34%;--r:5"><img src="/demo-usisivaci/s6.webp" alt="" width="186" height="159"></div><div class="dio s7 {{ s7k }}" style="left:86.523%;top:11.975%;width:4.818%;z-index:16;--d:-316.22%;--r:6"><img src="/demo-usisivaci/s7.webp" alt="" width="74" height="258"></div><div class="dio s8 {{ s8k }}" style="left:93.815%;top:9.753%;width:4.557%;z-index:2;--d:-417.14%;--r:7"><img src="/demo-usisivaci/s8.webp" alt="" width="70" height="296"></div></div><button class="ozn" type="button" aria-pressed="{{ s1ap }}" onClick="{{ s1b }}" style="--x:0.0713;--y:0.1160;--hx:0.5586">Usisni otvor<i></i></button><button class="ozn" type="button" aria-pressed="{{ s2ap }}" onClick="{{ s2b }}" style="--x:0.2493;--y:0.1173;--hx:0.5586">Posuda<i></i></button><button class="ozn" type="button" aria-pressed="{{ s3ap }}" onClick="{{ s3b }}" style="--x:0.4212;--y:0.1568;--hx:0.5586">Filter<i></i></button><button class="ozn" type="button" aria-pressed="{{ s4ap }}" onClick="{{ s4b }}" style="--x:0.5098;--y:0.1235;--hx:0.5586">Nosač<i></i></button><button class="ozn ruc" type="button" aria-pressed="{{ s5ap }}" onClick="{{ s5b }}" style="--x:0.6426;--y:0.0889;--hx:0.6159">Tijelo i drška<i></i></button><button class="ozn" type="button" aria-pressed="{{ s6ap }}" onClick="{{ s6b }}" style="--x:0.7884;--y:0.1790;--hx:0.5586">Motor<i></i></button><button class="ozn" type="button" aria-pressed="{{ s7ap }}" onClick="{{ s7b }}" style="--x:0.8893;--y:0.1198;--hx:0.5586">Prsten<i></i></button><button class="ozn" type="button" aria-pressed="{{ s8ap }}" onClick="{{ s8b }}" style="--x:0.9609;--y:0.0975;--hx:0.5586">Izlaz<i></i></button></div></div>
+<div class="iz ic {{ ic }}"><div class="vod"><div class="poz"><div class="dio c1 {{ c1k }}" style="left:1.497%;top:12.840%;width:27.474%;z-index:12;--d:81.28%;--r:0"><img src="/demo-usisivaci/c1.webp" alt="" width="422" height="237"></div><div class="dio c2 {{ c2k }}" style="left:30.078%;top:16.420%;width:11.849%;z-index:8;--d:70.33%;--r:1"><img src="/demo-usisivaci/c2.webp" alt="" width="182" height="184"></div><div class="dio c3 {{ c3k }}" style="left:43.359%;top:13.210%;width:4.102%;z-index:6;--d:133.33%;--r:2"><img src="/demo-usisivaci/c3.webp" alt="" width="63" height="231"></div><div class="dio c4 {{ c4k }}" style="left:49.479%;top:9.506%;width:21.419%;z-index:10;--d:0.00%;--r:3"><img src="/demo-usisivaci/c4.webp" alt="" width="329" height="743"></div><div class="dio c5 {{ c5k }}" style="left:72.266%;top:15.556%;width:13.997%;z-index:0;--d:-139.53%;--r:4"><img src="/demo-usisivaci/c5.webp" alt="" width="215" height="193"></div><div class="dio c6 {{ c6k }}" style="left:87.435%;top:10.741%;width:2.865%;z-index:9;--d:-672.73%;--r:5"><img src="/demo-usisivaci/c6.webp" alt="" width="44" height="269"></div><div class="dio c7 {{ c7k }}" style="left:91.862%;top:8.765%;width:6.185%;z-index:2;--d:-383.16%;--r:6"><img src="/demo-usisivaci/c7.webp" alt="" width="95" height="296"></div></div><button class="ozn" type="button" aria-pressed="{{ c1ap }}" onClick="{{ c1b }}" style="--x:0.1523;--y:0.1284;--hx:0.5586">Posuda<i></i></button><button class="ozn" type="button" aria-pressed="{{ c2ap }}" onClick="{{ c2b }}" style="--x:0.3600;--y:0.1642;--hx:0.5586">Filter<i></i></button><button class="ozn" type="button" aria-pressed="{{ c3ap }}" onClick="{{ c3b }}" style="--x:0.4541;--y:0.1321;--hx:0.5586">Nosač<i></i></button><button class="ozn ruc" type="button" aria-pressed="{{ c4ap }}" onClick="{{ c4b }}" style="--x:0.6126;--y:0.0951;--hx:0.5586">Tijelo i drška<i></i></button><button class="ozn" type="button" aria-pressed="{{ c5ap }}" onClick="{{ c5b }}" style="--x:0.7926;--y:0.1556;--hx:0.5586">Motor<i></i></button><button class="ozn" type="button" aria-pressed="{{ c6ap }}" onClick="{{ c6b }}" style="--x:0.8887;--y:0.1074;--hx:0.5586">Prsten<i></i></button><button class="ozn" type="button" aria-pressed="{{ c7ap }}" onClick="{{ c7b }}" style="--x:0.9495;--y:0.0877;--hx:0.5586">Izlaz<i></i></button></div></div>
+<div class="opis"><h2>Šta je unutra</h2><p class="sta" aria-live="polite"><b>{{ dioIme }}</b>{{ dioTx }}</p>
+<div class="red"><button class="d" type="button" onClick="{{ rastavi }}">{{ rastTx }}</button><div class="par" role="group" aria-label="Model"><button type="button" aria-pressed="{{ jeS }}" onClick="{{ naS }}">Srebrni</button><button type="button" aria-pressed="{{ jeC }}" onClick="{{ naC }}">Crni</button></div></div></div>
+</div></section>
+
+<section class="nastavci {{ polK }}" id="nastavci">
+<div class="nas"><div class="dok" aria-hidden="true"><div class="ur {{ trz }}"><img src="{{ sklop }}" alt="" loading="lazy" style="width:100%;height:auto"></div><div class="nast {{ nastK }}" style="{{ nastSt }}"><img src="{{ nastSl }}" alt=""></div></div>
+<div class="rij"><h2>Trinaest nastavaka u kutiji</h2><h3>{{ nastIme }}</h3><p aria-live="polite">{{ nastTx }}</p></div></div>
+<div class="polica" role="group" aria-label="Nastavci"><sc-for list="{{ nastavci }}" as="n" hint-placeholder-count="13"><button type="button" aria-pressed="{{ n.ap }}" aria-label="{{ n.ime }}" title="{{ n.ime }}" style="{{ n.st }}" onClick="{{ n.bira }}"><img src="{{ n.sl }}" alt="" loading="lazy"></button></sc-for></div>
+</section>
+
+<section class="uautu" id="u-autu"><div class="slk"><sc-for list="{{ mjesta }}" as="m" hint-placeholder-count="4"><img class="{{ m.k }}" src="{{ m.sl }}" srcset="{{ m.ss }}" sizes="(max-width:899px) 100vw, 63vw" alt="{{ m.alt }}" loading="lazy"></sc-for></div>
+<div class="mj {{ ide }}"><h2>Gdje se mrvice kriju</h2><ul><sc-for list="{{ mjesta }}" as="m" hint-placeholder-count="4"><li class="{{ m.on }}"><button type="button" aria-pressed="{{ m.ap }}" onClick="{{ m.bira }}">{{ m.ime }}</button><p><span>{{ m.tx }}</span></p></li></sc-for></ul><small>Fotografije iz auta su ilustracija.</small></div></section>
+
+<section class="modeli" id="modeli" aria-label="Modeli">
+<article class="mod ms"><div class="sl"><img src="/demo-usisivaci/srebrni.webp" alt="Srebrni usisivač sa ljubičastim prstenom" loading="lazy"></div><div class="gl"><img src="/demo-usisivaci/t-srebrni.webp" alt="" loading="lazy"><h2>Srebrni</h2></div><dl><dt>Veličina</dt><dd>veći, sa više mjesta u posudi</dd><dt>Filter</dt><dd>metalna mreža</dd><dt>Posuda</dt><dd>sasvim providna</dd><dt>Usisna snaga</dt><dd>[podatak]</dd><dt>Baterija</dt><dd>[podatak]</dd></dl><div class="kupi"><span class="cij">{{ cijS }}</span><button class="d bi" type="button" onClick="{{ dodajS }}">Dodaj srebrni</button></div></article>
+<article class="mod mc"><div class="sl"><img src="/demo-usisivaci/crni.webp" alt="Crni usisivač sa bakrenim detaljima" loading="lazy"></div><div class="gl"><img src="/demo-usisivaci/t-crni.webp" alt="" loading="lazy"><h2>Crni</h2></div><dl><dt>Veličina</dt><dd>manji i uži</dd><dt>Filter</dt><dd>bijeli, naborani</dd><dt>Posuda</dt><dd>zatamnjena</dd><dt>Usisna snaga</dt><dd>[podatak]</dd><dt>Baterija</dt><dd>[podatak]</dd></dl><div class="kupi"><span class="cij">{{ cijC }}</span><button class="d" type="button" onClick="{{ dodajC }}">Dodaj crni</button></div></article>
+</section>
+
+<section class="nar" id="narudzba"><div><h2>Vaša narudžba</h2><div class="stav">
+<div class="st"><div class="t"><img src="/demo-usisivaci/srebrni.webp" alt="" loading="lazy"></div><div><b>Srebrni usisivač</b><span>{{ cijS }}<i>, sa 13 nastavaka</i></span></div><div class="kol"><button type="button" aria-label="Manje, srebrni" onClick="{{ manjeS }}"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"></path></svg></button><output>{{ komS }}</output><button type="button" aria-label="Više, srebrni" onClick="{{ viseS }}"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12M12 6v12"></path></svg></button></div></div>
+<div class="st mc"><div class="t"><img src="/demo-usisivaci/crni.webp" alt="" loading="lazy"></div><div><b>Crni usisivač</b><span>{{ cijC }}<i>, sa 13 nastavaka</i></span></div><div class="kol"><button type="button" aria-label="Manje, crni" onClick="{{ manjeC }}"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"></path></svg></button><output>{{ komC }}</output><button type="button" aria-label="Više, crni" onClick="{{ viseC }}"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12M12 6v12"></path></svg></button></div></div>
+<div class="zb"><span>Ukupno</span><span>{{ ukupno }}</span></div><div class="zb"><span>Dostava</span><span>[cijena dostave]</span></div></div></div>
+<sc-if value="{{ nijeGotovo }}" hint-placeholder-val="{{ true }}"><form class="obr" novalidate onSubmit="{{ naruci }}"><h3>Gdje da pošaljemo?</h3>
+<div class="po"><label for="f-ime">Ime i prezime</label><input id="f-ime" name="ime" autocomplete="name" value="{{ fIme }}" onInput="{{ uIme }}"><sc-if value="{{ gIme }}" hint-placeholder-val="{{ false }}"><em>Upišite ime i prezime.</em></sc-if></div>
+<div class="po"><label for="f-tel">Telefon</label><input id="f-tel" name="telefon" type="tel" autocomplete="tel" value="{{ fTel }}" onInput="{{ uTel }}"><sc-if value="{{ gTel }}" hint-placeholder-val="{{ false }}"><em>Upišite broj na koji vas kurir može dobiti.</em></sc-if></div>
+<div class="dva"><div class="po"><label for="f-adr">Ulica i broj</label><input id="f-adr" name="adresa" autocomplete="street-address" value="{{ fAdr }}" onInput="{{ uAdr }}"><sc-if value="{{ gAdr }}" hint-placeholder-val="{{ false }}"><em>Upišite adresu.</em></sc-if></div>
+<div class="po"><label for="f-gr">Grad</label><input id="f-gr" name="grad" autocomplete="address-level2" value="{{ fGr }}" onInput="{{ uGr }}"><sc-if value="{{ gGr }}" hint-placeholder-val="{{ false }}"><em>Upišite grad.</em></sc-if></div></div>
+<sc-if value="{{ gKor }}" hint-placeholder-val="{{ false }}"><div class="po"><em>Korpa je prazna. Dodajte srebrni ili crni model.</em></div></sc-if>
+<button class="d" type="submit">Naruči, plaćam pouzećem</button><small>Ovo je skica, pa se narudžba nigdje ne šalje.</small></form></sc-if>
+<sc-if value="{{ gotovo }}" hint-placeholder-val="{{ false }}"><div class="obr got" role="status"><div class="kut" aria-hidden="true"><img src="{{ sklop }}" alt=""><i></i></div><h3>Spakovano, {{ kupac }}!</h3><p>Ovako kupac vidi potvrdu, a vama narudžba stigne na telefon i mail. Ovo je bila proba, ništa nije poslano.</p><div class="red"><button class="d" type="button" onClick="{{ ispocetka }}">Probajte ponovo</button></div></div></sc-if>
+</section>
+
+<section class="pit" id="pitanja"><h2>Prije nego naručite</h2><div>
+<details open><summary>Kako se uključuje?<svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12M12 6v12"></path></svg></summary><p>Držite dugme na dršci oko tri sekunde. Kratkim pritiskom mijenjate jačinu, a zadnjim kratkim pritiskom ga ugasite.</p></details>
+<details><summary>Kako se prazni posuda?<svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12M12 6v12"></path></svg></summary><p>Skinete prednji dio, istresete mrvice i vratite ga na mjesto. Kroz providnu posudu uvijek vidite kad je vrijeme.</p></details>
+<details><summary>Može li i puhati?<svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12M12 6v12"></path></svg></summary><p>Da. Zrak izlazi na zadnjoj strani, a uske mlaznice iz kutije ga usmjere tamo gdje nastavak za usisavanje ne može.</p></details>
+<details><summary>Koliko traje baterija?<svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12M12 6v12"></path></svg></summary><p>[Trajanje rada i punjenja za oba modela]</p></details>
+<details><summary>Kada stiže i imam li garanciju?<svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12M12 6v12"></path></svg></summary><p>[Rok dostave, kurirska služba i trajanje garancije]</p></details>
+</div></section>
+
+<footer class="dno"><p class="ime">Vaš brend</p><div><span>[telefon]</span><span>[mail]</span><span>[Facebook i Instagram]</span><a href="#vrh">Nazad na vrh</a></div></footer>
+<img class="let" src="{{ letSl }}" alt="" aria-hidden="true">
+<div class="tost {{ tost }}" role="status"><span>{{ tostTx }}</span><a class="d bi" href="#narudzba" onClick="{{ bezTosta }}">Naruči</a></div>
+</div></template>
+<script>/* Mali pokretač za statičnu verziju: isti šablon kao u Claude Designu, bez biblioteka. */
+(function(){
+class DCLogic{constructor(){this.props={};this.state={}}setState(p){Object.assign(this.state,typeof p==='function'?p(this.state):p);crtaj()}}
+window.DCLogic=DCLogic;
+var tpl=document.getElementById('sablon'),kor=document.getElementById('stranica'),C,INERT=document.implementation.createHTMLDocument('');
+var put=(v,k)=>k==='true'?true:k==='false'?false:k.split('.').reduce((a,b)=>a==null?a:a[b],v);
+var cijela=/^\s*\{\{\s*([\w.$]+)\s*\}\}\s*$/;
+function napravi(n,v,out){
+  if(n.nodeType===3){out.appendChild(INERT.createTextNode(n.data.replace(/\{\{\s*([\w.$]+)\s*\}\}/g,(_,k)=>{var x=put(v,k);return x==null?'':x})));return}
+  if(n.nodeType!==1)return;
+  var ime=n.localName;
+  if(ime==='sc-if'){if(put(v,cijela.exec(n.getAttribute('value'))[1]))n.childNodes.forEach(c=>napravi(c,v,out));return}
+  if(ime==='sc-for'){(put(v,cijela.exec(n.getAttribute('list'))[1])||[]).forEach((x,i)=>{var w=Object.create(v);w[n.getAttribute('as')]=x;w.$index=i;n.childNodes.forEach(c=>napravi(c,w,out))});return}
+  var e=INERT.createElementNS(n.namespaceURI,ime);e.__h={};
+  for(var a of n.attributes){var m=cijela.exec(a.value),x=m?put(v,m[1]):a.value.replace(/\{\{\s*([\w.$]+)\s*\}\}/g,(_,k)=>{var y=put(v,k);return y==null?'':y});
+    if(/^on/i.test(a.name)){e.__h[a.name.slice(2).toLowerCase()]=x;continue}
+    if(/^aria-/.test(a.name)){e.setAttribute(a.name,x);continue}
+    if(x===false||x==null)continue;e.setAttribute(a.name,x===true?'':x)}
+  n.childNodes.forEach(c=>napravi(c,v,e));out.appendChild(e)}
+function vezi(e){for(var k in e.__h)if(!e.__s||!e.__s[k]){(e.__s=e.__s||{})[k]=1;e.addEventListener(k,function(ev){var f=this.__h&&this.__h[ev.type];f&&f(ev)})}}
+function uskladi(st,no){var a=[...st.childNodes],b=[...no.childNodes];
+  b.forEach((n,i)=>{var o=a[i];if(!o){st.appendChild(n);sve(n);return}
+    if(o.nodeType!==n.nodeType||o.nodeName!==n.nodeName){st.replaceChild(n,o);sve(n);return}
+    if(o.nodeType===3){if(o.data!==n.data)o.data=n.data;return}if(o.nodeType!==1)return;
+    var det=o.localName==='details'||o.localName==='dialog';for(var x of [...o.attributes])if(!n.hasAttribute(x.name)&&!(det&&x.name==='open')&&x.name!=='style'&&o.localName!=='canvas')o.removeAttribute(x.name);
+    for(x of n.attributes)if(!(det&&x.name==='open')&&o.getAttribute(x.name)!==x.value)o.setAttribute(x.name,x.value);
+    o.__h=n.__h;vezi(o);uskladi(o,n);if('value'in o&&n.hasAttribute('value')&&o.localName!=='option'&&o.localName!=='button')o.value=n.getAttribute('value')});
+  a.slice(b.length).forEach(o=>o.remove())}
+function sve(n){if(n.nodeType!==1)return;vezi(n);n.querySelectorAll('*').forEach(vezi);n.querySelectorAll('select[value]').forEach(s=>s.value=s.getAttribute('value'))}
+function crtaj(){var f=INERT.createDocumentFragment(),v=C.renderVals();tpl.content.childNodes.forEach(n=>napravi(n,v,f));uskladi(kor,f)}
+window.pokreni=function(K){C=new K();crtaj();C.componentDidMount&&C.componentDidMount()};
+})();
+</script>
+<script>
+/* Kad stignu cijene, upišu se ovdje i sve se samo sabere, npr. { s: 129, c: 99 }. */
+const CIJENE = { s: null, c: null };
+const SKLOP = { s: '/demo-usisivaci/srebrni.webp', c: '/demo-usisivaci/crni.webp' };
+const DIJELOVI = {"s":[["s1","Usisni otvor","Ukošen je, pa nalegne i na sjedište i u ugao."],["s2","Providna posuda","Vidite šta ste pokupili i kad je vrijeme da je ispraznite."],["s3","Metalni filter","Gusta mreža zadrži prašinu prije nego stigne do motora."],["s4","Nosač filtera","Drži filter i posudu na mjestu dok radi."],["s5","Tijelo i drška","Pištoljski hvat, sa dugmetom tačno pod prstom."],["s6","Motor","Turbina vuče zrak kroz cijeli usisivač, sprijeda prema nazad."],["s7","Ljubičasti prsten","Rebrast je, da prsti ne skližu kad ga okrećete."],["s8","Izlaz zraka","Ovdje zrak izlazi. Stavite mlaznicu i imate puhalo."]],"c":[["c1","Posuda sa otvorom","Zatamnjena, iz jednog komada, sa kosim usisnim otvorom."],["c2","Naborani filter","Nabori daju više površine, pa se sporije začepi."],["c3","Nosač filtera","Drži filter i posudu na mjestu dok radi."],["c4","Tijelo i drška","Crni mat, sa bakrenom pločicom i dugmetom pod prstom."],["c5","Motor","Turbina vuče zrak kroz cijeli usisivač, sprijeda prema nazad."],["c6","Bakreni prsten","Tanka linija po kojoj se ovaj model prepozna."],["c7","Izlaz zraka","Ovdje zrak izlazi. Stavite mlaznicu i imate puhalo."]]};
+/* slika, ime, tekst, širina prema usisivaču, pomak od usisnog otvora, okrenut */
+const NAST = [["/demo-usisivaci/d12.webp","Dugi uski nastavak","Za procjep između sjedišta i konzole, i za šine ispod njega.",0.874,-0.075,0],["/demo-usisivaci/d11.webp","Uski nastavak","Kraći i čvršći, za rubove sjedišta i džepove na vratima.",0.739,-0.075,0],["/demo-usisivaci/d02.webp","Široka glava","Za pod, prostirke i gepek. Dvije trake skupe dlaku i konce.",0.414,-0.075,0],["/demo-usisivaci/d13.webp","Okrugla četka","Za tapacirung, plafon i police koje se lako ogrebu.",0.388,-0.075,0],["/demo-usisivaci/d05.webp","Mala četka","Za otvore ventilacije, dugmad i prostor oko mjenjača.",0.184,-0.06,1],["/demo-usisivaci/d08.webp","Kosa četka","Za šavove na sjedištu, gdje se mrvice najviše drže.",0.301,-0.06,1],["/demo-usisivaci/d01.webp","Savitljivo crijevo","Kad usisivač ne može do kraja, crijevo može. Ispod sjedišta i u dno gepeka.",0.378,0.05,0],["/demo-usisivaci/d03.webp","Četkica za ruke","Da podignete prašinu iz uskih mjesta prije usisavanja.",0.573,0.06,0],["/demo-usisivaci/d06.webp","Stepenasti adapter","Spaja crijevo i nastavke različitih promjera.",0.278,0.06,1],["/demo-usisivaci/d04.webp","Okrugli adapter","Spoj za nastavke koji se zaključaju okretanjem.",0.143,0.06,0],["/demo-usisivaci/d10.webp","Duga mlaznica","Za puhanje. Izbaci prašinu iz dubokih otvora.",0.613,0.05,0],["/demo-usisivaci/d09.webp","Kratka mlaznica","Za puhanje iz blizine, po konzoli i tastaturi.",0.367,0.05,0],["/demo-usisivaci/d07.webp","Tanka mlaznica","Najuži mlaz zraka, za najsitnije otvore.",0.335,0.05,0]];
+const MJESTA = [
+  ['/demo-usisivaci/f-procjep.webp', '/demo-usisivaci/f-procjep-m.webp', 'Između sjedišta', 'Dugi uski nastavak uđe pored konzole, tamo gdje ruka ne može.', 'Srebrni usisivač sa uskim nastavkom između sjedišta i konzole'],
+  ['/demo-usisivaci/f-otvor.webp', '/demo-usisivaci/f-otvor-m.webp', 'Otvori ventilacije', 'Mala četka podigne prašinu, a usisivač je odmah povuče.', 'Crni usisivač sa četkom na otvoru ventilacije'],
+  ['/demo-usisivaci/f-dijete.webp', '/demo-usisivaci/f-dijete-m.webp', 'Pored dječijeg sjedišta', 'Keks, grickalice i pahuljice nestanu bez ijednog nastavka.', 'Srebrni usisivač kupi mrvice pored dječijeg sjedišta'],
+  ['/demo-usisivaci/f-gepek.webp', '/demo-usisivaci/f-gepek-m.webp', 'Gepek', 'Crijevo i široka glava za pijesak, lišće i dlaku.', 'Široka glava na tepihu gepeka, pola prljavo, pola čisto'],
+];
+const MIR = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { m: 's', pr: '', nov: true, cisto: 0, dirao: false, rast: false, dio: -1, nast: 0, nk: 0, pada: false, mj: 0, mjP: -1, ide: false, k: { s: 0, c: 0 }, tost: false, zad: 's', skok: false, f: { ime: '', tel: '', adr: '', gr: '' }, gr: false, got: false }; }
+  q(s) { return document.querySelector('.u ' + s); }
+  componentDidMount() {
+    this.kraj = false; this.mrve(); this.zrak();
+    // rastavljanje krene samo kad se dio pokaze na ekranu; skrol ga ne vodi
+    this.vidi('.iznutra .scena', .35, () => { if (this.taknuo) return; this.setState({ rast: true, dio: MIR ? 0 : -1 }); if (!MIR) this.tura(1900); });
+    this.vidi('.polica', .3, () => this.setState({ pada: true }));
+    this.vidi('.uautu', .3, () => { if (!MIR && !this.birao) { this.setState({ ide: true }); this.ciklus(); } });
+  }
+  componentWillUnmount() { this.kraj = true; clearTimeout(this.tT); clearInterval(this.tM); clearTimeout(this.tO); cancelAnimationFrame(this.r1); cancelAnimationFrame(this.r2); }
+  vidi(s, prag, f) { const e = this.q(s); if (!e) return; const o = new IntersectionObserver((L) => { if (L.some((x) => x.isIntersecting)) { o.disconnect(); f(); } }, { threshold: prag }); o.observe(e); }
+  tura(ms) { clearTimeout(this.tT); this.tT = setTimeout(() => { if (this.kraj || this.taknuo || !this.state.rast) return; const n = DIJELOVI[this.state.m].length, d = this.state.dio + 1; this.setState({ dio: d >= n ? -1 : d }); if (d < n) this.tura(2300); }, ms); }
+  ciklus() { clearInterval(this.tM); this.tM = setInterval(() => { const r = this.q('.uautu').getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return; this.mjesto((this.state.mj + 1) % MJESTA.length); }, 5200); }
+  mjesto(i) { if (i !== this.state.mj) this.setState((s) => ({ mjP: s.mj, mj: i })); }
+  model(m) { if (this.state.m === m) return; this.setState({ m, nov: false, dio: -1 }); if (this.state.rast && !this.taknuo && !MIR) this.tura(1500); }
+  dio(i) { this.taknuo = true; clearTimeout(this.tT); this.setState((s) => ({ dio: s.dio === i ? -1 : i, rast: true })); }
+  dodaj(m, e) {
+    this.setState((s) => ({ k: { ...s.k, [m]: s.k[m] + 1 }, zad: m, tost: true, got: false, skok: false }));
+    clearTimeout(this.tO); this.tO = setTimeout(() => this.setState({ tost: false }), 4200);
+    const l = this.q('.let'), a = e && e.currentTarget && e.currentTarget.getBoundingClientRect ? e.currentTarget.getBoundingClientRect() : null, b = this.q('.korpa').getBoundingClientRect();
+    if (MIR || !l || !a) { this.setState({ skok: true }); return; }
+    const x = a.left + a.width / 2 - 110, y = a.top - 120, X = b.left + b.width / 2 - 110, Y = b.top - 70;
+    l.animate([{ transform: `translate(${x}px,${y}px) scale(.5)`, opacity: 0 }, { transform: `translate(${x}px,${y - 40}px) scale(1)`, opacity: 1, offset: .22, easing: 'cubic-bezier(.5,0,.7,.4)' }, { transform: `translate(${(x + X) / 2}px,${Math.min(y, Y) - 10}px) scale(.62) rotate(-16deg)`, opacity: 1, offset: .66 }, { transform: `translate(${X}px,${Y}px) scale(.12) rotate(-40deg)`, opacity: .2 }], { duration: 820, easing: 'ease-out' }).onfinish = () => this.setState({ skok: true });
+  }
+  kol(m, d) { this.setState((s) => ({ k: { ...s.k, [m]: Math.max(0, Math.min(99, s.k[m] + d)) }, skok: false })); }
+  kom() { return this.state.k.s + this.state.k.c; }
+
+  /* mrvice na naslovnoj: zrak ih vuce u usisni otvor, pa se vrte u posudi */
+  zrak() {
+    const c = this.q('.zrak'); if (MIR || !c) return; const x = c.getContext('2d'); let W = 0, H = 0, D = 1, vid = true, t0 = performance.now(), tz = -1e9, tk = [], P = [], K = [];
+    const mjera = () => { D = Math.min(devicePixelRatio || 1, 1.5); W = c.clientWidth; H = c.clientHeight; c.width = W * D; c.height = H * D; }; mjera(); new ResizeObserver(mjera).observe(c);
+    new IntersectionObserver((L) => { vid = L[L.length - 1].isIntersecting; }).observe(c);
+    const nova = (p) => { p.x = -20 + Math.random() * W * .5; p.y = H * (.06 + Math.random() * .94); p.v = 0; p.r = 1.4 + Math.random() * 3; p.b = Math.random() * 6.3; p.w = (Math.random() - .5) * .2; p.o = 0; p.c = Math.random() < .55 ? 0 : 1; return p; };
+    for (let i = 0; i < 34; i++) P.push(nova({})); for (let i = 0; i < 16; i++) K.push({ f: Math.random(), s: .1 + Math.random() * .16, h: Math.random() * 6.3, r: 1.3 + Math.random() * 2.2 });
+    const crtaj = (t) => {
+      if (this.kraj) return; this.r1 = requestAnimationFrame(crtaj); if (!vid) return; const dt = Math.min(.05, (t - t0) / 1000); t0 = t; const m = this.state.m, od = c.getBoundingClientRect(), e = this.q('.p' + m + ' .dio.' + (m === 's' ? 's1' : 'c1')), e2 = this.q('.p' + m + ' .dio.' + (m === 's' ? 's2' : 'c1')); if (!e) return;
+      const r = e.getBoundingClientRect(), tt = (t - tz > 900 && (tz = t, tk = ['.gt', '.dt'].map((q) => { const b = this.q(q).getBoundingClientRect(); return [b.left - od.left - 14, b.top - od.top - 10, b.right - od.left + 10, b.bottom - od.top + 10]; })), tk), g = e2.getBoundingClientRect(), nx = r.left - od.left + r.width * (m === 's' ? .1 : .05), ny = r.top - od.top + r.height * (m === 's' ? .51 : .47), R = Math.max(150, W * .3), B = m === 's' ? ['#FFE0A3', '#CDB4FF'] : ['#FFF1DC', '#5A2D0C'];
+      x.setTransform(D, 0, 0, D, 0, 0); x.clearRect(0, 0, W, H);
+      for (const p of P) {
+        const dx = nx - p.x, dy = ny - p.y, d = Math.hypot(dx, dy) || 1; p.v = Math.min(900, p.v + (26 + 52000 / (d + 40)) * dt); p.o = Math.min(1, p.o + dt * 1.4); p.b += p.w;
+        p.x += dx / d * p.v * dt + Math.sin(t / 700 + p.r * 9) * 12 * dt; p.y += dy / d * p.v * dt + Math.cos(t / 800 + p.r * 7) * 12 * dt;
+        if (d < 12 || p.v * dt > d) { nova(p); continue; } const iza = tt.some((b) => p.x > b[0] && p.x < b[2] && p.y > b[1] && p.y < b[3]); p.z = (p.z == null ? 1 : p.z) + ((iza ? 0 : 1) - (p.z == null ? 1 : p.z)) * Math.min(1, dt * 9);
+        const s = d < 70 ? d / 70 : 1; x.globalAlpha = p.z * p.o * (.35 + .65 * Math.min(1, R / (d + 60))); x.fillStyle = B[p.c]; x.save(); x.translate(p.x, p.y); x.rotate(Math.atan2(dy, dx)); x.scale(1 + p.v / 420, Math.max(.35, s)); x.beginPath(); x.ellipse(0, 0, p.r, p.r * .8, p.b, 0, 6.3); x.fill(); x.restore();
+      }
+      const gx = g.left - od.left + g.width * (m === 's' ? .06 : .26), gw = g.width * (m === 's' ? .42 : .34), gy = g.top - od.top + g.height * .5, gh = g.height * .37; x.fillStyle = B[0];
+      for (const k of K) { k.f = (k.f + k.s * dt) % 1; k.h += dt * 7; const z = Math.sin(k.h); x.globalAlpha = .45 + .45 * Math.cos(k.h); x.beginPath(); x.arc(gx + gw * k.f, gy + z * gh, k.r, 0, 6.3); x.fill(); }
+      x.globalAlpha = 1;
+    }; this.r1 = requestAnimationFrame(crtaj);
+  }
+
+  /* sjediste koje se stvarno ocisti */
+  mrve() {
+    const s = this.q('.proba'), c = this.q('.mrv'), u = this.q('.usis'), tl = this.q('.tal'); if (!s) return; const x = c.getContext('2d'), y = tl.getContext('2d'), sl = s.querySelector('.sj'); let W = 0, H = 0, D = 1, N = [], uk = 0, us = 0, vid = false, t0 = 0, poc = 0, pr = 0;
+    const T = this.T = { x: 0, y: 0, X: 0, Y: 0, px: 0, py: 0 }, S = []; const boje = ['#E2B36A', '#CF9648', '#F0CD8E', '#B97B35', '#F5E3BF'];
+    for (let i = 0; i < 12; i++) { const k = document.createElement('canvas'), z = k.getContext('2d'); k.width = k.height = 48; z.translate(24, 24); z.fillStyle = 'rgba(0,0,0,.38)'; const ob = (n, r) => { z.beginPath(); for (let j = 0; j < n; j++) { const a = j / n * 6.28, q = r * (.68 + ((i * 37 + j * 53) % 40) / 100); z.lineTo(Math.cos(a) * q, Math.sin(a) * q); } z.closePath(); z.fill(); }; z.save(); z.translate(2.5, 4); ob(8, 19); z.restore(); z.fillStyle = boje[i % 5]; ob(8, 18); z.fillStyle = 'rgba(255,255,255,.28)'; z.save(); z.translate(-3, -4); z.scale(.5, .42); ob(7, 16); z.restore(); S.push(k); }
+    const polje = () => { const k = Math.max(W / 1672, H / 941), w = 1672 * k, h = 941 * k; return [(W - w) / 2, (H - h) / 2, w, h]; };
+    const prospi = this.prospi = () => {
+      const [a, b, w, h] = polje(), mob = W < 900, n = mob ? 210 : 470; N = []; us = 0; y.clearRect(0, 0, 260, 226);
+      for (let g = 0; N.length < n && g < 9000; g++) { const p = Math.random() < .55 ? [(.24 + .5 * Math.random()) + (Math.random() - .5) * .1, .62 + (Math.random() - .5) * .2] : [.07 + Math.random() * .86, .49 + Math.random() * .36], X = a + p[0] * w, Y = b + p[1] * h; if (X < 14 || X > W - 14 || Y > H - 84 * (mob ? 1 : 0) - 12 || Math.abs((p[0] - .5) / .44) ** 2.6 + Math.abs((p[1] - .665) / .19) ** 2.6 > 1) continue; const v = Math.random(), dl = v > .965; N.push({ x: X, y: Y, vx: 0, vy: 0, r: dl ? 9 + Math.random() * 12 : (v < .72 ? 1.6 + Math.random() * 2.4 : 4 + Math.random() * 6.5) * (mob ? .9 : 1) * Math.max(1, W / 1700), a: Math.random() * 6.3, k: Math.random() * 12 | 0, dl }); }
+      uk = N.length; this.setState({ cisto: 0 }); pr = 0; if (MIR || !vid) nacrtaj(0);
+    };
+    const mjera = () => { const w = s.clientWidth, h = s.clientHeight; if (w === W && Math.abs(h - H) < 90) return; W = w; H = h; D = Math.min(devicePixelRatio || 1, 1.5); c.width = W * D; c.height = H * D; T.x = T.X = W * (W < 900 ? .3 : .5); T.y = T.Y = H * .7; T.px = T.x; T.py = T.y; prospi(); };
+    const nacrtaj = (dt) => {
+      x.setTransform(D, 0, 0, D, 0, 0); x.clearRect(0, 0, W, H); const R = pr >= 90 ? W * 2 : Math.max(88, W * .08), sx = T.x - T.px, sy = T.y - T.py, sd = sx * sx + sy * sy; let m = 0;
+      for (let i = 0; i < N.length; i++) { const p = N[i]; if (dt) { const q = sd ? Math.max(0, Math.min(1, ((p.x - T.px) * sx + (p.y - T.py) * sy) / sd)) : 1, d = Math.hypot(T.px + sx * q - p.x, T.py + sy * q - p.y), dx = T.x - p.x, dy = T.y - p.y, dd = Math.hypot(dx, dy) || 1; if (d < R && !MIR || d < R * .8) { const f = (1 - d / R) * 9000 + 1600; p.vx += dx / dd * f * dt; p.vy += dy / dd * f * dt; p.a += dt * 14; } p.vx *= 1 - Math.min(1, dt * 7); p.vy *= 1 - Math.min(1, dt * 7); p.x += p.vx * dt; p.y += p.vy * dt; if (d < 20 || d < R && Math.hypot(p.vx, p.vy) * dt > d) { us++; if (us % 2) { y.fillStyle = boje[p.k % 5]; y.globalAlpha = .92; const q = Math.min(1, us / uk); y.beginPath(); y.arc(8 + Math.random() * 150, 218 - Math.random() * Math.random() * 120 * q, 2 + p.r * .5, 0, 6.3); y.fill(); } continue; } }
+        N[m++] = p; x.save(); x.translate(p.x, p.y); x.rotate(p.a); if (p.dl) { x.strokeStyle = 'rgba(236,226,208,.8)'; x.lineWidth = 1.1; x.beginPath(); x.moveTo(-p.r, 0); x.bezierCurveTo(-p.r * .4, -p.r * .9, p.r * .5, p.r * .7, p.r, -p.r * .2); x.stroke(); } else x.drawImage(S[p.k], -p.r * 1.2, -p.r * 1.2, p.r * 2.4, p.r * 2.4); x.restore(); }
+      N.length = m; const z = Math.round((1 - m / (uk || 1)) * 100); if (z !== pr) { pr = z; this.setState({ cisto: z }); }
+      const mo = this.state.m, ux = mo === 's' ? .03 : .045, uy = mo === 's' ? .205 : .19, w = u.offsetWidth, h = u.offsetHeight, tr = MIR ? 0 : Math.sin(t0 / 17) * .7; u.style.transformOrigin = ux * 100 + '% ' + uy * 100 + '%'; u.style.transform = `translate(${T.x - ux * w + tr}px,${T.y - uy * h}px) rotate(${-33 + Math.max(-9, Math.min(9, (T.X - T.x) * .12))}deg)`;
+    };
+    const put = (t) => { const q = Math.min(1, t / 3.6), e = q < .5 ? 2 * q * q : 1 - (2 - 2 * q) ** 2 / 2, mob = W < 900; T.X = W * ((mob ? .84 : .8) - (mob ? .66 : .36) * e); T.Y = H * (.68 + Math.sin(q * 15) * .045); };
+    const krug = (t) => { if (this.kraj) return; if (!vid) { this.r2 = 0; return; } this.r2 = requestAnimationFrame(krug); const dt = Math.min(.033, (t - t0) / 1000 || .016); t0 = t; if (!this.state.dirao && !MIR) { poc += dt; if (poc > .5 && poc < 4.4) put(poc - .5); } const k = 1 - Math.pow(.000002, dt); T.px = T.x; T.py = T.y; T.x += (T.X - T.x) * k; T.y += (T.Y - T.y) * k; nacrtaj(dt); };
+    mjera(); new ResizeObserver(mjera).observe(s); u.style.visibility = 'visible';
+    new IntersectionObserver((L) => { vid = L[L.length - 1].isIntersecting; if (vid && !this.r2) { t0 = performance.now(); this.r2 = requestAnimationFrame(krug); } }, { threshold: .15 }).observe(s);
+    const na = (e) => { if (e.target.closest && e.target.closest('.opet')) return; const r = s.getBoundingClientRect(); if (e.type === 'pointermove' && e.pointerType === 'mouse' && e.movementX === 0 && e.movementY === 0) return; T.X = e.clientX - r.left; T.Y = e.clientY - r.top - (e.pointerType === 'touch' ? 26 : 0); if (!this.state.dirao) this.setState({ dirao: true }); };
+    s.addEventListener('pointermove', na); s.addEventListener('pointerdown', na);
+  }
+
+  renderVals() {
+    const s = this.state, m = s.m, D = DIJELOVI[m], n = NAST[s.nast], f = s.f, cij = (x) => CIJENE[x] == null ? '[cijena] KM' : CIJENE[x] + ' KM', zna = CIJENE.s != null && CIJENE.c != null, kom = this.kom(), pr = (v) => String(v);
+    const iz = (x) => (m === x ? 'on ' : '') + (s.rast ? 'rast ' : '') + (s.rast && s.dio >= 0 ? 'bira1' : ''), polje = (k) => (e) => { const v = e.target.value; this.setState((z) => ({ f: { ...z.f, [k]: v } })); };
+    const v = { tema: m === 'c' ? 'c' : '', nov: s.nov ? 'nov' : '', hs: m === 's' ? 'akt' : '', hc: m === 'c' ? 'akt' : '', jeS: pr(m === 's'), jeC: pr(m === 'c'), naS: () => this.model('s'), naC: () => this.model('c'), sklop: SKLOP[m], cijena: cij(m), cijS: cij('s'), cijC: cij('c'),
+      uKorpu: (e) => this.dodaj(m, e), dodajS: (e) => this.dodaj('s', e), dodajC: (e) => this.dodaj('c', e), ukKom: kom, korpaOpis: 'Korpa, komada: ' + kom, skok: s.skok ? 'skok' : '', letSl: SKLOP[s.zad], tost: s.tost ? 'on' : '', tostTx: (s.zad === 's' ? 'Srebrni' : 'Crni') + ' je u korpi', bezTosta: () => this.setState({ tost: false }),
+      cisto: s.cisto, probaTx: s.cisto >= 97 ? 'Čisto. Sad zamislite svoje.' : 'Pređite usisivačem preko mrvica, mišem ili prstom.', prospi: () => this.prospi && this.prospi(),
+      is: iz('s'), ic: iz('c'), rastTx: s.rast ? 'Sklopi ga' : 'Rastavi ga', rastavi: () => { this.taknuo = true; clearTimeout(this.tT); this.setState((z) => ({ rast: !z.rast, dio: -1 })); }, dioIme: s.dio < 0 ? (s.rast ? 'Dodirnite dio' : 'Sklopljen, spreman za auto') : D[s.dio][1], dioTx: s.dio < 0 ? (s.rast ? 'Svaki ima svoj posao, od usisnog otvora do izlaza zraka. Prikaz unutrašnjosti je ilustracija.' : 'Dugme vam je pod prstom, a posuda ispred očiju.') : D[s.dio][2],
+      polK: s.pada ? 'pada' : '', trz: n[4] < 0 && s.nk ? 'trz' : '', nastK: 'n' + s.nk % 2 + (n[5] ? ' okr' : ''), nastSl: n[0], nastIme: n[1], nastTx: n[2], nastSt: `--s:${n[3]};--o:${n[4]};--cy:${m === 's' ? .183 : .185}`,
+      nastavci: NAST.map((x, i) => ({ sl: x[0], ime: x[1], ap: pr(i === s.nast), st: '--i:' + i, bira: () => this.setState((z) => ({ nast: i, nk: z.nk + 1 })) })),
+      ide: s.ide ? 'ide' : '', mjesta: MJESTA.map((x, i) => ({ sl: x[0], ss: x[1] + ' 900w, ' + x[0] + ' 1536w', ime: x[2], tx: x[3], alt: x[4], k: i === s.mj ? 'on' : i === s.mjP ? 'bio' : '', on: i === s.mj ? 'on' : '', ap: pr(i === s.mj), bira: () => { this.birao = true; clearInterval(this.tM); this.setState({ ide: false }); this.mjesto(i); } })),
+      komS: s.k.s, komC: s.k.c, manjeS: () => this.kol('s', -1), viseS: () => this.kol('s', 1), manjeC: () => this.kol('c', -1), viseC: () => this.kol('c', 1), ukupno: zna ? s.k.s * CIJENE.s + s.k.c * CIJENE.c + ' KM' : kom ? '[zbir] KM' : '0 KM',
+      fIme: f.ime, fTel: f.tel, fAdr: f.adr, fGr: f.gr, uIme: polje('ime'), uTel: polje('tel'), uAdr: polje('adr'), uGr: polje('gr'), gIme: s.gr && !f.ime.trim(), gTel: s.gr && f.tel.replace(/\D/g, '').length < 8, gAdr: s.gr && !f.adr.trim(), gGr: s.gr && !f.gr.trim(), gKor: s.gr && !kom,
+      nijeGotovo: !s.got, gotovo: s.got, kupac: f.ime.trim().split(/\s+/)[0] || '', naruci: (e) => { e.preventDefault(); const ok = f.ime.trim() && f.tel.replace(/\D/g, '').length >= 8 && f.adr.trim() && f.gr.trim() && kom; this.setState({ gr: !ok, got: !!ok, tost: false }); if (!ok) setTimeout(() => { const g = this.q('.obr em'), i = g && g.parentElement.querySelector('input'); i && i.focus(); }, 30); },
+      ispocetka: () => this.setState({ got: false, gr: false, k: { s: 0, c: 0 }, f: { ime: '', tel: '', adr: '', gr: '' } }) };
+    for (const x of ['s', 'c']) DIJELOVI[x].forEach((d, i) => { v[d[0] + 'k'] = m === x && s.dio === i ? 'on' : ''; v[d[0] + 'ap'] = pr(m === x && s.dio === i); v[d[0] + 'b'] = () => this.dio(i); });
+    return v;
+  }
+}
+
+pokreni(Component);</script>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="c548514d-f942-47aa-89d3-65acfd096109" data-domains="hunar.ba"></script>
+</body>
+</html>
