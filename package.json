@@ -42,6 +42,8 @@
     "demo:autodom:dev": "vite --config demoi/autodom/vite.config.js",
     "demo:techzone": "node -e \"require('fs').rmSync('public/demo-techzone/app',{recursive:true,force:true})\" && vite build --config demoi/techzone/vite.config.js",
     "demo:techzone:dev": "vite --config demoi/techzone/vite.config.js",
+    "demo:kugla001": "node -e \"require('fs').rmSync('public/demo-kugla001/app',{recursive:true,force:true})\" && vite build --config demoi/kugla001/vite.config.js",
+    "demo:kugla001:dev": "vite --config demoi/kugla001/vite.config.js",
     "demo:emporium": "node -e \"require('fs').rmSync('public/demo-emporium/app',{recursive:true,force:true})\" && vite build --config demoi/emporium/vite.config.js && node demoi/emporium/prerender.mjs",
     "demo:emporium:dev": "vite --config demoi/emporium/vite.config.js",
     "demo:emporium-2": "node -e \"require('fs').rmSync('public/demo-emporium-2/app',{recursive:true,force:true})\" && vite build --config demoi/emporium-2/vite.config.js && node demoi/emporium-2/prerender.mjs",

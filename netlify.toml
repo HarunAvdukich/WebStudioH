@@ -111,6 +111,12 @@
   to = "/demo-techzone/index.html"
   status = 200
 
+# Skica web shopa za trgovinu Kugla001 (Srebrenik): demoi/kugla001.
+[[redirects]]
+  from = "/demo-kugla001/*"
+  to = "/demo-kugla001/index.html"
+  status = 200
+
 # Skica početne za Emporium Nekretnine (Brčko): demoi/emporium.
 [[redirects]]
   from = "/demo-emporium/*"
