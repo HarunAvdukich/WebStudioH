@@ -2,7 +2,7 @@
 title: "Koliko košta web shop u BiH: cijene i od čega zavise"
 seoTitle: "Koliko košta web shop u BiH 2026"
 date: "2026-12-13"
-updated: "2026-12-28"
+updated: "2026-12-30"
 excerpt: "Web shop kod nas košta od 899 KM, a Plus paket sa OLX vezom i uvozom od dobavljača od 1.799 KM. Šta je u cijeni, šta se plaća odvojeno i šta je po dogovoru."
 pitanje: "Koliko košta web shop?"
 odgovor: "Od 899 KM, a sa OLX vezom i uvozom od 1.799 KM."
@@ -81,7 +81,7 @@ Izradu u ponudi odvajamo od domene, hostinga i održavanja, da vidite šta plać
 
 ### Koliko košta web shop za OLX trgovinu?
 
-Ako već prodajete na OLX-u, osnovni web shop počinje od 899 KM. Ako želite da se cijene i zalihe sa OLX-a i sa sajta ažuriraju same, treba Plus paket (od 1.799 KM) ili ponuda po dogovoru, jer veza zavisi od Vašeg OLX naloga.
+Ako prodajete samo na OLX-u i želite vlastiti katalog i korpu, osnovni web shop počinje od 899 KM. Za novi shop koji sam ažurira cijene i zalihe na OLX oglasima, Web shop Plus počinje od 1.799 KM. Ako već imate web shop, [OLX vezu](/olx) možemo dodati od 699 KM jednokratno, nakon provjere shopa i pristupa OLX API-ju. Početni iznosi su iz [cjenovnika](/cijene), stanje 29. 12. 2026.
 
 ### Koja je najniža cijena web shopa u BiH?
 
