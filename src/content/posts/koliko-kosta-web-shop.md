@@ -1,8 +1,8 @@
 ---
-title: "Koliko košta web shop u BiH: cijene i od čega zavise"
-seoTitle: "Koliko košta web shop u BiH 2026"
+title: "Koliko košta web shop u BiH u 2027: cijene"
+seoTitle: "Koliko košta web shop u BiH 2027"
 date: "2026-12-13"
-updated: "2026-12-28"
+updated: "2027-01-01"
 excerpt: "Web shop kod nas košta od 899 KM, a Plus paket sa OLX vezom i uvozom od dobavljača od 1.799 KM. Šta je u cijeni, šta se plaća odvojeno i šta je po dogovoru."
 pitanje: "Koliko košta web shop?"
 odgovor: "Od 899 KM, a sa OLX vezom i uvozom od 1.799 KM."
@@ -23,7 +23,7 @@ Osnovna cijena je trenutno snižena (redovna je 1.499 KM); aktuelni iznos uvijek
 
 ## Od čega zavisi cijena web shopa
 
-- **Broj artikala i način unosa.** Trgovina sa 50 artikala koje sami unesete je jedan posao, a trgovina sa hiljadama artikala je drugi. Kod [mrt.ba](/radovi/mrt) katalog je 1. 10. 2026. imao 7.447 artikala u 262 kategorije.
+- **Broj artikala i način unosa.** Trgovina sa 50 artikala koje sami unesete je jedan posao, a trgovina sa hiljadama artikala je drugi. Kod [mrt.ba](/radovi/mrt) katalog je 1. 1. 2027. imao 11.876 artikala u 303 kategorije.
 - **Odakle dolaze artikli.** Ako uzimate robu od više dobavljača, treba [uvoz kataloga](/savjeti/uvoz-artikala-od-dobavljaca), a on se prilagođava svakom izvoru ([kako se povezuje](/savjeti/web-shop-sa-vise-dobavljaca)).
 - **Veze sa drugim mjestima.** OLX, Ananas i B2B portal su dodatni obim. Pogledajte [kako se trgovina povezuje sa OLX-om](/savjeti/povezivanje-web-shopa-sa-olx-om).
 - **Plaćanje karticom.** Traži ugovor sa bankom ili procesorom plaćanja i odgovarajuću integraciju. Pouzeće i uplata na račun ne traže ništa dodatno.
