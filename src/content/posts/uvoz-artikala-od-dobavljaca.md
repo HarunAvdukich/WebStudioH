@@ -2,7 +2,7 @@
 title: "Uvoz kataloga proizvoda od dobavljača u web shop: šta zaista treba"
 seoTitle: "Uvoz kataloga proizvoda u web shop: CSV, XML, API"
 date: "2026-10-01"
-updated: "2026-12-28"
+updated: "2027-01-01"
 excerpt: "Kako se katalog proizvoda automatski uvozi u web shop: koraci, podaci koje tražite od dobavljača i šta uvoz smije mijenjati sam. Iz prakse sa mrt.ba."
 pitanje: "Kako uvesti katalog proizvoda?"
 odgovor: "CSV, XML ili API se svede na isti oblik i upiše u shop."
@@ -11,7 +11,7 @@ ukratko: "Podaci dobavljača (CSV, Excel, XML ili API) svedu se na isti oblik i 
 
 Uvoz kataloga proizvoda u web shop znači da se podaci dobavljača (CSV ili Excel tabela, XML feed, API ili njegova stranica) svedu na isti oblik i automatski upišu u trgovinu: naziv, kategorija, cijena, zaliha, slike i barkod. Prvi uvoz pravi artikle, a svaki sljedeći mijenja samo ono što ste dopustili, najčešće cijenu i zalihu.
 
-Kod [mrt.ba](/radovi/mrt) katalog je 1. 10. 2026. imao 7.447 artikala u 262 kategorije. Ručni unos tolikog kataloga bi trajao mjesecima, a cijene bi zastarjele prije nego što se završi. U praksi svaki dobavljač šalje podatke na svoj način, i tu nastaje većina problema.
+Kod [mrt.ba](/radovi/mrt) katalog je 1. 1. 2027. imao 11.876 artikala u 303 kategorije. Ručni unos tolikog kataloga bi trajao mjesecima, a cijene bi zastarjele prije nego što se završi. U praksi svaki dobavljač šalje podatke na svoj način, i tu nastaje većina problema.
 
 Ovdje je kako se uvozi jedan katalog. Ako robu uzimate od više dobavljača i isti artikal ima više njih, pročitajte i [web shop sa više dobavljača](/savjeti/web-shop-sa-vise-dobavljaca).
 
