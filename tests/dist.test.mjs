@@ -100,3 +100,10 @@ test('slika glavnog rada postoji', () => {
 test('nigdje cijena u dolarima', () => {
   assert.deepEqual(pages.filter((p) => /\$\s?\d/.test(p.text)).map((p) => p.file), [])
 })
+
+test('kartica uz link početne nema cijenu', () => {
+  for (const put of ['index.html', 'en.html']) {
+    const html = readFileSync(`dist/${put}`, 'utf8')
+    for (const [oznaka] of html.matchAll(/<meta[^>]*property="og:(?:title|description)"[^>]*>/g)) assert.doesNotMatch(oznaka, /\d+\s*(KM|€)/)
+  }
+})

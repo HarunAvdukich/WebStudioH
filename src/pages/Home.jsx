@@ -12,7 +12,7 @@ export const VERZIJE_POCETNE = [
 export default function Home() {
   return (
     <>
-      <Seo path="/" punNaslov={bosanski.seo.naslov} description={bosanski.seo.opis} jezik="bs" verzije={VERZIJE_POCETNE} podaci={[sajt()]} />
+      <Seo path="/" punNaslov={bosanski.seo.naslov} description={bosanski.seo.opis} kartica={bosanski.kartica} jezik="bs" verzije={VERZIJE_POCETNE} podaci={[sajt()]} />
       <Naslovna t={naslovna} />
     </>
   )

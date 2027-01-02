@@ -24,7 +24,7 @@ const organizacija = {
     width: 512,
     height: 512,
   },
-  image: `${SITE_URL}/og/home.jpg`,
+  image: `${SITE_URL}/og/pocetna.jpg`,
   sameAs: profili,
   description:
     'Hunar je web studio iz Bosne i Hercegovine (hunar.ba). Svakoj firmi iz BiH besplatno pravimo skicu web stranice prije nego išta plati. Pravimo web stranice, web trgovine i sisteme po mjeri: veze sa OLX-om, Ananasom i dobavljačima, zakazivanje termina i B2B portale.',
@@ -94,7 +94,7 @@ const poslovanje = {
   '@id': `${SITE_URL}/#poslovanje`,
   name: SITE_NAME,
   url: `${SITE_URL}/`,
-  image: `${SITE_URL}/og/home.jpg`,
+  image: `${SITE_URL}/og/pocetna.jpg`,
   description: 'Izrada web stranica i web trgovina za firme u Bosni i Hercegovini, uz besplatnu skicu prije plaćanja.',
   telephone: telefon,
   email: contact.email,

@@ -81,6 +81,13 @@ export const seo = {
   opis: 'Hunar je web studio iz BiH: izrada web stranica, web shopova i veza sa OLX-om. Skicu Vaše stranice napravimo besplatno, prije nego išta platite.',
 }
 
+// Kartica uz link hunar.ba u porukama (WhatsApp, Instagram, Viber, Facebook). Bez cijene:
+// link ide i firmama koje već imaju stranicu (vlasnik, 2. 1. 2027). Slika: scripts/og/pocetna.html.
+export const kartica = {
+  naslov: 'Hunar: web stranice i AI asistenti koji rade umjesto Vas',
+  opis: 'Da Vas kupci nađu, dobiju odgovor i kad Vi ne stignete i jave Vam se. Pogledajte šta smo napravili.',
+}
+
 // Prvi ekran: "Radimo [riječ] za firme u BiH." Riječ se smjenjuje kroz osam usluga
 // (odluka vlasnika od 2. 10. 2026), a desno ili ispod je živ primjer te usluge.
 export const prvi = {

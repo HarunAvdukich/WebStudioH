@@ -74,6 +74,12 @@ export const seo = {
   opis: 'Hunar is a web studio from Bosnia and Herzegovina building fast websites, online stores and custom systems. Design, code, hosting and maintenance in one place.',
 }
 
+// Link preview in messages and on social networks.
+export const kartica = {
+  naslov: 'Hunar: websites and AI assistants that work for you',
+  opis: 'Get found, answer customers even when you are busy, and get contacted. See what we have built.',
+}
+
 // First screen: "We build [word] for businesses like yours." The word cycles through
 // eight services, with a live example of each next to it.
 export const prvi = {
