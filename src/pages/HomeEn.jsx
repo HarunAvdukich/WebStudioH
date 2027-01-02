@@ -9,7 +9,7 @@ import { VERZIJE_POCETNE } from './Home.jsx'
 export default function HomeEn() {
   return (
     <>
-      <Seo path="/en" punNaslov={english.seo.naslov} description={english.seo.opis} image="/og/home.jpg" jezik="en" verzije={VERZIJE_POCETNE} />
+      <Seo path="/en" punNaslov={english.seo.naslov} description={english.seo.opis} kartica={english.kartica} image="/og/en.jpg" jezik="en" verzije={VERZIJE_POCETNE} />
       <Naslovna t={naslovna} />
     </>
   )

@@ -11,12 +11,13 @@ const DEFAULT_DESC =
  */
 // Map a route path to its generated OG image (flat filename under /og/).
 export function ogImageFor(path) {
-  if (!path || path === '/') return '/og/home.jpg'
+  if (!path || path === '/') return '/og/pocetna.jpg'
   return `/og/${path.slice(1).replace(/\//g, '-')}.jpg`
 }
 
 // jezik: jezik stranice (lang na <html>); verzije: ista stranica na drugim jezicima,
 // npr. [{ jezik: 'bs', path: '/' }, { jezik: 'en', path: '/en' }] (hreflang).
+// kartica: { naslov, opis } za pregled linka u porukama i na mrežama, kad treba drugačije nego za Google.
 // tip: og:type ('website' ili 'article'); podaci: JSON-LD objekti samo za ovu stranicu.
 export default function Seo({
   title,
@@ -24,6 +25,7 @@ export default function Seo({
   description = DEFAULT_DESC,
   path = '',
   image,
+  kartica,
   noindex = false,
   jezik = 'bs',
   verzije,
@@ -54,8 +56,8 @@ export default function Seo({
       <meta property="og:type" content={tip} />
       <meta property="og:locale" content={jezik === 'en' ? 'en_US' : 'bs_BA'} />
       <meta property="og:site_name" content={SITE_NAME} />
-      <meta property="og:title" content={fullTitle} />
-      <meta property="og:description" content={description} />
+      <meta property="og:title" content={kartica?.naslov || fullTitle} />
+      <meta property="og:description" content={kartica?.opis || description} />
       {!noindex && <meta property="og:url" content={url} />}
       <meta property="og:image" content={ogImage} />
       <meta property="og:image:width" content="1200" />

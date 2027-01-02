@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="bs">
+<head>
+  <meta charset="utf-8" />
+  <!-- Kartica za link početne, 1200x630: ?jezik=bs|en. Snima se gstack browseom.
+       Instagram i WhatsApp znaju prikazati samo srednji kvadrat, pa logo i poruka stoje u srednjih 630 px. -->
+  <style>
+    @font-face { font-family: 'U'; font-weight: 100 900; src: url('../../node_modules/@fontsource-variable/urbanist/files/urbanist-latin-wght-normal.woff2') format('woff2'); unicode-range: U+0000-00FF, U+2000-206F; }
+    @font-face { font-family: 'U'; font-weight: 100 900; src: url('../../node_modules/@fontsource-variable/urbanist/files/urbanist-latin-ext-wght-normal.woff2') format('woff2'); unicode-range: U+0100-02BA; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #131312; }
+    #og { position: relative; width: 1200px; height: 630px; overflow: hidden; background: #131312; color: #F4F1EA; font-family: 'U', sans-serif; -webkit-font-smoothing: antialiased; }
+    .sredina { position: absolute; z-index: 3; left: 285px; width: 630px; top: 0; bottom: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+    .logo { height: 58px; }
+    h1 { font-weight: 650; font-size: 98px; line-height: .98; letter-spacing: -.04em; margin-top: 44px; white-space: nowrap; }
+    h1 em { font-style: normal; color: #d8c39a; }
+    .pod { margin-top: 36px; font-size: 29px; font-weight: 550; color: #cfc9bc; letter-spacing: -.01em; }
+
+    .strana { position: absolute; top: 0; bottom: 0; width: 560px; perspective: 1300px; }
+    .strana.l { left: -150px; } .strana.d { right: -150px; }
+    .prozor { position: absolute; width: 470px; border-radius: 12px; overflow: hidden; background: #fff; box-shadow: 0 30px 70px rgba(0,0,0,.6); }
+    .prozor img { display: block; width: 100%; }
+    .l .prozor { transform: rotateY(32deg) rotateZ(-3deg); left: 20px; }
+    .d .prozor { transform: rotateY(-32deg) rotateZ(3deg); right: 20px; }
+    .prozor.g { top: -14px; } .prozor.o { top: 322px; }
+  </style>
+</head>
+<body>
+  <div id="og"></div>
+  <script>
+    const q = new URLSearchParams(location.search), en = q.get('jezik') === 'en'
+    const logo = '<img class="logo" src="../../public/hunar-logo-svijetli.svg" alt="">'
+    const p = (ime, r) => `<div class="prozor ${r}"><img src="../../public/radovi/${ime}-mala.webp" alt=""></div>`
+    const og = document.getElementById('og')
+    og.innerHTML =
+      `<div class="strana l">${p('caneras', 'g')}${p('pizzeria-toto', 'o')}</div><div class="strana d">${p('mrt', 'g')}${p('smarttime', 'o')}</div>
+         <div class="sredina">${logo}<h1>${en ? 'Get found.<br><em>Get contacted.</em>' : 'Da Vas kupci<br>nađu <em>i jave<br>Vam se.</em>'}</h1><p class="pod">${en ? 'Websites and AI assistants' : 'Web stranice i AI asistenti'}</p></div>`
+  </script>
+</body>
+</html>
