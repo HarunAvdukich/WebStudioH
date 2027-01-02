@@ -312,7 +312,8 @@ body:has(.h){background:#131312}
 .h .ponuda b{font-weight:600}
 .h .ponuda em{font-style:normal;font-weight:600;color:var(--svijetli);white-space:nowrap}
 .h .ponuda a:hover b{text-decoration:underline;text-underline-offset:4px}
-.h .hero .kuke{gap:14px 28px}
+/* Tri stavke staju u isti red i sa zamjenskim fontom (rezerva oko 10 px), inače telefon desno poskoči kad stigne Urbanist. */
+.h .hero .kuke{gap:14px 20px}
 .h .skica-mreza{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}
 .h .skica-mreza p{margin-top:18px;font-size:19px;line-height:1.55;color:var(--tiho);max-width:46ch}
 .h .pon-uz{margin-top:auto;margin-bottom:16px;font-size:16px;line-height:1.45;font-weight:600;color:var(--svijetli)}
